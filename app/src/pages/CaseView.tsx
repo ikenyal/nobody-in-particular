@@ -1,7 +1,8 @@
 import { useI18n } from '../i18n'
+import type { ReactNode } from 'react'
 import type { OpenedCase } from '../lib/cases'
 
-export default function CaseView({ c }: { c: OpenedCase }) {
+export default function CaseView({ c, children }: { c: OpenedCase; children?: ReactNode }) {
   const { t, locale } = useI18n()
   return (
     <article className="case">
@@ -28,6 +29,7 @@ export default function CaseView({ c }: { c: OpenedCase }) {
                 ? t('case.reporter.none')
                 : t('case.reporter.hidden')}
           </p>
+          {children}
         </>
       )}
     </article>

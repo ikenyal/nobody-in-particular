@@ -2,8 +2,9 @@ import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { useI18n } from '../i18n'
 import { UserError } from '../i18n/errors'
 import { backend } from '../lib/backend'
-import { fingerprint, loadMyCases, loadMyKey, registerMyKey, unlockMyKey, type MemberKeyRow, type OpenedCase } from '../lib/cases'
+import { fingerprint, loadMyCases, loadMyKey, loadStaffThread, postStaffMessage, registerMyKey, unlockMyKey, type MemberKeyRow, type OpenedCase } from '../lib/cases'
 import CaseView from './CaseView'
+import Thread from './Thread'
 
 type Session = { userId: string; email: string | null }
 
@@ -78,7 +79,14 @@ export default function Staff() {
           <button type="button" className="link" onClick={() => { setPrivateKey(null); setCases(null) }}>{t('staff.lock')}</button>
           {cases === null && <p>{t('common.loading')}</p>}
           {cases?.length === 0 && <p>{t('staff.cases.none')}</p>}
-          {cases?.map((c) => <CaseView key={c.id} c={c} />)}
+          {cases?.map((c) => (
+            <CaseView key={c.id} c={c}>
+              {/* やり取りは本文の鍵を持つ見せる範囲だけ（summary のメンバーには DB も行を返さない） */}
+              {c.scope !== 'summary' && c.current && (
+                <Thread viewer="staff" selfId={session.userId} load={() => loadStaffThread(c)} post={(text) => postStaffMessage(c, text)} />
+              )}
+            </CaseView>
+          ))}
         </section>
       )}
     </>

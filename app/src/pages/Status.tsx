@@ -1,8 +1,9 @@
 import { useState, type FormEvent } from 'react'
 import { useI18n } from '../i18n'
 import { UserError } from '../i18n/errors'
-import { openMyReport, type OpenedCase } from '../lib/cases'
+import { loadReporterThread, openMyReport, postReporterMessage } from '../lib/cases'
 import CaseView from './CaseView'
+import Thread from './Thread'
 
 export default function Status() {
   const { t, errorMessage } = useI18n()
@@ -10,7 +11,7 @@ export default function Status() {
   const [passphrase, setPassphrase] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<unknown>(null)
-  const [opened, setOpened] = useState<OpenedCase | null>(null)
+  const [opened, setOpened] = useState<Awaited<ReturnType<typeof openMyReport>>>(null)
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault()
@@ -44,7 +45,11 @@ export default function Status() {
         {error !== null && <p className="error" role="alert">{errorMessage(error)}</p>}
         <button type="submit" disabled={busy}>{busy ? t('status.opening') : t('status.open')}</button>
       </form>
-      {opened && <CaseView c={opened} />}
+      {opened && (
+        <CaseView c={opened}>
+          <Thread viewer="reporter" load={() => loadReporterThread(opened)} post={(text) => postReporterMessage(opened, text)} />
+        </CaseView>
+      )}
     </>
   )
 }

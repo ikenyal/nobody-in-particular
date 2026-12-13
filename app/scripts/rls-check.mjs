@@ -140,7 +140,7 @@ const again = await call('POST', '/rest/rpc/submit_case', { body: submission });
 check('anon: 同じ案件 ID では二重に出せない', again.code === 409, again.code);
 
 console.log('== 未ログインが直接触れないもの');
-for (const t of ['cases', 'case_members', 'case_grants', 'member_keys', 'staff']) {
+for (const t of ['cases', 'case_members', 'case_grants', 'member_keys', 'staff', 'messages']) {
   const r = await call('GET', `/rest/${t}?select=*`);
   check(`anon: ${t} を読めない`, is42501(r), `${r.code} ${JSON.stringify(r.json)}`);
 }
@@ -195,6 +195,41 @@ check('anon: 合言葉が違うと開かない', await rejects(cc.openGrant(rc.j
 const rn = await call('POST', '/rest/rpc/reporter_case', { body: { p_receipt_hash: 'c'.repeat(64) } });
 check('anon: 違う受付番号では何も返らない', rn.code === 200 && rn.json.length === 0, rn.code);
 
+console.log('== やり取り（messages）');
+const STAFF_MSG = '詳しく伺いたいので、都合のよい時間帯を教えてください（架空・rls-check）';
+const REP_MSG = '平日の夜なら返信できます（架空・rls-check）';
+const m1 = randomUUID();
+const pm = await call('POST', '/rest/messages', { jwt: A.jwt, body: { id: m1, case_id: caseId, gen: 1, body_ct: await cc.encryptField(opened, 'message', m1, STAFF_MSG) } });
+check('A: やり取りを書ける（担当者として）', pm.code === 201, `${pm.code} ${JSON.stringify(pm.json)}`);
+const fake = await call('POST', '/rest/messages', { jwt: A.jwt, body: { id: randomUUID(), case_id: caseId, gen: 1, sender: 'reporter', body_ct: 'v1.1.aa.bb' } });
+check('A: 報告者になりすまして書けない（sender の列は書けない）', is42501(fake), fake.code);
+const g2 = await call('POST', '/rest/messages', { jwt: A.jwt, body: { id: randomUUID(), case_id: caseId, gen: 2, body_ct: 'v1.2.aa.bb' } });
+check('A: 案件の世代と違う鍵では書けない', g2.code === 409 || is42501(g2), g2.code);
+for (const [u, label] of [[B, 'B'], [C, 'C']]) {
+  const r = await call('GET', `/rest/messages?select=id&case_id=eq.${caseId}`, { jwt: u.jwt });
+  check(`${label}: この案件のやり取りは 0 行`, r.code === 200 && r.json.length === 0, `${r.code} ${JSON.stringify(r.json)}`);
+  const w2 = await call('POST', '/rest/messages', { jwt: u.jwt, body: { id: randomUUID(), case_id: caseId, gen: 1, body_ct: 'v1.1.aa.bb' } });
+  check(`${label}: この案件に書けない`, w2.code === 409 || is42501(w2), w2.code);
+}
+const am = await call('GET', '/rest/messages?select=id');
+check('anon: messages を直接読めない', is42501(am), am.code);
+const m2 = randomUUID();
+const rp = await call('POST', '/rest/rpc/reporter_post_message', { body: { p_receipt_hash: receiptHash, p_id: m2, p_gen: 1, p_body_ct: await cc.encryptField(mine, 'message', m2, REP_MSG) } });
+check('anon: 報告者は受付番号のハッシュで書ける', rp.code === 200, `${rp.code} ${JSON.stringify(rp.json)}`);
+const rpBad = await call('POST', '/rest/rpc/reporter_post_message', { body: { p_receipt_hash: 'd'.repeat(64), p_id: randomUUID(), p_gen: 1, p_body_ct: 'v1.1.aa.bb' } });
+check('anon: 違う受付番号では書けない', rpBad.code >= 400, rpBad.code);
+const rm = await call('POST', '/rest/rpc/reporter_messages', { body: { p_receipt_hash: receiptHash } });
+const rmText = rm.code === 200 ? await Promise.all(rm.json.map((m) => cc.decryptField(mine, 'message', m.id, m.body_ct))) : [];
+check('anon: 報告者は両方のやり取りを読んで復号できる', rmText.length === 2 && rmText.includes(STAFF_MSG) && rmText.includes(REP_MSG), `${rm.code} ${rmText.length}`);
+const rmBad = await call('POST', '/rest/rpc/reporter_messages', { body: { p_receipt_hash: 'd'.repeat(64) } });
+check('anon: 違う受付番号ではやり取りは返らない', rmBad.code === 200 && rmBad.json.length === 0, rmBad.code);
+const ma = await call('GET', `/rest/messages?select=id,sender,author_id,body_ct&case_id=eq.${caseId}&order=created_at`, { jwt: A.jwt });
+const fromRep = ma.json.find?.((m) => m.id === m2);
+check('A: 報告者のやり取りを読んで復号できる（送り手は reporter、担当者の ID は無し）',
+  fromRep && fromRep.sender === 'reporter' && fromRep.author_id === null && (await cc.decryptField(opened, 'message', m2, fromRep.body_ct)) === REP_MSG);
+const swapped = await rejects(cc.decryptField(opened, 'message', m1, fromRep.body_ct));
+check('A: やり取りの暗号文を別の行の ID で開こうとしても開かない（AAD）', swapped);
+
 console.log('== 管理者（amplify_admin、RLS を素通り）から見えるもの');
 const raw = sql(`select c.report_body_ct, c.reporter_name_ct, c.receipt_hash, g.grant_data::text as recovery
   from public.cases c join public.case_grants g on g.case_id = c.id and g.kind = 'recovery' where c.id = ${q(caseId)}`);
@@ -202,6 +237,8 @@ const rows = raw;
 const dump = JSON.stringify(rows);
 check('admin: DB の行に本文・名前・受付番号・合言葉の平文が無い',
   rows.length === 1 && !['倉庫B', '夜勤', '山田', receipt, passphrase].some((s) => dump.includes(s)), dump.slice(0, 120));
+const mdump = JSON.stringify(sql(`select body_ct from public.messages where case_id = ${q(caseId)}`));
+check('admin: やり取りの平文も DB に無い', mdump.includes('v1.1.') && !['都合のよい', '平日の夜'].some((s) => mdump.includes(s)), mdump.slice(0, 80));
 const rec = await cc.openGrant(JSON.parse(rows[0].recovery), { privateKey: recoveryPriv }, { caseId, gen: 1 });
 check('復旧用の秘密鍵（紙の想定）があれば本文を戻せる', (await cc.decryptField(rec, 'report_body', caseId, rows[0].report_body_ct)) === PLAIN);
 

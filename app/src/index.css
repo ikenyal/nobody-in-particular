@@ -48,3 +48,9 @@ code { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 0.85em
 .tag { background: #eef3f7; color: var(--accent); padding: 0 8px; border-radius: 999px; }
 .case .body { white-space: pre-wrap; }
 header.site .lang { margin-left: auto; background: none; color: var(--accent); border: 1px solid var(--line); padding: 2px 10px; font-size: 0.85rem; }
+.thread { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 4px; }
+.thread h3 { font-size: 1rem; margin: 8px 0; }
+.thread ol { list-style: none; padding: 0; display: grid; gap: 8px; }
+.thread li { padding: 8px 12px; border-radius: 8px; background: #f3f5f7; }
+.thread li.reporter { background: #fdf6e7; }
+.thread li .body { margin: 4px 0 0; }

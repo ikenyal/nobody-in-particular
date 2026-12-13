@@ -77,10 +77,14 @@ export interface OpenedCase {
   reporterName: string | null
   scope: cc.Scope | null
   failed?: 'err.noGrant' | 'err.decrypt'
+  /** 復号に使える鍵（世代ごと）と、書くときに使う今の世代の鍵。開けなかったときは無い */
+  keys?: Map<number, cc.Keyset>
+  current?: cc.Keyset
 }
 
 interface CaseRow {
   id: string
+  key_gen?: number
   kind: string
   status: string
   created_at: string
@@ -89,7 +93,7 @@ interface CaseRow {
   reporter_name_ct: string | null
 }
 
-async function decryptCase(row: CaseRow, keys: cc.Keyset | Map<number, cc.Keyset>, scope: cc.Scope): Promise<OpenedCase> {
+async function decryptCase(row: CaseRow, keys: Map<number, cc.Keyset>, scope: cc.Scope): Promise<OpenedCase> {
   const has = (k: cc.KeyName) => cc.SCOPES[scope].includes(k)
   const dec = (field: cc.Field, ct: string | null) => (ct ? cc.decryptField(keys, field, row.id, ct) : Promise.resolve(null))
   return {
@@ -101,18 +105,21 @@ async function decryptCase(row: CaseRow, keys: cc.Keyset | Map<number, cc.Keyset
     body: has('body') ? await dec('report_body', row.report_body_ct) : null,
     summary: has('summary') ? await dec('summary', row.summary_ct) : null,
     reporterName: has('reporter') ? await dec('reporter_name', row.reporter_name_ct) : null,
+    keys,
+    current: keys.get(row.key_gen ?? Math.max(...keys.keys())),
   }
 }
 
 /** 報告者が受付番号と合言葉で自分の案件を読む。受付番号そのものは送らない。 */
-export async function openMyReport(receiptInput: string, passphrase: string): Promise<OpenedCase | null> {
+export async function openMyReport(receiptInput: string, passphrase: string): Promise<(OpenedCase & { receiptHash: string }) | null> {
   let receiptNo: string
   try {
     receiptNo = cc.normalizeReceiptNo(receiptInput)
   } catch {
     throw new UserError('err.receiptFormat')
   }
-  const { data, error } = await backend.rpc('reporter_case', { p_receipt_hash: await cc.receiptHash(receiptNo) })
+  const receiptHash = await cc.receiptHash(receiptNo)
+  const { data, error } = await backend.rpc('reporter_case', { p_receipt_hash: receiptHash })
   if (error) throw backendError(error)
   const row = ((data ?? []) as (CaseRow & { secret_grant: cc.SecretGrant })[])[0]
   if (!row) return null
@@ -122,7 +129,7 @@ export async function openMyReport(receiptInput: string, passphrase: string): Pr
   } catch {
     throw new UserError('err.wrongSecret')
   }
-  return decryptCase(row, ks, 'full')
+  return { ...(await decryptCase(row, cc.keyring(ks), 'full')), receiptHash }
 }
 
 // ---------- 担当者 ----------
@@ -167,7 +174,7 @@ export async function loadMyCases(privateKey: CryptoKey): Promise<OpenedCase[]> 
   const [cases, grants] = await Promise.all([
     backend
       .from('cases')
-      .select('id, kind, status, created_at, report_body_ct, summary_ct, reporter_name_ct')
+      .select('id, kind, status, key_gen, created_at, report_body_ct, summary_ct, reporter_name_ct')
       .order('created_at', { ascending: false }),
     backend.from('case_grants').select('case_id, gen, scope, grant_data'),
   ])
@@ -191,4 +198,72 @@ export async function loadMyCases(privateKey: CryptoKey): Promise<OpenedCase[]> 
       }
     }),
   )
+}
+
+// ---------- やり取り ----------
+// 本文は案件の body の鍵で暗号化し、AAD の行ID はメッセージの id（ブラウザで作る）。
+
+export interface Message {
+  id: string
+  sender: 'reporter' | 'staff'
+  authorId: string | null
+  createdAt: string
+  text: string | null
+}
+
+interface MessageRow {
+  id: string
+  sender: 'reporter' | 'staff'
+  author_id?: string | null
+  created_at: string
+  body_ct: string
+}
+
+async function decryptMessages(rows: MessageRow[], keys: Map<number, cc.Keyset>): Promise<Message[]> {
+  return Promise.all(
+    rows.map(async (m) => {
+      let text: string | null = null
+      try {
+        text = await cc.decryptField(keys, 'message', m.id, m.body_ct)
+      } catch {
+        text = null
+      }
+      return { id: m.id, sender: m.sender, authorId: m.author_id ?? null, createdAt: m.created_at, text }
+    }),
+  )
+}
+
+export async function loadStaffThread(c: OpenedCase): Promise<Message[]> {
+  const { data, error } = await backend
+    .from('messages')
+    .select('id, sender, author_id, created_at, body_ct')
+    .eq('case_id', c.id)
+    .order('created_at')
+  if (error) throw backendError(error)
+  return decryptMessages((data ?? []) as MessageRow[], c.keys!)
+}
+
+export async function postStaffMessage(c: OpenedCase, text: string): Promise<void> {
+  const id = crypto.randomUUID()
+  const ks = c.current!
+  const { error } = await backend.from('messages').insert({ id, case_id: c.id, gen: ks.gen, body_ct: await cc.encryptField(ks, 'message', id, text) })
+  if (error) throw backendError(error)
+}
+
+export async function loadReporterThread(c: OpenedCase & { receiptHash: string }): Promise<Message[]> {
+  const { data, error } = await backend.rpc('reporter_messages', { p_receipt_hash: c.receiptHash })
+  if (error) throw backendError(error)
+  return decryptMessages((data ?? []) as MessageRow[], c.keys!)
+}
+
+export async function postReporterMessage(c: OpenedCase & { receiptHash: string }, text: string): Promise<void> {
+  const id = crypto.randomUUID()
+  const ks = c.current!
+  const { error } = await backend.rpc('reporter_post_message', {
+    p_receipt_hash: c.receiptHash,
+    p_id: id,
+    p_gen: ks.gen,
+    p_body_ct: await cc.encryptField(ks, 'message', id, text),
+  })
+  if (error) throw backendError(error)
 }

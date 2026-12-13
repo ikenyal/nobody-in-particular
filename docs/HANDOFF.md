@@ -26,7 +26,7 @@
    - 本番用アプリは別の名前で作る（`nip-spike` と混ぜない）
    - 消す時期：依頼 02 の本番用アプリが動き、Claude の再試行が済んだあと。消す前に人の確認を取る
 5. ~~SSO のログインし直し~~：2026-12-14 に済み
-6. **担当者の画面をブラウザで試す**（Claude はテスト用のパスワードをデプロイ先に打ち込まないため）：`https://preview-isdf--nobody-in-particular.amplify.app/staff` に `nip-intake-a@example.com` でログイン。パスワードは `app/.secrets/rls-check/pw_nip-intake-a`、鍵の合言葉は `keypass_nip-intake-a`。案件が復号されて並ぶか、出る指紋が報告の画面の「窓口 A」と同じかを見る。ついでに `/status` に、画面で報告して出た受付番号と合言葉を入れて開けるか
+6. **担当者の画面をブラウザで試す**（Claude はテスト用のパスワードをデプロイ先に打ち込まないため）：`https://preview-isdf--nobody-in-particular.amplify.app/staff` に `nip-intake-a@example.com` でログイン。パスワードは `app/.secrets/rls-check/pw_nip-intake-a`、鍵の合言葉は `keypass_nip-intake-a`。案件が復号されて並ぶか、出る指紋が報告の画面の「窓口 A」と同じかを見る。ついでに `/status` に、画面で報告して出た受付番号と合言葉を入れて開けるか（2026-12-14 Kento：担当者の画面の表示までは確認済み）。**やり取り**：`/status` で報告者として書き、`/staff` で読めて返信でき、`/status` に戻ると返信が見えるか
 
 ## 計画に影響すること（番号は報告と同じ）
 
@@ -57,8 +57,9 @@
    - ~~画面の土台~~ → Vite＋React の静的な SPA（2026-12-14 決定）。報告する・自分の報告を見る・担当者（ログイン、鍵の作成と解錠、案件の復号）を preview に出した。CSP は `<meta>` で入れ、Trusted Types も有効（`docs/frontend.md`、`docs/evidence/08-frontend.md`）。**`<meta>` では frame-ancestors が効かず、クリックジャッキングは止められない**（守れないものに書く）
    - ~~提出時は英語が主、日本語に切り替えられる画面にする~~（2026-12-14 Kento。ハッカソンの審査は英語）→ 画面は済み（`docs/frontend.md`「言語」）
    - **英語が主になって変わること（未決を含む）**：
-     - **メーターの抜き出しの規則は日本語だけ**（`spikes/extract-rules/extract.mjs`：「夜勤」「先週の火曜」「入って2週間」「私しかいなかった」などの正規表現と辞書）。英語の報告文には効かない。英語の規則（night shift／last Tuesday／two weeks after I joined／I was the only one there など）を足すか、英語だけにするかを決める（12/21〜のメーター作業の前に）
-     - 架空の会社・120人の組織図・報告文30件・比較の測定は英語で作る（日本語版も要るかは上と一緒に決める）
+     - **メーターの抜き出しの規則は日本語だけ**（`spikes/extract-rules/extract.mjs`：「夜勤」「先週の火曜」「入って2週間」「私しかいなかった」などの正規表現と辞書）。英語の報告文には効かない。英語の規則（night shift／last Tuesday／two weeks after I joined／I was the only one there など）を足す。**決定（2026-12-14 Kento）：英語と日本語の両方**。規則は言語ごとに持ち、報告文の言語で選ぶ（混ざった文は両方かける＝見落としを減らす安全側）
+     - 架空の会社・120人の組織図は英語。報告文と比較の測定は英語を主に、日本語も同じ形で用意する
      - 期限の時計は日本の法律（公益通報者保護法の20日、個人情報の漏えいの報告）。英語の画面では「日本の法律による」と明記して出す案。冒頭の困りごとの裏付け（報道・法改正）も英語の読み手向けに説明が要る
      - LLM に出す指示文と、要約・言い換えの候補も英語で検証し直す
-   - 次：やり取り（`messages`）、メンバーの追加と鍵の作り直し、閲覧の記録（`access_log`）、`submit_case`・`reporter_case`・`intake_keys` の回数の制限。抜き出しは `spikes/extract-rules/` の形から
+   - ~~やり取り~~ → `messages`（2026-12-14。権限テスト 56 PASS、`docs/evidence/09-messages.md`）
+   - 次：メンバーの追加と鍵の作り直し、閲覧の記録（`access_log`）、`submit_case`・`reporter_case`・`intake_keys` の回数の制限。抜き出しは `spikes/extract-rules/` の形から

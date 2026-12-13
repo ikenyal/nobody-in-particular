@@ -9,7 +9,10 @@ const STORE_KEY = 'nip.lang'
 // 既定は英語。?lang=ja で開くか、切り替えると覚える（覚えるのは言語だけ）。
 function initialLang(): Lang {
   const q = new URLSearchParams(location.search).get('lang')
-  if (q === 'en' || q === 'ja') return q
+  if (q === 'en' || q === 'ja') {
+    localStorage.setItem(STORE_KEY, q)
+    return q
+  }
   const saved = localStorage.getItem(STORE_KEY)
   return saved === 'ja' ? 'ja' : 'en'
 }
