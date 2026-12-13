@@ -155,8 +155,19 @@ for (const f of ['my_case_ids', 'is_intake']) {
 }
 
 console.log('== 振り分け先の A');
-const ca = await call('GET', `/rest/cases?select=id,report_body_ct,reporter_name_ct,key_gen&id=eq.${caseId}`, { jwt: A.jwt });
-check('A: 案件を読める（暗号文）', ca.code === 200 && ca.json.length === 1, ca.code);
+const list = await call('GET', `/rest/cases?select=id,kind,status,key_gen,created_at&id=eq.${caseId}`, { jwt: A.jwt });
+check('A: 一覧の列（種類・状態・日時）を読める', list.code === 200 && list.json.length === 1, list.code);
+const direct = await call('GET', `/rest/cases?select=id,report_body_ct&id=eq.${caseId}`, { jwt: A.jwt });
+check('A: 中身の列は直接読めない（閲覧の記録を飛ばせない）', is42501(direct), direct.code);
+const logBefore = Number(sql(`select count(*)::int as n from private.access_log where case_id = ${q(caseId)}`)[0]?.n);
+const ca = await call('POST', '/rest/rpc/open_case', { jwt: A.jwt, body: { p_case_id: caseId } });
+check('A: open_case で案件の暗号文を取り出せる', ca.code === 200 && ca.json.length === 1 && ca.json[0].report_body_ct?.startsWith('v1.'), ca.code);
+const logAfter = sql(`select count(*)::int as n, max(display_name) as who from private.access_log where case_id = ${q(caseId)} and user_id = ${q(A.id)}`)[0];
+check('A: 開くと閲覧の記録が1件増える（名前も写る）', logBefore === 0 && Number(logAfter?.n) === 1 && logAfter?.who === 'Intake A (fictional)', JSON.stringify(logAfter));
+const al = await call('POST', '/rest/rpc/case_access_log', { jwt: A.jwt, body: { p_case_id: caseId } });
+check('A: 自分の案件の閲覧の記録を見られる（自分の分は is_me）', al.code === 200 && al.json.length === 1 && al.json[0].is_me === true, `${al.code} ${JSON.stringify(al.json).slice(0, 100)}`);
+const alDel = await call('POST', '/rest/rpc/case_access_log', { jwt: A.jwt, body: { p_case_id: caseId } });
+check('A: 記録を見ても記録は増えない', alDel.code === 200 && alDel.json.length === 1, alDel.code);
 const ga = await call('GET', `/rest/case_grants?select=grant_data&case_id=eq.${caseId}`, { jwt: A.jwt });
 check('A: 自分あての配布だけが見える', ga.code === 200 && ga.json.length === 1, JSON.stringify(ga.json).slice(0, 80));
 const opened = await cc.openGrant(ga.json[0].grant_data, { privateKey: KA.privateKey }, { caseId, gen: 1 });
@@ -179,6 +190,16 @@ for (const [u, label] of [[B, 'B'], [C, 'C']]) {
   const mk = await call('GET', `/rest/member_keys?select=user_id&user_id=eq.${A.id}`, { jwt: u.jwt });
   check(`${label}: A の鍵の記録（包んだ秘密鍵）は読めない`, mk.code === 200 && mk.json.length === 0, mk.code);
 }
+{
+  const bo = await call('POST', '/rest/rpc/open_case', { jwt: B.jwt, body: { p_case_id: caseId } });
+  check('B: メンバーでない案件は open_case で何も返らない', bo.code === 200 && bo.json.length === 0, `${bo.code} ${JSON.stringify(bo.json).slice(0, 80)}`);
+  const n = Number(sql(`select count(*)::int as n from private.access_log where case_id = ${q(caseId)} and user_id = ${q(B.id)}`)[0]?.n);
+  check('B: メンバーでない人の失敗は記録に残らない（記録を荒らせない）', n === 0, n);
+  const bl = await call('POST', '/rest/rpc/case_access_log', { jwt: B.jwt, body: { p_case_id: caseId } });
+  check('B: メンバーでない案件の閲覧の記録は見えない', bl.code === 200 && bl.json.length === 0, bl.code);
+  const ao = await call('POST', '/rest/rpc/open_case', { body: { p_case_id: caseId } });
+  check('anon: open_case を呼べない', ao.code >= 400, ao.code);
+}
 const bm = await call('POST', '/rest/case_members', { jwt: B.jwt, body: { case_id: caseId, user_id: B.id, scope: 'full' } });
 check('B: 自分をこの案件のメンバーに足せない', is42501(bm), bm.code);
 const bg = await call('POST', '/rest/case_grants', { jwt: B.jwt, body: { case_id: caseId, gen: 1, kind: 'member', user_id: B.id, scope: 'full', grant_data: {} } });
@@ -200,6 +221,10 @@ check('anon: 受付番号のハッシュと証明で自分の案件だけが返�
 const mine = await cc.openGrant(rc.json[0].secret_grant, { receiptNo: receipt, passphrase }, { caseId, gen: 1 });
 check('anon: 合言葉で本文を復号できる', (await cc.decryptField(mine, 'report_body', caseId, rc.json[0].report_body_ct)) === PLAIN);
 check('anon: 合言葉が違うと開かない', await rejects(cc.openGrant(rc.json[0].secret_grant, { receiptNo: receipt, passphrase: passphrase + '!' }, { caseId, gen: 1 })));
+const seen = await call('POST', '/rest/rpc/reporter_seen', { body: { p_receipt_hash: receiptHash, p_proof: proof } });
+check('anon: 報告者は担当者が最初に開いた日時を見られる', seen.code === 200 && typeof seen.json === 'string' && !Number.isNaN(Date.parse(seen.json)), `${seen.code} ${JSON.stringify(seen.json)}`);
+const seenBad = await call('POST', '/rest/rpc/reporter_seen', { body: { p_receipt_hash: receiptHash, p_proof: wrongProof } });
+check('anon: 合言葉が違う証明では開いた日時も返らない', seenBad.code === 200 && seenBad.json === null, `${seenBad.code} ${JSON.stringify(seenBad.json)}`);
 const rn = await call('POST', '/rest/rpc/reporter_case', { body: { p_receipt_hash: 'c'.repeat(64), p_proof: proof } });
 check('anon: 違う受付番号では何も返らない', rn.code === 200 && rn.json.length === 0, rn.code);
 
@@ -262,8 +287,10 @@ console.log('== 回数の制限');
   check('anon: 締め出しの確かめ用の案件を出せる', s2.code === 200, `${s2.code} ${JSON.stringify(s2.json)}`);
   const bad = await cc.reporterProof(r2, cc.newPassphrase());
   for (let i = 0; i < 10; i++) await call('POST', '/rest/rpc/reporter_case', { body: { p_receipt_hash: h2, p_proof: bad } });
-  const locked = await call('POST', '/rest/rpc/reporter_case', { body: { p_receipt_hash: h2, p_proof: await cc.reporterProof(r2, p2) } });
-  check('anon: 証明を10回間違えた受付番号は、正しい証明でも15分止まる（NIP01）', locked.code >= 400 && locked.json?.code === 'NIP01', `${locked.code} ${JSON.stringify(locked.json).slice(0, 120)}`);
+  const locked = await call('POST', '/rest/rpc/reporter_case', { body: { p_receipt_hash: h2, p_proof: bad } });
+  check('anon: 証明を10回間違えた受付番号では、間違った証明の呼び出しが止まる（NIP01）', locked.code >= 400 && locked.json?.code === 'NIP01', `${locked.code} ${JSON.stringify(locked.json).slice(0, 120)}`);
+  const still = await call('POST', '/rest/rpc/reporter_case', { body: { p_receipt_hash: h2, p_proof: await cc.reporterProof(r2, p2) } });
+  check('anon: 間違いが続いても、正しい証明の報告者は締め出されない', still.code === 200 && still.json.length === 1, `${still.code} ${JSON.stringify(still.json).slice(0, 80)}`);
   const other = await call('POST', '/rest/rpc/reporter_case', { body: { p_receipt_hash: receiptHash, p_proof: proof } });
   check('anon: ほかの受付番号は止まらない', other.code === 200 && other.json.length === 1, other.code);
 }

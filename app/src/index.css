@@ -60,3 +60,6 @@ details.case > summary::before { content: '▸'; color: var(--accent); }
 details.case[open] > summary::before { content: '▾'; }
 details.case[open] > summary { margin-bottom: 8px; }
 .filter { max-width: 320px; margin: 8px 0; }
+details.access { margin-top: 12px; font-size: 0.9rem; }
+details.access > summary { cursor: pointer; color: var(--muted); }
+details.access ul { margin: 6px 0; padding-left: 1.2em; }

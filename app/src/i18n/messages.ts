@@ -112,6 +112,11 @@ export const en = {
   'thread.note.reporter': 'Messages are encrypted in this browser, like your report. Only the intake staff on this case can read them.',
   'thread.note.staff': 'Visible to the reporter and to members who can read the full text.',
 
+  'access.title': 'Access log ({n})',
+  'access.me': 'You',
+  'access.note': 'Recorded by the server each time someone opens this case. Members of this case can see it; nobody can edit or delete it from the app.',
+  'seen.at': 'Intake staff first opened your report on {at}.',
+  'seen.not': 'Intake staff have not opened your report yet.',
   'err.unknown': 'Something went wrong.',
   'err.offline': 'Cannot reach the server. Check your connection.',
   'err.noRecipients': 'There are no intake staff to send this to.',
@@ -238,6 +243,11 @@ export const ja: Record<MessageKey, string> = {
   'thread.note.reporter': 'メッセージも報告と同じく、このブラウザで暗号化します。読めるのは、この案件の窓口の担当者だけです。',
   'thread.note.staff': '報告者と、本文を読めるメンバーに見えます。',
 
+  'access.title': '閲覧の記録（{n}件）',
+  'access.me': 'あなた',
+  'access.note': '案件を開くたびにサーバーが記録します。この案件のメンバーが見られます。画面から直したり消したりはできません。',
+  'seen.at': '窓口の担当者が最初にあなたの報告を開いたのは {at} です。',
+  'seen.not': '窓口の担当者は、まだあなたの報告を開いていません。',
   'err.unknown': '不明なエラーです。',
   'err.offline': 'サーバーに届きません。通信を確かめてください。',
   'err.noRecipients': '届く先の担当者がいません。',

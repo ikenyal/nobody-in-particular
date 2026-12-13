@@ -62,5 +62,6 @@
      - 期限の時計は日本の法律（公益通報者保護法の20日、個人情報の漏えいの報告）。英語の画面では「日本の法律による」と明記して出す案。冒頭の困りごとの裏付け（報道・法改正）も英語の読み手向けに説明が要る
      - LLM に出す指示文と、要約・言い換えの候補も英語で検証し直す
    - ~~やり取り~~ → `messages`（2026-12-14。権限テスト 58 PASS、`docs/evidence/09-messages.md`）
-   - ~~報告者の証明と回数の制限~~ → 2026-12-14（権限テスト 69 PASS、`docs/evidence/10-reporter-proof-rate-limits.md`）。アドレスごとの制限は WAF（有料プラン）なので人の判断待ち
-   - 次：閲覧の記録（`access_log`）、メンバーの追加と鍵の作り直し。抜き出しは `spikes/extract-rules/` の形から
+   - ~~報告者の証明と回数の制限~~ → 2026-12-14（`docs/evidence/10-reporter-proof-rate-limits.md`）。アドレスごとの制限は WAF（有料プラン）なので人の判断待ち
+   - ~~閲覧の記録~~ → 2026-12-14（権限テスト 81 PASS、`docs/evidence/11-access-log.md`）
+   - 次：メンバーの追加と鍵の作り直し。抜き出しは `spikes/extract-rules/` の形から

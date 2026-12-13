@@ -1,7 +1,8 @@
 import { useState, type FormEvent } from 'react'
 import { useI18n } from '../i18n'
 import { UserError } from '../i18n/errors'
-import { loadReporterThread, openMyReport, postReporterMessage } from '../lib/cases'
+import { loadReporterSeen, loadReporterThread, openMyReport, postReporterMessage } from '../lib/cases'
+import ReporterSeen from './ReporterSeen'
 import CaseView from './CaseView'
 import Thread from './Thread'
 
@@ -47,6 +48,7 @@ export default function Status() {
       </form>
       {opened && (
         <CaseView c={opened}>
+          <ReporterSeen load={() => loadReporterSeen(opened)} />
           <Thread viewer="reporter" load={() => loadReporterThread(opened)} post={(text) => postReporterMessage(opened, text)} />
         </CaseView>
       )}

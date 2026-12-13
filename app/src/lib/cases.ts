@@ -81,6 +81,8 @@ export interface OpenedCase {
   reporterName: string | null
   scope: cc.Scope | null
   failed?: 'err.noGrant' | 'err.decrypt'
+  /** 担当者の一覧では、中身はまだ取り出していない（開いたときに open_case で取り出し、閲覧の記録が残る） */
+  sealed?: boolean
   /** 復号に使える鍵（世代ごと）と、書くときに使う今の世代の鍵。開けなかったときは無い */
   keys?: Map<number, cc.Keyset>
   current?: cc.Keyset
@@ -179,12 +181,15 @@ export async function unlockMyKey(row: MemberKeyRow, passphrase: string): Promis
 
 export const fingerprint = cc.fingerprint
 
-/** 自分がメンバーの案件を読み、自分あての配布で開ける欄だけを復号する。 */
+/**
+ * 自分がメンバーの案件の一覧。読むのは種類・状態・日時と、自分あての配布だけ。
+ * 中身（暗号文）は、担当者が案件を開いたときに openStaffCase で取り出す（そのとき閲覧の記録が残る）。
+ */
 export async function loadMyCases(privateKey: CryptoKey): Promise<OpenedCase[]> {
   const [cases, grants] = await Promise.all([
     backend
       .from('cases')
-      .select('id, kind, status, key_gen, created_at, report_body_ct, summary_ct, reporter_name_ct')
+      .select('id, kind, status, key_gen, created_at')
       .order('created_at', { ascending: false }),
     backend.from('case_grants').select('case_id, gen, scope, grant_data'),
   ])
@@ -195,19 +200,53 @@ export async function loadMyCases(privateKey: CryptoKey): Promise<OpenedCase[]> 
     byCase.set(g.case_id, [...(byCase.get(g.case_id) ?? []), g])
   }
   return Promise.all(
-    ((cases.data ?? []) as CaseRow[]).map(async (row) => {
+    ((cases.data ?? []) as Pick<CaseRow, 'id' | 'kind' | 'status' | 'key_gen' | 'created_at'>[]).map(async (row): Promise<OpenedCase> => {
       const mine = byCase.get(row.id) ?? []
       const base: OpenedCase = { id: row.id, kind: row.kind, status: row.status, createdAt: row.created_at, body: null, summary: null, reporterName: null, scope: null }
       if (mine.length === 0) return { ...base, failed: 'err.noGrant' }
       try {
         const sets = await Promise.all(mine.map((g) => cc.openGrant(g.grant_data, { privateKey }, { caseId: row.id, gen: g.gen })))
         const latest = mine.reduce((a, b) => (b.gen > a.gen ? b : a))
-        return await decryptCase(row, cc.keyring(...sets), latest.scope)
+        const keys = cc.keyring(...sets)
+        return { ...base, scope: latest.scope, keys, current: keys.get(row.key_gen ?? latest.gen), sealed: true }
       } catch {
         return { ...base, failed: 'err.decrypt' }
       }
     }),
   )
+}
+
+/** 担当者が案件を開く：サーバーが閲覧の記録を書いてから暗号文を返し、ここで復号する。 */
+export async function openStaffCase(c: OpenedCase): Promise<OpenedCase> {
+  if (c.failed || !c.keys || !c.scope) return c
+  const { data, error } = await backend.rpc('open_case', { p_case_id: c.id })
+  if (error) throw backendError(error)
+  const row = ((data ?? []) as CaseRow[])[0]
+  if (!row) return { ...c, failed: 'err.noGrant' }
+  try {
+    return await decryptCase(row, c.keys, c.scope)
+  } catch {
+    return { ...c, failed: 'err.decrypt' }
+  }
+}
+
+export interface AccessEntry {
+  displayName: string
+  isMe: boolean
+  action: 'open'
+  at: string
+}
+
+/** 同じ案件のメンバーが見られる、閲覧の記録（新しい順に100件まで）。 */
+export async function loadAccessLog(c: OpenedCase): Promise<AccessEntry[]> {
+  const { data, error } = await backend.rpc('case_access_log', { p_case_id: c.id })
+  if (error) throw backendError(error)
+  return ((data ?? []) as { display_name: string; is_me: boolean; action: 'open'; at: string }[]).map((r) => ({
+    displayName: r.display_name,
+    isMe: r.is_me,
+    action: r.action,
+    at: r.at,
+  }))
 }
 
 // ---------- やり取り ----------
@@ -258,6 +297,13 @@ export async function postStaffMessage(c: OpenedCase, text: string): Promise<voi
   const ks = c.current!
   const { error } = await backend.from('messages').insert({ id, case_id: c.id, gen: ks.gen, body_ct: await cc.encryptField(ks, 'message', id, text) })
   if (error) throw backendError(error)
+}
+
+/** 報告者が見られるのは、窓口の担当者が最初に開いた日時だけ（誰が開いたかは出さない）。 */
+export async function loadReporterSeen(c: ReporterCase): Promise<string | null> {
+  const { data, error } = await backend.rpc('reporter_seen', { p_receipt_hash: c.receiptHash, p_proof: c.proof })
+  if (error) throw backendError(error)
+  return (data as string | null) ?? null
 }
 
 export async function loadReporterThread(c: ReporterCase): Promise<Message[]> {

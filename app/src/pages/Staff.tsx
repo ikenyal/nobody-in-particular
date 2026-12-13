@@ -2,9 +2,10 @@ import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { useI18n } from '../i18n'
 import { UserError } from '../i18n/errors'
 import { backend } from '../lib/backend'
-import { caseRef, fingerprint, loadMyCases, loadMyKey, loadStaffThread, postStaffMessage, registerMyKey, unlockMyKey, type MemberKeyRow, type OpenedCase } from '../lib/cases'
+import { caseRef, fingerprint, loadAccessLog, loadMyCases, openStaffCase, loadMyKey, loadStaffThread, postStaffMessage, registerMyKey, unlockMyKey, type MemberKeyRow, type OpenedCase } from '../lib/cases'
 import CaseView from './CaseView'
 import Thread from './Thread'
+import AccessLog from './AccessLog'
 
 type Session = { userId: string; email: string | null }
 
@@ -88,11 +89,12 @@ export default function Staff() {
           )}
           {cases && filter.trim() && shown(cases, filter).length === 0 && <p className="meta">{t('staff.filter.none')}</p>}
           {cases && shown(cases, filter).map((c) => (
-            <CaseView key={c.id} c={c} collapsible>
+            <CaseView key={c.id} c={c} collapsible load={() => openStaffCase(c)}>
               {/* やり取りは本文の鍵を持つ見せる範囲だけ（summary のメンバーには DB も行を返さない） */}
               {c.scope !== 'summary' && c.current && (
                 <Thread viewer="staff" selfId={session.userId} load={() => loadStaffThread(c)} post={(text) => postStaffMessage(c, text)} />
               )}
+              <AccessLog load={() => loadAccessLog(c)} />
             </CaseView>
           ))}
         </section>
