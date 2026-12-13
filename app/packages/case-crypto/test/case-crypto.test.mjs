@@ -232,3 +232,14 @@ test('受付番号と合言葉：形・そろえ方・ハッシュ', async () =>
   const opened = await cc.openGrant(g, { receiptNo: r, passphrase: p }, { caseId: 'case-r', gen: 1 });
   assert.equal(opened.scope, 'full');
 });
+
+test('報告者の証明：同じ受付番号と合言葉なら同じ値、どちらかが違えば別の値。受付番号のハッシュとも別', async () => {
+  const r = cc.newReceiptNo();
+  const p = cc.newPassphrase();
+  const a = await cc.reporterProof(r, p);
+  assert.match(a, /^[0-9a-f]{64}$/);
+  assert.equal(await cc.reporterProof(' ' + r.toLowerCase() + ' ', p + ' '), a); // 打ち直しの揺れは同じ値
+  assert.notEqual(await cc.reporterProof(r, cc.newPassphrase()), a);
+  assert.notEqual(await cc.reporterProof(cc.newReceiptNo(), p), a);
+  assert.notEqual(await cc.receiptHash(r), a);
+});

@@ -313,3 +313,16 @@ export async function receiptHash(receiptNo) {
   const d = await subtle.digest('SHA-256', te.encode(normalizeReceiptNo(receiptNo)));
   return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
+
+/**
+ * 報告者の証明：受付番号と合言葉から作る16進64文字。報告者の呼び出しには、受付番号のハッシュと一緒にこれを送る。
+ * サーバーはこの値の SHA-256 だけを持つ（DB が漏れても、そこから証明は作れない）。
+ * 合言葉は 100bit の乱数なので、遅い KDF は要らない。鍵を包む PBKDF2 とは info を分けた別の値で、
+ * 証明から合言葉や復号の鍵は求まらない。
+ */
+export async function reporterProof(receiptNo, passphrase) {
+  assertPassphrase(passphrase);
+  const msg = `nip/${VERSION}/reporter-proof\n${normalizeReceiptNo(receiptNo)}\n${passphrase.trim().normalize('NFC')}`;
+  const d = await subtle.digest('SHA-256', te.encode(msg));
+  return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}

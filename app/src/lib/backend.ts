@@ -16,6 +16,9 @@ export const backend = createClient(url || 'https://backend.invalid', key || 'un
 export function backendError(e: unknown): Error {
   const o = (e ?? {}) as { message?: string; code?: string; status?: number }
   if (o.status === 0) return new UserError('err.offline')
+  // DB の関数が返す、回数の制限の印（migrations/20261214140000）
+  if (o.code === 'NIP01') return new UserError('err.locked')
+  if (o.code === 'NIP02' || o.status === 429) return new UserError('err.rateLimited')
   const text = [o.message, o.code && `(${o.code})`].filter(Boolean).join(' ')
   return text ? new Error(text) : new UserError('err.unknown')
 }

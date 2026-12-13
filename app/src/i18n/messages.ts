@@ -61,7 +61,7 @@ export const en = {
   'status.title': 'Check my report',
   'status.receipt': 'Receipt number',
   'status.passphrase': 'Passphrase',
-  'status.note': 'Only a hash of the receipt number is sent. The passphrase never leaves this browser.',
+  'status.note': 'Only a hash of the receipt number and a proof made from both are sent. The passphrase itself never leaves this browser.',
   'status.open': 'Open',
   'status.opening': 'Opening…',
 
@@ -125,6 +125,8 @@ export const en = {
   'err.signIn': 'The email or password is wrong.',
   'err.noGrant': 'There is no key for you on this case.',
   'err.decrypt': 'Cannot decrypt (the key does not match).',
+  'err.locked': 'Too many wrong tries for this receipt number. Wait 15 minutes and try again.',
+  'err.rateLimited': 'Too many requests right now. Wait a moment and try again.',
 } as const
 
 export type MessageKey = keyof typeof en
@@ -186,7 +188,7 @@ export const ja: Record<MessageKey, string> = {
   'status.title': '自分の報告を見る',
   'status.receipt': '受付番号',
   'status.passphrase': '合言葉',
-  'status.note': '受付番号はハッシュにしてから送ります。合言葉はこのブラウザから出ません。',
+  'status.note': '送るのは、受付番号のハッシュと、受付番号と合言葉から作った証明だけです。合言葉そのものは、このブラウザから出ません。',
   'status.open': '開く',
   'status.opening': '開いています…',
 
@@ -249,4 +251,6 @@ export const ja: Record<MessageKey, string> = {
   'err.signIn': 'メールアドレスかパスワードが違います。',
   'err.noGrant': '自分あての鍵がありません。',
   'err.decrypt': '復号できません（鍵が合いません）。',
+  'err.locked': 'この受付番号で間違いが続きました。15分ほど待ってから、もう一度試してください。',
+  'err.rateLimited': 'いまは呼び出しが多すぎます。少し待ってから、もう一度試してください。',
 }

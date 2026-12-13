@@ -79,3 +79,6 @@ export function newReceiptNo(): string;
 export function newPassphrase(): string;
 export function normalizeReceiptNo(input: string): string;
 export function receiptHash(receiptNo: string): Promise<string>;
+
+/** 報告者の証明（16進64文字）。サーバーはこの SHA-256 だけを持つ。 */
+export function reporterProof(receiptNo: string, passphrase: string): Promise<string>;

@@ -59,6 +59,7 @@ export async function submitReport(input: {
     p_id: caseId,
     p_kind: input.kind,
     p_receipt_hash: await cc.receiptHash(receiptNo),
+    p_reporter_proof: await cc.reporterProof(receiptNo, passphrase),
     p_report_body_ct: await cc.encryptField(ks, 'report_body', caseId, input.body),
     p_summary_ct: null,
     p_reporter_name_ct: name ? await cc.encryptField(ks, 'reporter_name', caseId, name) : null,
@@ -113,26 +114,32 @@ async function decryptCase(row: CaseRow, keys: Map<number, cc.Keyset>, scope: cc
   }
 }
 
+/** 報告者として開いた案件。以後の呼び出しには、受付番号のハッシュと証明を付ける（合言葉そのものは送らない） */
+export type ReporterCase = OpenedCase & { receiptHash: string; proof: string }
+
 /** 報告者が受付番号と合言葉で自分の案件を読む。受付番号そのものは送らない。 */
-export async function openMyReport(receiptInput: string, passphrase: string): Promise<(OpenedCase & { receiptHash: string }) | null> {
+export async function openMyReport(receiptInput: string, passphrase: string): Promise<ReporterCase | null> {
   let receiptNo: string
   try {
     receiptNo = cc.normalizeReceiptNo(receiptInput)
   } catch {
     throw new UserError('err.receiptFormat')
   }
+  if (passphrase.trim().length < 8) throw new UserError('err.wrongSecret')
   const receiptHash = await cc.receiptHash(receiptNo)
-  const { data, error } = await backend.rpc('reporter_case', { p_receipt_hash: receiptHash })
+  const proof = await cc.reporterProof(receiptNo, passphrase)
+  const { data, error } = await backend.rpc('reporter_case', { p_receipt_hash: receiptHash, p_proof: proof })
   if (error) throw backendError(error)
   const row = ((data ?? []) as (CaseRow & { secret_grant: cc.SecretGrant })[])[0]
-  if (!row) return null
+  // 受付番号が無いのか合言葉が違うのかは、サーバーも画面も区別して見せない
+  if (!row) throw new UserError('err.wrongSecret')
   let ks: cc.Keyset
   try {
     ks = await cc.openGrant(row.secret_grant, { receiptNo, passphrase: passphrase.trim() }, { caseId: row.id, gen: 1 })
   } catch {
     throw new UserError('err.wrongSecret')
   }
-  return { ...(await decryptCase(row, cc.keyring(ks), 'full')), receiptHash }
+  return { ...(await decryptCase(row, cc.keyring(ks), 'full')), receiptHash, proof }
 }
 
 // ---------- 担当者 ----------
@@ -253,20 +260,22 @@ export async function postStaffMessage(c: OpenedCase, text: string): Promise<voi
   if (error) throw backendError(error)
 }
 
-export async function loadReporterThread(c: OpenedCase & { receiptHash: string }): Promise<Message[]> {
-  const { data, error } = await backend.rpc('reporter_messages', { p_receipt_hash: c.receiptHash })
+export async function loadReporterThread(c: ReporterCase): Promise<Message[]> {
+  const { data, error } = await backend.rpc('reporter_messages', { p_receipt_hash: c.receiptHash, p_proof: c.proof })
   if (error) throw backendError(error)
   return decryptMessages((data ?? []) as MessageRow[], c.keys!)
 }
 
-export async function postReporterMessage(c: OpenedCase & { receiptHash: string }, text: string): Promise<void> {
+export async function postReporterMessage(c: ReporterCase, text: string): Promise<void> {
   const id = crypto.randomUUID()
   const ks = c.current!
-  const { error } = await backend.rpc('reporter_post_message', {
+  const { data, error } = await backend.rpc('reporter_post_message', {
     p_receipt_hash: c.receiptHash,
+    p_proof: c.proof,
     p_id: id,
     p_gen: ks.gen,
     p_body_ct: await cc.encryptField(ks, 'message', id, text),
   })
   if (error) throw backendError(error)
+  if (data !== id) throw new UserError('err.wrongSecret')
 }
