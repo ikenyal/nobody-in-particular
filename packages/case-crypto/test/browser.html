@@ -1,0 +1,40 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>case-crypto ブラウザ確認</title>
+<pre id="out">実行中…</pre>
+<script type="module">
+// node のテストの要点を、ブラウザの WebCrypto で流す。文はすべて架空。
+import * as cc from '../src/index.mjs';
+const out = [], ok = (name, cond) => out.push(`${cond ? 'PASS' : 'FAIL'} ${name}`);
+const fails = async (p) => { try { await p; return false; } catch { return true; } };
+const t0 = performance.now();
+try {
+  const a = await cc.createMemberKeypair(), b = await cc.createMemberKeypair();
+  const ks = await cc.createKeyset('case-1');
+  const body = await cc.encryptField(ks, 'report_body', '倉庫Bの夜勤の件（架空）');
+  const name = await cc.encryptField(ks, 'reporter_name', '山田 架空');
+  const ex = { caseId: 'case-1', gen: 1 };
+  const ga = await cc.openGrant(await cc.grantToPublicKey(ks, a.publicKey, 'full'), { privateKey: a.privateKey }, ex);
+  ok('full で本文が読める', await cc.decryptField(ga, 'report_body', body) === '倉庫Bの夜勤の件（架空）');
+  const gbRaw = await cc.grantToPublicKey(ks, b.publicKey, 'redacted');
+  const gb = await cc.openGrant(gbRaw, { privateKey: b.privateKey }, ex);
+  ok('redacted は名前を読めない', await fails(cc.decryptField(gb, 'reporter_name', name)));
+  ok('RSA-OAEP の label：別の案件として開けない', await fails(cc.openGrant(gbRaw, { privateKey: b.privateKey }, { caseId: 'case-2', gen: 1 })));
+  ok('AAD：別の欄に差し替えると開けない', await fails(cc.decryptField(ga, 'message', body)));
+  const tp = performance.now();
+  const sec = await cc.grantToSecret(ks, 'R-7K2Q9', 'correct horse battery staple');
+  const r = await cc.openGrant(sec, { receiptNo: 'R-7K2Q9', passphrase: 'correct horse battery staple' }, ex);
+  out.push(`  （PBKDF2 60万回を2回：${Math.round(performance.now() - tp)} ms）`);
+  ok('受付番号＋合言葉で読める', await cc.decryptField(r, 'reporter_name', name) === '山田 架空');
+  const prf = crypto.getRandomValues(new Uint8Array(32));
+  const rec = await cc.protectPrivateKey(a.privateKey, { prf });
+  await cc.unlockPrivateKey(rec, { prf });
+  ok('PRF（乱数で代用）で秘密鍵を戻せる', true);
+  const g2 = await cc.rotateKeyset(ks);
+  const neu = await cc.encryptField(g2, 'message', '後のやり取り（架空）');
+  ok('作り直し後、古い世代の鍵では読めない', await fails(cc.decryptField(gb, 'message', neu)));
+} catch (e) { out.push(`ERROR ${e.name}: ${e.message}`); }
+out.push(`合計 ${Math.round(performance.now() - t0)} ms / ${navigator.userAgent}`);
+document.getElementById('out').textContent = out.join('\n');
+document.title = out.some((l) => /^(FAIL|ERROR)/.test(l)) ? 'NG' : 'OK';
+</script>

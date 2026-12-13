@@ -4,8 +4,30 @@
     {
       "name": "webcrypto-spike",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "8787", "--bind", "127.0.0.1", "--directory", "spikes/webcrypto"],
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8787",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "spikes/webcrypto"
+      ],
       "port": 8787
+    },
+    {
+      "name": "case-crypto-browser",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8788",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "packages/case-crypto"
+      ],
+      "port": 8788
     }
   ]
 }

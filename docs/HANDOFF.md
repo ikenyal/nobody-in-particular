@@ -1,6 +1,6 @@
 # HANDOFF（依頼 01）
 
-更新：2026-12-13。結果の詳細は `docs/spikes.md`、証拠は `docs/evidence/`。
+更新：2026-12-14。結果の詳細は `docs/spikes.md`、証拠は `docs/evidence/`。
 
 ## 決まったこと
 
@@ -20,11 +20,12 @@
 
 1. ~~Anthropic の use case form の提出~~：2026-12-13 に Kento が提出、UTC 07:12 に Claude Haiku 4.5 の Marketplace の契約が成立。アプリ経由で呼べることを確認済み
 2. **Claude Haiku 5.5 はクォータが 0**（東京の `jp.`・`global.` とも、1分あたりのトークン）。単価は Haiku 4.5 の10分の1（入力 0.11／出力 0.55 ドル、100万トークンあたり）。使うには Service Quotas で引き上げを申請する（引き上げ可能。1分あたり 10 万トークンで足りる）。申請を出すかは未決。出すまでは Haiku 4.5 か Nova 2 Lite で進める
-3. **PRF の確認**：Mac の Chrome・Safari、iPhone の Safari で試験ページの 5a・5b（生体認証が要る）
+3. **PRF の確認**：Mac の Chrome・Safari、iPhone の Safari で試験ページの 5a・5b（生体認証が要る）。ついでに `packages/case-crypto/test/browser.html` も Safari で開き、7件が PASS か見る（`docs/crypto.md`）
 4. ~~後片付けの判断~~：**`nip-spike` は全部残す**（2026-12-13 Kento）。残すもの：preview のバックエンド、Bedrock の連携2つ、秘密の変数、テスト用の利用者2人、架空の案件1件
    - 理由：use case form の提出後に Claude の再試行に使う。無料プランのバックエンドは2つまでなので、本番用アプリと並べても枠は足りる。7日無アクセスでの停止と `backend resume` を本番の前に観察できる
    - 本番用アプリは別の名前で作る（`nip-spike` と混ぜない）
    - 消す時期：依頼 02 の本番用アプリが動き、Claude の再試行が済んだあと。消す前に人の確認を取る
+5. **SSO のログインし直し**（2026-12-14 時点で切れている）：`aws sso login --profile aws-profile`。Haiku 5.5 の再確認と、依頼 02 の AWS 側の作業に要る
 
 ## 計画に影響すること（番号は報告と同じ）
 
@@ -48,5 +49,5 @@
 
 1. ~~中身を確かめてから最初のコミットと push（Private）~~：済み
 2. ~~use case form の提出後、`/api/extract` を `model: claude` で再試行~~：済み（Haiku 4.5 は使える）
-3. Haiku 5.5：form は出した（2026-12-13 UTC 07:22 ごろ）が、30 分たってもクォータ 0・`NOT_AVAILABLE`・「このアカウントでは使えない」のまま。form ではなくクォータが原因と見る。**12/14 にもう一度確かめ、0 のままならサポートに問い合わせる**（Kento 判断。文面は会話で下書き済み）。使えるまでは Haiku 4.5 か Nova 2 Lite
-4. 依頼 02（土台づくり）へ：暗号化の土台（案件の鍵・メンバーの鍵・鍵を配る・合言葉）を最初に。抜き出しは `spikes/extract-rules/` の形（ルールが主・LLM は足すだけ・k は組み合わせの最小）から始める。権限テストは `rls-check.sh` の形で、テーブルを足すたびに増やす
+3. Haiku 5.5：form は出した（2026-12-13 UTC 07:22 ごろ）が、30 分たってもクォータ 0・`NOT_AVAILABLE`・「このアカウントでは使えない」のまま。form ではなくクォータが原因と見る。**12/14 にもう一度確かめ（SSO が切れていて未実施。ログイン後すぐ）、0 のままならサポートに問い合わせる**（Kento 判断。文面は会話で下書き済み）。使えるまでは Haiku 4.5 か Nova 2 Lite
+4. 依頼 02（土台づくり）へ：~~暗号化の土台（案件の鍵・メンバーの鍵・鍵を配る・合言葉）を最初に~~ → `packages/case-crypto/` にできた（2026-12-14。テスト18件、Chromium でも確認。`docs/crypto.md`）。次は、配布や暗号文を置くテーブル（`case_members` の包んだ鍵、担当者の公開鍵と包んだ秘密鍵）のマイグレーションと権限テスト。抜き出しは `spikes/extract-rules/` の形（ルールが主・LLM は足すだけ・k は組み合わせの最小）から始める。権限テストは `rls-check.sh` の形で、テーブルを足すたびに増やす
