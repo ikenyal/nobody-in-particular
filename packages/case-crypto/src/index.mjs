@@ -65,8 +65,9 @@ function assertGen(gen) {
 }
 
 // 文脈の文字列。区切りに使う「|」「=」は ID に入らない（assertId）ので、曖昧さが無い。
-function fieldContext(caseId, field, gen) {
-  return te.encode(`nip/${VERSION}/field|case=${caseId}|field=${field}|gen=${gen}`);
+function fieldContext(caseId, field, gen, recordId) {
+  assertId('行ID', recordId);
+  return te.encode(`nip/${VERSION}/field|case=${caseId}|field=${field}|gen=${gen}|rec=${recordId}`);
 }
 function keyContext(caseId, keyName, gen, kind) {
   return te.encode(`nip/${VERSION}/key|case=${caseId}|key=${keyName}|gen=${gen}|to=${kind}`);
@@ -90,15 +91,17 @@ export async function rotateKeyset(prev) {
 
 // ---------- 欄の暗号化 ----------
 // 形：「v1.<世代>.<iv>.<暗号文>」。DB の text 列にそのまま入る。
+// recordId：その暗号文を置く行の ID（やり取りならメッセージの ID）。同じ案件の中で
+// 行どうしを入れ替えても開かないようにする。呼ぶ側は、取りに行った行の ID を渡す。
 
-export async function encryptField(keyset, field, plaintext) {
+export async function encryptField(keyset, field, recordId, plaintext) {
   const keyName = FIELD_KEY[field];
   if (!keyName) throw new Error(`知らない欄です：${field}`);
   const key = keyset.keys[keyName];
   if (!key) throw new Error(`この欄の鍵を持っていません：${field}`);
   const data = typeof plaintext === 'string' ? te.encode(plaintext) : plaintext;
   const iv = rand(12);
-  const ct = await subtle.encrypt({ name: 'AES-GCM', iv, additionalData: fieldContext(keyset.caseId, field, keyset.gen) }, key, data);
+  const ct = await subtle.encrypt({ name: 'AES-GCM', iv, additionalData: fieldContext(keyset.caseId, field, keyset.gen, recordId) }, key, data);
   return `${VERSION}.${keyset.gen}.${b64u(iv)}.${b64u(ct)}`;
 }
 
@@ -114,7 +117,7 @@ export function envelopeGen(envelope) {
  * keysets：世代 → 鍵の組（openGrant の結果）。暗号文の世代の鍵で開く。
  * 戻り値は文字列（asBytes なら Uint8Array）。鍵が無い・改ざん・差し替えは例外。
  */
-export async function decryptField(keysets, field, envelope, { asBytes = false } = {}) {
+export async function decryptField(keysets, field, recordId, envelope, { asBytes = false } = {}) {
   const keyName = FIELD_KEY[field];
   if (!keyName) throw new Error(`知らない欄です：${field}`);
   const gen = envelopeGen(envelope);
@@ -123,7 +126,7 @@ export async function decryptField(keysets, field, envelope, { asBytes = false }
   const key = ks.keys[keyName];
   if (!key) throw new Error(`この欄の鍵を持っていません：${field}`);
   const [, , iv, ct] = envelope.split('.');
-  const pt = await subtle.decrypt({ name: 'AES-GCM', iv: unb64u(iv), additionalData: fieldContext(ks.caseId, field, gen) }, key, unb64u(ct));
+  const pt = await subtle.decrypt({ name: 'AES-GCM', iv: unb64u(iv), additionalData: fieldContext(ks.caseId, field, gen, recordId) }, key, unb64u(ct));
   return asBytes ? new Uint8Array(pt) : td.decode(pt);
 }
 
@@ -149,9 +152,13 @@ export async function fingerprint(publicKeyOrSpki) {
 
 // ---------- 担当者の秘密鍵を守る（合言葉 or パスキーの PRF） ----------
 
-async function kekFromPassphrase(passphrase, salt, iterations) {
-  if (typeof passphrase !== 'string' || passphrase.normalize('NFC').length < 8) throw new Error('合言葉は8文字以上にしてください');
-  const base = await subtle.importKey('raw', te.encode(passphrase.normalize('NFC')), 'PBKDF2', false, ['deriveKey']);
+function assertPassphrase(passphrase) {
+  if (typeof passphrase !== 'string' || [...passphrase.normalize('NFC')].length < 8) throw new Error('合言葉は8文字以上にしてください');
+}
+// secret：PBKDF2 に入れる文字列。担当者は合言葉そのもの、報告者は「受付番号＋改行＋合言葉」。
+// 長さの確認は呼ぶ側が合言葉だけに対して行う（受付番号の長さで短い合言葉が通らないように）。
+async function kekFromPassphrase(secret, salt, iterations) {
+  const base = await subtle.importKey('raw', te.encode(secret.normalize('NFC')), 'PBKDF2', false, ['deriveKey']);
   return subtle.deriveKey({ name: 'PBKDF2', salt, iterations, hash: 'SHA-256' }, base, AES, false, ['wrapKey', 'unwrapKey']);
 }
 async function kekFromPrf(prfOutput, salt) {
@@ -174,7 +181,8 @@ export async function protectPrivateKey(privateKey, how) {
     kek = await kekFromPrf(how.prf, salt);
     meta = { kdf: 'prf-hkdf-sha256' };
   } else {
-    kek = await kekFromPassphrase(how?.passphrase, salt, PBKDF2_ITERATIONS);
+    assertPassphrase(how?.passphrase);
+    kek = await kekFromPassphrase(how.passphrase, salt, PBKDF2_ITERATIONS);
     meta = { kdf: 'pbkdf2-sha256', iterations: PBKDF2_ITERATIONS };
   }
   const wrapped = await subtle.wrapKey('pkcs8', privateKey, kek, { name: 'AES-GCM', iv, additionalData: PRIV_AAD });
@@ -188,7 +196,8 @@ export async function unlockPrivateKey(record, how) {
   if (record.kdf === 'prf-hkdf-sha256') kek = await kekFromPrf(how?.prf ?? new Uint8Array(0), salt);
   else if (record.kdf === 'pbkdf2-sha256') {
     if (!(record.iterations >= PBKDF2_ITERATIONS)) throw new Error('PBKDF2 の回数が足りない記録は受け付けません');
-    kek = await kekFromPassphrase(how?.passphrase, salt, record.iterations);
+    assertPassphrase(how?.passphrase);
+    kek = await kekFromPassphrase(how.passphrase, salt, record.iterations);
   } else throw new Error(`知らない方式です：${record.kdf}`);
   return subtle.unwrapKey('pkcs8', unb64u(record.wrapped), kek, { name: 'AES-GCM', iv: unb64u(record.iv), additionalData: PRIV_AAD },
     { name: 'RSA-OAEP', hash: 'SHA-256' }, true, ['unwrapKey']);
@@ -218,6 +227,7 @@ export async function grantToPublicKey(keyset, publicKey, scope, kind = 'member'
 /** 報告者の受付番号＋合言葉で包む。受付番号は合言葉の一部として扱う（どちらか片方では開かない）。 */
 export async function grantToSecret(keyset, receiptNo, passphrase) {
   assertId('受付番号', receiptNo);
+  assertPassphrase(passphrase);
   const salt = rand(16);
   const kek = await kekFromPassphrase(`${receiptNo}\n${passphrase}`, salt, PBKDF2_ITERATIONS);
   const wrapped = {};
@@ -251,6 +261,7 @@ export async function openGrant(grant, opener, expect) {
   } else if (grant.kind === 'secret') {
     if (!(grant.iterations >= PBKDF2_ITERATIONS)) throw new Error('PBKDF2 の回数が足りない配布は受け付けません');
     assertId('受付番号', opener?.receiptNo);
+    assertPassphrase(opener?.passphrase);
     const kek = await kekFromPassphrase(`${opener.receiptNo}\n${opener.passphrase}`, unb64u(grant.salt), grant.iterations);
     for (const name of names) {
       const [iv, w] = grant.wrapped[name].split('.');
