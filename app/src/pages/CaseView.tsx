@@ -7,6 +7,8 @@ export default function CaseView({ c, children }: { c: OpenedCase; children?: Re
   return (
     <article className="case">
       <header>
+        {/* 案件番号：案件 ID の先頭8文字。報告者と担当者が同じ案件を指しているか、口頭や文面で照らし合わせる用 */}
+        <code className="caseref" title={c.id}>{t('case.ref', { ref: c.id.slice(0, 8).toUpperCase() })}</code>
         <span className="tag">{t(`kind.${c.kind}` as 'kind.other')}</span>
         <span className="tag">{t(`status.${c.status}` as 'status.new')}</span>
         <time dateTime={c.createdAt}>{new Date(c.createdAt).toLocaleString(locale)}</time>

@@ -54,3 +54,4 @@ header.site .lang { margin-left: auto; background: none; color: var(--accent); b
 .thread li { padding: 8px 12px; border-radius: 8px; background: #f3f5f7; }
 .thread li.reporter { background: #fdf6e7; }
 .thread li .body { margin: 4px 0 0; }
+.caseref { font-weight: 700; color: var(--fg); }

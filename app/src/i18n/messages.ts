@@ -65,6 +65,7 @@ export const en = {
   'status.open': 'Open',
   'status.opening': 'Opening…',
 
+  'case.ref': 'Case {ref}',
   'case.summary': 'Summary:',
   'case.reporter': 'Reporter: {name}',
   'case.reporter.none': 'Reporter: chose not to give a name',
@@ -187,6 +188,7 @@ export const ja: Record<MessageKey, string> = {
   'status.open': '開く',
   'status.opening': '開いています…',
 
+  'case.ref': '案件 {ref}',
   'case.summary': '要約：',
   'case.reporter': '報告者：{name}',
   'case.reporter.none': '報告者：名前は出していません',
