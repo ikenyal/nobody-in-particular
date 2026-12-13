@@ -1,0 +1,209 @@
+#!/usr/bin/env node
+// 権限テスト（暗号化つき・通し）：未ログインの報告者・窓口の担当者 A（振り分け先）・窓口の担当者 B（振り分け先でない）・
+// 担当者でない利用者 C で Data API に当て、見えてはいけない組み合わせが 0 件か、読めるべき人だけが復号できるかを確かめる。
+// db query（amplify_admin）は RLS を素通りするので、権限は必ず Data API で確かめる。db query は準備と「DB には暗号文しか無い」の確認だけに使う。
+//
+// 使い方：AWS_PROFILE=... AWS_REGION=ap-northeast-1 AWS_AMPLIFY_PSQL_BIN=/opt/homebrew/opt/libpq/bin/psql node scripts/rls-check.mjs [env]
+// テスト用の利用者（@example.com）・パスワード・秘密鍵の合言葉・復旧用の秘密鍵は .secrets/rls-check/ に置く（git に入れない）。
+// 出力に鍵・JWT・パスワードは出さない。期待と違えば終了コード 1。文はすべて架空。
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, existsSync, readFileSync, writeFileSync, chmodSync } from 'node:fs';
+import { randomBytes, createHash, randomUUID } from 'node:crypto';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import * as cc from '../../packages/case-crypto/src/index.mjs';
+
+const ENV = process.argv[2] ?? 'preview';
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const SECRETS = join(ROOT, '.secrets/rls-check');
+mkdirSync(SECRETS, { recursive: true, mode: 0o700 });
+chmodSync(SECRETS, 0o700);
+process.env.AWS_AMPLIFY_TELEMETRY = '0';
+
+const aws = (args, input) => execFileSync('aws', ['amplifygen3', ...args], { cwd: ROOT, input, encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe'] });
+const sql = (q) => { const out = aws(['db', 'query', q, '--env', ENV, '--output', 'json']).trim(); try { return JSON.parse(out); } catch { return []; } };
+const secret = (name, make) => {
+  const p = join(SECRETS, name);
+  if (!existsSync(p)) writeFileSync(p, make(), { mode: 0o600 });
+  return readFileSync(p, 'utf8');
+};
+
+const info = JSON.parse(aws(['backend', 'info', '-e', ENV, '--output', 'json']));
+const API = info.BackendUrl, KEY = info.PublishableKey;
+if (!API || !KEY) { console.error('URL か公開用の鍵が無い'); process.exit(2); }
+
+// ---------- Data API ----------
+async function call(method, path, { jwt, body, cookie } = {}) {
+  const headers = { apikey: KEY, 'content-type': 'application/json', Prefer: 'return=representation' };
+  if (jwt) headers.Authorization = `Bearer ${jwt}`;
+  if (cookie) headers.cookie = cookie;
+  const res = await fetch(API + path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) });
+  const text = await res.text();
+  let json; try { json = JSON.parse(text); } catch { json = text; }
+  return { code: res.status, json, res };
+}
+
+async function login(email) {
+  const pwFile = `pw_${email.split('@')[0]}`;
+  const isNew = !existsSync(join(SECRETS, pwFile));
+  const pw = secret(pwFile, () => randomBytes(24).toString('base64url'));
+  if (isNew) { try { aws(['backend', 'user', 'create', '--env', ENV, '--email', email, '--email-verified'], pw); } catch {} }
+  const r = await call('POST', '/auth/sign-in/email', { body: { email, password: pw } });
+  const cookie = (r.res.headers.getSetCookie?.() ?? []).map((c) => c.split(';')[0]).join('; ');
+  const t = await call('GET', '/auth/token', { cookie });
+  const s = await call('GET', '/auth/get-session', { cookie });
+  if (!t.json?.token || !s.json?.user?.id) throw new Error(`${email} でログインできない`);
+  return { email, jwt: t.json.token, id: s.json.user.id };
+}
+
+// ---------- 判定 ----------
+let PASS = 0, FAIL = 0;
+function check(desc, ok, detail = '') {
+  if (ok) { PASS++; console.log(`PASS  ${desc}`); }
+  else { FAIL++; console.log(`FAIL  ${desc}  ${String(detail).slice(0, 200)}`); }
+}
+const is42501 = (r, codes = [401, 403]) => codes.includes(r.code) && r.json?.code === '42501';
+const rejects = async (p) => { try { await p; return false; } catch { return true; } };
+
+// ---------- 準備 ----------
+const A = await login('nip-intake-a@example.com');
+const B = await login('nip-intake-b@example.com');
+const C = await login('nip-user-c@example.com');
+const q = (s) => `'${s.replace(/'/g, "''")}'`;
+sql(`insert into public.staff (user_id, display_name, role) values
+  (${q(A.id)}, '窓口 A（架空）', 'intake'), (${q(B.id)}, '窓口 B（架空）', 'intake')
+  on conflict (user_id) do nothing`);
+
+// 復旧用の鍵：無ければ作る。秘密鍵はテスト用に .secrets に置く（本番は紙に印刷してオフライン）
+let recoveryPriv;
+if (!existsSync(join(SECRETS, 'recovery_private'))) {
+  const kp = await cc.createMemberKeypair();
+  writeFileSync(join(SECRETS, 'recovery_public'), await cc.exportPublicKey(kp.publicKey), { mode: 0o600 });
+  writeFileSync(join(SECRETS, 'recovery_private'), await cc.exportRecoveryPrivateKey(kp.privateKey), { mode: 0o600 });
+}
+// 毎回入れ直す（前回の登録が途中で失敗していても揃う）
+sql(`insert into public.recovery_key (id, public_key) values (1, ${q(readFileSync(join(SECRETS, 'recovery_public'), 'utf8'))})
+     on conflict (id) do update set public_key = excluded.public_key`);
+recoveryPriv = await cc.importRecoveryPrivateKey(readFileSync(join(SECRETS, 'recovery_private'), 'utf8'));
+
+// 担当者の鍵：無ければ作って Data API で登録する（自分の分だけ登録できることの確認も兼ねる）
+async function memberKey(u) {
+  const pass = secret(`keypass_${u.email.split('@')[0]}`, () => randomBytes(18).toString('base64url'));
+  let r = await call('GET', '/rest/member_keys?select=public_key,private_key_record', { jwt: u.jwt });
+  if (r.code === 200 && r.json.length === 0) {
+    const kp = await cc.createMemberKeypair();
+    const ins = await call('POST', '/rest/member_keys', { jwt: u.jwt, body: {
+      public_key: await cc.exportPublicKey(kp.publicKey),
+      private_key_record: await cc.protectPrivateKey(kp.privateKey, { passphrase: pass }) } });
+    check(`${u.email}: 自分の鍵を登録できる`, ins.code === 201, JSON.stringify(ins.json));
+    r = await call('GET', '/rest/member_keys?select=public_key,private_key_record', { jwt: u.jwt });
+  }
+  const row = r.json[0];
+  return { ...u, publicKey: row.public_key, privateKey: await cc.unlockPrivateKey(row.private_key_record, { passphrase: pass }) };
+}
+const KA = await memberKey(A);
+const KB = await memberKey(B);
+
+// ---------- 報告者（anon）が出す ----------
+console.log('== 報告者（未ログイン）が出す');
+const PLAIN = '倉庫Bの夜勤で、入って2週間のときに起きたことです（架空・rls-check）';
+const NAME = '山田 架空';
+const keys = await call('POST', '/rest/rpc/intake_keys', { body: {} });
+check('anon: 窓口の公開鍵の一覧を読める', keys.code === 200 && keys.json.some((k) => k.user_id === A.id), keys.code);
+const pubA = keys.json.find((k) => k.user_id === A.id)?.public_key;
+check('anon: 一覧の公開鍵の指紋が、A が登録した鍵と一致', pubA && (await cc.fingerprint(pubA)) === (await cc.fingerprint(KA.publicKey)));
+const rk = await call('GET', '/rest/recovery_key?select=public_key', {});
+check('anon: 復旧用の公開鍵を読める', rk.code === 200 && rk.json.length === 1, rk.code);
+
+const caseId = randomUUID();
+const receipt = 'R-' + randomBytes(10).toString('base64url').replace(/[-_]/g, 'x');
+const receiptHash = createHash('sha256').update(receipt).digest('hex');
+const passphrase = 'correct horse battery staple';
+const ks = await cc.createKeyset(caseId);
+const submission = {
+  p_id: caseId, p_kind: 'harassment', p_receipt_hash: receiptHash,
+  p_report_body_ct: await cc.encryptField(ks, 'report_body', caseId, PLAIN),
+  p_summary_ct: await cc.encryptField(ks, 'summary', caseId, '夜勤帯での出来事（架空）'),
+  p_reporter_name_ct: await cc.encryptField(ks, 'reporter_name', caseId, NAME),
+  p_members: [{ user_id: A.id, scope: 'full', grant: await cc.grantToPublicKey(ks, pubA, 'full') }],
+  p_secret_grant: await cc.grantToSecret(ks, receipt, passphrase),
+  p_recovery_grant: await cc.grantToPublicKey(ks, rk.json[0].public_key, 'full', 'recovery'),
+};
+const bad1 = await call('POST', '/rest/rpc/submit_case', { body: { ...submission, p_id: randomUUID(), p_receipt_hash: 'a'.repeat(64),
+  p_members: [{ user_id: C.id, scope: 'full', grant: submission.p_members[0].grant }] } });
+check('anon: 担当者でない人を振り分け先にできない', bad1.code === 400, JSON.stringify(bad1.json));
+const bad2 = await call('POST', '/rest/rpc/submit_case', { body: { ...submission, p_id: randomUUID(), p_receipt_hash: 'b'.repeat(64) } });
+check('anon: 配布の案件 ID が合わない報告は入らない', bad2.code === 400, JSON.stringify(bad2.json));
+const ok = await call('POST', '/rest/rpc/submit_case', { body: submission });
+check('anon: 報告を出せる', ok.code === 200 && ok.json === caseId, JSON.stringify(ok.json));
+const again = await call('POST', '/rest/rpc/submit_case', { body: submission });
+check('anon: 同じ案件 ID では二重に出せない', again.code === 409, again.code);
+
+console.log('== 未ログインが直接触れないもの');
+for (const t of ['cases', 'case_members', 'case_grants', 'member_keys', 'staff']) {
+  const r = await call('GET', `/rest/${t}?select=*`);
+  check(`anon: ${t} を読めない`, is42501(r), `${r.code} ${JSON.stringify(r.json)}`);
+}
+const w = await call('POST', '/rest/cases', { body: { id: randomUUID(), kind: 'other' } });
+check('anon: cases に直接書けない', is42501(w), w.code);
+for (const f of ['my_case_ids', 'is_intake']) {
+  const r = await call('POST', `/rest/rpc/${f}`, { body: {} });
+  check(`anon: private.${f} は出ない`, r.code === 404, r.code);
+}
+
+console.log('== 振り分け先の A');
+const ca = await call('GET', `/rest/cases?select=id,report_body_ct,reporter_name_ct,key_gen&id=eq.${caseId}`, { jwt: A.jwt });
+check('A: 案件を読める（暗号文）', ca.code === 200 && ca.json.length === 1, ca.code);
+const ga = await call('GET', `/rest/case_grants?select=grant_data&case_id=eq.${caseId}`, { jwt: A.jwt });
+check('A: 自分あての配布だけが見える', ga.code === 200 && ga.json.length === 1, JSON.stringify(ga.json).slice(0, 80));
+const opened = await cc.openGrant(ga.json[0].grant_data, { privateKey: KA.privateKey }, { caseId, gen: 1 });
+check('A: 本文を復号できる', (await cc.decryptField(opened, 'report_body', caseId, ca.json[0].report_body_ct)) === PLAIN);
+check('A: 報告者の名前を復号できる（full）', (await cc.decryptField(opened, 'reporter_name', caseId, ca.json[0].reporter_name_ct)) === NAME);
+const rh = await call('GET', `/rest/cases?select=receipt_hash&id=eq.${caseId}`, { jwt: A.jwt });
+const star = await call('GET', `/rest/cases?select=*&id=eq.${caseId}`, { jwt: A.jwt });
+check('A: select=* でも受付番号のハッシュは出ない（列の権限で 403）', is42501(star), star.code);
+check('A: 受付番号のハッシュの列は読めない', is42501(rh, [401, 403]), `${rh.code} ${JSON.stringify(rh.json)}`);
+const up = await call('PATCH', `/rest/member_keys?user_id=eq.${A.id}`, { jwt: A.jwt, body: { public_key: 'x'.repeat(500) } });
+check('A: 自分の公開鍵を黙って差し替えられない（UPDATE 権限なし）', is42501(up), up.code);
+
+console.log('== 振り分け先でない B・担当者でない C');
+for (const [u, label] of [[B, 'B'], [C, 'C']]) {
+  for (const t of ['cases', 'case_members', 'case_grants']) {
+    // cases は receipt_hash の列を担当者に見せていないので、select=* は 403 になる。列を指定する
+    const r = await call('GET', `/rest/${t}?select=${t === 'cases' ? 'id' : '*'}&${t === 'cases' ? 'id' : 'case_id'}=eq.${caseId}`, { jwt: u.jwt });
+    check(`${label}: この案件の ${t} は 0 行`, r.code === 200 && r.json.length === 0, `${r.code} ${JSON.stringify(r.json).slice(0, 80)}`);
+  }
+  const mk = await call('GET', `/rest/member_keys?select=user_id&user_id=eq.${A.id}`, { jwt: u.jwt });
+  check(`${label}: A の鍵の記録（包んだ秘密鍵）は読めない`, mk.code === 200 && mk.json.length === 0, mk.code);
+}
+const bm = await call('POST', '/rest/case_members', { jwt: B.jwt, body: { case_id: caseId, user_id: B.id, scope: 'full' } });
+check('B: 自分をこの案件のメンバーに足せない', is42501(bm), bm.code);
+const bg = await call('POST', '/rest/case_grants', { jwt: B.jwt, body: { case_id: caseId, gen: 1, kind: 'member', user_id: B.id, scope: 'full', grant_data: {} } });
+check('B: 自分あての配布を置けない', is42501(bg), bg.code);
+const ck = await call('POST', '/rest/member_keys', { jwt: C.jwt, body: { public_key: 'x'.repeat(500), private_key_record: { v: 'v1', kdf: 'pbkdf2-sha256' } } });
+// RLS の with check で拒まれると、この Data API は 409（WRITE_CONFLICT）を返す
+check('C: 担当者でないので鍵を登録できない', ck.code === 409 || is42501(ck), `${ck.code} ${JSON.stringify(ck.json)}`);
+check('B: A あての配布を手に入れても、B の秘密鍵では開かない',
+  await rejects(cc.openGrant(ga.json[0].grant_data, { privateKey: KB.privateKey }, { caseId, gen: 1 })));
+
+console.log('== 報告者が受付番号と合言葉で読む');
+const rc = await call('POST', '/rest/rpc/reporter_case', { body: { p_receipt_hash: receiptHash } });
+check('anon: 受付番号のハッシュで自分の案件だけが返る', rc.code === 200 && rc.json.length === 1 && rc.json[0].id === caseId, rc.code);
+const mine = await cc.openGrant(rc.json[0].secret_grant, { receiptNo: receipt, passphrase }, { caseId, gen: 1 });
+check('anon: 合言葉で本文を復号できる', (await cc.decryptField(mine, 'report_body', caseId, rc.json[0].report_body_ct)) === PLAIN);
+check('anon: 合言葉が違うと開かない', await rejects(cc.openGrant(rc.json[0].secret_grant, { receiptNo: receipt, passphrase: passphrase + '!' }, { caseId, gen: 1 })));
+const rn = await call('POST', '/rest/rpc/reporter_case', { body: { p_receipt_hash: 'c'.repeat(64) } });
+check('anon: 違う受付番号では何も返らない', rn.code === 200 && rn.json.length === 0, rn.code);
+
+console.log('== 管理者（amplify_admin、RLS を素通り）から見えるもの');
+const raw = sql(`select c.report_body_ct, c.reporter_name_ct, c.receipt_hash, g.grant_data::text as recovery
+  from public.cases c join public.case_grants g on g.case_id = c.id and g.kind = 'recovery' where c.id = ${q(caseId)}`);
+const rows = raw;
+const dump = JSON.stringify(rows);
+check('admin: DB の行に本文・名前・受付番号・合言葉の平文が無い',
+  rows.length === 1 && !['倉庫B', '夜勤', '山田', receipt, passphrase].some((s) => dump.includes(s)), dump.slice(0, 120));
+const rec = await cc.openGrant(JSON.parse(rows[0].recovery), { privateKey: recoveryPriv }, { caseId, gen: 1 });
+check('復旧用の秘密鍵（紙の想定）があれば本文を戻せる', (await cc.decryptField(rec, 'report_body', caseId, rows[0].report_body_ct)) === PLAIN);
+
+console.log(`\nPASS ${PASS} / FAIL ${FAIL}`);
+process.exit(FAIL === 0 ? 0 : 1);

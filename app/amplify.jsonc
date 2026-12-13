@@ -1,0 +1,13 @@
+{
+  "name": "nobody-in-particular",
+  "env": {
+    "production": {},
+    "preview": {}
+  },
+  "deploy": {
+    "install": "true",
+    "build": "true",
+    "output_directory": "public"
+  },
+  "backend": {}
+}
