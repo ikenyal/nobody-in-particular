@@ -7,6 +7,9 @@ import { backend, backendError } from './backend'
 export const KINDS = ['safety', 'harassment', 'fraud', 'other'] as const
 export type Kind = (typeof KINDS)[number]
 
+/** 案件番号：案件 ID の先頭8文字。報告者と担当者が同じ案件を指しているか、口頭や文面で照らし合わせる用 */
+export const caseRef = (id: string) => id.slice(0, 8).toUpperCase()
+
 export interface Recipient {
   user_id: string
   display_name: string

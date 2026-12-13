@@ -55,3 +55,8 @@ header.site .lang { margin-left: auto; background: none; color: var(--accent); b
 .thread li.reporter { background: #fdf6e7; }
 .thread li .body { margin: 4px 0 0; }
 .caseref { font-weight: 700; color: var(--fg); }
+details.case > summary { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; color: var(--muted); font-size: 0.9rem; cursor: pointer; list-style: none; }
+details.case > summary::before { content: '▸'; color: var(--accent); }
+details.case[open] > summary::before { content: '▾'; }
+details.case[open] > summary { margin-bottom: 8px; }
+.filter { max-width: 320px; margin: 8px 0; }

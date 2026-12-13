@@ -86,6 +86,8 @@ export const en = {
   'staff.cases': 'Cases sent to you',
   'staff.lock': 'Lock key',
   'staff.cases.none': 'Nothing yet.',
+  'staff.filter': 'Filter by case number',
+  'staff.filter.none': 'No case with that number.',
   'staff.create.title': 'Create your key',
   'staff.create.body':
     'Your key pair is created in this browser. The private key is wrapped with your key passphrase before it is stored, so the server cannot read it. Use a key passphrase that is different from your sign-in password.',
@@ -209,6 +211,8 @@ export const ja: Record<MessageKey, string> = {
   'staff.cases': '自分に届いた案件',
   'staff.lock': '鍵を閉じる',
   'staff.cases.none': 'まだありません。',
+  'staff.filter': '案件番号で絞り込む',
+  'staff.filter.none': 'その番号の案件はありません。',
   'staff.create.title': '鍵を作る',
   'staff.create.body': '案件を開くための鍵を、このブラウザで作ります。秘密鍵は鍵の合言葉で包んでから保存するので、サーバーには読めません。鍵の合言葉は、ログインのパスワードとは別のものにしてください。',
   'staff.create.pass': '鍵の合言葉（8文字以上）',
