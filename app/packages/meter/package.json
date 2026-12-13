@@ -1,0 +1,19 @@
+{
+  "name": "@nip/meter",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "特定しやすさのメーター：通報文から本人に結び付く手がかりを、英語と日本語の規則で抜き出す（ブラウザ・Node で動く。依存なし）",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.mts",
+      "default": "./src/index.mjs"
+    }
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}

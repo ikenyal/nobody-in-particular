@@ -1,0 +1,93 @@
+// node --test test/*.test.mjs
+// 文はすべて架空。日本語の12件は spikes/extract-rules/cases.json（正解つき）と同じ。
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { extractByRules, toRosterQueries, level } from '../src/index.mjs';
+
+const brief = (cs) => cs.map((c) => `${c.kind}=${c.value}${c.maybeOther ? '(other?)' : ''}`);
+const JA_VALUE = { 物流: 'Logistics', 営業: 'Sales', 総務: 'General Affairs', 製造: 'Manufacturing', 本社: 'HQ', 倉庫A: 'Warehouse A', 倉庫B: 'Warehouse B', 夜勤: 'Night', 日勤: 'Day', '1年未満': 'Under 1 year', '1年以上': '1 year or more' };
+
+const spike = JSON.parse(readFileSync(new URL('../../../../spikes/extract-rules/cases.json', import.meta.url), 'utf8'));
+
+test('日本語12件：本人の手がかりを1つも見落とさない（試作で落とした c08「夜中」も拾う）', () => {
+  const missed = [];
+  for (const c of spike.cases) {
+    const cs = extractByRules(c.text).filter((x) => x.counted);
+    for (const r of c.reporter) {
+      const want = r.value ? JA_VALUE[r.value] : null;
+      if (!cs.some((x) => x.kind === r.kind && (want === null || x.value === want))) missed.push(`${c.id}:${r.kind}=${r.value ?? ''}`);
+    }
+  }
+  assert.deepEqual(missed, []);
+});
+
+test('日本語：同僚の部署には印だけ付け、数えるのはやめない', () => {
+  const cs = extractByRules('先週の火曜の夜勤で、倉庫Aの物流の同僚から怒鳴られた。異動してきたばかりの私しかその場にいなかった。（架空）');
+  assert.deepEqual(brief(cs), ['datetime=先週の火曜の夜勤', 'shift=Night', 'site=Warehouse A(other?)', 'dept=Logistics(other?)', 'tenure=Under 1 year', 'alone=alone']);
+  assert.ok(cs.every((c) => c.counted));
+});
+
+const EN = [
+  {
+    text: 'Last Tuesday on the night shift at Warehouse A, a logistics coworker yelled at me. I just transferred here and I was the only one there. (fictional)',
+    want: ['datetime=Last Tuesday', 'shift=Night', 'site=Warehouse A', 'dept=Logistics(other?)', 'tenure=Under 1 year', 'alone=alone'],
+  },
+  {
+    text: 'I work in Sales at HQ. Yesterday afternoon my manager mocked me in front of the team. (fictional)',
+    want: ['dept=Sales', 'site=HQ', 'datetime=Yesterday afternoon'],
+  },
+  {
+    text: "I've been on nights for two weeks, and someone from General Affairs keeps sighing at my paperwork. (fictional)",
+    want: ['shift=Night', 'dept=General Affairs(other?)'],
+  },
+  {
+    text: 'As a veteran on the production line, I see the lead at Warehouse B deny breaks to new hires. (fictional)',
+    want: ['tenure=1 year or more', 'dept=Manufacturing', 'site=Warehouse B(other?)', 'tenure=Under 1 year'],
+  },
+  {
+    text: 'The way shifts are scheduled feels unfair. The same people always get their requests. (fictional)',
+    want: [],
+  },
+];
+
+test('英語：部署・拠点・勤務帯・在籍・日時・その場に一人を拾い、他人の部署には印を付ける', () => {
+  for (const e of EN) assert.deepEqual(brief(extractByRules(e.text)), e.want, e.text);
+});
+
+test('英語：語の途中では拾わない（wholesale の sale は拾わない）', () => {
+  assert.deepEqual(brief(extractByRules('We buy wholesale.')), []);
+  assert.deepEqual(brief(extractByRules('the hq-adjacent lot')), ['site=HQ']);
+});
+
+test('英語：「night shift my manager」は別の句なので印を付けない', () => {
+  assert.deepEqual(brief(extractByRules('Last Tuesday on the night shift my manager yelled at me.')), ['datetime=Last Tuesday', 'shift=Night']);
+  assert.deepEqual(brief(extractByRules('the sales team lead shouted')), ['dept=Sales(other?)']);
+});
+
+test('英語と日本語が混ざった文でも両方拾う', () => {
+  assert.deepEqual(brief(extractByRules('warehouse A の夜勤で（fictional）')), ['site=Warehouse A', 'shift=Night']);
+});
+
+test('同じ文なら毎回同じ結果', () => {
+  const s = EN[0].text;
+  const a = JSON.stringify(extractByRules(s));
+  for (let i = 0; i < 20; i++) assert.equal(JSON.stringify(extractByRules(s)), a);
+});
+
+test('組み合わせ：同じ種類に値が2つあれば両方で問い合わせる（小さいほうを使う＝安全側）', () => {
+  const qs = toRosterQueries(extractByRules('営業の私は、物流の同僚に（架空）'));
+  assert.deepEqual(qs, [{ p_dept: 'Sales' }, { p_dept: 'Logistics' }]);
+  assert.deepEqual(toRosterQueries([]), [{}]);
+});
+
+test('段階：5人未満は赤、5〜19は黄、20以上は緑。日時・その場に一人があれば1段上げる', () => {
+  const dt = [{ kind: 'datetime', counted: true }];
+  const alone = [{ kind: 'alone', counted: true }];
+  assert.equal(level(null, []), 'red');
+  assert.equal(level(10, []), 'yellow');
+  assert.equal(level(30, []), 'green');
+  assert.equal(level(10, dt), 'red');
+  assert.equal(level(30, dt), 'yellow');
+  assert.equal(level(120, alone), 'red');
+});

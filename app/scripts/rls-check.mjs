@@ -396,6 +396,24 @@ check('admin: DB には証明そのものでなく、その SHA-256 だけがあ
 const vcol = await call('GET', `/rest/cases?select=reporter_verifier&id=eq.${caseId}`, { jwt: A.jwt });
 check('A: 担当者には reporter_verifier の列が見えない', is42501(vcol), vcol.code);
 
+console.log('== 特定しやすさのメーター（組織図は架空 120 人）');
+{
+  const all = await call('POST', '/rest/rpc/meter_k', { body: { p_queries: [{}] } });
+  check('anon: 手がかりなしなら全員', all.code === 200 && all.json?.k === 120 && all.json?.total === 120, `${all.code} ${JSON.stringify(all.json)}`);
+  const one = await call('POST', '/rest/rpc/meter_k', { body: { p_queries: [{ p_dept: 'Sales' }] } });
+  check('anon: 部署だけなら 30 人', one.code === 200 && one.json?.k === 30, JSON.stringify(one.json));
+  const min = await call('POST', '/rest/rpc/meter_k', { body: { p_queries: [{ p_dept: 'Sales' }, { p_dept: 'Sales', p_shift: 'Night' }] } });
+  check('組み合わせはいちばん小さい人数を返す', min.code === 200 && min.json?.k === 6, JSON.stringify(min.json));
+  const small = await call('POST', '/rest/rpc/meter_k', { body: { p_queries: [{ p_dept: 'Sales', p_site: 'HQ', p_shift: 'Night', p_tenure: 'Under 1 year' }] } });
+  check('5人未満は人数を出さない（null）', small.code === 200 && small.json?.k === null, JSON.stringify(small.json));
+  const badKey = await call('POST', '/rest/rpc/meter_k', { body: { p_queries: [{ p_name: 'x' }] } });
+  check('組織図の値以外の項目は断る', badKey.code === 400, `${badKey.code}`);
+  const tooMany = await call('POST', '/rest/rpc/meter_k', { body: { p_queries: Array.from({ length: 17 }, () => ({})) } });
+  check('17件以上の組み合わせは断る', tooMany.code === 400, `${tooMany.code}`);
+  const direct = await call('GET', '/rest/roster?select=*');
+  check('組織図の表そのものは Data API から見えない', direct.code !== 200 || (Array.isArray(direct.json) && direct.json.length === 0), `${direct.code}`);
+}
+
 console.log('== 管理者（amplify_admin、RLS を素通り）から見えるもの');
 const raw = sql(`select c.report_body_ct, c.reporter_name_ct, c.receipt_hash, g.grant_data::text as recovery
   from public.cases c join public.case_grants g on g.case_id = c.id and g.kind = 'recovery' and g.gen = 1 where c.id = ${q(caseId)}`);

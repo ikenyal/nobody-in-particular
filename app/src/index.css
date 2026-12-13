@@ -67,3 +67,19 @@ details.access ul { margin: 6px 0; padding-left: 1.2em; }
 .members ul { padding-left: 1.2em; }
 .members li button.link { margin-left: 8px; }
 .members .add { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; }
+
+/* 特定しやすさのメーター */
+.meter { border: 1px solid var(--line); border-left: 6px solid var(--line); border-radius: 8px; padding: 4px 16px 8px; background: #fff; }
+.meter h2 { font-size: 1rem; margin: 8px 0 4px; }
+.meter-k { font-weight: 700; font-size: 1.1rem; margin: 4px 0; }
+.meter-red { border-left-color: #b3261e; }
+.meter-red .meter-k { color: #b3261e; }
+.meter-yellow { border-left-color: #b26a00; }
+.meter-yellow .meter-k { color: #8a5200; }
+.meter-green { border-left-color: #1e7b34; }
+.meter-green .meter-k { color: #1e7b34; }
+.clues { list-style: none; padding: 0; display: grid; gap: 4px; }
+.clues q { background: var(--warn-bg); text-decoration: underline; text-decoration-color: #b26a00; quotes: none; }
+.clues .kind, .clues .maybe { color: var(--muted); font-size: 0.85rem; margin-left: 6px; }
+.clues .link { font-size: 0.85rem; margin-left: 8px; }
+.clues li.off q { background: none; text-decoration: line-through; color: var(--muted); }

@@ -1,0 +1,144 @@
+// 特定しやすさのメーター：通報文から「書いた人を絞り込む手がかり」を、辞書と規則で抜き出す。
+// 方針（PLAN.md 5章）：
+//   - 抜き出しはロジックが主。同じ文なら毎回同じ結果（LLM は後から「足す」だけ。減らさない）
+//   - 本人か他人かは、決まりで「本人」とみなす。他人を指す形がはっきりしているときだけ maybeOther の印を付ける。
+//     印が付いても数える（counted: true）。外すかは本人が画面で決める
+//   - 英語と日本語の規則を両方かける（混ざった文でも見落とさない＝安全側）
+// 組織図の値は英語が正本（架空の組織。migrations の private.roster と同じ値）。
+
+/** 組織図の値と、その言い方（日本語・英語）。英語は大文字小文字を区別せず、語の境目で照合する */
+export const ROSTER = {
+  dept: {
+    Logistics: { ja: ['物流'], en: ['logistics'] },
+    Sales: { ja: ['営業'], en: ['sales'] },
+    'General Affairs': { ja: ['総務'], en: ['general affairs', 'admin team', 'administration'] },
+    Manufacturing: { ja: ['製造'], en: ['manufacturing', 'production line', 'production team'] },
+  },
+  site: {
+    HQ: { ja: ['本社'], en: ['hq', 'headquarters', 'head office', 'main office'] },
+    'Warehouse A': { ja: ['倉庫A', '倉庫Ａ', 'A倉庫', 'Ａ倉庫'], en: ['warehouse a'] },
+    'Warehouse B': { ja: ['倉庫B', '倉庫Ｂ', 'B倉庫', 'Ｂ倉庫'], en: ['warehouse b'] },
+  },
+  shift: {
+    // 「夜中」「深夜」は時刻だけのこともあるが、勤務帯として数える（見落とすほうが危険）
+    Night: { ja: ['夜勤', '夜のシフト', '夜番', '夜間シフト', '夜中', '深夜'], en: ['night shift', 'nights', 'graveyard shift', 'overnight shift', 'night crew'] },
+    Day: { ja: ['日勤', '昼のシフト'], en: ['day shift', 'day crew'] },
+  },
+};
+export const TENURE = { short: 'Under 1 year', long: '1 year or more' };
+export const KINDS = ['dept', 'site', 'shift', 'tenure', 'datetime', 'alone'];
+
+const NUM_JA = '[0-9０-９一二三四五六七八九十]+|数';
+const NUM_EN = '\\d+|a few|a couple of|one|two|three|four|five|six|seven|eight|nine|ten|several';
+
+/** 在籍の長さ：組織図は「1年未満」「1年以上」。あいまいなときは絞り込みが強いほう（1年未満）に寄せる＝安全側 */
+const TENURE_RULES = [
+  { re: /異動してきたばかり|配属されたばかり|入ったばかり|新人|新入社員|1年目|一年目/g, value: TENURE.short },
+  { re: new RegExp(`入って(?:${NUM_JA})(?:日|週間|か月|ヶ月|カ月)`, 'g'), value: TENURE.short },
+  { re: /(?:[0-9０-９]+|[二三四五六七八九十]+)年目|ベテラン|古株/g, value: TENURE.long },
+  {
+    re: new RegExp(
+      `\\b(?:just (?:transferred|joined|started|moved here)|new hires?|i'?m (?:still )?new|i am (?:still )?new|first year|first month|first week|(?:${NUM_EN}) (?:days?|weeks?|months?) (?:after|since) (?:i )?(?:joined|started|transferred)|joined (?:only )?(?:${NUM_EN}) (?:days?|weeks?|months?) ago)\\b`,
+      'gi',
+    ),
+    value: TENURE.short,
+  },
+  { re: new RegExp(`\\b(?:veteran|(?:for|been here) (?:${NUM_EN}|many) years|(?:${NUM_EN}) years (?:here|in))\\b`, 'gi'), value: TENURE.long },
+];
+
+const DATETIME_RULES = [
+  /(?:先週|今週|先月|今月|昨日|おととい|一昨日|今朝|昨夜)(?:の)?(?:[月火水木金土日]曜(?:日)?)?(?:の(?:夜勤|日勤|夕方|朝|昼|夜))?|[0-9０-９]{1,2}月[0-9０-９]{1,2}日|[0-9０-９]{1,2}時(?:[0-9０-９]{1,2}分)?(?:ごろ|頃)?/g,
+  /\b(?:(?:last|this|on|next) (?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)(?: (?:night|morning|evening|afternoon))?|last (?:week|month|night)|yesterday(?: (?:morning|afternoon|evening))?|this morning|the day before yesterday|(?:on )?(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]* \d{1,2}(?:st|nd|rd|th)?|(?:at|around) \d{1,2}(?::\d{2})? ?(?:am|pm|a\.m\.|p\.m\.)?)\b/gi,
+];
+
+const ALONE_RULES = [
+  /(?:私|わたし|自分)(?:しか|だけ(?:が|しか)?)(?:その場に)?(?:い(?:なかった|た)|残っていた)|(?:一人|ひとり|1人)(?:だった|きり|で(?:いた|作業))/g,
+  /\b(?:i was (?:the only one|alone|by myself|on my own)|only i was there|nobody else was there|no one else was (?:there|around))\b/gi,
+];
+
+/** 他人を指す形。値のすぐ後ろにこれが続けば maybeOther（日本語：「物流の同僚」、英語：「a logistics coworker」） */
+const OTHER_AFTER_JA = /^(?:の)?(?:[^\s、。]{0,8}?の)?(?:同僚|上司|先輩|後輩|課長|部長|係長|主任|リーダー|担当者|人|方|社員|メンバー)/;
+// 値が人を直接修飾する形だけ（a logistics coworker / the sales team lead）。my・the などが挟まれば別の句とみなす
+const OTHER_AFTER_EN = /^(?:\s+(?!(?:my|our|the|a|an|his|her|their|your|and|or|i|me|we)\b)[a-z]+)?\s+(?:coworkers?|co-workers?|colleagues?|managers?|supervisors?|bosses?|leads?|leaders?|guys?|people|person|staff|employees?|workers?)\b/i;
+/** 英語は前に置く形も見る：「my manager in sales」「someone from logistics」 */
+const OTHER_BEFORE_EN = /\b(?:coworkers?|colleagues?|managers?|supervisors?|boss|lead|someone|people|staff|guy)\s+(?:in|from|at|on)\s+(?:the\s+)?$/i;
+
+function addClue(out, c) {
+  // 同じ種類・同じ値・重なる位置は1つにまとめる
+  if (out.some((o) => o.kind === c.kind && o.value === c.value && o.start < c.end && c.start < o.end)) return;
+  out.push(c);
+}
+
+const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/** 規則で手がかりを抜き出す。返す手がかりは文中の位置つき */
+export function extractByRules(text) {
+  const src = String(text ?? '');
+  const clues = [];
+  for (const [kind, table] of Object.entries(ROSTER)) {
+    for (const [value, words] of Object.entries(table)) {
+      for (const w of words.ja) {
+        let i = src.indexOf(w);
+        while (i !== -1) {
+          const end = i + w.length;
+          const maybeOther = OTHER_AFTER_JA.test(src.slice(end, end + 16));
+          addClue(clues, { kind, value, quote: w, start: i, end, source: 'rule', lang: 'ja', maybeOther, counted: true });
+          i = src.indexOf(w, end);
+        }
+      }
+      for (const w of words.en) {
+        const re = new RegExp(`\\b${escapeRe(w)}\\b`, 'gi');
+        for (const m of src.matchAll(re)) {
+          const start = m.index;
+          const end = start + m[0].length;
+          const maybeOther = OTHER_AFTER_EN.test(src.slice(end, end + 40)) || OTHER_BEFORE_EN.test(src.slice(Math.max(0, start - 40), start));
+          addClue(clues, { kind, value, quote: m[0], start, end, source: 'rule', lang: 'en', maybeOther, counted: true });
+        }
+      }
+    }
+  }
+  for (const r of TENURE_RULES) {
+    for (const m of src.matchAll(r.re)) {
+      addClue(clues, { kind: 'tenure', value: r.value, quote: m[0], start: m.index, end: m.index + m[0].length, source: 'rule', maybeOther: false, counted: true });
+    }
+  }
+  for (const re of DATETIME_RULES) {
+    for (const m of src.matchAll(re)) {
+      addClue(clues, { kind: 'datetime', value: m[0], quote: m[0], start: m.index, end: m.index + m[0].length, source: 'rule', maybeOther: false, counted: true });
+    }
+  }
+  for (const re of ALONE_RULES) {
+    for (const m of src.matchAll(re)) {
+      addClue(clues, { kind: 'alone', value: 'alone', quote: m[0], start: m.index, end: m.index + m[0].length, source: 'rule', maybeOther: false, counted: true });
+    }
+  }
+  return clues.sort((a, b) => a.start - b.start || a.end - b.end);
+}
+
+/**
+ * roster_k に渡す引数の組。counted な手がかりだけを使う。
+ * 同じ種類に値が複数あるとき（本人の部署か同僚の部署か分からない）は、組み合わせをすべて返す。
+ * 呼ぶ側は全部を数えて「いちばん小さい k」を表示する＝安全側（値を捨てると k が大きく出て危険側になる）。
+ */
+export function toRosterQueries(clues) {
+  let qs = [{}];
+  for (const kind of ['dept', 'site', 'shift', 'tenure']) {
+    const vals = [...new Set(clues.filter((c) => c.kind === kind && c.counted).map((c) => c.value))];
+    if (vals.length === 0) continue;
+    qs = qs.flatMap((q) => vals.map((v) => ({ ...q, [`p_${kind}`]: v })));
+  }
+  return qs.slice(0, 16); // 組み合わせが多すぎるときは先頭16件（16件を超える文はまれ。超えても最小を探す向きなので安全側に近い）
+}
+
+/**
+ * 表示の段階。k は組織図で当てはまる人数（5人未満はサーバーが null で返す）。
+ * 組織図に無い手がかり（日時・その場に一人）は人数を数えられないが、絞り込みを強めるので段階を1つ上げる。
+ */
+export function level(k, clues) {
+  const extra = clues.some((c) => c.counted && (c.kind === 'datetime' || c.kind === 'alone'));
+  const alone = clues.some((c) => c.counted && c.kind === 'alone');
+  if (alone) return 'red'; // 「その場に私しかいなかった」は、日時と合わせると1人に決まりうる
+  if (k === null) return 'red';
+  if (k < 20) return extra ? 'red' : 'yellow';
+  return extra ? 'yellow' : 'green';
+}
