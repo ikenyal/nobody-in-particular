@@ -10,7 +10,7 @@
 
 ## 終わったこと
 
-- リポジトリ：ローカル `~/git/ikenyal/nobody-in-particular`、GitHub `ikenyal/nobody-in-particular`（**Private**）。git の名前とメールはこのリポジトリだけ noreply（`git config --local`）。`.gitignore` は依頼の6つと `.DS_Store`。ライセンスなし。**まだコミットしていない**
+- リポジトリ：ローカル `~/git/ikenyal/nobody-in-particular`、GitHub `ikenyal/nobody-in-particular`（**Private**）。git の名前とメールはこのリポジトリだけ noreply（`git config --local`）。`.gitignore` は依頼の6つと `.DS_Store`。ライセンスなし。main に push 済み
 - AWS CLI を 2.40.4 → 2.43.3 に更新（Homebrew）。2.40.4 には `aws amplifygen3` が無かった
 - スキル：`aws agent-toolkit add-skill --skill-name aws-amplify`（v3）。`--agent` なしなので Cursor・Kiro・`~/.agents` にも入った（`01-add-skill.md`）
 - 予算 `nobody-in-particular-guard`：月 10 ドル、実額 80%・100% と予測 100% で （通知先のメールアドレス） に通知。**このアカウントには別の作品用の予算もある**（別に1つ作った）
