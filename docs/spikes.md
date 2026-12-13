@@ -11,7 +11,7 @@
 | (a) | Gen 3 でアプリを作り、バックエンドつきでプレビューにデプロイ | **できた** | `create` → `local backend add` → `deploy` で 29 秒。マイグレーションも同じデプロイで当たる |
 | (b) | 本人の行だけ返す／anon は特定のテーブルだけ | **できた** | 本人は `(select auth.uid())`。anon は grant したテーブルだけ読め、他は `42501` |
 | (c) | 中身を読めない組織図を、関数経由で人数だけ返す | **できた** | security definer の関数を `/rest/rpc/roster_k` で呼び、人数のバケットだけ返る。表は誰も直接読めない |
-| (d) | サーバーから Amplify の Bedrock 連携で呼ぶ、構造化出力、モデル、費用 | **できた**（Claude は条件つき） | 連携経由でサーバーから Nova 2 Lite を呼べた（鍵なし、約1秒）。構造化出力も動く。Claude は Anthropic の use case form が未提出のため、環境のロールからは呼べない |
+| (d) | サーバーから Amplify の Bedrock 連携で呼ぶ、構造化出力、モデル、費用 | **できた** | 連携経由でサーバーから Claude Haiku 4.5 と Nova 2 Lite を呼べた（鍵なし、1〜1.5秒）。構造化出力も動く。Claude は use case form と Marketplace の購読が先に要った。抜き出しの誤りが出たため、抜き出しはロジックを主にする |
 | (e) | WebCrypto（AES-GCM・RSA-OAEP・PBKDF2・PRF） | **できた**（PRF は環境しだい） | 1〜4 はすべて動いた。PRF は試した環境では無効 |
 
 ---
@@ -67,7 +67,7 @@ us-east-1、us-east-2、us-west-2、ap-south-1、ap-southeast-2、**ap-northeast
 
 ## (d) Bedrock
 
-**判定：できた（Claude は条件つき）**　証拠：`docs/evidence/04-bedrock.md`
+**判定：できた**　証拠：`docs/evidence/04-bedrock.md`
 
 ### 使えるモデル（東京、2026-12-13）
 
@@ -101,9 +101,12 @@ Converse API の tool を1つだけ定義し、`toolChoice` でその tool を�
 - 公開 URL から叩かれて課金されないよう、秘密の変数 `SPIKE_TOKEN`（`var set --secret`）と同じヘッダーが無い呼び出しは 401 にした → 401 を確認
 - 結果（2026-12-13）：
   - **Nova 2 Lite（`--prefix NOVA` の2つ目の連携）：できた**。2回とも 200、0.7〜1.1 秒、入力 1,099 トークン
-  - **Claude Haiku 4.5：できない**。`ResourceNotFoundException: Model use case details have not been submitted for this account.` 原因はアカウントで **Anthropic の use case form が未提出**なこと（`get-use-case-for-model-access` が「未記入」、`agreementAvailability: NOT_AVAILABLE`）。待っても直らない。**form の提出（会社情報の入力と規約への同意）は人の作業**。同じモデルを管理者ロールから直接呼べた理由は分からない（呼び出し元によって判定が違う可能性）
+  - **Claude Haiku 4.5：最初はできなかった → form の提出と購読のあとでできた**。最初は `Model use case details have not been submitted`。Kento が Anthropic の use case form をコンソールから提出（UTC 07:0x）→ 直後に1回成功したあと `AccessDeniedException`（Marketplace の購読が途中）→ UTC 07:12 に Marketplace の契約が成立 → 以後はアプリ経由で毎回成功（1.3〜1.5 秒、入力 1,035／出力 367 トークン、約 0.0032 ドル）
+  - 注意：Marketplace で売られるモデルは最初の呼び出しで購読が作られ、それには `aws-marketplace:Subscribe` が要る。アプリの環境ロール（scoped）には無いので、**新しいモデルは最初に人か管理者ロールで呼ぶ**（スキルの資料どおり）
 - サーバーでは `about`（報告した本人か、他人か）の欄をスキーマに足した。Nova は「物流の同僚」を `other` に分け、管理者ロールでの試し（`about` なし）の誤りが消えた
-- **同じ入力・temperature 0 でも、2回目は日時と勤務帯の一部を落とした**（6件 → 4件）。メーターは抜き出しの揺れを前提にする（辞書と規則での補完、複数回の和集合など）
+- **Nova は同じ入力・temperature 0 でも、2回目は日時と勤務帯の一部を落とした**（6件 → 4件）
+- **Haiku 4.5 は `about` の欄があっても、3回とも同じ出力で、3回とも「物流」（同僚の部署）を本人の手がかりにした**。揺れが無くても誤りが安定することがある
+- → 抜き出しは辞書と規則を主にし、LLM は見落としを足すだけにする（`docs/HANDOFF.md` の「計画に影響すること」5、PLAN.md 5章）
 
 ## (e) WebCrypto
 
