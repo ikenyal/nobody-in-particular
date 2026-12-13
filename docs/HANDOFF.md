@@ -55,4 +55,5 @@
    - ~~暗号化の土台~~ → `app/packages/case-crypto/`（2026-12-14。テスト20件、Chromium でも確認。`docs/crypto.md`）
    - ~~鍵と暗号文を置くテーブル~~ → 本番用アプリ `nobody-in-particular` を作り、preview にだけ出した（production は未デプロイ）。権限テスト `app/scripts/rls-check.mjs` は 40 PASS（`docs/evidence/07-app-crypto-rls.md`）。報告は `submit_case` 1本で出し、受付番号はハッシュだけをサーバーに送る
    - ~~画面の土台~~ → Vite＋React の静的な SPA（2026-12-14 決定）。報告する・自分の報告を見る・担当者（ログイン、鍵の作成と解錠、案件の復号）を preview に出した。CSP は `<meta>` で入れ、Trusted Types も有効（`docs/frontend.md`、`docs/evidence/08-frontend.md`）。**`<meta>` では frame-ancestors が効かず、クリックジャッキングは止められない**（守れないものに書く）
+   - **提出時は英語が主、日本語に切り替えられる画面にする**（2026-12-14 Kento。ハッカソンの審査は英語）。画面の文言は辞書に寄せ、既定を英語にする。架空の会社・報告文・README・記事も英語を主にする
    - 次：やり取り（`messages`）、メンバーの追加と鍵の作り直し、閲覧の記録（`access_log`）、`submit_case`・`reporter_case`・`intake_keys` の回数の制限。抜き出しは `spikes/extract-rules/` の形から

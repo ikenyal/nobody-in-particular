@@ -46,6 +46,9 @@ export default function Report() {
         <p>
           <Link to="/status">自分の報告を見る</Link>で、状況を確かめられます。
         </p>
+        <p>
+          <Link to="/report">続けて報告する</Link>
+        </p>
       </>
     )
   }

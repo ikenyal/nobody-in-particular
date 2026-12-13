@@ -1,4 +1,4 @@
-import { NavLink, Route, Routes } from 'react-router'
+import { NavLink, Route, Routes, useLocation } from 'react-router'
 import { backendConfigured } from './lib/backend'
 import Home from './pages/Home'
 import Report from './pages/Report'
@@ -6,6 +6,8 @@ import Status from './pages/Status'
 import Staff from './pages/Staff'
 
 export default function App() {
+  // ヘッダーで今いる画面をもう一度押したとき（受け付けた後に「報告する」など）も、入力を空にして開き直す
+  const { key } = useLocation()
   return (
     <>
       <header className="site">
@@ -20,8 +22,8 @@ export default function App() {
         {!backendConfigured && <p className="error">バックエンドの設定がありません（AMPLIFY_BACKEND_URL）。</p>}
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/report" element={<Report />} />
-          <Route path="/status" element={<Status />} />
+          <Route path="/report" element={<Report key={key} />} />
+          <Route path="/status" element={<Status key={key} />} />
           <Route path="/staff" element={<Staff />} />
           <Route path="*" element={<p>ページが見つかりません。</p>} />
         </Routes>
