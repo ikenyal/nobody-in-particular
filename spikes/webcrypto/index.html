@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Spike (e): WebCrypto</title>
+<style>
+  body { font: 14px/1.6 system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; }
+  .ok { color: #157a36; } .ng { color: #b3261e; } .na { color: #8a6d00; }
+  pre { background: #f4f4f4; padding: .75rem; white-space: pre-wrap; }
+  button { margin: .25rem .5rem .25rem 0; }
+</style>
+</head>
+<body>
+<h1>スパイク (e)：ブラウザの WebCrypto</h1>
+<p>計画 6章「細部の決定」の方式が、このブラウザで動くかを確かめる。データはすべて架空・使い捨て。</p>
+<button id="run">1〜4 を実行</button>
+<button id="prf-register">5a. パスキーを作る（PRF つき）</button>
+<button id="prf-auth">5b. パスキーで PRF を取り出す</button>
+<pre id="env"></pre>
+<ol id="out"></ol>
+
+<script type="module">
+const te = new TextEncoder(), td = new TextDecoder();
+const out = document.getElementById('out');
+const b64 = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf)));
+function log(status, title, detail = '') {
+  const li = document.createElement('li');
+  li.innerHTML = `<b class="${status}">[${status === 'ok' ? 'できた' : status === 'ng' ? 'できない' : '分からない'}]</b> ${title}` + (detail ? `<br><small>${detail}</small>` : '');
+  li.dataset.status = status;
+  out.appendChild(li);
+  window.__results = [...(window.__results || []), { status, title, detail }];
+}
+document.getElementById('env').textContent =
+  `userAgent: ${navigator.userAgent}\nisSecureContext: ${isSecureContext}\nPublicKeyCredential: ${typeof PublicKeyCredential}`;
+
+async function step(title, fn) {
+  try { const d = await fn(); log('ok', title, d); return true; }
+  catch (e) { log('ng', title, `${e.name}: ${e.message}`); return false; }
+}
+
+// 案件の鍵（AES-GCM 256）を作り、本文を暗号化・復号する
+async function aesGcm() {
+  const caseKey = await crypto.subtle.generateKey({ name: 'AES-GCM', length: 256 }, true, ['encrypt', 'decrypt']);
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const plain = '（架空）夜勤の倉庫で、先週火曜に起きたこと。';
+  const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, caseKey, te.encode(plain));
+  const back = td.decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, caseKey, ct));
+  if (back !== plain) throw new Error('復号結果が一致しない');
+  // 改ざん検知：暗号文を1バイト変えると復号が失敗するはず
+  const tampered = new Uint8Array(ct); tampered[0] ^= 1;
+  let detected = false;
+  try { await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, caseKey, tampered); } catch { detected = true; }
+  if (!detected) throw new Error('改ざんを検知しなかった');
+  window.__caseKey = caseKey;
+  return `暗号文 ${ct.byteLength} バイト（本文＋16バイトのタグ）。改ざんは OperationError で検知`;
+}
+
+// メンバーの鍵（RSA-OAEP 3072 / SHA-256）で案件の鍵を包む・開く
+async function rsaWrap() {
+  const t0 = performance.now();
+  const member = await crypto.subtle.generateKey(
+    { name: 'RSA-OAEP', modulusLength: 3072, publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256' },
+    true, ['wrapKey', 'unwrapKey']);
+  const genMs = performance.now() - t0;
+  const wrapped = await crypto.subtle.wrapKey('raw', window.__caseKey, member.publicKey, { name: 'RSA-OAEP' });
+  const unwrapped = await crypto.subtle.unwrapKey('raw', wrapped, member.privateKey, { name: 'RSA-OAEP' },
+    { name: 'AES-GCM', length: 256 }, true, ['encrypt', 'decrypt']);
+  const a = await crypto.subtle.exportKey('raw', window.__caseKey), b = await crypto.subtle.exportKey('raw', unwrapped);
+  if (b64(a) !== b64(b)) throw new Error('開いた鍵が一致しない');
+  // 公開鍵の指紋（SPKI の SHA-256 の先頭）を画面に出す想定
+  const spki = await crypto.subtle.exportKey('spki', member.publicKey);
+  const fp = [...new Uint8Array(await crypto.subtle.digest('SHA-256', spki))].slice(0, 8)
+    .map((x) => x.toString(16).padStart(2, '0')).join(':');
+  window.__member = member;
+  return `鍵の組の生成 ${genMs.toFixed(0)} ms。包んだ鍵 ${wrapped.byteLength} バイト。指紋の例 ${fp}`;
+}
+
+// 合言葉（PBKDF2-SHA256 60万回）から鍵を作り、秘密鍵を包む
+async function pbkdf2() {
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const base = await crypto.subtle.importKey('raw', te.encode('correct horse battery staple（架空）'), 'PBKDF2', false, ['deriveKey']);
+  const t0 = performance.now();
+  const kek = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: 600000, hash: 'SHA-256' },
+    base, { name: 'AES-GCM', length: 256 }, false, ['wrapKey', 'unwrapKey']);
+  const ms = performance.now() - t0;
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const wrappedPriv = await crypto.subtle.wrapKey('pkcs8', window.__member.privateKey, kek, { name: 'AES-GCM', iv });
+  const priv = await crypto.subtle.unwrapKey('pkcs8', wrappedPriv, kek, { name: 'AES-GCM', iv },
+    { name: 'RSA-OAEP', hash: 'SHA-256' }, false, ['unwrapKey']);
+  if (priv.type !== 'private') throw new Error('秘密鍵として戻らない');
+  return `60万回の導出 ${ms.toFixed(0)} ms。包んだ秘密鍵 ${wrappedPriv.byteLength} バイト（AES-GCM で包む）`;
+}
+
+// HKDF：PRF の出力（32バイト）を想定した値から包む鍵を作れるか（PRF なしでも確かめられる部分）
+async function hkdf() {
+  const prfOut = crypto.getRandomValues(new Uint8Array(32));
+  const ikm = await crypto.subtle.importKey('raw', prfOut, 'HKDF', false, ['deriveKey']);
+  const kek = await crypto.subtle.deriveKey(
+    { name: 'HKDF', hash: 'SHA-256', salt: new Uint8Array(32), info: te.encode('nip/member-key-wrap/v1') },
+    ikm, { name: 'AES-GCM', length: 256 }, false, ['wrapKey', 'unwrapKey']);
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  await crypto.subtle.wrapKey('pkcs8', window.__member.privateKey, kek, { name: 'AES-GCM', iv });
+  return 'PRF の出力に見立てた32バイトから HKDF-SHA256 で包む鍵を作り、秘密鍵を包めた';
+}
+
+document.getElementById('run').onclick = async () => {
+  if (!isSecureContext) { log('ng', 'secure context ではない（https か localhost で開く）'); return; }
+  (await step('1. AES-GCM 256 で暗号化・復号・改ざん検知', aesGcm)) &&
+  (await step('2. RSA-OAEP 3072 (SHA-256) で案件の鍵を包む・開く', rsaWrap)) &&
+  (await step('3. PBKDF2-SHA256 60万回で合言葉から鍵を作り、秘密鍵を包む', pbkdf2)) &&
+  (await step('4. HKDF で PRF の出力から包む鍵を作る', hkdf));
+  window.__done = true;
+};
+
+// パスキーの PRF：作成時に prf を要求し、認証時に評価値を受け取る
+const rpId = location.hostname;
+document.getElementById('prf-register').onclick = async () => {
+  try {
+    const cred = await navigator.credentials.create({ publicKey: {
+      rp: { name: 'NiP spike', id: rpId },
+      user: { id: crypto.getRandomValues(new Uint8Array(16)), name: 'spike-user', displayName: '架空の担当者' },
+      challenge: crypto.getRandomValues(new Uint8Array(32)),
+      pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
+      authenticatorSelection: { residentKey: 'required', userVerification: 'required' },
+      extensions: { prf: { eval: { first: te.encode('nip/prf/v1') } } },
+    }});
+    const ext = cred.getClientExtensionResults();
+    window.__credId = cred.rawId;
+    const enabled = ext.prf?.enabled, gotFirst = !!ext.prf?.results?.first;
+    log(enabled ? 'ok' : 'ng', '5a. パスキー作成で PRF が有効か', `prf.enabled=${enabled}、作成時に値も返った=${gotFirst}`);
+  } catch (e) { log('na', '5a. パスキー作成', `${e.name}: ${e.message}`); }
+};
+document.getElementById('prf-auth').onclick = async () => {
+  try {
+    const a = await navigator.credentials.get({ publicKey: {
+      challenge: crypto.getRandomValues(new Uint8Array(32)), rpId, userVerification: 'required',
+      allowCredentials: window.__credId ? [{ type: 'public-key', id: window.__credId }] : [],
+      extensions: { prf: { eval: { first: te.encode('nip/prf/v1') } } },
+    }});
+    const r = a.getClientExtensionResults().prf?.results?.first;
+    log(r ? 'ok' : 'ng', '5b. 認証で PRF の値を取り出す', r ? `${r.byteLength} バイトを取得（同じ入力なら毎回同じ値）` : 'PRF の値が返らない');
+  } catch (e) { log('na', '5b. パスキー認証', `${e.name}: ${e.message}`); }
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "nip-spike",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "true" },
+  "dependencies": {
+    "@aws-sdk/client-bedrock-runtime": "^3.900.0"
+  }
+}

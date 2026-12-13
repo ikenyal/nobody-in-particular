@@ -1,0 +1,13 @@
+{
+  "name": "nip-spike",
+  "env": {
+    "production": {},
+    "preview": {}
+  },
+  "deploy": {
+    "install": "npm install",
+    "build": "npx @aws-amplifygen3/adapter-nodejs build --entrypoint server.mjs --route /api --static-dir public",
+    "output_directory": ".amplify"
+  },
+  "backend": {}
+}

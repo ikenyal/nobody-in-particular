@@ -1,0 +1,10 @@
+# secrets / local config
+.env*
+.secrets/
+amplify.local.json
+.amplify/
+
+# dependencies / caches
+node_modules/
+__pycache__/
+.DS_Store
