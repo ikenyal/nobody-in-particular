@@ -1,4 +1,5 @@
 import { NavLink, Route, Routes, useLocation } from 'react-router'
+import { useI18n } from './i18n'
 import { backendConfigured } from './lib/backend'
 import Home from './pages/Home'
 import Report from './pages/Report'
@@ -6,29 +7,39 @@ import Status from './pages/Status'
 import Staff from './pages/Staff'
 
 export default function App() {
+  const { t, lang, setLang } = useI18n()
   // ヘッダーで今いる画面をもう一度押したとき（受け付けた後に「報告する」など）も、入力を空にして開き直す
   const { key } = useLocation()
   return (
     <>
       <header className="site">
-        <NavLink to="/" className="brand">Nobody in Particular</NavLink>
+        <NavLink to="/" className="brand">{t('app.name')}</NavLink>
         <nav>
-          <NavLink to="/report">報告する</NavLink>
-          <NavLink to="/status">自分の報告を見る</NavLink>
-          <NavLink to="/staff">窓口の担当者</NavLink>
+          <NavLink to="/report">{t('nav.report')}</NavLink>
+          <NavLink to="/status">{t('nav.status')}</NavLink>
+          <NavLink to="/staff">{t('nav.staff')}</NavLink>
         </nav>
+        <button
+          type="button"
+          className="lang"
+          lang={lang === 'en' ? 'ja' : 'en'}
+          title={t('lang.switchLabel')}
+          onClick={() => setLang(lang === 'en' ? 'ja' : 'en')}
+        >
+          {t('lang.switch')}
+        </button>
       </header>
       <main>
-        {!backendConfigured && <p className="error">バックエンドの設定がありません（AMPLIFY_BACKEND_URL）。</p>}
+        {!backendConfigured && <p className="error">{t('app.noBackend')}</p>}
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/report" element={<Report key={key} />} />
           <Route path="/status" element={<Status key={key} />} />
           <Route path="/staff" element={<Staff />} />
-          <Route path="*" element={<p>ページが見つかりません。</p>} />
+          <Route path="*" element={<p>{t('app.notFound')}</p>} />
         </Routes>
       </main>
-      <footer className="site">架空の会社のデモです。実在の人・会社の情報は入れないでください。</footer>
+      <footer className="site">{t('app.footer')}</footer>
     </>
   )
 }

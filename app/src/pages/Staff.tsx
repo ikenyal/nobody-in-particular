@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
-import { backend, errorText } from '../lib/backend'
+import { useI18n } from '../i18n'
+import { UserError } from '../i18n/errors'
+import { backend } from '../lib/backend'
 import { fingerprint, loadMyCases, loadMyKey, registerMyKey, unlockMyKey, type MemberKeyRow, type OpenedCase } from '../lib/cases'
 import CaseView from './CaseView'
 
@@ -7,12 +9,13 @@ type Session = { userId: string; email: string | null }
 
 // 段階：ログイン → 鍵（作る／開ける）→ 案件。開けた秘密鍵はこの画面のメモリにだけ置く（保存しない）。
 export default function Staff() {
+  const { t, errorMessage } = useI18n()
   const [session, setSession] = useState<Session | null | undefined>(undefined)
   const [keyRow, setKeyRow] = useState<MemberKeyRow | null | undefined>(undefined)
   const [myFingerprint, setMyFingerprint] = useState('')
   const [privateKey, setPrivateKey] = useState<CryptoKey | null>(null)
   const [cases, setCases] = useState<OpenedCase[] | null>(null)
-  const [error, setError] = useState('')
+  const [error, setError] = useState<unknown>(null)
 
   const refreshKey = useCallback(async () => {
     try {
@@ -20,7 +23,7 @@ export default function Staff() {
       setKeyRow(row)
       setMyFingerprint(row ? await fingerprint(row.public_key) : '')
     } catch (e) {
-      setError((e as Error).message)
+      setError(e)
     }
   }, [])
 
@@ -39,7 +42,7 @@ export default function Staff() {
 
   useEffect(() => {
     if (!privateKey) return
-    loadMyCases(privateKey).then(setCases, (e: Error) => setError(e.message))
+    loadMyCases(privateKey).then(setCases, setError)
   }, [privateKey])
 
   async function signOut() {
@@ -50,30 +53,31 @@ export default function Staff() {
     setSession(null)
   }
 
-  if (session === undefined) return <p>読み込み中…</p>
+  if (session === undefined) return <p>{t('common.loading')}</p>
   if (session === null) return <SignIn onDone={signedIn} />
 
   return (
     <>
-      <h1>窓口の担当者</h1>
+      <h1>{t('staff.title')}</h1>
       <p className="meta">
-        {session.email} でログイン中　<button type="button" className="link" onClick={signOut}>ログアウト</button>
+        {t('staff.signedInAs', { email: session.email ?? '' })}{' '}
+        <button type="button" className="link" onClick={signOut}>{t('staff.signOut')}</button>
       </p>
       {myFingerprint && (
         <p className="meta">
-          自分の公開鍵の指紋：<code>{myFingerprint}</code>（報告の画面の「届く先」に出る指紋と同じか見比べてください）
+          {t('staff.myFingerprint')} <code>{myFingerprint}</code> {t('staff.myFingerprint.note')}
         </p>
       )}
-      {error && <p className="error" role="alert">{error}</p>}
-      {keyRow === undefined && !error && <p>鍵を確かめています…</p>}
+      {error !== null && <p className="error" role="alert">{errorMessage(error)}</p>}
+      {keyRow === undefined && error === null && <p>{t('staff.checkingKey')}</p>}
       {keyRow === null && <CreateKey onDone={(k) => { setPrivateKey(k); refreshKey() }} />}
       {keyRow && !privateKey && <UnlockKey row={keyRow} onDone={setPrivateKey} />}
       {privateKey && (
         <section>
-          <h2>自分に届いた案件</h2>
-          <button type="button" className="link" onClick={() => { setPrivateKey(null); setCases(null) }}>鍵を閉じる</button>
-          {cases === null && <p>読み込み中…</p>}
-          {cases?.length === 0 && <p>まだありません。</p>}
+          <h2>{t('staff.cases')}</h2>
+          <button type="button" className="link" onClick={() => { setPrivateKey(null); setCases(null) }}>{t('staff.lock')}</button>
+          {cases === null && <p>{t('common.loading')}</p>}
+          {cases?.length === 0 && <p>{t('staff.cases.none')}</p>}
           {cases?.map((c) => <CaseView key={c.id} c={c} />)}
         </section>
       )}
@@ -82,19 +86,21 @@ export default function Staff() {
 }
 
 function SignIn({ onDone }: { onDone: (s: Session) => void }) {
+  const { t, errorMessage } = useI18n()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [busy, setBusy] = useState(false)
-  const [error, setError] = useState('')
+  const [error, setError] = useState<unknown>(null)
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault()
     setBusy(true)
-    setError('')
+    setError(null)
     const { data, error } = await backend.auth.signIn.email({ email, password })
     setBusy(false)
     if (error || !data?.user) {
-      setError(error?.code === 'INVALID_EMAIL_OR_PASSWORD' ? 'メールアドレスかパスワードが違います' : errorText(error))
+      if (error?.status === 0) setError(new UserError('err.offline'))
+      else setError(error?.code === 'INVALID_EMAIL_OR_PASSWORD' || !error ? new UserError('err.signIn') : new Error(error.message))
       return
     }
     onDone({ userId: data.user.id, email: data.user.email ?? email })
@@ -102,38 +108,40 @@ function SignIn({ onDone }: { onDone: (s: Session) => void }) {
 
   return (
     <>
-      <h1>窓口の担当者：ログイン</h1>
+      <h1>{t('staff.signin.title')}</h1>
       <form onSubmit={onSubmit}>
         <label>
-          メールアドレス
+          {t('staff.signin.email')}
           <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="username" required />
         </label>
         <label>
-          パスワード
+          {t('staff.signin.password')}
           <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" required />
         </label>
-        {error && <p className="error" role="alert">{error}</p>}
-        <button type="submit" disabled={busy}>{busy ? 'ログインしています…' : 'ログイン'}</button>
+        {error !== null && <p className="error" role="alert">{errorMessage(error)}</p>}
+        <button type="submit" disabled={busy}>{busy ? t('staff.signin.submitting') : t('staff.signin.submit')}</button>
       </form>
     </>
   )
 }
 
 function CreateKey({ onDone }: { onDone: (k: CryptoKey) => void }) {
+  const { t, errorMessage } = useI18n()
   const [pass, setPass] = useState('')
   const [again, setAgain] = useState('')
   const [busy, setBusy] = useState(false)
-  const [error, setError] = useState('')
+  const [error, setError] = useState<unknown>(null)
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault()
-    if (pass !== again) return setError('2回の入力が合いません')
+    if ([...pass.normalize('NFC')].length < 8) return setError(new UserError('err.passphraseShort'))
+    if (pass !== again) return setError(new UserError('err.mismatch'))
     setBusy(true)
-    setError('')
+    setError(null)
     try {
       onDone(await registerMyKey(pass))
     } catch (err) {
-      setError((err as Error).message)
+      setError(err)
     } finally {
       setBusy(false)
     }
@@ -141,38 +149,36 @@ function CreateKey({ onDone }: { onDone: (k: CryptoKey) => void }) {
 
   return (
     <form onSubmit={onSubmit}>
-      <h2>鍵を作る</h2>
-      <p>
-        案件を開くための鍵を、このブラウザで作ります。秘密鍵は鍵の合言葉で包んでから保存するので、サーバーには読めません。
-        鍵の合言葉は、ログインのパスワードとは別のものにしてください。
-      </p>
+      <h2>{t('staff.create.title')}</h2>
+      <p>{t('staff.create.body')}</p>
       <label>
-        鍵の合言葉（8文字以上）
+        {t('staff.create.pass')}
         <input type="password" value={pass} onChange={(e) => setPass(e.target.value)} minLength={8} autoComplete="new-password" required />
       </label>
       <label>
-        もう一度
+        {t('staff.create.again')}
         <input type="password" value={again} onChange={(e) => setAgain(e.target.value)} minLength={8} autoComplete="new-password" required />
       </label>
-      {error && <p className="error" role="alert">{error}</p>}
-      <button type="submit" disabled={busy}>{busy ? '鍵を作っています…' : '鍵を作る'}</button>
+      {error !== null && <p className="error" role="alert">{errorMessage(error)}</p>}
+      <button type="submit" disabled={busy}>{busy ? t('staff.create.submitting') : t('staff.create.submit')}</button>
     </form>
   )
 }
 
 function UnlockKey({ row, onDone }: { row: MemberKeyRow; onDone: (k: CryptoKey) => void }) {
+  const { t, errorMessage } = useI18n()
   const [pass, setPass] = useState('')
   const [busy, setBusy] = useState(false)
-  const [error, setError] = useState('')
+  const [error, setError] = useState<unknown>(null)
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault()
     setBusy(true)
-    setError('')
+    setError(null)
     try {
       onDone(await unlockMyKey(row, pass))
     } catch (err) {
-      setError((err as Error).message)
+      setError(err)
     } finally {
       setBusy(false)
     }
@@ -180,13 +186,13 @@ function UnlockKey({ row, onDone }: { row: MemberKeyRow; onDone: (k: CryptoKey) 
 
   return (
     <form onSubmit={onSubmit}>
-      <h2>鍵を開ける</h2>
+      <h2>{t('staff.unlock.title')}</h2>
       <label>
-        鍵の合言葉
+        {t('staff.unlock.pass')}
         <input type="password" value={pass} onChange={(e) => setPass(e.target.value)} autoComplete="off" required />
       </label>
-      {error && <p className="error" role="alert">{error}</p>}
-      <button type="submit" disabled={busy}>{busy ? '開けています…' : '開ける'}</button>
+      {error !== null && <p className="error" role="alert">{errorMessage(error)}</p>}
+      <button type="submit" disabled={busy}>{busy ? t('staff.unlock.submitting') : t('staff.unlock.submit')}</button>
     </form>
   )
 }

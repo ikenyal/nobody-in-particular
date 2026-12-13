@@ -1,25 +1,28 @@
 import { useState, type FormEvent } from 'react'
+import { useI18n } from '../i18n'
+import { UserError } from '../i18n/errors'
 import { openMyReport, type OpenedCase } from '../lib/cases'
 import CaseView from './CaseView'
 
 export default function Status() {
+  const { t, errorMessage } = useI18n()
   const [receipt, setReceipt] = useState('')
   const [passphrase, setPassphrase] = useState('')
   const [busy, setBusy] = useState(false)
-  const [error, setError] = useState('')
+  const [error, setError] = useState<unknown>(null)
   const [opened, setOpened] = useState<OpenedCase | null>(null)
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault()
     setBusy(true)
-    setError('')
+    setError(null)
     setOpened(null)
     try {
       const c = await openMyReport(receipt, passphrase)
-      if (!c) setError('受付番号か合言葉が違います')
+      if (!c) setError(new UserError('err.wrongSecret'))
       else setOpened(c)
     } catch (err) {
-      setError((err as Error).message)
+      setError(err)
     } finally {
       setBusy(false)
     }
@@ -27,19 +30,19 @@ export default function Status() {
 
   return (
     <>
-      <h1>自分の報告を見る</h1>
+      <h1>{t('status.title')}</h1>
       <form onSubmit={onSubmit}>
         <label>
-          受付番号
+          {t('status.receipt')}
           <input type="text" value={receipt} onChange={(e) => setReceipt(e.target.value)} placeholder="R-XXXX-XXXX-XXXX-XXXX" autoComplete="off" spellCheck={false} required />
         </label>
         <label>
-          合言葉
+          {t('status.passphrase')}
           <input type="password" value={passphrase} onChange={(e) => setPassphrase(e.target.value)} autoComplete="off" required />
         </label>
-        <p className="note">受付番号はハッシュにしてから送ります。合言葉はこのブラウザから出ません。</p>
-        {error && <p className="error" role="alert">{error}</p>}
-        <button type="submit" disabled={busy}>{busy ? '開いています…' : '開く'}</button>
+        <p className="note">{t('status.note')}</p>
+        {error !== null && <p className="error" role="alert">{errorMessage(error)}</p>}
+        <button type="submit" disabled={busy}>{busy ? t('status.opening') : t('status.open')}</button>
       </form>
       {opened && <CaseView c={opened} />}
     </>

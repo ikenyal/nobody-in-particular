@@ -71,8 +71,8 @@ const B = await login('nip-intake-b@example.com');
 const C = await login('nip-user-c@example.com');
 const q = (s) => `'${s.replace(/'/g, "''")}'`;
 sql(`insert into public.staff (user_id, display_name, role) values
-  (${q(A.id)}, '窓口 A（架空）', 'intake'), (${q(B.id)}, '窓口 B（架空）', 'intake')
-  on conflict (user_id) do nothing`);
+  (${q(A.id)}, 'Intake A (fictional)', 'intake'), (${q(B.id)}, 'Intake B (fictional)', 'intake')
+  on conflict (user_id) do update set display_name = excluded.display_name`);
 
 // 復旧用の鍵：無ければ作る。秘密鍵はテスト用に .secrets に置く（本番は紙に印刷してオフライン）
 let recoveryPriv;
