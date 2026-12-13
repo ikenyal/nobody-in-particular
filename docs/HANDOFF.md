@@ -20,12 +20,13 @@
 
 1. ~~Anthropic の use case form の提出~~：2026-12-13 に Kento が提出、UTC 07:12 に Claude Haiku 4.5 の Marketplace の契約が成立。アプリ経由で呼べることを確認済み
 2. **Claude Haiku 5.5 はクォータが 0**（2026-12-14 に再確認しても 0・`NOT_AVAILABLE`・「このアカウントでは使えない」。**サポートへの問い合わせは Kento から**）（東京の `jp.`・`global.` とも、1分あたりのトークン）。単価は Haiku 4.5 の10分の1（入力 0.11／出力 0.55 ドル、100万トークンあたり）。使うには Service Quotas で引き上げを申請する（引き上げ可能。1分あたり 10 万トークンで足りる）。申請を出すかは未決。出すまでは Haiku 4.5 か Nova 2 Lite で進める
-3. **PRF の確認**：Mac の Chrome・Safari、iPhone の Safari で試験ページの 5a・5b（生体認証が要る）。ついでに `packages/case-crypto/test/browser.html` も Safari で開き、7件が PASS か見る（`docs/crypto.md`）
+3. **PRF の確認**：Mac の Chrome・Safari、iPhone の Safari で試験ページの 5a・5b（生体認証が要る）。ついでに `app/packages/case-crypto/test/browser.html` も Safari で開き、7件が PASS か見る（`docs/crypto.md`）
 4. ~~後片付けの判断~~：**`nip-spike` は全部残す**（2026-12-13 Kento）。残すもの：preview のバックエンド、Bedrock の連携2つ、秘密の変数、テスト用の利用者2人、架空の案件1件
    - 理由：use case form の提出後に Claude の再試行に使う。無料プランのバックエンドは2つまでなので、本番用アプリと並べても枠は足りる。7日無アクセスでの停止と `backend resume` を本番の前に観察できる
    - 本番用アプリは別の名前で作る（`nip-spike` と混ぜない）
    - 消す時期：依頼 02 の本番用アプリが動き、Claude の再試行が済んだあと。消す前に人の確認を取る
 5. ~~SSO のログインし直し~~：2026-12-14 に済み
+6. **担当者の画面をブラウザで試す**（Claude はテスト用のパスワードをデプロイ先に打ち込まないため）：`https://preview-isdf--nobody-in-particular.amplify.app/staff` に `nip-intake-a@example.com` でログイン。パスワードは `app/.secrets/rls-check/pw_nip-intake-a`、鍵の合言葉は `keypass_nip-intake-a`。案件が復号されて並ぶか、出る指紋が報告の画面の「窓口 A」と同じかを見る。ついでに `/status` に、画面で報告して出た受付番号と合言葉を入れて開けるか
 
 ## 計画に影響すること（番号は報告と同じ）
 
@@ -51,6 +52,7 @@
 2. ~~use case form の提出後、`/api/extract` を `model: claude` で再試行~~：済み（Haiku 4.5 は使える）
 3. Haiku 5.5：12/14 に再確認しても 0 のまま → **Kento がサポートに問い合わせる**（文面は会話で下書き済み）。通ったら、管理者のロールで最初の1回を呼んで Marketplace の契約を作り、5.5 用の Bedrock の連携を足して比較を回し直す。使えるまでは Haiku 4.5 か Nova 2 Lite
 4. 依頼 02（土台づくり）：
-   - ~~暗号化の土台~~ → `packages/case-crypto/`（2026-12-14。テスト19件、Chromium でも確認。`docs/crypto.md`）
+   - ~~暗号化の土台~~ → `app/packages/case-crypto/`（2026-12-14。テスト20件、Chromium でも確認。`docs/crypto.md`）
    - ~~鍵と暗号文を置くテーブル~~ → 本番用アプリ `nobody-in-particular` を作り、preview にだけ出した（production は未デプロイ）。権限テスト `app/scripts/rls-check.mjs` は 40 PASS（`docs/evidence/07-app-crypto-rls.md`）。報告は `submit_case` 1本で出し、受付番号はハッシュだけをサーバーに送る
-   - 次：画面（フレームワークを決めて `app/` に入れる）、やり取り（`messages`）、メンバーの追加と鍵の作り直し、閲覧の記録（`access_log`）、`submit_case`・`reporter_case`・`intake_keys` の回数の制限。抜き出しは `spikes/extract-rules/` の形から
+   - ~~画面の土台~~ → Vite＋React の静的な SPA（2026-12-14 決定）。報告する・自分の報告を見る・担当者（ログイン、鍵の作成と解錠、案件の復号）を preview に出した。CSP は `<meta>` で入れ、Trusted Types も有効（`docs/frontend.md`、`docs/evidence/08-frontend.md`）。**`<meta>` では frame-ancestors が効かず、クリックジャッキングは止められない**（守れないものに書く）
+   - 次：やり取り（`messages`）、メンバーの追加と鍵の作り直し、閲覧の記録（`access_log`）、`submit_case`・`reporter_case`・`intake_keys` の回数の制限。抜き出しは `spikes/extract-rules/` の形から

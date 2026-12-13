@@ -12,7 +12,7 @@
 
 ## 権限テスト（`app/scripts/rls-check.mjs`）
 
-`packages/case-crypto` で本当に暗号化した報告を、未ログインの報告者が `submit_case` で出し、担当者 A（振り分け先）・B（振り分け先でない窓口）・C（担当者でない利用者）・管理者（`db query`）の立場で確かめる。
+`app/packages/case-crypto` で本当に暗号化した報告を、未ログインの報告者が `submit_case` で出し、担当者 A（振り分け先）・B（振り分け先でない窓口）・C（担当者でない利用者）・管理者（`db query`）の立場で確かめる。
 
 1回目は 38 PASS / 3 FAIL。3件ともテストの想定違いで、穴ではなかった。
 

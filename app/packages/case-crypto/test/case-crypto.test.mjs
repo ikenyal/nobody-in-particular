@@ -1,4 +1,4 @@
-// node --test packages/case-crypto/test
+// node --test app/packages/case-crypto/test
 // 名前や文はすべて架空。
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -212,4 +212,23 @@ test('サーバーに渡るものに平文が入らない', async () => {
     grants: [await cc.grantToPublicKey(ks, alice.publicKey, 'full'), await cc.grantToSecret(ks, 'R-7K2Q9', PASS)],
   });
   for (const word of ['倉庫B', '夜勤', '2週間', PASS, 'R-7K2Q9\n']) assert.ok(!stored.includes(word), word);
+});
+
+test('受付番号と合言葉：形・そろえ方・ハッシュ', async () => {
+  const r = cc.newReceiptNo();
+  assert.match(r, /^R-[0-9A-HJKMNP-TV-Z]{4}(-[0-9A-HJKMNP-TV-Z]{4}){3}$/);
+  assert.notEqual(r, cc.newReceiptNo());
+  assert.match(cc.newPassphrase(), /^[0-9a-hjkmnp-tv-z]{5}(-[0-9a-hjkmnp-tv-z]{5}){3}$/);
+  assert.equal(cc.normalizeReceiptNo(`  ${r.toLowerCase()} `), r);
+  assert.equal(cc.normalizeReceiptNo(r.replace('R', 'Ｒ')), r); // 全角
+  assert.throws(() => cc.normalizeReceiptNo('R-123'));
+  const h = await cc.receiptHash(r);
+  assert.match(h, /^[0-9a-f]{64}$/);
+  assert.equal(await cc.receiptHash(r.toLowerCase()), h);
+  // 受付番号の形はそのまま配布にも使える
+  const ks = await cc.createKeyset('case-r');
+  const p = cc.newPassphrase();
+  const g = await cc.grantToSecret(ks, r, p);
+  const opened = await cc.openGrant(g, { receiptNo: r, passphrase: p }, { caseId: 'case-r', gen: 1 });
+  assert.equal(opened.scope, 'full');
 });

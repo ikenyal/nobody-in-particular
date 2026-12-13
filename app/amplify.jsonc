@@ -5,9 +5,11 @@
     "preview": {}
   },
   "deploy": {
-    "install": "true",
-    "build": "true",
-    "output_directory": "public"
+    "install": "npm ci",
+    "build": "npm run build",
+    "output_directory": "dist"
   },
+  // React Router の画面（/report など）を直接開いても index.html を返す
+  "spa_fallback": "/index.html",
   "backend": {}
 }

@@ -285,3 +285,31 @@ export async function exportRecoveryPrivateKey(privateKey) {
 export async function importRecoveryPrivateKey(pkcs8B64u) {
   return subtle.importKey('pkcs8', unb64u(pkcs8B64u), { name: 'RSA-OAEP', hash: 'SHA-256' }, false, ['unwrapKey']);
 }
+
+// ---------- 報告者の受付番号と合言葉 ----------
+// どちらもブラウザで作る。受付番号はハッシュだけをサーバーに送り、合言葉はどこにも送らない。
+// 文字は Crockford の base32（0/O・1/I/L の取り違えが起きにくい）。32 は 256 を割り切るので偏りが出ない。
+const B32 = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+function b32(n) {
+  return [...rand(n)].map((x) => B32[x & 31]).join('');
+}
+
+/** 受付番号：R-XXXX-XXXX-XXXX-XXXX（80bit）。 */
+export function newReceiptNo() {
+  return 'R-' + b32(16).match(/.{4}/g).join('-');
+}
+/** 合言葉：xxxxx-xxxxx-xxxxx-xxxxx（100bit。小文字）。 */
+export function newPassphrase() {
+  return b32(20).toLowerCase().match(/.{5}/g).join('-');
+}
+/** 打ち直した受付番号をそろえる（前後の空白・全角・小文字を許す）。形が違えば例外。 */
+export function normalizeReceiptNo(input) {
+  const s = String(input ?? '').normalize('NFKC').trim().toUpperCase().replace(/\s+/g, '');
+  if (!/^R-[0-9A-Z]{4}(-[0-9A-Z]{4}){3}$/.test(s)) throw new Error('受付番号の形が違います（R-XXXX-XXXX-XXXX-XXXX）');
+  return s;
+}
+/** サーバーに送る受付番号のハッシュ（SHA-256 の16進64文字）。 */
+export async function receiptHash(receiptNo) {
+  const d = await subtle.digest('SHA-256', te.encode(normalizeReceiptNo(receiptNo)));
+  return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}

@@ -25,7 +25,7 @@
         "--bind",
         "127.0.0.1",
         "--directory",
-        "packages/case-crypto"
+        "app/packages/case-crypto"
       ],
       "port": 8788
     }

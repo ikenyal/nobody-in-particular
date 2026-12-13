@@ -4,7 +4,16 @@
   "private": true,
   "type": "module",
   "description": "案件ごとの暗号化（ブラウザ・Node 22 の WebCrypto だけで動く。依存なし）",
-  "exports": "./src/index.mjs",
-  "engines": { "node": ">=22" },
-  "scripts": { "test": "node --test test/*.test.mjs" }
+  "exports": {
+    ".": {
+      "types": "./src/index.d.mts",
+      "default": "./src/index.mjs"
+    }
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
 }

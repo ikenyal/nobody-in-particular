@@ -8,10 +8,10 @@
 // 出力に鍵・JWT・パスワードは出さない。期待と違えば終了コード 1。文はすべて架空。
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, existsSync, readFileSync, writeFileSync, chmodSync } from 'node:fs';
-import { randomBytes, createHash, randomUUID } from 'node:crypto';
+import { randomBytes, randomUUID } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import * as cc from '../../packages/case-crypto/src/index.mjs';
+import * as cc from '../packages/case-crypto/src/index.mjs';
 
 const ENV = process.argv[2] ?? 'preview';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -116,9 +116,9 @@ const rk = await call('GET', '/rest/recovery_key?select=public_key', {});
 check('anon: 復旧用の公開鍵を読める', rk.code === 200 && rk.json.length === 1, rk.code);
 
 const caseId = randomUUID();
-const receipt = 'R-' + randomBytes(10).toString('base64url').replace(/[-_]/g, 'x');
-const receiptHash = createHash('sha256').update(receipt).digest('hex');
-const passphrase = 'correct horse battery staple';
+const receipt = cc.newReceiptNo();
+const receiptHash = await cc.receiptHash(receipt);
+const passphrase = cc.newPassphrase();
 const ks = await cc.createKeyset(caseId);
 const submission = {
   p_id: caseId, p_kind: 'harassment', p_receipt_hash: receiptHash,
