@@ -107,6 +107,7 @@ Converse API の tool を1つだけ定義し、`toolChoice` でその tool を�
 - **Nova は同じ入力・temperature 0 でも、2回目は日時と勤務帯の一部を落とした**（6件 → 4件）
 - **Haiku 4.5 は `about` の欄があっても、3回とも同じ出力で、3回とも「物流」（同僚の部署）を本人の手がかりにした**。揺れが無くても誤りが安定することがある
 - → 抜き出しは辞書と規則を主にし、LLM は見落としを足すだけにする（`docs/HANDOFF.md` の「計画に影響すること」5、PLAN.md 5章）
+- 架空の12件で比べると、ルール＋LLM（組織図の値を選ばせる欄つき）は見落とし 0/25、LLM だけは 1/25 以上（`docs/evidence/06-extract-compare.md`）
 
 ## (e) WebCrypto
 

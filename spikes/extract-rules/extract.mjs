@@ -87,8 +87,11 @@ export function mergeLLM(text, ruleClues, llmClues) {
     if (start === -1) { rejected.push({ ...l, why: 'quote が本文に無い' }); continue; }
     let value = l.value;
     if (ROSTER_DICT[kind]) {
-      value = toRosterValue(kind, l.value) ?? toRosterValue(kind, l.quote);
+      // LLM が選んだ組織図の値（roster_value）を先に使う。言い方が辞書に無くても拾える（例：夜中→夜勤）
+      value = toRosterValue(kind, l.roster_value) ?? toRosterValue(kind, l.value) ?? toRosterValue(kind, l.quote);
       if (!value) { rejected.push({ ...l, why: '組織図の値に対応しない' }); continue; }
+    } else if (kind === 'tenure' && ['1年未満', '1年以上'].includes(l.roster_value)) {
+      value = l.roster_value;
     } else if (!['datetime', 'tenure', 'alone'].includes(kind)) {
       rejected.push({ ...l, why: '知らない種類' }); continue;
     }

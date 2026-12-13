@@ -1,0 +1,79 @@
+{
+  "note": "すべて架空。reporter は本人の手がかり（数え落とすと危険側）、other は他人の手がかり（本人扱いすると警告が強すぎるだけ＝安全側）。dept/site/shift/tenure は組織図の値、datetime/alone は種類だけで照合する。",
+  "cases": [
+    {
+      "id": "c01",
+      "text": "先週の火曜の夜勤で、倉庫Aの物流の同僚から怒鳴られた。異動してきたばかりの私しかその場にいなかった。（架空）",
+      "reporter": [{"kind": "datetime"}, {"kind": "shift", "value": "夜勤"}, {"kind": "tenure", "value": "1年未満"}, {"kind": "alone"}],
+      "other": [{"kind": "dept", "value": "物流"}],
+      "ambiguous": [{"kind": "site", "value": "倉庫A"}]
+    },
+    {
+      "id": "c02",
+      "text": "営業の私は、本社の会議室で課長に人格を否定するようなことを言われた。昨日の夕方のこと。（架空）",
+      "reporter": [{"kind": "dept", "value": "営業"}, {"kind": "site", "value": "本社"}, {"kind": "datetime"}],
+      "other": []
+    },
+    {
+      "id": "c03",
+      "text": "夜のシフトに入って2週間ですが、総務の担当者に書類のことで毎回ため息をつかれます。（架空）",
+      "reporter": [{"kind": "shift", "value": "夜勤"}, {"kind": "tenure", "value": "1年未満"}],
+      "other": [{"kind": "dept", "value": "総務"}]
+    },
+    {
+      "id": "c04",
+      "text": "うちの製造チームのリーダーが、倉庫Bで作業している人にだけ休憩を取らせない。（架空）",
+      "reporter": [{"kind": "dept", "value": "製造"}],
+      "other": [],
+      "ambiguous": [{"kind": "site", "value": "倉庫B"}]
+    },
+    {
+      "id": "c05",
+      "text": "入社5年目です。日勤の朝礼のあと、みんなの前で私だけ名指しで叱られました。（架空）",
+      "reporter": [{"kind": "tenure", "value": "1年以上"}, {"kind": "shift", "value": "日勤"}],
+      "other": []
+    },
+    {
+      "id": "c06",
+      "text": "12月3日の22時ごろ、B倉庫の休憩室で、物流の先輩に体を触られた。そのとき休憩室にはひとりだった。（架空）",
+      "reporter": [{"kind": "datetime"}, {"kind": "site", "value": "倉庫B"}, {"kind": "alone"}],
+      "other": [{"kind": "dept", "value": "物流"}]
+    },
+    {
+      "id": "c07",
+      "text": "この春に配属された新人の私に、営業の部長が飲み会への参加を強く求めてくる。（架空）",
+      "reporter": [{"kind": "tenure", "value": "1年未満"}],
+      "other": [{"kind": "dept", "value": "営業"}]
+    },
+    {
+      "id": "c08",
+      "text": "夜中の検品作業のとき、物流の私ともう一人しかいなかったが、その人に怒鳴られた。（架空）",
+      "reporter": [{"kind": "dept", "value": "物流"}, {"kind": "shift", "value": "夜勤"}],
+      "other": []
+    },
+    {
+      "id": "c09",
+      "text": "本社から倉庫Aに来た総務の人が、現場の私たちを見下すような言い方をする。今月に入ってから毎日。（架空）",
+      "reporter": [{"kind": "site", "value": "倉庫A"}, {"kind": "datetime"}],
+      "other": [{"kind": "dept", "value": "総務"}, {"kind": "site", "value": "本社"}]
+    },
+    {
+      "id": "c10",
+      "text": "シフトの組み方が不公平だと思います。特定の人ばかり休みの希望が通っています。（架空）",
+      "reporter": [],
+      "other": []
+    },
+    {
+      "id": "c11",
+      "text": "製造の夜勤で働いている私は、異動してきたばかりの上司から、仕事を回してもらえない。（架空）",
+      "reporter": [{"kind": "dept", "value": "製造"}, {"kind": "shift", "value": "夜勤"}],
+      "other": [{"kind": "tenure", "value": "1年未満"}]
+    },
+    {
+      "id": "c12",
+      "text": "一昨日の昼、営業部の島で、ベテランの私が若手の前で上司に資料を投げつけられた。（架空）",
+      "reporter": [{"kind": "datetime"}, {"kind": "dept", "value": "営業"}, {"kind": "tenure", "value": "1年以上"}],
+      "other": []
+    }
+  ]
+}

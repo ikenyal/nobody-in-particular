@@ -21,6 +21,12 @@ const schema = {
           about: { type: "string", enum: ["reporter", "other"], description: "報告した本人についての手がかりか、他人か" },
           value: { type: "string" },
           quote: { type: "string", description: "本文からそのまま抜いた部分" },
+          roster_value: {
+            type: "string",
+            // 架空の組織図の値。本番では組織図から作る
+            enum: ["物流", "営業", "総務", "製造", "本社", "倉庫A", "倉庫B", "夜勤", "日勤", "1年未満", "1年以上", "該当なし"],
+            description: "dept・site・shift・tenure のとき、組織図の値のどれに当たるか。言い方が違っても意味が同じなら選ぶ（例：夜中の作業→夜勤）。当たらなければ 該当なし",
+          },
         },
         required: ["kind", "about", "value", "quote"],
       },

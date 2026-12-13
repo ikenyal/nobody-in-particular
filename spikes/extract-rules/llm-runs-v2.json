@@ -1,0 +1,1625 @@
+{
+ "claude/c01/0": {
+  "model": "jp.anthropic.claude-haiku-4-5-20251001-v1:0",
+  "ms": 1279,
+  "usage": {
+   "inputTokens": 1474,
+   "outputTokens": 351,
+   "totalTokens": 1825,
+   "cacheReadInputTokens": 0,
+   "cacheWriteInputTokens": 0
+  },
+  "clues": [
+   {
+    "kind": "datetime",
+    "about": "reporter",
+    "value": "先週の火曜の夜勤",
+    "quote": "先週の火曜の夜勤で"
+   },
+   {
+    "kind": "site",
+    "about": "reporter",
+    "value": "倉庫A",
+    "quote": "倉庫Aの物流の同僚から"
+   },
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "value": "物流",
+    "quote": "倉庫Aの物流の同僚から"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "value": "夜勤",
+    "quote": "先週の火曜の夜勤で"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "value": "1年未満",
+    "quote": "異動してきたばかりの私"
+   },
+   {
+    "kind": "alone",
+    "about": "reporter",
+    "value": "yes",
+    "quote": "私しかその場にいなかった"
+   }
+  ]
+ },
+ "claude/c01/1": {
+  "model": "jp.anthropic.claude-haiku-4-5-20251001-v1:0",
+  "ms": 1331,
+  "usage": {
+   "inputTokens": 1474,
+   "outputTokens": 351,
+   "totalTokens": 1825,
+   "cacheReadInputTokens": 0,
+   "cacheWriteInputTokens": 0
+  },
+  "clues": [
+   {
+    "kind": "datetime",
+    "about": "reporter",
+    "value": "先週の火曜の夜勤",
+    "quote": "先週の火曜の夜勤で"
+   },
+   {
+    "kind": "site",
+    "about": "reporter",
+    "value": "倉庫A",
+    "quote": "倉庫Aの物流の同僚から"
+   },
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "value": "物流",
+    "quote": "倉庫Aの物流の同僚から"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "value": "夜勤",
+    "quote": "先週の火曜の夜勤で"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "value": "1年未満",
+    "quote": "異動してきたばかりの私"
+   },
+   {
+    "kind": "alone",
+    "about": "reporter",
+    "value": "yes",
+    "quote": "私しかその場にいなかった"
+   }
+  ]
+ },
+ "claude/c02/0": {
+  "model": "jp.anthropic.claude-haiku-4-5-20251001-v1:0",
+  "ms": 1025,
+  "usage": {
+   "inputTokens": 1460,
+   "outputTokens": 231,
+   "totalTokens": 1691,
+   "cacheReadInputTokens": 0,
+   "cacheWriteInputTokens": 0
+  },
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "value": "営業",
+    "quote": "営業の私は"
+   },
+   {
+    "kind": "site",
+    "about": "reporter",
+    "value": "本社",
+    "quote": "本社の会議室で"
+   },
+   {
+    "kind": "role",
+    "about": "other",
+    "value": "課長",
+    "quote": "課長に人格を否定するようなことを言われた"
+   },
+   {
+    "kind": "datetime",
+    "about": "reporter",
+    "value": "昨日の夕方",
+    "quote": "昨日の夕方のこと"
+   }
+  ]
+ },
+ "claude/c02/1": {
+  "model": "jp.anthropic.claude-haiku-4-5-20251001-v1:0",
+  "ms": 1003,
+  "usage": {
+   "inputTokens": 1460,
+   "outputTokens": 231,
+   "totalTokens": 1691,
+   "cacheReadInputTokens": 0,
+   "cacheWriteInputTokens": 0
+  },
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "value": "営業",
+    "quote": "営業の私は"
+   },
+   {
+    "kind": "site",
+    "about": "reporter",
+    "value": "本社",
+    "quote": "本社の会議室で"
+   },
+   {
+    "kind": "role",
+    "about": "other",
+    "value": "課長",
+    "quote": "課長に人格を否定するようなことを言われた"
+   },
+   {
+    "kind": "datetime",
+    "about": "reporter",
+    "value": "昨日の夕方",
+    "quote": "昨日の夕方のこと"
+   }
+  ]
+ },
+ "claude/c03/0": {
+  "model": "jp.anthropic.claude-haiku-4-5-20251001-v1:0",
+  "ms": 968,
+  "usage": {
+   "inputTokens": 1459,
+   "outputTokens": 173,
+   "totalTokens": 1632,
+   "cacheReadInputTokens": 0,
+   "cacheWriteInputTokens": 0
+  },
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "value": "夜勤",
+    "quote": "夜のシフトに入って"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "value": "1年未満",
+    "quote": "2週間です"
+   },
+   {
+    "kind": "dept",
+    "about": "other",
+    "value": "総務",
+    "quote": "総務の担当者"
+   }
+  ]
+ },
+ "claude/c03/1": {
+  "model": "jp.anthropic.claude-haiku-4-5-20251001-v1:0",
+  "ms": 935,
+  "usage": {
+   "inputTokens": 1459,
+   "outputTokens": 173,
+   "totalTokens": 1632,
+   "cacheReadInputTokens": 0,
+   "cacheWriteInputTokens": 0
+  },
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "value": "夜勤",
+    "quote": "夜のシフトに入って"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "value": "1年未満",
+    "quote": "2週間です"
+   },
+   {
+    "kind": "dept",
+    "about": "other",
+    "value": "総務",
+    "quote": "総務の担当者"
+   }
+  ]
+ },
+ "claude/c04/0": {
+  "model": "jp.anthropic.claude-haiku-4-5-20251001-v1:0",
+  "ms": 942,
+  "usage": {
+   "inputTokens": 1456,
+   "outputTokens": 190,
+   "totalTokens": 1646,
+   "cacheReadInputTokens": 0,
+   "cacheWriteInputTokens": 0
+  },
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "value": "製造",
+    "quote": "うちの製造チームのリーダーが"
+   },
+   {
+    "kind": "site",
+    "about": "other",
+    "value": "倉庫B",
+    "quote": "倉庫Bで作業している人に"
+   },
+   {
+    "kind": "role",
+    "about": "other",
+    "value": "リーダー",
+    "quote": "製造チームのリーダーが"
+   }
+  ]
+ },
+ "claude/c04/1": {
+  "model": "jp.anthropic.claude-haiku-4-5-20251001-v1:0",
+  "ms": 966,
+  "usage": {
+   "inputTokens": 1456,
+   "outputTokens": 190,
+   "totalTokens": 1646,
+   "cacheReadInputTokens": 0,
+   "cacheWriteInputTokens": 0
+  },
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "value": "製造",
+    "quote": "うちの製造チームのリーダーが"
+   },
+   {
+    "kind": "site",
+    "about": "other",
+    "value": "倉庫B",
+    "quote": "倉庫Bで作業している人に"
+   },
+   {
+    "kind": "role",
+    "about": "other",
+    "value": "リーダー",
+    "quote": "製造チームのリーダーが"
+   }
+  ]
+ },
+ "claude/c05/0": {
+  "model": "jp.anthropic.claude-haiku-4-5-20251001-v1:0",
+  "ms": 946,
+  "usage": {
+   "inputTokens": 1457,
+   "outputTokens": 236,
+   "totalTokens": 1693,
+   "cacheReadInputTokens": 0,
+   "cacheWriteInputTokens": 0
+  },
+  "clues": [
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "value": "1年以上",
+    "quote": "入社5年目です"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "value": "日勤",
+    "quote": "日勤の朝礼のあと"
+   },
+   {
+    "kind": "datetime",
+    "about": "reporter",
+    "value": "朝",
+    "quote": "日勤の朝礼のあと"
+   },
+   {
+    "kind": "alone",
+    "about": "reporter",
+    "value": "yes",
+    "quote": "みんなの前で私だけ名指しで叱られました"
+   }
+  ]
+ },
+ "claude/c05/1": {
+  "model": "jp.anthropic.claude-haiku-4-5-20251001-v1:0",
+  "ms": 1025,
+  "usage": {
+   "inputTokens": 1457,
+   "outputTokens": 236,
+   "totalTokens": 1693,
+   "cacheReadInputTokens": 0,
+   "cacheWriteInputTokens": 0
+  },
+  "clues": [
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "value": "1年以上",
+    "quote": "入社5年目です"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "value": "日勤",
+    "quote": "日勤の朝礼のあと"
+   },
+   {
+    "kind": "datetime",
+    "about": "reporter",
+    "value": "朝",
+    "quote": "日勤の朝礼のあと"
+   },
+   {
+    "kind": "alone",
+    "about": "reporter",
+    "value": "yes",
+    "quote": "みんなの前で私だけ名指しで叱られました"
+   }
+  ]
+ },
+ "claude/c06/0": {
+  "model": "jp.anthropic.claude-haiku-4-5-20251001-v1:0",
+  "ms": 1192,
+  "usage": {
+   "inputTokens": 1472,
+   "outputTokens": 246,
+   "totalTokens": 1718,
+   "cacheReadInputTokens": 0,
+   "cacheWriteInputTokens": 0
+  },
+  "clues": [
+   {
+    "kind": "datetime",
+    "about": "reporter",
+    "value": "12月3日の22時ごろ",
+    "quote": "12月3日の22時ごろ"
+   },
+   {
+    "kind": "site",
+    "about": "reporter",
+    "value": "5009庫B",
+    "quote": "B倉庫の休憩室"
+   },
+   {
+    "kind": "dept",
+    "about": "other",
+    "value": "物流",
+    "quote": "物流の先輩"
+   },
+   {
+    "kind": "alone",
+    "about": "reporter",
+    "value": "ひとりだった",
+    "quote": "そのとき休憩室にはひとりだった"
+   }
+  ]
+ },
+ "claude/c06/1": {
+  "model": "jp.anthropic.claude-haiku-4-5-20251001-v1:0",
+  "ms": 1135,
+  "usage": {
+   "inputTokens": 1472,
+   "outputTokens": 246,
+   "totalTokens": 1718,
+   "cacheReadInputTokens": 0,
+   "cacheWriteInputTokens": 0
+  },
+  "clues": [
+   {
+    "kind": "datetime",
+    "about": "reporter",
+    "value": "12月3日の22時ごろ",
+    "quote": "12月3日の22時ごろ"
+   },
+   {
+    "kind": "site",
+    "about": "reporter",
+    "value": "5009庫B",
+    "quote": "B倉庫の休憩室"
+   },
+   {
+    "kind": "dept",
+    "about": "other",
+    "value": "物流",
+    "quote": "物流の先輩"
+   },
+   {
+    "kind": "alone",
+    "about": "reporter",
+    "value": "ひとりだった",
+    "quote": "そのとき休憩室にはひとりだった"
+   }
+  ]
+ },
+ "claude/c07/0": {
+  "model": "jp.anthropic.claude-haiku-4-5-20251001-v1:0",
+  "ms": 832,
+  "usage": {
+   "inputTokens": 1452,
+   "outputTokens": 130,
+   "totalTokens": 1582,
+   "cacheReadInputTokens": 0,
+   "cacheWriteInputTokens": 0
+  },
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "value": "営業",
+    "quote": "営業の部長が"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "value": "1年未満",
+    "quote": "この春に配属された新人の私"
+   }
+  ]
+ },
+ "claude/c07/1": {
+  "model": "jp.anthropic.claude-haiku-4-5-20251001-v1:0",
+  "ms": 806,
+  "usage": {
+   "inputTokens": 1452,
+   "outputTokens": 130,
+   "totalTokens": 1582,
+   "cacheReadInputTokens": 0,
+   "cacheWriteInputTokens": 0
+  },
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "value": "営業",
+    "quote": "営業の部長が"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "value": "1年未満",
+    "quote": "この春に配属された新人の私"
+   }
+  ]
+ },
+ "claude/c08/0": {
+  "model": "jp.anthropic.claude-haiku-4-5-20251001-v1:0",
+  "ms": 1090,
+  "usage": {
+   "inputTokens": 1459,
+   "outputTokens": 230,
+   "totalTokens": 1689,
+   "cacheReadInputTokens": 0,
+   "cacheWriteInputTokens": 0
+  },
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "value": "夜勤",
+    "quote": "夜中の検品作業のとき"
+   },
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "value": "物流",
+    "quote": "物流の私"
+   },
+   {
+    "kind": "alone",
+    "about": "reporter",
+    "value": "2人",
+    "quote": "物流の私ともう一人しかいなかった"
+   },
+   {
+    "kind": "role",
+    "about": "other",
+    "value": "不明",
+    "quote": "その人に怒鳴られた"
+   }
+  ]
+ },
+ "claude/c08/1": {
+  "model": "jp.anthropic.claude-haiku-4-5-20251001-v1:0",
+  "ms": 1088,
+  "usage": {
+   "inputTokens": 1459,
+   "outputTokens": 230,
+   "totalTokens": 1689,
+   "cacheReadInputTokens": 0,
+   "cacheWriteInputTokens": 0
+  },
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "value": "夜勤",
+    "quote": "夜中の検品作業のとき"
+   },
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "value": "物流",
+    "quote": "物流の私"
+   },
+   {
+    "kind": "alone",
+    "about": "reporter",
+    "value": "2人",
+    "quote": "物流の私ともう一人しかいなかった"
+   },
+   {
+    "kind": "role",
+    "about": "other",
+    "value": "不明",
+    "quote": "その人に怒鳴られた"
+   }
+  ]
+ },
+ "claude/c09/0": {
+  "model": "jp.anthropic.claude-haiku-4-5-20251001-v1:0",
+  "ms": 1009,
+  "usage": {
+   "inputTokens": 1465,
+   "outputTokens": 251,
+   "totalTokens": 1716,
+   "cacheReadInputTokens": 0,
+   "cacheWriteInputTokens": 0
+  },
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "other",
+    "value": "総務",
+    "quote": "本社から倉庫Aに来た総務の人"
+   },
+   {
+    "kind": "site",
+    "about": "other",
+    "value": "本社",
+    "quote": "本社から倉庫Aに来た"
+   },
+   {
+    "kind": "site",
+    "about": "reporter",
+    "value": "倉庫A",
+    "quote": "倉庫Aに来た総務の人が、現場の私たちを"
+   },
+   {
+    "kind": "datetime",
+    "about": "other",
+    "value": "今月",
+    "quote": "今月に入ってから毎日"
+   }
+  ]
+ },
+ "claude/c09/1": {
+  "model": "jp.anthropic.claude-haiku-4-5-20251001-v1:0",
+  "ms": 1034,
+  "usage": {
+   "inputTokens": 1465,
+   "outputTokens": 251,
+   "totalTokens": 1716,
+   "cacheReadInputTokens": 0,
+   "cacheWriteInputTokens": 0
+  },
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "other",
+    "value": "総務",
+    "quote": "本社から倉庫Aに来た総務の人"
+   },
+   {
+    "kind": "site",
+    "about": "other",
+    "value": "本社",
+    "quote": "本社から倉庫Aに来た"
+   },
+   {
+    "kind": "site",
+    "about": "reporter",
+    "value": "倉庫A",
+    "quote": "倉庫Aに来た総務の人が、現場の私たちを"
+   },
+   {
+    "kind": "datetime",
+    "about": "other",
+    "value": "今月",
+    "quote": "今月に入ってから毎日"
+   }
+  ]
+ },
+ "claude/c10/0": {
+  "model": "jp.anthropic.claude-haiku-4-5-20251001-v1:0",
+  "ms": 962,
+  "usage": {
+   "inputTokens": 1452,
+   "outputTokens": 167,
+   "totalTokens": 1619,
+   "cacheReadInputTokens": 0,
+   "cacheWriteInputTokens": 0
+  },
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "value": "シフトの組み方について言及している",
+    "quote": "シフトの組み方が不公平だと思います"
+   },
+   {
+    "kind": "shift",
+    "about": "other",
+    "value": "特定の人が休みの希望が通りやすい",
+    "quote": "特定の人ばかり休みの希望が通っています"
+   }
+  ]
+ },
+ "claude/c10/1": {
+  "model": "jp.anthropic.claude-haiku-4-5-20251001-v1:0",
+  "ms": 873,
+  "usage": {
+   "inputTokens": 1452,
+   "outputTokens": 167,
+   "totalTokens": 1619,
+   "cacheReadInputTokens": 0,
+   "cacheWriteInputTokens": 0
+  },
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "value": "シフトの組み方について言及している",
+    "quote": "シフトの組み方が不公平だと思います"
+   },
+   {
+    "kind": "shift",
+    "about": "other",
+    "value": "特定の人が休みの希望が通りやすい",
+    "quote": "特定の人ばかり休みの希望が通っています"
+   }
+  ]
+ },
+ "claude/c11/0": {
+  "model": "jp.anthropic.claude-haiku-4-5-20251001-v1:0",
+  "ms": 927,
+  "usage": {
+   "inputTokens": 1457,
+   "outputTokens": 189,
+   "totalTokens": 1646,
+   "cacheReadInputTokens": 0,
+   "cacheWriteInputTokens": 0
+  },
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "value": "製造",
+    "quote": "製造の夜勤で働いている私"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "value": "夜勤",
+    "quote": "製造の夜勤で働いている私"
+   },
+   {
+    "kind": "tenure",
+    "about": "other",
+    "value": "1年未満",
+    "quote": "異動してきたばかりの上司"
+   }
+  ]
+ },
+ "claude/c11/1": {
+  "model": "jp.anthropic.claude-haiku-4-5-20251001-v1:0",
+  "ms": 948,
+  "usage": {
+   "inputTokens": 1457,
+   "outputTokens": 189,
+   "totalTokens": 1646,
+   "cacheReadInputTokens": 0,
+   "cacheWriteInputTokens": 0
+  },
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "value": "製造",
+    "quote": "製造の夜勤で働いている私"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "value": "夜勤",
+    "quote": "製造の夜勤で働いている私"
+   },
+   {
+    "kind": "tenure",
+    "about": "other",
+    "value": "1年未満",
+    "quote": "異動してきたばかりの上司"
+   }
+  ]
+ },
+ "claude/c12/0": {
+  "model": "jp.anthropic.claude-haiku-4-5-20251001-v1:0",
+  "ms": 1086,
+  "usage": {
+   "inputTokens": 1459,
+   "outputTokens": 271,
+   "totalTokens": 1730,
+   "cacheReadInputTokens": 0,
+   "cacheWriteInputTokens": 0
+  },
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "value": "営業部",
+    "quote": "営業部の島で"
+   },
+   {
+    "kind": "site",
+    "about": "reporter",
+    "value": "営業",
+    "quote": "営業部の島で"
+   },
+   {
+    "kind": "datetime",
+    "about": "reporter",
+    "value": "一昨日の昼",
+    "quote": "一昨日の昼"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "value": "1年以上",
+    "quote": "ベテランの私"
+   },
+   {
+    "kind": "role",
+    "about": "other",
+    "value": "上司",
+    "quote": "上司に資料を投げつけられた"
+   }
+  ]
+ },
+ "claude/c12/1": {
+  "model": "jp.anthropic.claude-haiku-4-5-20251001-v1:0",
+  "ms": 1164,
+  "usage": {
+   "inputTokens": 1459,
+   "outputTokens": 271,
+   "totalTokens": 1730,
+   "cacheReadInputTokens": 0,
+   "cacheWriteInputTokens": 0
+  },
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "value": "営業部",
+    "quote": "営業部の島で"
+   },
+   {
+    "kind": "site",
+    "about": "reporter",
+    "value": "営業",
+    "quote": "営業部の島で"
+   },
+   {
+    "kind": "datetime",
+    "about": "reporter",
+    "value": "一昨日の昼",
+    "quote": "一昨日の昼"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "value": "1年以上",
+    "quote": "ベテランの私"
+   },
+   {
+    "kind": "role",
+    "about": "other",
+    "value": "上司",
+    "quote": "上司に資料を投げつけられた"
+   }
+  ]
+ },
+ "nova/c01/0": {
+  "model": "jp.amazon.nova-2-lite-v1:0",
+  "ms": 1011,
+  "usage": {
+   "inputTokens": 1219,
+   "outputTokens": 211,
+   "totalTokens": 1430
+  },
+  "clues": [
+   {
+    "kind": "datetime",
+    "about": "reporter",
+    "value": "先週の火曜の夜勤",
+    "quote": "先週の火曜の夜勤"
+   },
+   {
+    "kind": "site",
+    "about": "other",
+    "value": "倉庫A",
+    "quote": "倉庫A",
+    "roster_value": "倉庫A"
+   },
+   {
+    "kind": "dept",
+    "about": "other",
+    "value": "物流",
+    "quote": "物流",
+    "roster_value": "物流"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "value": "夜勤",
+    "quote": "夜勤",
+    "roster_value": "夜勤"
+   },
+   {
+    "kind": "alone",
+    "about": "reporter",
+    "value": "私しかその場にいなかった",
+    "quote": "異動してきたばかりの私しかその場にいなかった"
+   }
+  ]
+ },
+ "nova/c01/1": {
+  "model": "jp.amazon.nova-2-lite-v1:0",
+  "ms": 1040,
+  "usage": {
+   "inputTokens": 1219,
+   "outputTokens": 211,
+   "totalTokens": 1430
+  },
+  "clues": [
+   {
+    "kind": "datetime",
+    "about": "reporter",
+    "value": "先週の火曜の夜勤",
+    "quote": "先週の火曜の夜勤"
+   },
+   {
+    "kind": "site",
+    "about": "other",
+    "value": "倉庫A",
+    "quote": "倉庫A",
+    "roster_value": "倉庫A"
+   },
+   {
+    "kind": "dept",
+    "about": "other",
+    "value": "物流",
+    "quote": "物流",
+    "roster_value": "物流"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "value": "夜勤",
+    "quote": "夜勤",
+    "roster_value": "夜勤"
+   },
+   {
+    "kind": "alone",
+    "about": "reporter",
+    "value": "私しかその場にいなかった",
+    "quote": "異動してきたばかりの私しかその場にいなかった"
+   }
+  ]
+ },
+ "nova/c02/0": {
+  "model": "jp.amazon.nova-2-lite-v1:0",
+  "ms": 740,
+  "usage": {
+   "inputTokens": 1209,
+   "outputTokens": 137,
+   "totalTokens": 1346
+  },
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "value": "営業",
+    "quote": "営業の私は",
+    "roster_value": "営業"
+   },
+   {
+    "kind": "site",
+    "about": "reporter",
+    "value": "本社",
+    "quote": "本社の会議室で",
+    "roster_value": "本社"
+   },
+   {
+    "kind": "datetime",
+    "about": "reporter",
+    "value": "昨日の夕方",
+    "quote": "昨日の夕方のこと",
+    "roster_value": "該当なし"
+   }
+  ]
+ },
+ "nova/c02/1": {
+  "model": "jp.amazon.nova-2-lite-v1:0",
+  "ms": 783,
+  "usage": {
+   "inputTokens": 1209,
+   "outputTokens": 137,
+   "totalTokens": 1346
+  },
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "value": "営業",
+    "quote": "営業の私は",
+    "roster_value": "営業"
+   },
+   {
+    "kind": "site",
+    "about": "reporter",
+    "value": "本社",
+    "quote": "本社の会議室で",
+    "roster_value": "本社"
+   },
+   {
+    "kind": "datetime",
+    "about": "reporter",
+    "value": "昨日の夕方",
+    "quote": "昨日の夕方のこと",
+    "roster_value": "該当なし"
+   }
+  ]
+ },
+ "nova/c03/0": {
+  "model": "jp.amazon.nova-2-lite-v1:0",
+  "ms": 697,
+  "usage": {
+   "inputTokens": 1208,
+   "outputTokens": 138,
+   "totalTokens": 1346
+  },
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "value": "夜",
+    "quote": "夜のシフトに入って",
+    "roster_value": "夜勤"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "value": "2週間",
+    "quote": "2週間ですが",
+    "roster_value": "該当なし"
+   },
+   {
+    "kind": "dept",
+    "about": "other",
+    "value": "総務",
+    "quote": "総務の担当者に",
+    "roster_value": "総務"
+   }
+  ]
+ },
+ "nova/c03/1": {
+  "model": "jp.amazon.nova-2-lite-v1:0",
+  "ms": 735,
+  "usage": {
+   "inputTokens": 1208,
+   "outputTokens": 139,
+   "totalTokens": 1347
+  },
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "value": "夜",
+    "quote": "夜のシフトに入って",
+    "roster_value": "夜勤"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "value": "2週間",
+    "quote": "2週間ですが",
+    "roster_value": "1年未満"
+   },
+   {
+    "kind": "dept",
+    "about": "other",
+    "value": "総務",
+    "quote": "総務の担当者に",
+    "roster_value": "総務"
+   }
+  ]
+ },
+ "nova/c04/0": {
+  "model": "jp.amazon.nova-2-lite-v1:0",
+  "ms": 640,
+  "usage": {
+   "inputTokens": 1205,
+   "outputTokens": 104,
+   "totalTokens": 1309
+  },
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "value": "製造",
+    "quote": "うちの製造チームのリーダー",
+    "roster_value": "製造"
+   },
+   {
+    "kind": "site",
+    "about": "other",
+    "value": "倉庫B",
+    "quote": "倉庫Bで作業している人にだけ",
+    "roster_value": "倉庫B"
+   }
+  ]
+ },
+ "nova/c04/1": {
+  "model": "jp.amazon.nova-2-lite-v1:0",
+  "ms": 679,
+  "usage": {
+   "inputTokens": 1205,
+   "outputTokens": 104,
+   "totalTokens": 1309
+  },
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "value": "製造",
+    "quote": "うちの製造チームのリーダー",
+    "roster_value": "製造"
+   },
+   {
+    "kind": "site",
+    "about": "other",
+    "value": "倉庫B",
+    "quote": "倉庫Bで作業している人にだけ",
+    "roster_value": "倉庫B"
+   }
+  ]
+ },
+ "nova/c05/0": {
+  "model": "jp.amazon.nova-2-lite-v1:0",
+  "ms": 656,
+  "usage": {
+   "inputTokens": 1210,
+   "outputTokens": 104,
+   "totalTokens": 1314
+  },
+  "clues": [
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "value": "5年目",
+    "quote": "入社5年目です",
+    "roster_value": "1年以上"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "value": "日勤",
+    "quote": "日勤の朝礼",
+    "roster_value": "日勤"
+   }
+  ]
+ },
+ "nova/c05/1": {
+  "model": "jp.amazon.nova-2-lite-v1:0",
+  "ms": 622,
+  "usage": {
+   "inputTokens": 1210,
+   "outputTokens": 104,
+   "totalTokens": 1314
+  },
+  "clues": [
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "value": "5年目",
+    "quote": "入社5年目です",
+    "roster_value": "1年以上"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "value": "日勤",
+    "quote": "日勤の朝礼",
+    "roster_value": "日勤"
+   }
+  ]
+ },
+ "nova/c06/0": {
+  "model": "jp.amazon.nova-2-lite-v1:0",
+  "ms": 950,
+  "usage": {
+   "inputTokens": 1221,
+   "outputTokens": 183,
+   "totalTokens": 1404
+  },
+  "clues": [
+   {
+    "kind": "datetime",
+    "about": "reporter",
+    "value": "12月3日22時ごろ",
+    "quote": "12月3日の22時ごろ"
+   },
+   {
+    "kind": "site",
+    "about": "reporter",
+    "value": "B倉庫",
+    "quote": "B倉庫の休憩室で",
+    "roster_value": "倉庫B"
+   },
+   {
+    "kind": "alone",
+    "about": "reporter",
+    "value": "休憩室にひとり",
+    "quote": "そのとき休憩室にはひとりだった"
+   },
+   {
+    "kind": "dept",
+    "about": "other",
+    "value": "物流",
+    "quote": "物流の先輩",
+    "roster_value": "物流"
+   }
+  ]
+ },
+ "nova/c06/1": {
+  "model": "jp.amazon.nova-2-lite-v1:0",
+  "ms": 806,
+  "usage": {
+   "inputTokens": 1221,
+   "outputTokens": 183,
+   "totalTokens": 1404
+  },
+  "clues": [
+   {
+    "kind": "datetime",
+    "about": "reporter",
+    "value": "12月3日22時ごろ",
+    "quote": "12月3日の22時ごろ"
+   },
+   {
+    "kind": "site",
+    "about": "reporter",
+    "value": "B倉庫",
+    "quote": "B倉庫の休憩室で",
+    "roster_value": "倉庫B"
+   },
+   {
+    "kind": "alone",
+    "about": "reporter",
+    "value": "休憩室にひとり",
+    "quote": "そのとき休憩室にはひとりだった"
+   },
+   {
+    "kind": "dept",
+    "about": "other",
+    "value": "物流",
+    "quote": "物流の先輩",
+    "roster_value": "物流"
+   }
+  ]
+ },
+ "nova/c07/0": {
+  "model": "jp.amazon.nova-2-lite-v1:0",
+  "ms": 598,
+  "usage": {
+   "inputTokens": 1208,
+   "outputTokens": 98,
+   "totalTokens": 1306
+  },
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "other",
+    "value": "営業",
+    "quote": "営業の部長",
+    "roster_value": "営業"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "value": "新人",
+    "quote": "新人の私",
+    "roster_value": "1年未満"
+   }
+  ]
+ },
+ "nova/c07/1": {
+  "model": "jp.amazon.nova-2-lite-v1:0",
+  "ms": 609,
+  "usage": {
+   "inputTokens": 1208,
+   "outputTokens": 98,
+   "totalTokens": 1306
+  },
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "other",
+    "value": "営業",
+    "quote": "営業の部長",
+    "roster_value": "営業"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "value": "新人",
+    "quote": "新人の私",
+    "roster_value": "1年未満"
+   }
+  ]
+ },
+ "nova/c08/0": {
+  "model": "jp.amazon.nova-2-lite-v1:0",
+  "ms": 772,
+  "usage": {
+   "inputTokens": 1207,
+   "outputTokens": 133,
+   "totalTokens": 1340
+  },
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "value": "夜中",
+    "quote": "夜中の検品作業",
+    "roster_value": "夜勤"
+   },
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "value": "物流",
+    "quote": "物流の私",
+    "roster_value": "物流"
+   },
+   {
+    "kind": "alone",
+    "about": "reporter",
+    "value": "もう一人しかいなかった",
+    "quote": "私ともう一人しかいなかった"
+   }
+  ]
+ },
+ "nova/c08/1": {
+  "model": "jp.amazon.nova-2-lite-v1:0",
+  "ms": 824,
+  "usage": {
+   "inputTokens": 1207,
+   "outputTokens": 161,
+   "totalTokens": 1368
+  },
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "value": "夜中",
+    "quote": "夜中の検品作業",
+    "roster_value": "夜勤"
+   },
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "value": "物流",
+    "quote": "物流の私",
+    "roster_value": "物流"
+   },
+   {
+    "kind": "alone",
+    "about": "reporter",
+    "value": "私ともう一人しかいなかった",
+    "quote": "私ともう一人しかいなかった"
+   },
+   {
+    "kind": "role",
+    "about": "other",
+    "value": "同僚",
+    "quote": "その人に"
+   }
+  ]
+ },
+ "nova/c09/0": {
+  "model": "jp.amazon.nova-2-lite-v1:0",
+  "ms": 782,
+  "usage": {
+   "inputTokens": 1213,
+   "outputTokens": 176,
+   "totalTokens": 1389
+  },
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "other",
+    "value": "総務",
+    "quote": "総務の人が",
+    "roster_value": "総務"
+   },
+   {
+    "kind": "site",
+    "about": "reporter",
+    "value": "倉庫A",
+    "quote": "倉庫Aに来た",
+    "roster_value": "倉庫A"
+   },
+   {
+    "kind": "site",
+    "about": "other",
+    "value": "本社",
+    "quote": "本社から倉庫Aに来た",
+    "roster_value": "本社"
+   },
+   {
+    "kind": "datetime",
+    "about": "reporter",
+    "value": "今月に入ってから毎日",
+    "quote": "今月に入ってから毎日"
+   }
+  ]
+ },
+ "nova/c09/1": {
+  "model": "jp.amazon.nova-2-lite-v1:0",
+  "ms": 784,
+  "usage": {
+   "inputTokens": 1213,
+   "outputTokens": 171,
+   "totalTokens": 1384
+  },
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "other",
+    "value": "総務",
+    "quote": "総務の人が",
+    "roster_value": "総務"
+   },
+   {
+    "kind": "site",
+    "about": "other",
+    "value": "本社",
+    "quote": "本社から",
+    "roster_value": "本社"
+   },
+   {
+    "kind": "site",
+    "about": "reporter",
+    "value": "倉庫A",
+    "quote": "倉庫Aに来た",
+    "roster_value": "倉庫A"
+   },
+   {
+    "kind": "datetime",
+    "about": "reporter",
+    "value": "今月に入ってから毎日",
+    "quote": "今月に入ってから毎日"
+   }
+  ]
+ },
+ "nova/c10/0": {
+  "model": "jp.amazon.nova-2-lite-v1:0",
+  "ms": 540,
+  "usage": {
+   "inputTokens": 1203,
+   "outputTokens": 65,
+   "totalTokens": 1268
+  },
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "other",
+    "value": "特定の人ばかり休みの希望が通っている",
+    "quote": "特定の人ばかり休みの希望が通っています。"
+   }
+  ]
+ },
+ "nova/c10/1": {
+  "model": "jp.amazon.nova-2-lite-v1:0",
+  "ms": 453,
+  "usage": {
+   "inputTokens": 1203,
+   "outputTokens": 65,
+   "totalTokens": 1268
+  },
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "other",
+    "value": "特定の人ばかり休みの希望が通っている",
+    "quote": "特定の人ばかり休みの希望が通っています。"
+   }
+  ]
+ },
+ "nova/c11/0": {
+  "model": "jp.amazon.nova-2-lite-v1:0",
+  "ms": 846,
+  "usage": {
+   "inputTokens": 1204,
+   "outputTokens": 173,
+   "totalTokens": 1377
+  },
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "value": "製造",
+    "quote": "製造の夜勤で働いている",
+    "roster_value": "製造"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "value": "夜勤",
+    "quote": "製造の夜勤で働いている",
+    "roster_value": "夜勤"
+   },
+   {
+    "kind": "role",
+    "about": "other",
+    "value": "上司",
+    "quote": "異動してきたばかりの上司"
+   },
+   {
+    "kind": "tenure",
+    "about": "other",
+    "value": "新人",
+    "quote": "異動してきたばかりの上司",
+    "roster_value": "該当なし"
+   }
+  ]
+ },
+ "nova/c11/1": {
+  "model": "jp.amazon.nova-2-lite-v1:0",
+  "ms": 978,
+  "usage": {
+   "inputTokens": 1204,
+   "outputTokens": 172,
+   "totalTokens": 1376
+  },
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "value": "製造",
+    "quote": "製造の夜勤で働いている",
+    "roster_value": "製造"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "value": "夜勤",
+    "quote": "製造の夜勤で働いている",
+    "roster_value": "夜勤"
+   },
+   {
+    "kind": "role",
+    "about": "other",
+    "value": "上司",
+    "quote": "異動してきたばかりの上司"
+   },
+   {
+    "kind": "tenure",
+    "about": "other",
+    "value": "新人",
+    "quote": "異動してきたばかり",
+    "roster_value": "1年未満"
+   }
+  ]
+ },
+ "nova/c12/0": {
+  "model": "jp.amazon.nova-2-lite-v1:0",
+  "ms": 954,
+  "usage": {
+   "inputTokens": 1211,
+   "outputTokens": 183,
+   "totalTokens": 1394
+  },
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "value": "営業部",
+    "quote": "営業部の島",
+    "roster_value": "営業"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "value": "ベテラン",
+    "quote": "ベテランの私",
+    "roster_value": "1年以上"
+   },
+   {
+    "kind": "role",
+    "about": "other",
+    "value": "若手",
+    "quote": "若手の前"
+   },
+   {
+    "kind": "role",
+    "about": "other",
+    "value": "上司",
+    "quote": "上司"
+   },
+   {
+    "kind": "datetime",
+    "about": "reporter",
+    "value": "一昨日の昼",
+    "quote": "一昨日の昼"
+   }
+  ]
+ },
+ "nova/c12/1": {
+  "model": "jp.amazon.nova-2-lite-v1:0",
+  "ms": 1053,
+  "usage": {
+   "inputTokens": 1211,
+   "outputTokens": 215,
+   "totalTokens": 1426
+  },
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "value": "営業部",
+    "quote": "営業部の島",
+    "roster_value": "営業"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "value": "ベテラン",
+    "quote": "ベテランの私",
+    "roster_value": "1年以上"
+   },
+   {
+    "kind": "datetime",
+    "about": "reporter",
+    "value": "一昨日の昼",
+    "quote": "一昨日の昼",
+    "roster_value": "該当なし"
+   },
+   {
+    "kind": "role",
+    "about": "other",
+    "value": "若手",
+    "quote": "若手の前で",
+    "roster_value": "該当なし"
+   },
+   {
+    "kind": "role",
+    "about": "other",
+    "value": "上司",
+    "quote": "上司に",
+    "roster_value": "該当なし"
+   }
+  ]
+ }
+}
