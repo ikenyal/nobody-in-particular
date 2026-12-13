@@ -26,7 +26,7 @@
   - `local backend add` は `amplify.jsonc` に `"backend": {}` と、何もしない `deploy` ブロック（`public/` をそのまま出す）を書く。`.secrets/`・`amplify.local.json`・`migrations/` もできる。**Docker が無くてもこの段階は動く**
   - `deploy`：`App "nip-spike" has no backend; creating it from amplify.jsonc...` → マイグレーション 24 秒 → 全体 29 秒。`/health` が 200
 - 2回目のデプロイ（Node.js のサーバーを足したもの）は 41 秒。適用済みのマイグレーションは飛ばす
-- **Docker も Finch も無い**ため、`local run` と、デプロイ時の自動の RLS 検査（`db lint`）は動かない（デプロイの出力に `Security lint NOT run` の警告）。psql 16 以上を入れて `AWS_AMPLIFY_PSQL_BIN` を指せば、コンテナなしでも検査できる
+- **Docker も Finch も無い**ため、`local run` と、デプロイ時の自動の RLS 検査（`db lint`）は動かない（デプロイの出力に `Security lint NOT run` の警告）。→ あとで `brew install libpq` の psql 18 を `--psql` で指し、コンテナなしで preview に `db lint` をかけられた（警告は、わざと誰も読めなくした `roster` の1件だけ。`docs/evidence/05-lint-rls-check-rules.md`）
 
 ### 使えるリージョン（資料では 9 つ）
 

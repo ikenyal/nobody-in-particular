@@ -28,7 +28,7 @@
 
 ## 計画に影響すること（番号は報告と同じ）
 
-1. **Docker・Finch が無い** → ローカルの DB が動かない。権限テストは preview で回せた（今回の `03-rls-tests.md` の形で自動化できる）。デプロイ時の RLS 検査（`db lint`）も動かないので、**psql 16 以上を入れて `AWS_AMPLIFY_PSQL_BIN` を指す**か、Finch を入れるかを決める
+1. **Docker・Finch が無い** → ローカルの DB は動かない。ただし、**`brew install libpq` の psql 18 を `--psql` で指せば、preview の DB に `db lint` をかけられた**（`05-lint-rls-check-rules.md`）。権限テストも `scripts/rls-check.sh` で preview に何度でも回せる。Finch を入れるかは、ローカルで速く回したくなったら決めればよい
 2. **Basic では OIDC のアクセス制御（環境を社員だけにする）が無い**（Pro 以上）。アプリのログインの OIDC（`genericOAuth`）とパスキーは別の機能で使える。計画 7章の「会社のログイン」はこちらで作る
 3. **パスキーの PRF は、ログイン用とは別の WebAuthn の呼び出しにする前提**（バックエンドのパスキーで PRF を受け取れるかは不明。内蔵ブラウザでは PRF が無効）
 4. **回数の制限は自前で**：Basic の firewall にはレート制限が無い。人数を返す関数（anon に公開）と Bedrock を呼ぶルートの両方に、サーバー側で回数の制限を付ける
@@ -45,6 +45,7 @@
 
 ## 次にやること
 
-1. 中身を確かめてから最初のコミットと push（Private）
-2. use case form の提出後、`/api/extract` を `model: claude` で再試行し、`04-bedrock.md` に追記
-3. 依頼 02（土台づくり）へ：暗号化の土台（案件の鍵・メンバーの鍵・鍵を配る・合言葉）を最初に
+1. ~~中身を確かめてから最初のコミットと push（Private）~~：済み
+2. ~~use case form の提出後、`/api/extract` を `model: claude` で再試行~~：済み（Haiku 4.5 は使える）
+3. Haiku 5.5：form は出した（2026-12-13）。それでもクォータが 0 のままならサポートに問い合わせる（文面は会話で下書き済み）。使えるまでは Haiku 4.5 か Nova 2 Lite
+4. 依頼 02（土台づくり）へ：暗号化の土台（案件の鍵・メンバーの鍵・鍵を配る・合言葉）を最初に。抜き出しは `spikes/extract-rules/` の形（ルールが主・LLM は足すだけ・k は組み合わせの最小）から始める。権限テストは `rls-check.sh` の形で、テーブルを足すたびに増やす
