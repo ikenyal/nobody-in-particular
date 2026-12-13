@@ -30,6 +30,8 @@ export default function AccessLog({ load }: { load: () => Promise<AccessEntry[]>
           {entries.map((e, i) => (
             <li key={i}>
               <time dateTime={e.at}>{new Date(e.at).toLocaleString(locale)}</time> {e.isMe ? t('access.me') : e.displayName}
+              {' · '}
+              {t(`access.${e.action}`, { detail: e.detail ?? '' })}
             </li>
           ))}
         </ul>

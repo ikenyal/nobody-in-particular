@@ -243,3 +243,19 @@ test('報告者の証明：同じ受付番号と合言葉なら同じ値、ど�
   assert.notEqual(await cc.reporterProof(cc.newReceiptNo(), p), a);
   assert.notEqual(await cc.receiptHash(r), a);
 });
+
+test('鍵を作り直した後も、報告者は自分の鍵の組で新しい世代を開ける。合言葉が違うと開かず、member と偽っても開かない', async () => {
+  const r = cc.newReceiptNo();
+  const p = cc.newPassphrase();
+  const ks1 = await cc.createKeyset('case-rep');
+  const ks2 = await cc.rotateKeyset(ks1);
+  const rk = await cc.createReporterKey(r, p);
+  const g = await cc.grantToPublicKey(ks2, rk.publicKey, 'full', 'reporter');
+  const priv = await cc.unlockReporterKey(rk.record, r, p);
+  const opened = await cc.openGrant(g, { privateKey: priv }, { caseId: 'case-rep', gen: 2 });
+  const ct = await cc.encryptField(ks2, 'message', 'm1', '新しい世代のやり取り');
+  assert.equal(await cc.decryptField(cc.keyring(opened), 'message', 'm1', ct), '新しい世代のやり取り');
+  await assert.rejects(cc.unlockReporterKey(rk.record, r, cc.newPassphrase()));
+  await assert.rejects(cc.openGrant({ ...g, kind: 'member' }, { privateKey: priv }, { caseId: 'case-rep', gen: 2 }));
+  await assert.rejects(cc.grantToPublicKey(ks2, rk.publicKey, 'summary', 'reporter'), /full だけ/);
+});

@@ -68,7 +68,15 @@ export async function submitReport(input: {
     p_recovery_grant: recovery ? await cc.grantToPublicKey(ks, recovery.public_key, 'full', 'recovery') : null,
   })
   if (error) throw backendError(error)
+  // 報告者の鍵の組（鍵を作り直した後の世代を受け取るため）。失敗しても、次に開いたときに登録し直す
+  await registerReporterKey(await cc.receiptHash(receiptNo), await cc.reporterProof(receiptNo, passphrase), receiptNo, passphrase).catch(() => undefined)
   return { caseId, receiptNo, passphrase }
+}
+
+async function registerReporterKey(receiptHash: string, proof: string, receiptNo: string, passphrase: string): Promise<void> {
+  const k = await cc.createReporterKey(receiptNo, passphrase.trim())
+  const { error } = await backend.rpc('reporter_register_key', { p_receipt_hash: receiptHash, p_proof: proof, p_public_key: k.publicKey, p_key_record: k.record })
+  if (error) throw backendError(error)
 }
 
 export interface OpenedCase {
@@ -132,16 +140,29 @@ export async function openMyReport(receiptInput: string, passphrase: string): Pr
   const proof = await cc.reporterProof(receiptNo, passphrase)
   const { data, error } = await backend.rpc('reporter_case', { p_receipt_hash: receiptHash, p_proof: proof })
   if (error) throw backendError(error)
-  const row = ((data ?? []) as (CaseRow & { secret_grant: cc.SecretGrant })[])[0]
+  type ReporterRow = CaseRow & {
+    grants: { gen: number; grant: cc.SecretGrant | cc.PublicKeyGrant }[]
+    reporter_key_record: cc.PrivateKeyRecord | null
+  }
+  const row = ((data ?? []) as ReporterRow[])[0]
   // 受付番号が無いのか合言葉が違うのかは、サーバーも画面も区別して見せない
   if (!row) throw new UserError('err.wrongSecret')
-  let ks: cc.Keyset
+  const pass = passphrase.trim()
+  const sets: cc.Keyset[] = []
   try {
-    ks = await cc.openGrant(row.secret_grant, { receiptNo, passphrase: passphrase.trim() }, { caseId: row.id, gen: 1 })
+    // 世代1は受付番号＋合言葉で包んだ配布。世代2以降は報告者の鍵の組あての配布
+    const priv = row.reporter_key_record ? await cc.unlockReporterKey(row.reporter_key_record, receiptNo, pass) : null
+    for (const g of row.grants) {
+      if (g.grant.kind === 'secret') sets.push(await cc.openGrant(g.grant, { receiptNo, passphrase: pass }, { caseId: row.id, gen: g.gen }))
+      else if (priv) sets.push(await cc.openGrant(g.grant, { privateKey: priv }, { caseId: row.id, gen: g.gen }))
+    }
   } catch {
     throw new UserError('err.wrongSecret')
   }
-  return { ...(await decryptCase(row, cc.keyring(ks), 'full')), receiptHash, proof }
+  if (sets.length === 0) throw new UserError('err.wrongSecret')
+  // この変更より前に出した案件など、報告者の鍵の組がまだ無ければ登録する
+  if (!row.reporter_key_record) await registerReporterKey(receiptHash, proof, receiptNo, pass).catch(() => undefined)
+  return { ...(await decryptCase(row, cc.keyring(...sets), 'full')), receiptHash, proof }
 }
 
 // ---------- 担当者 ----------
@@ -233,7 +254,8 @@ export async function openStaffCase(c: OpenedCase): Promise<OpenedCase> {
 export interface AccessEntry {
   displayName: string
   isMe: boolean
-  action: 'open'
+  action: 'open' | 'messages' | 'member_add' | 'member_remove'
+  detail: string | null
   at: string
 }
 
@@ -241,10 +263,11 @@ export interface AccessEntry {
 export async function loadAccessLog(c: OpenedCase): Promise<AccessEntry[]> {
   const { data, error } = await backend.rpc('case_access_log', { p_case_id: c.id })
   if (error) throw backendError(error)
-  return ((data ?? []) as { display_name: string; is_me: boolean; action: 'open'; at: string }[]).map((r) => ({
+  return ((data ?? []) as { display_name: string; is_me: boolean; action: AccessEntry['action']; detail: string | null; at: string }[]).map((r) => ({
     displayName: r.display_name,
     isMe: r.is_me,
     action: r.action,
+    detail: r.detail,
     at: r.at,
   }))
 }
@@ -283,11 +306,8 @@ async function decryptMessages(rows: MessageRow[], keys: Map<number, cc.Keyset>)
 }
 
 export async function loadStaffThread(c: OpenedCase): Promise<Message[]> {
-  const { data, error } = await backend
-    .from('messages')
-    .select('id, sender, author_id, created_at, body_ct')
-    .eq('case_id', c.id)
-    .order('created_at')
+  // 直接の SELECT はできない。記録つきの関数から読む（migrations/20261214160000）
+  const { data, error } = await backend.rpc('staff_messages', { p_case_id: c.id })
   if (error) throw backendError(error)
   return decryptMessages((data ?? []) as MessageRow[], c.keys!)
 }
@@ -296,6 +316,65 @@ export async function postStaffMessage(c: OpenedCase, text: string): Promise<voi
   const id = crypto.randomUUID()
   const ks = c.current!
   const { error } = await backend.from('messages').insert({ id, case_id: c.id, gen: ks.gen, body_ct: await cc.encryptField(ks, 'message', id, text) })
+  if (error) throw backendError(error)
+}
+
+// ---------- 案件のメンバー ----------
+
+export interface CasePerson {
+  userId: string
+  displayName: string
+  role: string
+  publicKey: string
+  inCase: boolean
+  scope: cc.Scope | null
+  isMe: boolean
+}
+
+/** 案件のメンバーと、足せる人（鍵を登録した担当者）。 */
+export async function loadCasePeople(c: OpenedCase): Promise<CasePerson[]> {
+  const { data, error } = await backend.rpc('case_people', { p_case_id: c.id })
+  if (error) throw backendError(error)
+  return ((data ?? []) as { user_id: string; display_name: string; role: string; public_key: string; in_case: boolean; scope: cc.Scope | null; is_me: boolean }[]).map((r) => ({
+    userId: r.user_id,
+    displayName: r.display_name,
+    role: r.role,
+    publicKey: r.public_key,
+    inCase: r.in_case,
+    scope: r.scope,
+    isMe: r.is_me,
+  }))
+}
+
+/** 人を足す：自分の持つ全世代の鍵の組を、その人の公開鍵で（見せる範囲のぶんだけ）包んで渡す。 */
+export async function addCaseMember(c: OpenedCase, person: CasePerson, scope: cc.Scope): Promise<void> {
+  const gens = [...c.keys!.keys()].sort((a, b) => a - b)
+  const grants = await Promise.all(gens.map((g) => cc.grantToPublicKey(c.keys!.get(g)!, person.publicKey, scope)))
+  const { error } = await backend.rpc('add_case_member', { p_case_id: c.id, p_user_id: person.userId, p_scope: scope, p_grants: grants })
+  if (error) throw backendError(error)
+}
+
+/**
+ * 人を外す：新しい世代の鍵の組を作り、残るメンバー・復旧用・報告者にだけ配る。
+ * 外れた人は、外れる前の内容を読めるまま（docs/crypto.md の限界）。
+ */
+export async function removeCaseMember(c: OpenedCase, person: CasePerson, people: CasePerson[]): Promise<void> {
+  const [rec, rep] = await Promise.all([
+    backend.from('recovery_key').select('public_key'),
+    backend.from('cases').select('reporter_public_key').eq('id', c.id),
+  ])
+  if (rec.error) throw backendError(rec.error)
+  if (rep.error) throw backendError(rep.error)
+  const ks = await cc.rotateKeyset(c.current!)
+  const grants: { kind: string; user_id?: string; grant: cc.PublicKeyGrant }[] = []
+  for (const p of people.filter((p) => p.inCase && p.userId !== person.userId)) {
+    grants.push({ kind: 'member', user_id: p.userId, grant: await cc.grantToPublicKey(ks, p.publicKey, p.scope!) })
+  }
+  const recovery = ((rec.data ?? []) as { public_key: string }[])[0]
+  if (recovery) grants.push({ kind: 'recovery', grant: await cc.grantToPublicKey(ks, recovery.public_key, 'full', 'recovery') })
+  const reporterKey = ((rep.data ?? []) as { reporter_public_key: string | null }[])[0]?.reporter_public_key
+  if (reporterKey) grants.push({ kind: 'reporter', grant: await cc.grantToPublicKey(ks, reporterKey, 'full', 'reporter') })
+  const { error } = await backend.rpc('remove_case_member', { p_case_id: c.id, p_user_id: person.userId, p_new_gen: ks.gen, p_grants: grants })
   if (error) throw backendError(error)
 }
 

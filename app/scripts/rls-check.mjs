@@ -33,8 +33,8 @@ const API = info.BackendUrl, KEY = info.PublishableKey;
 if (!API || !KEY) { console.error('URL か公開用の鍵が無い'); process.exit(2); }
 
 // ---------- Data API ----------
-async function call(method, path, { jwt, body, cookie } = {}) {
-  const headers = { apikey: KEY, 'content-type': 'application/json', Prefer: 'return=representation' };
+async function call(method, path, { jwt, body, cookie, prefer = 'return=representation' } = {}) {
+  const headers = { apikey: KEY, 'content-type': 'application/json', Prefer: prefer };
   if (jwt) headers.Authorization = `Bearer ${jwt}`;
   if (cookie) headers.cookie = cookie;
   const res = await fetch(API + path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) });
@@ -218,9 +218,9 @@ const rw = await call('POST', '/rest/rpc/reporter_case', { body: { p_receipt_has
 check('anon: 受付番号が合っていても、合言葉が違う証明では何も返らない', rw.code === 200 && rw.json.length === 0, `${rw.code} ${JSON.stringify(rw.json).slice(0, 80)}`);
 const rc = await call('POST', '/rest/rpc/reporter_case', { body: { p_receipt_hash: receiptHash, p_proof: proof } });
 check('anon: 受付番号のハッシュと証明で自分の案件だけが返る', rc.code === 200 && rc.json.length === 1 && rc.json[0].id === caseId, rc.code);
-const mine = await cc.openGrant(rc.json[0].secret_grant, { receiptNo: receipt, passphrase }, { caseId, gen: 1 });
+const mine = await cc.openGrant(rc.json[0].grants[0].grant, { receiptNo: receipt, passphrase }, { caseId, gen: 1 });
 check('anon: 合言葉で本文を復号できる', (await cc.decryptField(mine, 'report_body', caseId, rc.json[0].report_body_ct)) === PLAIN);
-check('anon: 合言葉が違うと開かない', await rejects(cc.openGrant(rc.json[0].secret_grant, { receiptNo: receipt, passphrase: passphrase + '!' }, { caseId, gen: 1 })));
+check('anon: 合言葉が違うと開かない', await rejects(cc.openGrant(rc.json[0].grants[0].grant, { receiptNo: receipt, passphrase: passphrase + '!' }, { caseId, gen: 1 })));
 const seen = await call('POST', '/rest/rpc/reporter_seen', { body: { p_receipt_hash: receiptHash, p_proof: proof } });
 check('anon: 報告者は担当者が最初に開いた日時を見られる', seen.code === 200 && typeof seen.json === 'string' && !Number.isNaN(Date.parse(seen.json)), `${seen.code} ${JSON.stringify(seen.json)}`);
 const seenBad = await call('POST', '/rest/rpc/reporter_seen', { body: { p_receipt_hash: receiptHash, p_proof: wrongProof } });
@@ -232,18 +232,18 @@ console.log('== やり取り（messages）');
 const STAFF_MSG = '詳しく伺いたいので、都合のよい時間帯を教えてください（架空・rls-check）';
 const REP_MSG = '平日の夜なら返信できます（架空・rls-check）';
 const m1 = randomUUID();
-const pm = await call('POST', '/rest/messages', { jwt: A.jwt, body: { id: m1, case_id: caseId, gen: 1, body_ct: await cc.encryptField(opened, 'message', m1, STAFF_MSG) } });
+const pm = await call('POST', '/rest/messages', { prefer: 'return=minimal', jwt: A.jwt, body: { id: m1, case_id: caseId, gen: 1, body_ct: await cc.encryptField(opened, 'message', m1, STAFF_MSG) } });
 check('A: やり取りを書ける（担当者として）', pm.code === 201, `${pm.code} ${JSON.stringify(pm.json)}`);
-const fake = await call('POST', '/rest/messages', { jwt: A.jwt, body: { id: randomUUID(), case_id: caseId, gen: 1, sender: 'reporter', body_ct: 'v1.1.aa.bb' } });
+const fake = await call('POST', '/rest/messages', { prefer: 'return=minimal', jwt: A.jwt, body: { id: randomUUID(), case_id: caseId, gen: 1, sender: 'reporter', body_ct: 'v1.1.aa.bb' } });
 check('A: 報告者になりすまして書けない（sender の列は書けない）', is42501(fake), fake.code);
-const g2 = await call('POST', '/rest/messages', { jwt: A.jwt, body: { id: randomUUID(), case_id: caseId, gen: 2, body_ct: 'v1.2.aa.bb' } });
+const g2 = await call('POST', '/rest/messages', { prefer: 'return=minimal', jwt: A.jwt, body: { id: randomUUID(), case_id: caseId, gen: 2, body_ct: 'v1.2.aa.bb' } });
 check('A: 案件の世代と違う鍵では書けない', g2.code === 409 || is42501(g2), g2.code);
-const ctGen = await call('POST', '/rest/messages', { jwt: A.jwt, body: { id: randomUUID(), case_id: caseId, gen: 1, body_ct: 'v1.2.aa.bb' } });
+const ctGen = await call('POST', '/rest/messages', { prefer: 'return=minimal', jwt: A.jwt, body: { id: randomUUID(), case_id: caseId, gen: 1, body_ct: 'v1.2.aa.bb' } });
 check('A: 暗号文の中の世代と gen の列が違うと書けない', ctGen.code === 409 || ctGen.code === 400, ctGen.code);
 for (const [u, label] of [[B, 'B'], [C, 'C']]) {
-  const r = await call('GET', `/rest/messages?select=id&case_id=eq.${caseId}`, { jwt: u.jwt });
+  const r = await call('POST', '/rest/rpc/staff_messages', { jwt: u.jwt, body: { p_case_id: caseId } });
   check(`${label}: この案件のやり取りは 0 行`, r.code === 200 && r.json.length === 0, `${r.code} ${JSON.stringify(r.json)}`);
-  const w2 = await call('POST', '/rest/messages', { jwt: u.jwt, body: { id: randomUUID(), case_id: caseId, gen: 1, body_ct: 'v1.1.aa.bb' } });
+  const w2 = await call('POST', '/rest/messages', { prefer: 'return=minimal', jwt: u.jwt, body: { id: randomUUID(), case_id: caseId, gen: 1, body_ct: 'v1.1.aa.bb' } });
   check(`${label}: この案件に書けない`, w2.code === 409 || is42501(w2), w2.code);
 }
 const am = await call('GET', '/rest/messages?select=id');
@@ -262,7 +262,12 @@ const rmBad = await call('POST', '/rest/rpc/reporter_messages', { body: { p_rece
 check('anon: 違う受付番号ではやり取りは返らない', rmBad.code === 200 && rmBad.json.length === 0, rmBad.code);
 const rmWrong = await call('POST', '/rest/rpc/reporter_messages', { body: { p_receipt_hash: receiptHash, p_proof: wrongProof } });
 check('anon: 合言葉が違う証明ではやり取りは返らない', rmWrong.code === 200 && rmWrong.json.length === 0, rmWrong.code);
-const ma = await call('GET', `/rest/messages?select=id,sender,author_id,body_ct&case_id=eq.${caseId}&order=created_at`, { jwt: A.jwt });
+const maDirect = await call('GET', `/rest/messages?select=id,body_ct&case_id=eq.${caseId}`, { jwt: A.jwt });
+check('A: やり取りの表を直接は読めない（記録を飛ばせない）', is42501(maDirect), maDirect.code);
+const ma = await call('POST', '/rest/rpc/staff_messages', { jwt: A.jwt, body: { p_case_id: caseId } });
+await call('POST', '/rest/rpc/staff_messages', { jwt: A.jwt, body: { p_case_id: caseId } });
+const mlog = Number(sql(`select count(*)::int as n from private.access_log where case_id = ${q(caseId)} and user_id = ${q(A.id)} and action = 'messages'`)[0]?.n);
+check('A: やり取りを読むと記録が残る（10分に1件にまとめる）', mlog === 1, mlog);
 const fromRep = ma.json.find?.((m) => m.id === m2);
 check('A: 報告者のやり取りを読んで復号できる（送り手は reporter、担当者の ID は無し）',
   fromRep && fromRep.sender === 'reporter' && fromRep.author_id === null && (await cc.decryptField(opened, 'message', m2, fromRep.body_ct)) === REP_MSG);
@@ -273,6 +278,88 @@ check('A: やり取りの暗号文を別の行の ID で開こうとしても開
 const del = sql(`begin; delete from public.staff where user_id = ${q(A.id)};
   select count(*)::int as n from public.messages where id = ${q(m1)} and sender = 'staff' and author_id is null; rollback;`);
 check('admin: 担当者を消しても、やり取りは残り削除も失敗しない', Number(del[0]?.n) === 1, JSON.stringify(del).slice(0, 120));
+
+console.log('== メンバーの追加と、鍵の作り直し');
+{
+  // 報告者が自分の鍵の組を登録する（まだ無いときだけ）
+  const repKey = await cc.createReporterKey(receipt, passphrase);
+  const reg = await call('POST', '/rest/rpc/reporter_register_key', { body: { p_receipt_hash: receiptHash, p_proof: proof, p_public_key: repKey.publicKey, p_key_record: repKey.record } });
+  check('anon: 報告者は自分の鍵の組を登録できる', reg.code === 200 && reg.json === true, `${reg.code} ${JSON.stringify(reg.json)}`);
+  const other = await cc.createReporterKey(receipt, passphrase);
+  const reg2 = await call('POST', '/rest/rpc/reporter_register_key', { body: { p_receipt_hash: receiptHash, p_proof: proof, p_public_key: other.publicKey, p_key_record: other.record } });
+  check('anon: 登録済みの鍵は差し替えられない', reg2.code === 200 && reg2.json === false, `${reg2.code} ${JSON.stringify(reg2.json)}`);
+  const reg3 = await call('POST', '/rest/rpc/reporter_register_key', { body: { p_receipt_hash: receiptHash, p_proof: wrongProof, p_public_key: other.publicKey, p_key_record: other.record } });
+  check('anon: 違う証明では登録できない', reg3.code === 200 && reg3.json === false, reg3.code);
+
+  // A（full）が B を summary で足す
+  const people = await call('POST', '/rest/rpc/case_people', { jwt: A.jwt, body: { p_case_id: caseId } });
+  const pb = people.json.find?.((p) => p.user_id === B.id);
+  check('A: 案件の人の一覧に、足せる人（B）が公開鍵つきで出る', people.code === 200 && pb && pb.in_case === false && pb.public_key === KB.publicKey, people.code);
+  const gB1 = await cc.grantToPublicKey(opened, pb.public_key, 'summary');
+  const addBad = await call('POST', '/rest/rpc/add_case_member', { jwt: A.jwt, body: { p_case_id: caseId, p_user_id: B.id, p_scope: 'full', p_grants: [gB1] } });
+  check('A: 見せる範囲と配布が合わないと足せない', addBad.code === 400, addBad.code);
+  const add = await call('POST', '/rest/rpc/add_case_member', { jwt: A.jwt, body: { p_case_id: caseId, p_user_id: B.id, p_scope: 'summary', p_grants: [gB1] } });
+  check('A: B を summary で足せる', add.code === 200 || add.code === 204, `${add.code} ${JSON.stringify(add.json)}`);
+  const bList = await call('GET', `/rest/cases?select=id,key_gen&id=eq.${caseId}`, { jwt: B.jwt });
+  check('B: 足されたので案件が一覧に出る', bList.code === 200 && bList.json.length === 1, bList.code);
+  const bGrant = await call('GET', `/rest/case_grants?select=gen,grant_data&case_id=eq.${caseId}`, { jwt: B.jwt });
+  const bKs = await cc.openGrant(bGrant.json[0].grant_data, { privateKey: KB.privateKey }, { caseId, gen: 1 });
+  const bOpen = await call('POST', '/rest/rpc/open_case', { jwt: B.jwt, body: { p_case_id: caseId } });
+  check('B: 要約は読める', (await cc.decryptField(cc.keyring(bKs), 'summary', caseId, bOpen.json[0].summary_ct)) === '夜勤帯での出来事（架空）');
+  check('B: 本文の鍵は配られていないので本文は読めない', await rejects(cc.decryptField(cc.keyring(bKs), 'report_body', caseId, bOpen.json[0].report_body_ct)));
+  const bMsg = await call('POST', '/rest/rpc/staff_messages', { jwt: B.jwt, body: { p_case_id: caseId } });
+  check('B: summary なのでやり取りは返らない', bMsg.code === 200 && bMsg.json.length === 0, bMsg.code);
+  const bAdd = await call('POST', '/rest/rpc/add_case_member', { jwt: B.jwt, body: { p_case_id: caseId, p_user_id: C.id, p_scope: 'summary', p_grants: [] } });
+  check('B: summary のメンバーは人を足せない', is42501(bAdd, [400, 401, 403]), `${bAdd.code} ${JSON.stringify(bAdd.json).slice(0, 80)}`);
+
+  // A が B を外し、世代2を作る（残る A・復旧用・報告者に配る）
+  const ks2 = await cc.rotateKeyset(opened);
+  const grants2 = [
+    { kind: 'member', user_id: A.id, grant: await cc.grantToPublicKey(ks2, pubA, 'full') },
+    { kind: 'recovery', grant: await cc.grantToPublicKey(ks2, rk.json[0].public_key, 'full', 'recovery') },
+    { kind: 'reporter', grant: await cc.grantToPublicKey(ks2, repKey.publicKey, 'full', 'reporter') },
+  ];
+  const noRep = await call('POST', '/rest/rpc/remove_case_member', { jwt: A.jwt, body: { p_case_id: caseId, p_user_id: B.id, p_new_gen: 2, p_grants: grants2.slice(0, 2) } });
+  check('A: 報告者への配布が欠けていると作り直せない', noRep.code === 400, noRep.code);
+  const extra = await call('POST', '/rest/rpc/remove_case_member', { jwt: A.jwt, body: { p_case_id: caseId, p_user_id: B.id, p_new_gen: 2,
+    p_grants: [...grants2, { kind: 'member', user_id: B.id, grant: await cc.grantToPublicKey(ks2, KB.publicKey, 'summary') }] } });
+  check('A: 外す人への配布を混ぜると作り直せない', extra.code === 400, extra.code);
+  const rm2 = await call('POST', '/rest/rpc/remove_case_member', { jwt: A.jwt, body: { p_case_id: caseId, p_user_id: B.id, p_new_gen: 2, p_grants: grants2 } });
+  check('A: B を外して世代2に作り直せる', rm2.code === 200 || rm2.code === 204, `${rm2.code} ${JSON.stringify(rm2.json)}`);
+  const replay = await call('POST', '/rest/rpc/remove_case_member', { jwt: A.jwt, body: { p_case_id: caseId, p_user_id: B.id, p_new_gen: 2, p_grants: grants2 } });
+  check('A: 同じ作り直しを二度はできない', replay.code >= 400, replay.code);
+  const bGone = await call('GET', `/rest/cases?select=id&id=eq.${caseId}`, { jwt: B.jwt });
+  check('B: 外れたので案件は 0 行', bGone.code === 200 && bGone.json.length === 0, bGone.code);
+  const bGrants = await call('GET', `/rest/case_grants?select=gen&case_id=eq.${caseId}`, { jwt: B.jwt });
+  check('B: 自分あての配布も残らない', bGrants.code === 200 && bGrants.json.length === 0, bGrants.code);
+
+  const m3 = randomUUID();
+  const old = await call('POST', '/rest/messages', { prefer: 'return=minimal', jwt: A.jwt, body: { id: m3, case_id: caseId, gen: 1, body_ct: await cc.encryptField(opened, 'message', m3, '古い世代') } });
+  check('A: 作り直した後は、古い世代では書けない', old.code === 409 || is42501(old), old.code);
+  const m4 = randomUUID();
+  const neu = await call('POST', '/rest/messages', { prefer: 'return=minimal', jwt: A.jwt, body: { id: m4, case_id: caseId, gen: 2, body_ct: await cc.encryptField(ks2, 'message', m4, '新しい世代のやり取り（架空・rls-check）') } });
+  check('A: 新しい世代で書ける', neu.code === 201, neu.code);
+
+  // 報告者：世代1は secret、世代2は自分の鍵の組で開く
+  const rc2 = await call('POST', '/rest/rpc/reporter_case', { body: { p_receipt_hash: receiptHash, p_proof: proof } });
+  const gs = rc2.json[0]?.grants ?? [];
+  check('anon: 報告者には世代1（secret）と世代2（reporter）の配布が返る', gs.length === 2 && gs[0].grant.kind === 'secret' && gs[1].grant.kind === 'reporter' && rc2.json[0].key_gen === 2, JSON.stringify(gs.map((g) => [g.gen, g.grant.kind])));
+  const repPriv = await cc.unlockReporterKey(rc2.json[0].reporter_key_record, receipt, passphrase);
+  const rKs2 = await cc.openGrant(gs[1].grant, { privateKey: repPriv }, { caseId, gen: 2 });
+  const rMsgs = await call('POST', '/rest/rpc/reporter_messages', { body: { p_receipt_hash: receiptHash, p_proof: proof } });
+  const ring = cc.keyring(mine, rKs2);
+  const texts = await Promise.all(rMsgs.json.map((m) => cc.decryptField(ring, 'message', m.id, m.body_ct)));
+  check('anon: 報告者は古い世代と新しい世代のやり取りをどちらも読める', texts.includes(REP_MSG) && texts.includes('新しい世代のやり取り（架空・rls-check）'), texts.length);
+  const m5 = randomUUID();
+  const rp2 = await call('POST', '/rest/rpc/reporter_post_message', { body: { p_receipt_hash: receiptHash, p_proof: proof, p_id: m5, p_gen: 2, p_body_ct: await cc.encryptField(rKs2, 'message', m5, '新しい世代で返信（架空・rls-check）') } });
+  check('anon: 報告者も新しい世代で書ける', rp2.code === 200 && rp2.json === m5, `${rp2.code} ${JSON.stringify(rp2.json)}`);
+  const rp1 = await call('POST', '/rest/rpc/reporter_post_message', { body: { p_receipt_hash: receiptHash, p_proof: proof, p_id: randomUUID(), p_gen: 1, p_body_ct: 'v1.1.aa.bb' } });
+  check('anon: 報告者も古い世代では書けない', rp1.code === 400, rp1.code);
+  check('B: 外れる前の世代1の鍵では、世代2のやり取りは開かない', await rejects(cc.decryptField(cc.keyring(bKs), 'message', m4, (await call('POST', '/rest/rpc/staff_messages', { jwt: A.jwt, body: { p_case_id: caseId } })).json.find((m) => m.id === m4).body_ct)));
+
+  const acts = sql(`select action, detail from private.access_log where case_id = ${q(caseId)} and action like 'member_%' order by at`);
+  check('admin: 足したことと外したことが閲覧の記録に残る', acts.length === 2 && acts[0].action === 'member_add' && acts[1].action === 'member_remove', JSON.stringify(acts));
+}
 
 console.log('== 回数の制限');
 {
@@ -311,7 +398,7 @@ check('A: 担当者には reporter_verifier の列が見えない', is42501(vcol
 
 console.log('== 管理者（amplify_admin、RLS を素通り）から見えるもの');
 const raw = sql(`select c.report_body_ct, c.reporter_name_ct, c.receipt_hash, g.grant_data::text as recovery
-  from public.cases c join public.case_grants g on g.case_id = c.id and g.kind = 'recovery' where c.id = ${q(caseId)}`);
+  from public.cases c join public.case_grants g on g.case_id = c.id and g.kind = 'recovery' and g.gen = 1 where c.id = ${q(caseId)}`);
 const rows = raw;
 const dump = JSON.stringify(rows);
 check('admin: DB の行に本文・名前・受付番号・合言葉の平文が無い',

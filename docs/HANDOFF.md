@@ -64,4 +64,5 @@
    - ~~やり取り~~ → `messages`（2026-12-14。権限テスト 58 PASS、`docs/evidence/09-messages.md`）
    - ~~報告者の証明と回数の制限~~ → 2026-12-14（`docs/evidence/10-reporter-proof-rate-limits.md`）。アドレスごとの制限は WAF（有料プラン）なので人の判断待ち
    - ~~閲覧の記録~~ → 2026-12-14（権限テスト 81 PASS、`docs/evidence/11-access-log.md`）
-   - 次：メンバーの追加と鍵の作り直し。抜き出しは `spikes/extract-rules/` の形から
+   - ~~メンバーの追加と鍵の作り直し~~ → 2026-12-14（権限テスト 108 PASS、`docs/evidence/12-members-rotation.md`）。やり取りの読み取りも記録つきに（レビューの指摘）
+   - 次：メーター（抜き出しの規則、英語と日本語）。配布への署名は候補。抜き出しは `spikes/extract-rules/` の形から

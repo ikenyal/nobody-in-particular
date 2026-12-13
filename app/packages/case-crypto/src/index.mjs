@@ -211,10 +211,13 @@ function scopeKeys(scope) {
   return names;
 }
 
-/** 担当者（または復旧用）の公開鍵で包む。kind は 'member' か 'recovery'。 */
+/**
+ * 公開鍵で包む。kind は 'member'（担当者）、'recovery'（復旧用）、'reporter'（報告者。鍵を作り直した後の世代用）。
+ * kind は包むときの文脈（label）に入るので、member の配布を reporter と偽っても開かない。
+ */
 export async function grantToPublicKey(keyset, publicKey, scope, kind = 'member') {
-  if (kind !== 'member' && kind !== 'recovery') throw new Error('kind は member か recovery です');
-  if (kind === 'recovery' && scope !== 'full') throw new Error('復旧用の配布は full だけです');
+  if (!['member', 'recovery', 'reporter'].includes(kind)) throw new Error('kind は member・recovery・reporter のどれかです');
+  if (kind !== 'member' && scope !== 'full') throw new Error('復旧用と報告者の配布は full だけです');
   const pub = typeof publicKey === 'string' ? await importPublicKey(publicKey) : publicKey;
   const wrapped = {};
   for (const name of scopeKeys(scope)) {
@@ -253,7 +256,7 @@ export async function openGrant(grant, opener, expect) {
   const gen = expect.gen;
   const names = scopeKeys(grant.scope);
   const keys = {};
-  if (grant.kind === 'member' || grant.kind === 'recovery') {
+  if (grant.kind === 'member' || grant.kind === 'recovery' || grant.kind === 'reporter') {
     for (const name of names) {
       keys[name] = await subtle.unwrapKey('raw', unb64u(grant.wrapped[name]), opener.privateKey,
         { name: 'RSA-OAEP', label: keyContext(caseId, name, gen, grant.kind) }, AES, true, ['encrypt', 'decrypt']);
@@ -326,3 +329,23 @@ export async function reporterProof(receiptNo, passphrase) {
   const d = await subtle.digest('SHA-256', te.encode(msg));
   return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
+
+// ---------- 報告者の鍵の組 ----------
+// 世代1の鍵は受付番号＋合言葉で包む（secret の配布）。担当者は合言葉を知らないので、鍵を作り直した後の
+// 世代を報告者に配れない。そこで報告者にも RSA の鍵の組を持たせ、秘密鍵は受付番号＋合言葉で包んでサーバーに置く。
+// 世代2以降は、この公開鍵あての 'reporter' の配布で渡す。
+
+/** 報告者の鍵の組を作る。返す publicKey（SPKI の base64url）と record をサーバーに置く。 */
+export async function createReporterKey(receiptNo, passphrase) {
+  assertId('受付番号', receiptNo);
+  const kp = await createMemberKeypair();
+  return { publicKey: await exportPublicKey(kp.publicKey), record: await protectPrivateKey(kp.privateKey, { passphrase: `${receiptNo}\n${passphrase}` }) };
+}
+
+/** 報告者の秘密鍵を、受付番号＋合言葉で取り出す。 */
+export async function unlockReporterKey(record, receiptNo, passphrase) {
+  assertId('受付番号', receiptNo);
+  assertPassphrase(passphrase);
+  return unlockPrivateKey(record, { passphrase: `${receiptNo}\n${passphrase}` });
+}
+

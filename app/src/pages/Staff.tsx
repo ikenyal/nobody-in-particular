@@ -6,6 +6,7 @@ import { caseRef, fingerprint, loadAccessLog, loadMyCases, openStaffCase, loadMy
 import CaseView from './CaseView'
 import Thread from './Thread'
 import AccessLog from './AccessLog'
+import Members from './Members'
 
 type Session = { userId: string; email: string | null }
 
@@ -47,6 +48,13 @@ export default function Staff() {
     if (!privateKey) return
     loadMyCases(privateKey).then(setCases, setError)
   }, [privateKey])
+
+  // メンバーを足した・外した後は、鍵の世代や配布が変わるので一覧ごと読み直す
+  function reloadCases() {
+    if (!privateKey) return
+    setCases(null)
+    loadMyCases(privateKey).then(setCases, setError)
+  }
 
   async function signOut() {
     setPrivateKey(null)
@@ -94,6 +102,7 @@ export default function Staff() {
               {c.scope !== 'summary' && c.current && (
                 <Thread viewer="staff" selfId={session.userId} load={() => loadStaffThread(c)} post={(text) => postStaffMessage(c, text)} />
               )}
+              {c.scope === 'full' && c.current && <Members c={c} onChanged={reloadCases} />}
               <AccessLog load={() => loadAccessLog(c)} />
             </CaseView>
           ))}

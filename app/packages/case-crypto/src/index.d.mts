@@ -22,7 +22,7 @@ export interface PrivateKeyRecord {
 
 export interface PublicKeyGrant {
   v: 'v1';
-  kind: 'member' | 'recovery';
+  kind: 'member' | 'recovery' | 'reporter';
   caseId: string;
   gen: number;
   scope: Scope;
@@ -67,7 +67,7 @@ export function fingerprint(publicKeyOrSpki: CryptoKey | string): Promise<string
 export function protectPrivateKey(privateKey: CryptoKey, how: KeyProtection): Promise<PrivateKeyRecord>;
 export function unlockPrivateKey(record: PrivateKeyRecord, how: KeyProtection): Promise<CryptoKey>;
 
-export function grantToPublicKey(keyset: Keyset, publicKey: CryptoKey | string, scope: Scope, kind?: 'member' | 'recovery'): Promise<PublicKeyGrant>;
+export function grantToPublicKey(keyset: Keyset, publicKey: CryptoKey | string, scope: Scope, kind?: 'member' | 'recovery' | 'reporter'): Promise<PublicKeyGrant>;
 export function grantToSecret(keyset: Keyset, receiptNo: string, passphrase: string): Promise<SecretGrant>;
 export function openGrant(grant: Grant, opener: GrantOpener, expect: { caseId: string; gen: number }): Promise<Keyset>;
 export function keyring(...keysets: Keyset[]): Map<number, Keyset>;
@@ -82,3 +82,7 @@ export function receiptHash(receiptNo: string): Promise<string>;
 
 /** 報告者の証明（16進64文字）。サーバーはこの SHA-256 だけを持つ。 */
 export function reporterProof(receiptNo: string, passphrase: string): Promise<string>;
+
+/** 報告者の鍵の組。publicKey と record をサーバーに置く（record は受付番号＋合言葉で包んだ秘密鍵）。 */
+export function createReporterKey(receiptNo: string, passphrase: string): Promise<{ publicKey: string; record: PrivateKeyRecord }>;
+export function unlockReporterKey(record: PrivateKeyRecord, receiptNo: string, passphrase: string): Promise<CryptoKey>;
