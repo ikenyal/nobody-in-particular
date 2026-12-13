@@ -205,6 +205,8 @@ const fake = await call('POST', '/rest/messages', { jwt: A.jwt, body: { id: rand
 check('A: 報告者になりすまして書けない（sender の列は書けない）', is42501(fake), fake.code);
 const g2 = await call('POST', '/rest/messages', { jwt: A.jwt, body: { id: randomUUID(), case_id: caseId, gen: 2, body_ct: 'v1.2.aa.bb' } });
 check('A: 案件の世代と違う鍵では書けない', g2.code === 409 || is42501(g2), g2.code);
+const ctGen = await call('POST', '/rest/messages', { jwt: A.jwt, body: { id: randomUUID(), case_id: caseId, gen: 1, body_ct: 'v1.2.aa.bb' } });
+check('A: 暗号文の中の世代と gen の列が違うと書けない', ctGen.code === 409 || ctGen.code === 400, ctGen.code);
 for (const [u, label] of [[B, 'B'], [C, 'C']]) {
   const r = await call('GET', `/rest/messages?select=id&case_id=eq.${caseId}`, { jwt: u.jwt });
   check(`${label}: この案件のやり取りは 0 行`, r.code === 200 && r.json.length === 0, `${r.code} ${JSON.stringify(r.json)}`);
@@ -229,6 +231,11 @@ check('A: 報告者のやり取りを読んで復号できる（送り手は rep
   fromRep && fromRep.sender === 'reporter' && fromRep.author_id === null && (await cc.decryptField(opened, 'message', m2, fromRep.body_ct)) === REP_MSG);
 const swapped = await rejects(cc.decryptField(opened, 'message', m1, fromRep.body_ct));
 check('A: やり取りの暗号文を別の行の ID で開こうとしても開かない（AAD）', swapped);
+
+// 担当者を消しても、書いたやり取りは書いた人が空の staff として残る（消す操作そのものが失敗しない）。消さずに戻す
+const del = sql(`begin; delete from public.staff where user_id = ${q(A.id)};
+  select count(*)::int as n from public.messages where id = ${q(m1)} and sender = 'staff' and author_id is null; rollback;`);
+check('admin: 担当者を消しても、やり取りは残り削除も失敗しない', Number(del[0]?.n) === 1, JSON.stringify(del).slice(0, 120));
 
 console.log('== 管理者（amplify_admin、RLS を素通り）から見えるもの');
 const raw = sql(`select c.report_body_ct, c.reporter_name_ct, c.receipt_hash, g.grant_data::text as recovery

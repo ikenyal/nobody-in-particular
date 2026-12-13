@@ -61,5 +61,5 @@
      - 架空の会社・120人の組織図は英語。報告文と比較の測定は英語を主に、日本語も同じ形で用意する
      - 期限の時計は日本の法律（公益通報者保護法の20日、個人情報の漏えいの報告）。英語の画面では「日本の法律による」と明記して出す案。冒頭の困りごとの裏付け（報道・法改正）も英語の読み手向けに説明が要る
      - LLM に出す指示文と、要約・言い換えの候補も英語で検証し直す
-   - ~~やり取り~~ → `messages`（2026-12-14。権限テスト 56 PASS、`docs/evidence/09-messages.md`）
-   - 次：メンバーの追加と鍵の作り直し、閲覧の記録（`access_log`）、`submit_case`・`reporter_case`・`intake_keys` の回数の制限。抜き出しは `spikes/extract-rules/` の形から
+   - ~~やり取り~~ → `messages`（2026-12-14。権限テスト 58 PASS、`docs/evidence/09-messages.md`）
+   - 次：メンバーの追加と鍵の作り直し、閲覧の記録（`access_log`）、`submit_case`・`reporter_case`・`reporter_messages`・`reporter_post_message`・`intake_keys` の回数の制限と、報告者の呼び出しに合言葉の証明（MAC か署名）を付けること（`docs/crypto.md` の最後）。抜き出しは `spikes/extract-rules/` の形から
