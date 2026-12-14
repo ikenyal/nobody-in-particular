@@ -13,6 +13,8 @@ export default function Meter({ text, onRewrite }: { text: string; onRewrite: (n
   const [table, setTable] = useState<MeterTable | null>(null)
   const [error, setError] = useState<unknown>(null)
   const [assist, setAssist] = useState<Assist | null>(null)
+  // AI が確かめたときの本文。本文が変わったら、AI の確認は前の文についてのもの
+  const [assistText, setAssistText] = useState<string | null>(null)
   const [aiBusy, setAiBusy] = useState(false)
   const [aiError, setAiError] = useState<unknown>(null)
 
@@ -40,13 +42,19 @@ export default function Meter({ text, onRewrite }: { text: string; onRewrite: (n
     setAiBusy(true)
     setAiError(null)
     try {
-      setAssist(await askAssist(text))
+      const sent = text
+      setAssist(await askAssist(sent))
+      setAssistText(sent)
     } catch (e) {
       setAiError(e)
     } finally {
       setAiBusy(false)
     }
   }
+
+  // 言い換えで語は消えても、仕事の中身などの文脈から読めることがある（3セット目 g13：「plant」「production targets」→製造）。
+  // 規則はそれを拾えないので、AI の確認の後に本文が変わったら、もう一度 AI で確かめるよう促す（自動では送らない）
+  const stale = assist !== null && assistText !== null && assistText !== text
 
   const people = (k: number | null, total: number) => (k === null ? t('meter.lt5', { total: String(total) }) : t('meter.k', { k: String(k), total: String(total) }))
 
@@ -59,6 +67,7 @@ export default function Meter({ text, onRewrite }: { text: string; onRewrite: (n
         <>
           <p className="meter-k">{people(now.k, table.total)}</p>
           <p>{t(`meter.level.${now.level}`)}</p>
+          {stale && <p className="meter-stale">{t('meter.ai.stale')}</p>}
         </>
       )}
       {clues.length === 0 ? (
@@ -103,10 +112,10 @@ export default function Meter({ text, onRewrite }: { text: string; onRewrite: (n
           )}
         </div>
       )}
-      {assist && rewrites.length === 0 && <p className="note">{t('meter.ai.done')}</p>}
+      {assist && !stale && rewrites.length === 0 && <p className="note">{t('meter.ai.done')}</p>}
       <div className="ai-ask">
-        <button type="button" className="secondary" onClick={onAsk} disabled={aiBusy}>
-          {aiBusy ? t('meter.ai.busy') : assist ? t('meter.ai.again') : t('meter.ai.button')}
+        <button type="button" className={stale ? 'primary' : 'secondary'} onClick={onAsk} disabled={aiBusy}>
+          {aiBusy ? t('meter.ai.busy') : stale ? t('meter.ai.recheck') : assist ? t('meter.ai.again') : t('meter.ai.button')}
         </button>
         <p className="note">{t('meter.ai.note')}</p>
         {aiError !== null && <p className="error">{errorMessage(aiError)}</p>}

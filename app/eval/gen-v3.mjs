@@ -1,4 +1,4 @@
-// 3セット目の文を作る。node eval/gen-v3.mjs
+// 3・4セット目の文を作る。node eval/gen-v3.mjs [--set v4]（既定は v3。セットごとに乱数の種と id の頭文字を変える）
 // 書き手は Nova Pro（メーターの AI の Nova 2 Lite とは別のモデル）。メーターの規則もプロンプトも見せない。
 // 書き手に渡すのは「書いた人について文に入れる事実」と場面だけ。言い回しは書き手に任せる。
 // 種（どの事実を入れるか）は決まった乱数で選ぶ。結果は eval/gen-v3-raw.json（種と文）。正解は別に、規則を知らない採点者が文だけを見て付ける。
@@ -6,7 +6,10 @@ import { writeFileSync } from 'node:fs'
 import { BedrockRuntimeClient, ConverseCommand } from '@aws-sdk/client-bedrock-runtime'
 
 const MODEL = 'apac.amazon.nova-pro-v1:0'
-let x = 20261214
+const SET = process.argv.includes('--set') ? process.argv[process.argv.indexOf('--set') + 1] : 'v3'
+const CONF = { v3: { seed: 20261214, en: 'g', ja: 'h' }, v4: { seed: 7340119, en: 'p', ja: 'q' } }[SET]
+if (!CONF) throw new Error('--set は v3・v4')
+let x = CONF.seed
 const rnd = () => ((x = (x * 1103515245 + 12345) % 2147483648) / 2147483648)
 const pick = (a) => a[Math.floor(rnd() * a.length)]
 
@@ -17,7 +20,7 @@ const FACTS = {
   tenure: ['has worked there less than a year', 'has worked there for several years'],
 }
 const SCENES = ['verbal abuse by a manager', 'sexual harassment', 'a safety hazard that was ignored', 'falsified records', 'a bribe or gift from a supplier', 'unpaid overtime', 'discrimination against a group of workers', 'retaliation after raising a concern', 'theft of company property', 'bullying by coworkers']
-const NAMES = { en: ['Avery Quinn', 'Rowan Ellis', 'Jordan Blake'], ja: ['山本', '中村', '小林'] }
+const NAMES = SET === 'v3' ? { en: ['Avery Quinn', 'Rowan Ellis', 'Jordan Blake'], ja: ['山本', '中村', '小林'] } : { en: ['Casey Morgan', 'Drew Palmer', 'Sam Okafor'], ja: ['加藤', '吉田', '松本'] }
 
 const seeds = []
 for (let i = 0; i < 30; i++) {
@@ -28,7 +31,7 @@ for (let i = 0; i < 30; i++) {
   if (rnd() < 0.2) facts.push('the writer was the only person there when it happened')
   const other = rnd() < 0.3 ? `the other person involved works in ${pick(['Sales', 'Logistics', 'Manufacturing', 'General Affairs'])}` : null
   const name = rnd() < 0.15 ? pick(NAMES[lang]) : null
-  seeds.push({ id: `${lang === 'en' ? 'g' : 'h'}${String(i % 15 + 1).padStart(2, '0')}`, lang, scene: pick(SCENES), facts, other, name })
+  seeds.push({ id: `${lang === 'en' ? CONF.en : CONF.ja}${String(i % 15 + 1).padStart(2, '0')}`, lang, scene: pick(SCENES), facts, other, name })
 }
 
 const client = new BedrockRuntimeClient({ region: 'ap-northeast-1' })
@@ -49,4 +52,4 @@ for (const s of seeds) {
   out.push({ ...s, text })
   console.log(s.id, text)
 }
-writeFileSync(new URL('gen-v3-raw.json', import.meta.url), JSON.stringify({ model: MODEL, note: '種（facts・other・name）は書き手に渡した指示。正解ではない（書き手が書かなかった・違う形で書いたものがある）。正解は cases-v3.json', cases: out }, null, 1))
+writeFileSync(new URL(`gen-${SET}-raw.json`, import.meta.url), JSON.stringify({ model: MODEL, note: '種（facts・other・name）は書き手に渡した指示。正解ではない（書き手が書かなかった・違う形で書いたものがある）。正解は cases-v3.json・cases-v4.json', cases: out }, null, 1))

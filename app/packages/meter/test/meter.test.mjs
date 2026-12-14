@@ -228,3 +228,11 @@ test('2セット目で見つかった言い回し（調整）', () => {
   assert.ok(!b('around 2 pm at lunch').includes('shift=Night'));
   assert.ok(!b('at 9 am').includes('shift=Night'));
 });
+
+test('3セット目で見つかった言い回し（調整）', () => {
+  const b = (x) => [...new Set(brief(extractByRules(x)))];
+  for (const x of ['製造部門で働き始めて半年ですが', '倉庫Aで働き始めてまだ半年ですが', '働き始めて間もないですが', '入社してから半年の間に']) assert.ok(b(x).includes('tenure=Under 1 year'), x);
+  for (const x of ['販売部で長年働いていますが', 'この職場ではベテランです']) assert.ok(b(x).includes('tenure=1 year or more'), x);
+  for (const x of ['その時は他の誰もいませんでした', 'その時は私一人しかいませんでした', '周りには誰もいませんでした']) assert.ok(b(x).includes('alone=alone'), x);
+  for (const x of ['昼勤務の製造部門ですが', '昼勤で働いています']) assert.ok(b(x).includes('shift=Day'), x);
+});

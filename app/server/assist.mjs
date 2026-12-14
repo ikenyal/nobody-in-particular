@@ -62,6 +62,8 @@ export const SYSTEM = [
   'Copy each phrase exactly as written. Mark whether it is about the writer or about someone else; when unsure, say "reporter".',
   'For each phrase about the writer, suggest a less specific wording in the same language as the text that keeps what happened (for example "last Tuesday on the night shift" -> "recently, during a shift").',
   'Each suggestion is a drop-in: the replacement is put exactly where the quote was. So quote the whole phrase you are rewriting, and write the replacement to fit between the words before and after it. Before answering, read the sentence with the replacement in place and check it is grammatical and says the same thing.',
+  'In still_reveals, judge the whole sentence after the replacement, not just the replaced words: if the job, tasks, equipment or hours mentioned elsewhere still point to a department, shift or tenure (e.g. "production targets at the plant" still means Manufacturing), list it.',
+  'Do not stack vague words (not "あるシフトのある部署で働いていますが", not "a shift in some department"). If a detail is not needed for the report, drop it and keep the sentence natural (e.g. "働いていますが", "I work here").',
   'A good replacement removes the detail itself, not just the wording: "recently joined" is no better than "a few weeks after I joined". For each suggestion, list the kinds whose value can still be worked out from the replacement (usually none).',
   'Do not judge the report and do not rewrite anything else.',
 ].join(' ')

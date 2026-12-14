@@ -12,7 +12,7 @@ const here = (f) => new URL(f, import.meta.url)
 const MODEL = 'jp.amazon.nova-2-lite-v1:0'
 const RUNS = 2
 const SET = process.argv.includes('--set') ? process.argv[process.argv.indexOf('--set') + 1] : 'v1'
-if (!['v1', 'v2', 'v3'].includes(SET)) throw new Error('--set は v1・v2・v3')
+if (!['v1', 'v2', 'v3', 'v4'].includes(SET)) throw new Error('--set は v1〜v4')
 const sfx = SET === 'v1' ? '' : `-set${SET.slice(1)}`
 const { cases } = JSON.parse(readFileSync(here(SET === 'v1' ? 'cases.json' : `cases-${SET}.json`), 'utf8'))
 
@@ -117,6 +117,21 @@ for (const c of cases) {
   const three = j ? truthMeasure(j.remaining) : null
   rows.push({ c, one, two: truth, meter: now, chosen, all, three, j })
 }
+// ---- 言い換えの後の文を AI で確かめ直す（画面の「今の文を AI で確認する」と同じ。保存があれば使う）----
+runs.recheck ??= {}
+let recheckClient = null
+for (const r of rows) {
+  if (!r.chosen.length) { r.re = r.all; continue }
+  let a2 = runs.recheck[r.c.id]
+  if (!a2 || a2.text !== r.all.text) {
+    recheckClient ??= new BedrockRuntimeClient({ region: 'ap-northeast-1' })
+    const { tool } = await runAssist(recheckClient, MODEL, r.all.text)
+    a2 = runs.recheck[r.c.id] = { text: r.all.text, clues: tool.clues ?? [], rewrites: tool.rewrites ?? [] }
+    process.stderr.write('r')
+  }
+  r.re = measure(table, cluesOf(r.all.text, a2))
+}
+writeFileSync(runsFile, JSON.stringify(runs, null, 1))
 const count = (f) => rows.filter(f).length
 const median = (xs) => {
   const v = xs.map((k) => (k === null ? 0 : k)).sort((p, q) => p - q)
@@ -139,6 +154,8 @@ if (judgedRows.length) {
   log('')
   log(`言い換えで文が崩れた：${broken.length}/30（意味が変わった ${broken.filter((r) => r.j.broken === 'meaning').length}、文法だけ ${broken.filter((r) => r.j.broken === 'grammar').length}）${broken.map((r) => r.c.id).join(' ')}`)
   log(`言い換えの後、メーターの段階が人の判定より甘かった（危険側）：${lies.length}/30 ${lies.map((r) => `${r.c.id}（メーター ${r.all.level}・判定 ${r.three.level}）`).join(' ')}`)
+  const lies2 = judgedRows.filter((r) => r.chosen.length && ({ red: 0, yellow: 1, green: 2 })[r.re.level] > ({ red: 0, yellow: 1, green: 2 })[r.three.level])
+  log(`  └ 言い換えの後の文を AI で確かめ直した後：${lies2.length}/30 ${lies2.map((r) => `${r.c.id}（メーター ${r.re.level}・判定 ${r.three.level}）`).join(' ')}`)
 }
 log('')
 log(`メーター（規則＋AI #1）が本当より甘く出た件数（危険側：メーターの段階が正解より良い）：${count((r) => ({ red: 0, yellow: 1, green: 2 })[r.meter.level] > ({ red: 0, yellow: 1, green: 2 })[r.two.level])}/30`)
