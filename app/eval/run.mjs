@@ -1,5 +1,5 @@
 // 架空の通報文30件の測定。node eval/run.mjs [--set v2] [--fresh]
-// --set v2：2セット目（cases-v2.json。記事の数字用）。結果のファイル名に -set2 が付く
+// --set v2：2セット目（cases-v2.json）。--set v3：3セット目（cases-v3.json。別のモデルが書き、規則を知らない採点者が正解を付けた）。結果のファイル名に -set2・-set3 が付く
 // - AI は手元の AWS の認証で、サーバーと同じプロンプト・同じモデル（Nova 2 Lite）を直接呼ぶ。結果は eval/llm-runs.json に保存し、
 //   2回目以降はそれを使う（--fresh で取り直す）。同じ文を2回流して揺れも見る
 // - 正解は eval/cases.json。言い換えの後に本当に残ったものの判定（人）は eval/judged.json
@@ -11,9 +11,10 @@ import { runAssist } from '../server/assist.mjs'
 const here = (f) => new URL(f, import.meta.url)
 const MODEL = 'jp.amazon.nova-2-lite-v1:0'
 const RUNS = 2
-const SET2 = process.argv.includes('--set') && process.argv[process.argv.indexOf('--set') + 1] === 'v2'
-const sfx = SET2 ? '-set2' : ''
-const { cases } = JSON.parse(readFileSync(here(SET2 ? 'cases-v2.json' : 'cases.json'), 'utf8'))
+const SET = process.argv.includes('--set') ? process.argv[process.argv.indexOf('--set') + 1] : 'v1'
+if (!['v1', 'v2', 'v3'].includes(SET)) throw new Error('--set は v1・v2・v3')
+const sfx = SET === 'v1' ? '' : `-set${SET.slice(1)}`
+const { cases } = JSON.parse(readFileSync(here(SET === 'v1' ? 'cases.json' : `cases-${SET}.json`), 'utf8'))
 
 // ---- 組織図の人数の表（migrations/20261214170000 と同じ規則、meter_table と同じ形）----
 const DEPTS = ['Logistics', 'Sales', 'General Affairs', 'Manufacturing']

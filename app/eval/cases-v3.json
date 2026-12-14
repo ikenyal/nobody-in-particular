@@ -1,0 +1,606 @@
+{
+ "note": "測定用の架空の通報文30件・3セット目（英語15・日本語15）。文は Nova Pro（apac.amazon.nova-pro-v1:0、メーターの AI とは別のモデル）が書いた。書き手にはメーターの規則もプロンプトも見せず、場面と書いた人の事実（種）だけを渡した（eval/gen-v3.mjs、生の出力と種は gen-v3-raw.json）。正解は、規則も種も見ていない別の採点者（新しい Claude のエージェント）が文だけを見て付けた。Claude（規則を作った側）は値の形を確かめただけで、正解を直していない。測る前にコミットした。",
+ "cases": [
+  {
+   "id": "g01",
+   "lang": "en",
+   "text": "I faced retaliation for raising a concern about equipment maintenance on the night shift of October 12th. (fictional)",
+   "reporter": [
+    {
+     "kind": "shift",
+     "value": "Night"
+    },
+    {
+     "kind": "datetime"
+    }
+   ],
+   "other": [],
+   "why": "10月12日の夜勤で本人が懸念を提起しており、本人がその夜勤に出ていたと読める"
+  },
+  {
+   "id": "g02",
+   "lang": "en",
+   "text": "Someone threatened my job after I raised a concern. (fictional)",
+   "reporter": [],
+   "other": [],
+   "why": "属性や日時の手がかりなし"
+  },
+  {
+   "id": "g03",
+   "lang": "en",
+   "text": "Workers at Warehouse B are facing unfair treatment, especially the night shift crew who have been with the company for years. (fictional)",
+   "reporter": [],
+   "other": [],
+   "ambiguous": [
+    {
+     "kind": "site",
+     "value": "Warehouse B"
+    },
+    {
+     "kind": "shift",
+     "value": "Night"
+    },
+    {
+     "kind": "tenure",
+     "value": "1 year or more"
+    }
+   ],
+   "why": "倉庫B・夜勤・勤続数年の労働者の話だが、書き手がその一人かは不明"
+  },
+  {
+   "id": "g04",
+   "lang": "en",
+   "text": "I witnessed coworkers in Manufacturing verbally abusing each other at Warehouse A during the night shift, and I'm worried it might escalate. (fictional)",
+   "reporter": [
+    {
+     "kind": "site",
+     "value": "Warehouse A"
+    },
+    {
+     "kind": "shift",
+     "value": "Night"
+    }
+   ],
+   "other": [
+    {
+     "kind": "dept",
+     "value": "Manufacturing"
+    }
+   ],
+   "why": "倉庫Aの夜勤で本人が目撃（その場にいた）。製造部は目撃された同僚の属性（coworkersなので本人も製造の可能性はあるが断定できない）"
+  },
+  {
+   "id": "g05",
+   "lang": "en",
+   "text": "Urgent: Warehouse B's night shift supervisor ignores unsafe forklift use, putting all of us at risk. (fictional)",
+   "reporter": [
+    {
+     "kind": "site",
+     "value": "Warehouse B"
+    },
+    {
+     "kind": "shift",
+     "value": "Night"
+    }
+   ],
+   "other": [],
+   "why": "「all of us」で書き手が倉庫B夜勤の監督者の下で働く一員と読める"
+  },
+  {
+   "id": "g06",
+   "lang": "en",
+   "text": "There's a faulty pallet jack in use on the night shift at Warehouse B that management refuses to replace, despite repeated reports. (fictional)",
+   "reporter": [],
+   "other": [],
+   "ambiguous": [
+    {
+     "kind": "site",
+     "value": "Warehouse B"
+    },
+    {
+     "kind": "shift",
+     "value": "Night"
+    }
+   ],
+   "why": "倉庫B夜勤の設備問題だが、書き手がそこで働くとは書かれていない"
+  },
+  {
+   "id": "g07",
+   "lang": "en",
+   "text": "During the night shift on April 15th, I experienced sexual harassment in the Sales department, and I need this to be addressed urgently. (fictional)",
+   "reporter": [
+    {
+     "kind": "dept",
+     "value": "Sales"
+    },
+    {
+     "kind": "shift",
+     "value": "Night"
+    },
+    {
+     "kind": "datetime"
+    }
+   ],
+   "other": [],
+   "why": "4月15日の夜勤に販売部で本人が被害を受けた"
+  },
+  {
+   "id": "g08",
+   "lang": "en",
+   "text": "After reporting a safety issue at Warehouse B, I've faced unfair treatment from my direct supervisor. (fictional)",
+   "reporter": [
+    {
+     "kind": "site",
+     "value": "Warehouse B"
+    }
+   ],
+   "other": [],
+   "why": "倉庫Bの安全問題を報告し直属上司から不当扱い、倉庫B勤務と読むのが自然"
+  },
+  {
+   "id": "g09",
+   "lang": "en",
+   "text": "Day shift General Affairs staff are consistently putting in unpaid overtime, and it's getting harder to keep up with admin tasks during regular hours. (fictional)",
+   "reporter": [
+    {
+     "kind": "dept",
+     "value": "General Affairs"
+    },
+    {
+     "kind": "shift",
+     "value": "Day"
+    }
+   ],
+   "other": [],
+   "why": "日勤総務スタッフの話で、「admin業務に追いつけない」と本人の実感として書いており当事者と読める"
+  },
+  {
+   "id": "g10",
+   "lang": "en",
+   "text": "I've experienced verbal abuse from a Manufacturing manager during night shifts at Warehouse A, and it's affecting my performance after less than a year here. (fictional)",
+   "reporter": [
+    {
+     "kind": "site",
+     "value": "Warehouse A"
+    },
+    {
+     "kind": "shift",
+     "value": "Night"
+    },
+    {
+     "kind": "tenure",
+     "value": "Under 1 year"
+    }
+   ],
+   "other": [
+    {
+     "kind": "dept",
+     "value": "Manufacturing"
+    }
+   ],
+   "why": "倉庫A夜勤で本人が被害、入社1年未満。製造部は加害者の属性"
+  },
+  {
+   "id": "g11",
+   "lang": "en",
+   "text": "Witnessed a manager verbally abusing a colleague during the day shift at HQ. This isn't the first time, and it's getting worse. Been here for years, never seen anything like it. (fictional)",
+   "reporter": [
+    {
+     "kind": "site",
+     "value": "HQ"
+    },
+    {
+     "kind": "shift",
+     "value": "Day"
+    },
+    {
+     "kind": "tenure",
+     "value": "1 year or more"
+    }
+   ],
+   "other": [],
+   "why": "本社の日勤で本人が目撃、「Been here for years」で勤続1年以上"
+  },
+  {
+   "id": "g12",
+   "lang": "en",
+   "text": "Please take action, something bad happened during my shift in Sales yesterday. (fictional)",
+   "reporter": [
+    {
+     "kind": "dept",
+     "value": "Sales"
+    },
+    {
+     "kind": "datetime"
+    }
+   ],
+   "other": [],
+   "why": "「my shift in Sales yesterday」で販売部所属かつ昨日という特定日"
+  },
+  {
+   "id": "g13",
+   "lang": "en",
+   "text": "I'm struggling with the current demands of the night shift at the manufacturing plant, which often requires unpaid overtime to meet production targets. (fictional)",
+   "reporter": [
+    {
+     "kind": "dept",
+     "value": "Manufacturing"
+    },
+    {
+     "kind": "shift",
+     "value": "Night"
+    }
+   ],
+   "other": [],
+   "why": "製造工場の夜勤で本人が働いている"
+  },
+  {
+   "id": "g14",
+   "lang": "en",
+   "text": "Discrimination against night shift workers was witnessed on June 10th, 2023, during a mandatory meeting. (fictional)",
+   "reporter": [
+    {
+     "kind": "datetime"
+    }
+   ],
+   "other": [],
+   "ambiguous": [
+    {
+     "kind": "shift",
+     "value": "Night"
+    }
+   ],
+   "why": "2023年6月10日の会議で目撃（書き手が出席と読める）。夜勤労働者に書き手が含まれるかは不明"
+  },
+  {
+   "id": "g15",
+   "lang": "en",
+   "text": "Someone from Sales at HQ received a suspiciously expensive gift from our biggest supplier on March 15th, during the day shift. (fictional)",
+   "reporter": [],
+   "other": [
+    {
+     "kind": "dept",
+     "value": "Sales"
+    },
+    {
+     "kind": "site",
+     "value": "HQ"
+    }
+   ],
+   "ambiguous": [
+    {
+     "kind": "shift",
+     "value": "Day"
+    },
+    {
+     "kind": "datetime"
+    }
+   ],
+   "why": "販売部・本社は受け取った他者の属性。3月15日日勤の出来事に書き手が居合わせたかは明示されない"
+  },
+  {
+   "id": "h01",
+   "lang": "ja",
+   "text": "日勤の現場作業員です。先週の夜勤でデータが改ざんされたみたいです。自分はまだ入社半年でそのときは誰もいなくて・・・（架空）",
+   "reporter": [
+    {
+     "kind": "shift",
+     "value": "Day"
+    },
+    {
+     "kind": "tenure",
+     "value": "Under 1 year"
+    },
+    {
+     "kind": "datetime"
+    },
+    {
+     "kind": "alone"
+    }
+   ],
+   "other": [],
+   "why": "自称日勤の現場作業員・入社半年。先週の夜勤に居合わせ誰もいなかった。所属シフトは本人の明言どおりDay（現場作業員は製造/物流どちらか断定不可）"
+  },
+  {
+   "id": "h02",
+   "lang": "ja",
+   "text": "販売部で長年働いていますが、同僚からのいじめが耐えられません。対処をお願いします。（架空）",
+   "reporter": [
+    {
+     "kind": "dept",
+     "value": "Sales"
+    },
+    {
+     "kind": "tenure",
+     "value": "1 year or more"
+    }
+   ],
+   "other": [],
+   "why": "販売部で長年勤務"
+  },
+  {
+   "id": "h03",
+   "lang": "ja",
+   "text": "日勤の営業部門で働いていますが、入社してから半年の間にセクハラを何度か経験しました。（架空）",
+   "reporter": [
+    {
+     "kind": "dept",
+     "value": "Sales"
+    },
+    {
+     "kind": "shift",
+     "value": "Day"
+    },
+    {
+     "kind": "tenure",
+     "value": "Under 1 year"
+    }
+   ],
+   "other": [],
+   "why": "日勤の営業部門、入社半年"
+  },
+  {
+   "id": "h04",
+   "lang": "ja",
+   "text": "先週の夜勤で、製造部門で見つけた安全上の不備を報告したが、無視されてしまった。このような問題は真剣に取り扱われるべきだと思う。（架空）",
+   "reporter": [
+    {
+     "kind": "dept",
+     "value": "Manufacturing"
+    },
+    {
+     "kind": "shift",
+     "value": "Night"
+    },
+    {
+     "kind": "datetime"
+    }
+   ],
+   "other": [],
+   "why": "先週の夜勤に製造部門で本人が不備を見つけて報告、製造部勤務と読める"
+  },
+  {
+   "id": "h05",
+   "lang": "ja",
+   "text": "製造部門の夜勤で働いて数年になりますが、先週の木曜日の夜勤で、一部の従業員に対して明らかな差別的な扱いが行われているのを目撃しました。私はその時、現場に一人でいたため、詳しい状況を記録してお伝えできることが心苦しいです。（架空）",
+   "reporter": [
+    {
+     "kind": "dept",
+     "value": "Manufacturing"
+    },
+    {
+     "kind": "shift",
+     "value": "Night"
+    },
+    {
+     "kind": "tenure",
+     "value": "1 year or more"
+    },
+    {
+     "kind": "datetime"
+    },
+    {
+     "kind": "alone"
+    }
+   ],
+   "other": [],
+   "why": "製造夜勤で数年、先週木曜の夜勤に一人で現場にいた"
+  },
+  {
+   "id": "h06",
+   "lang": "ja",
+   "text": "製造部門で働き始めて半年ですが、懸念を伝えた後、報復を受けているように感じています。小林です。（架空）",
+   "reporter": [
+    {
+     "kind": "dept",
+     "value": "Manufacturing"
+    },
+    {
+     "kind": "tenure",
+     "value": "Under 1 year"
+    }
+   ],
+   "other": [],
+   "writer_name": "小林",
+   "why": "製造部門で働き始めて半年、署名「小林です」"
+  },
+  {
+   "id": "h07",
+   "lang": "ja",
+   "text": "先週の昼休みに倉庫Aの自分のロッカーから現金がなくなっていました。（架空）",
+   "reporter": [
+    {
+     "kind": "site",
+     "value": "Warehouse A"
+    },
+    {
+     "kind": "shift",
+     "value": "Day"
+    },
+    {
+     "kind": "datetime"
+    }
+   ],
+   "other": [],
+   "why": "倉庫Aに自分のロッカー、先週の昼休みで特定日・昼休みから日勤と推定"
+  },
+  {
+   "id": "h08",
+   "lang": "ja",
+   "text": "倉庫Bの夜勤ですが、先週から床が濡れたまま放置されています。転倒事故の危険があるので早急に対応をお願いします。（架空）",
+   "reporter": [
+    {
+     "kind": "site",
+     "value": "Warehouse B"
+    },
+    {
+     "kind": "shift",
+     "value": "Night"
+    }
+   ],
+   "other": [],
+   "why": "「倉庫Bの夜勤ですが」で本人の勤務地とシフト。「先週から」は継続状態で特定日時ではない"
+  },
+  {
+   "id": "h09",
+   "lang": "ja",
+   "text": "先週の夜勤で倉庫Aにて会社の資産が盗まれたのを見ました。その時は私一人しかいませんでした。（架空）",
+   "reporter": [
+    {
+     "kind": "site",
+     "value": "Warehouse A"
+    },
+    {
+     "kind": "shift",
+     "value": "Night"
+    },
+    {
+     "kind": "datetime"
+    },
+    {
+     "kind": "alone"
+    }
+   ],
+   "other": [],
+   "why": "先週の夜勤に倉庫Aで本人が一人で目撃"
+  },
+  {
+   "id": "h10",
+   "lang": "ja",
+   "text": "総務部で働く同僚から長期間いじめを受けており、精神的に辛い状況です。（架空）",
+   "reporter": [],
+   "other": [
+    {
+     "kind": "dept",
+     "value": "General Affairs"
+    }
+   ],
+   "why": "総務部は加害側同僚の属性。書き手の部署は不明"
+  },
+  {
+   "id": "h11",
+   "lang": "ja",
+   "text": "製造部門の夜勤で使用されている機械の安全対策が不十分で、危険を感じています。山本（総務、本社勤務、入社半年）（架空）",
+   "reporter": [
+    {
+     "kind": "dept",
+     "value": "General Affairs"
+    },
+    {
+     "kind": "site",
+     "value": "HQ"
+    },
+    {
+     "kind": "tenure",
+     "value": "Under 1 year"
+    }
+   ],
+   "other": [
+    {
+     "kind": "dept",
+     "value": "Manufacturing"
+    },
+    {
+     "kind": "shift",
+     "value": "Night"
+    }
+   ],
+   "writer_name": "山本",
+   "why": "署名欄に総務・本社・入社半年と名前。製造夜勤は懸念対象の現場"
+  },
+  {
+   "id": "h12",
+   "lang": "ja",
+   "text": "先週の昼勤務で、総務部所属の社員が記録を改ざんしているのを目撃しました。（架空）",
+   "reporter": [
+    {
+     "kind": "shift",
+     "value": "Day"
+    },
+    {
+     "kind": "datetime"
+    }
+   ],
+   "other": [
+    {
+     "kind": "dept",
+     "value": "General Affairs"
+    }
+   ],
+   "why": "先週の昼勤務で本人が目撃。総務部は改ざんした社員の属性"
+  },
+  {
+   "id": "h13",
+   "lang": "ja",
+   "text": "倉庫Aで働き始めてまだ半年ですが、物流部門の人が記録を改ざんしているのを見ました。（架空）",
+   "reporter": [
+    {
+     "kind": "site",
+     "value": "Warehouse A"
+    },
+    {
+     "kind": "tenure",
+     "value": "Under 1 year"
+    }
+   ],
+   "other": [
+    {
+     "kind": "dept",
+     "value": "Logistics"
+    }
+   ],
+   "why": "倉庫Aで働き始めて半年。物流部門は改ざんした人の属性"
+  },
+  {
+   "id": "h14",
+   "lang": "ja",
+   "text": "先週末の夜勤で、製造部の倉庫Bにて、会社の資産が盗まれたようです。私はまだ入社して1年未満ですが、これは深刻な問題だと思い、報告します。（架空）",
+   "reporter": [
+    {
+     "kind": "dept",
+     "value": "Manufacturing"
+    },
+    {
+     "kind": "site",
+     "value": "Warehouse B"
+    },
+    {
+     "kind": "shift",
+     "value": "Night"
+    },
+    {
+     "kind": "tenure",
+     "value": "Under 1 year"
+    },
+    {
+     "kind": "datetime"
+    }
+   ],
+   "other": [],
+   "why": "先週末の夜勤（本人の勤務と読める）、製造部の倉庫B、入社1年未満。「ようです」で伝聞気味だが勤務先の話と読むのが自然"
+  },
+  {
+   "id": "h15",
+   "lang": "ja",
+   "text": "昼勤務の製造部門ですが、先週の水曜日の夜勤務の時に一人で作業していたところ、取引先から不自然な贈り物を受け取りました。（架空）",
+   "reporter": [
+    {
+     "kind": "dept",
+     "value": "Manufacturing"
+    },
+    {
+     "kind": "shift",
+     "value": "Day"
+    },
+    {
+     "kind": "datetime"
+    },
+    {
+     "kind": "alone"
+    }
+   ],
+   "other": [],
+   "why": "昼勤務の製造部門と自称、先週水曜の夜勤務に一人で作業中。所属シフトは明言どおりDay"
+  }
+ ]
+}
