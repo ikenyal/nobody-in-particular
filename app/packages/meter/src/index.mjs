@@ -251,3 +251,55 @@ export function level(k, clues) {
   if (k < 20) return extra ? 'red' : 'yellow';
   return extra ? 'yellow' : 'green';
 }
+
+// ---------- 画面と測定で共有する、数え直しの手順 ----------
+
+const RANK = { red: 0, yellow: 1, green: 2 };
+export const clueId = (c) => `${c.kind}:${c.start}:${c.end}`;
+const keysOf = (cs) => new Set(cs.filter((c) => c.counted).map((c) => `${c.kind}|${c.value}`));
+
+/** 規則の手がかり ＋ AI の手がかり（足すだけ）。本人が「自分のことではない」と言ったものは数えない */
+export function cluesOf(text, assist, notMe = new Set()) {
+  const merged = mergeLLM(text, extractByRules(text), assist?.clues).clues;
+  return merged.map((c) => (notMe.has(clueId(c)) ? { ...c, counted: false } : c));
+}
+
+export function measure(table, clues) {
+  const k = kFromTable(table, toRosterQueries(clues));
+  return { k, level: level(k, clues) };
+}
+
+/**
+ * 言い換えの候補を、当てはめた後の本文で数え直して選ぶ。AI はもう一度呼ばない（規則 ＋ 先にもらった AI の手がかり）。
+ * 出す条件：人数が増える・段階が良くなる、または、手がかりが本当に1つ以上消えて新しい手がかりが増えない。
+ * AI が「まだ分かる値」と答えたものは、消えたと見なさない（cluesAfterRewrite）。
+ */
+export function checkedRewrites(text, assist, table, now) {
+  const before = cluesOf(text, assist);
+  const beforeKeys = keysOf(before);
+  const ok = [];
+  for (const r of assist?.rewrites ?? []) {
+    const next = applyRewrite(text, r);
+    if (next === null) continue;
+    const after = cluesAfterRewrite(text, r, before, cluesOf(next, assist));
+    const afterKeys = keysOf(after);
+    const removes = [...beforeKeys].some((k) => !afterKeys.has(k));
+    const adds = [...afterKeys].some((k) => !beforeKeys.has(k));
+    const m = measure(table, after);
+    if (RANK[m.level] > RANK[now.level] || (m.k ?? 0) > (now.k ?? 0) || (removes && !adds)) ok.push({ rewrite: r, text: next, ...m });
+  }
+  return ok;
+}
+
+/** 選んだ候補を全部当てはめた本文と、そのときの人数。AI が「まだ分かる」と答えた手がかりは残して数える */
+export function applyAll(text, assist, table, chosen) {
+  let cur = text;
+  const kept = [];
+  for (const c of chosen) {
+    const next = applyRewrite(cur, c.rewrite);
+    if (next === null) continue;
+    kept.push(...cluesAfterRewrite(cur, c.rewrite, cluesOf(cur, assist), []));
+    cur = next;
+  }
+  return { text: cur, ...measure(table, [...cluesOf(cur, assist), ...kept]) };
+}

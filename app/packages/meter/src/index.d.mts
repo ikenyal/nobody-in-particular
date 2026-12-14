@@ -46,3 +46,19 @@ export const ROSTER_VALUES: string[];
 export function mergeLLM(text: string, ruleClues: Clue[], llmClues: LlmClue[] | null | undefined): { clues: Clue[]; rejected: (LlmClue & { why: string })[] };
 export function applyRewrite(text: string, rewrite: Rewrite): string | null;
 export function cluesAfterRewrite(text: string, rewrite: Rewrite, beforeClues: Clue[], afterClues: Clue[]): Clue[];
+export type Level = 'red' | 'yellow' | 'green';
+export interface Assist {
+  clues: LlmClue[];
+  rewrites: Rewrite[];
+}
+export interface CheckedRewrite {
+  rewrite: Rewrite;
+  text: string;
+  k: number | null;
+  level: Level;
+}
+export function clueId(c: Clue): string;
+export function cluesOf(text: string, assist: Assist | null, notMe?: ReadonlySet<string>): Clue[];
+export function measure(table: MeterTable, clues: Clue[]): { k: number | null; level: Level };
+export function checkedRewrites(text: string, assist: Assist, table: MeterTable, now: { k: number | null; level: Level }): CheckedRewrite[];
+export function applyAll(text: string, assist: Assist, table: MeterTable, chosen: CheckedRewrite[]): { text: string; k: number | null; level: Level };
