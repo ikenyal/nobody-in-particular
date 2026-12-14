@@ -108,6 +108,7 @@ export default function Members({ c, onChanged }: { c: OpenedCase; onChanged: ()
         </div>
       )}
       {nameLocked && <p className="meta">{t('members.nameLocked')}</p>}
+      {scope === 'summary' && !c.summary && <p className="error">{t('members.noSummary')}</p>}
       <p className="meta">{t('members.note')}</p>
       {error !== null && <p className="error" role="alert">{errorMessage(error)}</p>}
     </section>

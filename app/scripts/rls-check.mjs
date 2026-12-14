@@ -495,6 +495,24 @@ console.log('== メンバーの追加と、鍵の作り直し');
   const bOpen = await call('POST', '/rest/rpc/open_case', { jwt: B.jwt, body: { p_case_id: caseId } });
   check('B: 要約は読める', (await cc.decryptField(cc.keyring(bKs), 'summary', caseId, bOpen.json[0].summary_ct)) === '夜勤帯での出来事（架空）');
   check('B: 本文の鍵は配られていないので本文は読めない', await rejects(cc.decryptField(cc.keyring(bKs), 'report_body', caseId, bOpen.json[0].report_body_ct)));
+  // 要約を書く（全文のメンバーだけ。今の世代の暗号文だけ）
+  const NEW_SUMMARY = '人の配置についての相談（架空・rls-check）';
+  const sumLog = () => Number(sql(`select count(*)::int as n from private.access_log where case_id = ${q(caseId)} and action = 'summary'`)[0]?.n);
+  const sumOk = await call('POST', '/rest/rpc/set_case_summary', { jwt: A.jwt, body: { p_case_id: caseId, p_summary_ct: await cc.encryptField(opened, 'summary', caseId, NEW_SUMMARY) } });
+  const bOpen2 = await call('POST', '/rest/rpc/open_case', { jwt: B.jwt, body: { p_case_id: caseId } });
+  check('A: 全文のメンバーは要約を書け、要約のみの B がそれを復号できる（記録1件）',
+    (sumOk.code === 200 || sumOk.code === 204) && sumLog() === 1
+    && (await cc.decryptField(cc.keyring(bKs), 'summary', caseId, bOpen2.json[0].summary_ct)) === NEW_SUMMARY, `${sumOk.code} ${sumLog()}`);
+  const sumB = await call('POST', '/rest/rpc/set_case_summary', { jwt: B.jwt, body: { p_case_id: caseId, p_summary_ct: await cc.encryptField(bKs, 'summary', caseId, '書き換え（架空）') } });
+  check('B: 要約のみのメンバーは要約を書けない', is42501(sumB), sumB.code);
+  const sumC = await call('POST', '/rest/rpc/set_case_summary', { jwt: C.jwt, body: { p_case_id: caseId, p_summary_ct: null } });
+  check('C: メンバーでない人は要約を消せない', is42501(sumC), sumC.code);
+  const sumPlain = await call('POST', '/rest/rpc/set_case_summary', { jwt: A.jwt, body: { p_case_id: caseId, p_summary_ct: 'plain text summary' } });
+  check('A: 暗号文でない要約は置けない', sumPlain.code === 400, sumPlain.code);
+  const okCt = await cc.encryptField(opened, 'summary', caseId, '別の世代（架空）');
+  const sumGen = await call('POST', '/rest/rpc/set_case_summary', { jwt: A.jwt, body: { p_case_id: caseId, p_summary_ct: okCt.replace(/^v1\.1\./, 'v1.7.') } });
+  check('A: 今の世代でない暗号文の要約は置けない', sumGen.code === 400, sumGen.code);
+  check('失敗は記録に残らない', sumLog() === 1, sumLog());
   const bMsg = await call('POST', '/rest/rpc/staff_messages', { jwt: B.jwt, body: { p_case_id: caseId } });
   const bAtt = await call('POST', '/rest/rpc/staff_attachment_list', { jwt: B.jwt, body: { p_case_id: caseId } });
   const bAtt1 = await call('POST', '/rest/rpc/staff_attachment', { jwt: B.jwt, body: { p_case_id: caseId, p_id: attachIds[0] } });

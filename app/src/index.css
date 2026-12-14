@@ -119,3 +119,4 @@ button:disabled { opacity: 0.6; cursor: default; }
 .attach-list li { display: flex; gap: 0.8rem; align-items: flex-start; }
 .attach-list img { max-width: 14rem; max-height: 14rem; border: 1px solid #ddd; border-radius: 0.3rem; }
 .attach-removed { margin: 0; font-weight: 600; color: #245c2a; }
+.summary-editor textarea { width: 100%; }

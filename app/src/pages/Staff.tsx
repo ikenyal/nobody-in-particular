@@ -10,6 +10,7 @@ import Deadlines, { DeadlineBadge } from './Deadlines'
 import { loadMyDeadlines, nextDeadline, type CaseDeadlines } from '../lib/deadlines'
 import Members from './Members'
 import { StaffAttachments } from './Attachments'
+import SummaryEditor from './SummaryEditor'
 
 export type Session = { userId: string; email: string | null }
 
@@ -114,6 +115,9 @@ export default function Staff() {
               )}
               {/* 写真も本文の鍵で暗号化しているので、本文の鍵を持つ範囲だけ（summary には DB も一覧を返さない） */}
               {c.scope !== 'summary' && <StaffAttachments c={c} />}
+              {c.scope === 'full' && c.current && (
+                <SummaryEditor c={c} onSaved={(summary) => setCases((cs) => cs && cs.map((x) => (x.id === c.id ? { ...x, summary } : x)))} />
+              )}
               {c.scope === 'full' && c.current && <Members c={c} onChanged={reloadCases} />}
               <AccessLog load={() => loadAccessLog(c)} />
             </CaseView>

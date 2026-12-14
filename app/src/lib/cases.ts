@@ -286,7 +286,7 @@ export async function openStaffCase(c: OpenedCase): Promise<OpenedCase> {
 export interface AccessEntry {
   displayName: string
   isMe: boolean
-  action: 'open' | 'messages' | 'member_add' | 'member_remove' | 'deadline' | 'attachment' | 'name_share'
+  action: 'open' | 'messages' | 'member_add' | 'member_remove' | 'deadline' | 'attachment' | 'name_share' | 'summary'
   detail: string | null
   at: string
 }
@@ -379,6 +379,19 @@ export async function loadCasePeople(c: OpenedCase): Promise<CasePerson[]> {
 }
 
 /** 人を足す：自分の持つ全世代の鍵の組を、その人の公開鍵で（見せる範囲のぶんだけ）包んで渡す。 */
+/**
+ * 全文のメンバーが要約を書く。今の世代の要約の鍵で暗号化して送る（空なら消す）。
+ * 「要約だけ」のメンバーが見られるのはこれだけ。
+ */
+export async function setCaseSummary(c: OpenedCase, text: string): Promise<string | null> {
+  if (!c.current) throw new UserError('err.noGrant')
+  const t = text.trim()
+  const ct = t ? await cc.encryptField(c.current, 'summary', c.id, t) : null
+  const { error } = await backend.rpc('set_case_summary', { p_case_id: c.id, p_summary_ct: ct })
+  if (error) throw backendError(error)
+  return t || null
+}
+
 export async function addCaseMember(c: OpenedCase, person: CasePerson, scope: cc.Scope): Promise<void> {
   const gens = [...c.keys!.keys()].sort((a, b) => a - b)
   const grants = await Promise.all(gens.map((g) => cc.grantToPublicKey(c.keys!.get(g)!, person.publicKey, scope)))

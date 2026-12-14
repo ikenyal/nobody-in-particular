@@ -7,7 +7,7 @@ import { applyAll, askAssist, carryClues, checkedRewrites, clueId, cluesOf, load
  * 規則の判定はこのブラウザの中だけ。AI の補いは、本人がボタンを押したときだけ本文を送る。
  * 言い換えは自動では当てはめない。本人が「この言い方にする」を押したときだけ onRewrite で本文を変える。
  */
-export default function Meter({ text, onRewrite }: { text: string; onRewrite: (next: string) => void }) {
+export default function Meter({ text, onRewrite, forSummary = false }: { text: string; onRewrite: (next: string) => void; forSummary?: boolean }) {
   const { t, errorMessage } = useI18n()
   const [notMe, setNotMe] = useState<ReadonlySet<string>>(new Set())
   const [table, setTable] = useState<MeterTable | null>(null)
@@ -70,7 +70,7 @@ export default function Meter({ text, onRewrite }: { text: string; onRewrite: (n
 
   return (
     <section className={`meter${now ? ` meter-${now.level}` : ''}`} aria-live="polite">
-      <h2>{t('meter.title')}</h2>
+      <h2>{t(forSummary ? 'meter.title.summary' : 'meter.title')}</h2>
       {error !== null && <p className="error">{t('meter.error')} {errorMessage(error)}</p>}
       {!table && error === null && <p className="meter-k">{t('meter.measuring')}</p>}
       {table && now && (

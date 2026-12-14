@@ -39,7 +39,7 @@ export default function AccessLog({ load }: { load: () => Promise<AccessEntry[]>
             <li key={i}>
               <time dateTime={e.at}>{new Date(e.at).toLocaleString(locale)}</time> {e.isMe ? t('access.me') : e.action === 'name_share' ? t('access.reporter') : e.displayName}
               {' · '}
-              {e.action === 'deadline' ? deadlineText(e.detail) : t(`access.${e.action}`, { detail: e.action === 'name_share' ? t(e.detail === 'members' ? 'scopeName.members' : 'scopeName.intake') : (e.detail ?? '') })}
+              {e.action === 'deadline' ? deadlineText(e.detail) : t(`access.${e.action}`, { detail: e.action === 'name_share' ? t(e.detail === 'members' ? 'scopeName.members' : 'scopeName.intake') : e.action === 'summary' ? t(e.detail === 'cleared' ? 'summary.detail.cleared' : 'summary.detail.written') : (e.detail ?? '') })}
             </li>
           ))}
         </ul>
