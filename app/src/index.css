@@ -83,3 +83,11 @@ details.access ul { margin: 6px 0; padding-left: 1.2em; }
 .clues .kind, .clues .maybe { color: var(--muted); font-size: 0.85rem; margin-left: 6px; }
 .clues .link { font-size: 0.85rem; margin-left: 8px; }
 .clues li.off q { background: none; text-decoration: line-through; color: var(--muted); }
+.clues .ai { font-size: 0.75rem; margin-left: 6px; padding: 1px 6px; border-radius: 10px; background: #e8f0f7; color: var(--accent); }
+.rewrites h3 { font-size: 0.95rem; margin: 12px 0 4px; }
+.rewrites ul { padding-left: 18px; display: grid; gap: 6px; }
+.rewrites q.from { text-decoration: line-through; color: var(--muted); }
+.rewrites q.to { font-weight: 600; }
+.ai-ask { display: grid; gap: 4px; margin-top: 8px; }
+button.secondary { background: #fff; color: var(--accent); border: 1px solid var(--accent); }
+button:disabled { opacity: 0.6; cursor: default; }

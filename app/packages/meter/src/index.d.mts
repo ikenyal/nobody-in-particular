@@ -10,6 +10,7 @@ export interface Clue {
   /** 他人を指す形が続いた（「物流の同僚」）。数えるのはやめない。外すかは本人が決める */
   maybeOther: boolean;
   counted: boolean;
+  alsoLLM?: boolean;
 }
 export interface RosterQuery {
   p_dept?: string;
@@ -29,3 +30,16 @@ export interface MeterTable {
 }
 /** いちばん小さい人数。null は5人未満 */
 export function kFromTable(table: MeterTable, queries: RosterQuery[]): number | null;
+export interface LlmClue {
+  kind: ClueKind;
+  about?: 'reporter' | 'other';
+  quote: string;
+  roster_value?: string;
+}
+export interface Rewrite {
+  quote: string;
+  replacement: string;
+}
+export const ROSTER_VALUES: string[];
+export function mergeLLM(text: string, ruleClues: Clue[], llmClues: LlmClue[] | null | undefined): { clues: Clue[]; rejected: (LlmClue & { why: string })[] };
+export function applyRewrite(text: string, rewrite: Rewrite): string | null;

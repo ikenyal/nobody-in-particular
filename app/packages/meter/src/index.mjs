@@ -115,6 +115,76 @@ export function extractByRules(text) {
   return clues.sort((a, b) => a.start - b.start || a.end - b.end);
 }
 
+/** 組織図の値の一覧（LLM に選ばせる値。「none」は該当なし） */
+export const ROSTER_VALUES = [
+  ...Object.values(ROSTER).flatMap((t) => Object.keys(t)),
+  TENURE.short,
+  TENURE.long,
+];
+
+function toRosterValue(kind, v) {
+  if (typeof v !== 'string') return null;
+  if (kind === 'tenure') return [TENURE.short, TENURE.long].includes(v) ? v : null;
+  const table = ROSTER[kind];
+  if (!table) return null;
+  const low = v.toLowerCase();
+  for (const [value, words] of Object.entries(table)) {
+    if (value.toLowerCase() === low || words.ja.includes(v) || words.en.includes(low)) return value;
+  }
+  return null;
+}
+
+/**
+ * LLM の手がかりを足す。足すだけで、規則の手がかりは消さない・counted を下げない。
+ * 採用条件：quote が本文にそのまま有る。dept/site/shift/tenure は組織図の値に対応する。
+ * LLM の「他人」という判断は maybeOther の印になるだけ（数えるのはやめない）。
+ * 本文が変わっても、quote で位置を探し直すので、そのまま使い回せる。
+ */
+export function mergeLLM(text, ruleClues, llmClues) {
+  const src = String(text ?? '');
+  const out = ruleClues.map((c) => ({ ...c }));
+  const rejected = [];
+  for (const l of Array.isArray(llmClues) ? llmClues : []) {
+    if (!l || typeof l.quote !== 'string' || l.quote.length === 0 || !KINDS.includes(l.kind)) {
+      rejected.push({ ...l, why: 'bad shape' });
+      continue;
+    }
+    const start = src.indexOf(l.quote);
+    if (start === -1) {
+      rejected.push({ ...l, why: 'quote not in text' });
+      continue;
+    }
+    let value;
+    if (l.kind === 'datetime') value = l.quote;
+    else if (l.kind === 'alone') value = 'alone';
+    else {
+      value = toRosterValue(l.kind, l.roster_value) ?? toRosterValue(l.kind, l.quote);
+      if (!value) {
+        rejected.push({ ...l, why: 'not a roster value' });
+        continue;
+      }
+    }
+    const end = start + l.quote.length;
+    const same = out.find((o) => o.kind === l.kind && o.start < end && start < o.end);
+    if (same) {
+      if (l.about === 'other') same.maybeOther = true; // 印は足せる。counted は変えない
+      same.alsoLLM = true;
+      continue;
+    }
+    out.push({ kind: l.kind, value, quote: l.quote, start, end, source: 'llm', maybeOther: l.about === 'other', counted: true });
+  }
+  return { clues: out.sort((a, b) => a.start - b.start || a.end - b.end), rejected };
+}
+
+/** 言い換えの候補を本文に当てはめる。quote が本文に無い・長すぎる候補は null */
+export function applyRewrite(text, rewrite) {
+  if (!rewrite || typeof rewrite.quote !== 'string' || typeof rewrite.replacement !== 'string') return null;
+  if (rewrite.quote.length === 0 || rewrite.replacement.length > 120 || rewrite.replacement === rewrite.quote) return null;
+  const i = text.indexOf(rewrite.quote);
+  if (i === -1) return null;
+  return text.slice(0, i) + rewrite.replacement + text.slice(i + rewrite.quote.length);
+}
+
 /**
  * roster_k に渡す引数の組。counted な手がかりだけを使う。
  * 同じ種類に値が複数あるとき（本人の部署か同僚の部署か分からない）は、組み合わせをすべて返す。

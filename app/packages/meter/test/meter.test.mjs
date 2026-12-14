@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { extractByRules, toRosterQueries, level, kFromTable } from '../src/index.mjs';
+import { extractByRules, toRosterQueries, level, kFromTable, mergeLLM, applyRewrite, ROSTER_VALUES } from '../src/index.mjs';
 
 const brief = (cs) => cs.map((c) => `${c.kind}=${c.value}${c.maybeOther ? '(other?)' : ''}`);
 const JA_VALUE = { 物流: 'Logistics', 営業: 'Sales', 総務: 'General Affairs', 製造: 'Manufacturing', 本社: 'HQ', 倉庫A: 'Warehouse A', 倉庫B: 'Warehouse B', 夜勤: 'Night', 日勤: 'Day', '1年未満': 'Under 1 year', '1年以上': '1 year or more' };
@@ -104,4 +104,45 @@ test('人数の表から数える：組み合わせの最小、5人未満と表�
   assert.equal(kFromTable(table, [{ p_dept: 'Sales' }, { p_dept: 'Sales', p_site: 'HQ' }]), 10);
   assert.equal(kFromTable(table, [{ p_dept: 'Sales', p_site: 'HQ', p_shift: 'Night' }]), null);
   assert.equal(kFromTable(table, [{ p_dept: 'Manufacturing', p_site: 'Warehouse B' }]), null);
+});
+
+test('LLM は足すだけ：規則で拾えない「遅番」を勤務帯として足し、規則の手がかりは減らさない', () => {
+  const text = '遅番に入って間もない私が、営業の先輩から（架空）';
+  const rules = extractByRules(text);
+  const { clues, rejected } = mergeLLM(text, rules, [
+    { kind: 'shift', about: 'reporter', quote: '遅番', roster_value: 'Night' },
+    { kind: 'tenure', about: 'reporter', quote: '入って間もない', roster_value: 'Under 1 year' },
+    { kind: 'dept', about: 'reporter', quote: '営業', roster_value: 'Sales' }, // 規則は「他人かも」。LLM が本人と言っても印は消えない
+    { kind: 'site', about: 'reporter', quote: '倉庫C', roster_value: 'Warehouse C' }, // 本文に無い
+    { kind: 'dept', about: 'reporter', quote: '先輩', roster_value: 'none' }, // 組織図の値でない
+  ]);
+  assert.deepEqual(brief(clues), ['shift=Night', 'tenure=Under 1 year', 'dept=Sales(other?)']);
+  assert.ok(clues.every((c) => c.counted));
+  assert.equal(rejected.length, 2);
+  assert.ok(rules.every((r) => clues.some((c) => c.kind === r.kind && c.value === r.value)), '規則の手がかりは残る');
+});
+
+test('LLM が「他人」と言っても数えるのはやめない（印が付くだけ）', () => {
+  const text = 'I work in Sales at HQ. (fictional)';
+  const { clues } = mergeLLM(text, extractByRules(text), [{ kind: 'dept', about: 'other', quote: 'Sales', roster_value: 'Sales' }]);
+  assert.deepEqual(brief(clues), ['dept=Sales(other?)', 'site=HQ']);
+  assert.ok(clues.every((c) => c.counted));
+});
+
+test('LLM の出力が壊れていても落ちない', () => {
+  const text = 'night shift';
+  for (const bad of [null, undefined, 'x', [null], [{ kind: 'evil', quote: 'night' }], [{ kind: 'shift' }]]) {
+    assert.deepEqual(brief(mergeLLM(text, extractByRules(text), bad).clues), ['shift=Night']);
+  }
+});
+
+test('言い換えを当てはめる：本文に無い・同じ・長すぎる候補は null', () => {
+  assert.equal(applyRewrite('on the night shift at HQ', { quote: 'night shift', replacement: 'a recent shift' }), 'on the a recent shift at HQ');
+  assert.equal(applyRewrite('abc', { quote: 'x', replacement: 'y' }), null);
+  assert.equal(applyRewrite('abc', { quote: 'a', replacement: 'a' }), null);
+  assert.equal(applyRewrite('abc', { quote: 'a', replacement: 'y'.repeat(121) }), null);
+});
+
+test('組織図の値の一覧（LLM に選ばせる値）', () => {
+  assert.deepEqual(ROSTER_VALUES, ['Logistics', 'Sales', 'General Affairs', 'Manufacturing', 'HQ', 'Warehouse A', 'Warehouse B', 'Night', 'Day', 'Under 1 year', '1 year or more']);
 });

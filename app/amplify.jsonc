@@ -6,10 +6,17 @@
   },
   "deploy": {
     "install": "npm ci",
-    "build": "npm run build",
-    "output_directory": "dist"
+    // 静的な画面（dist）と、/api の Node サーバー（server/index.mjs：メーターの AI 補い）を一緒に出す
+    "build": "npx @aws-amplifygen3/adapter-nodejs build --entrypoint server/index.mjs --route /api --static-dir dist",
+    "output_directory": ".amplify"
   },
-  // React Router の画面（/report など）を直接開いても index.html を返す
+  // React Router の画面（/report など）を直接開いても index.html を返す。
+  // /api の Node サーバーと一緒に出す形では spa_fallback が効かないので、画面ごとに書き換える（画面を足したらここにも足す）
   "spa_fallback": "/index.html",
+  "routes": {
+    "/report": { "to": "/index.html" },
+    "/status": { "to": "/index.html" },
+    "/staff": { "to": "/index.html" }
+  },
   "backend": {}
 }

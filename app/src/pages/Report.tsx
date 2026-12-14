@@ -74,7 +74,7 @@ export default function Report() {
           {t('report.body')}
           <textarea value={body} onChange={(e) => setBody(e.target.value)} rows={8} maxLength={20000} required />
         </label>
-        <Meter text={body} />
+        <Meter text={body} onRewrite={setBody} />
         <fieldset>
           <legend>{t('report.name')}</legend>
           <label className="choice">
