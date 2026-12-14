@@ -171,7 +171,7 @@ test('言い換えの数え直し：AI が「まだ分かる値」を挙げた�
 });
 
 test('その場に一人：言い換えで残りやすい言い回しも拾う', () => {
-  for (const t of ['他の誰もいなかった', '他に誰も残っていなかった', '誰もいなかった', '一人で残っていた', '私しか残っていなかった', 'I was left alone', 'no one else stayed', 'everyone else had left']) {
+  for (const t of ['他の誰もいなかった', '他に誰も残っていなかった', '誰もいなかった', '一人で残っていた', '私しか残っていなかった', 'I was left alone', 'I was the only person there', 'I was the only staff member on the floor', 'no one else stayed', 'everyone else had left']) {
     assert.deepEqual(brief(extractByRules(t)).filter((b) => b.startsWith('alone')), ['alone=alone'], t);
   }
 });

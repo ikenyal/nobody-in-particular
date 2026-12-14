@@ -55,7 +55,7 @@ const DATETIME_RULES = [
 
 const ALONE_RULES = [
   /(?:私|わたし|自分)(?:しか|だけ(?:が|しか)?)(?:その場に)?(?:い(?:なかった|た)|残っていた|残っていなかった)|(?:一人|ひとり|1人)(?:だった|きり|で(?:いた|作業|残って))|(?:ほか|他)(?:に|の人?は?|の誰も|の人も)?(?:誰も|だれも)?(?:い|残って)(?:い)?なかった|誰も(?:い|残って)(?:い)?なかった/g,
-  /\b(?:i was (?:the only one|(?:left )?alone|by myself|on my own)|i was left by myself|only i was there|(?:nobody|no one) else (?:was|stayed|remained)(?: there| around| behind)?|everyone else had (?:left|gone))\b/gi,
+  /\b(?:i was (?:the only (?:one|person|employee|worker|staff member)(?: (?:there|left|around|on (?:the )?(?:floor|shift|site)))?|(?:left )?alone|by myself|on my own)|i was left by myself|only i was there|(?:nobody|no one) else (?:was|stayed|remained)(?: there| around| behind)?|everyone else had (?:left|gone))\b/gi,
 ];
 
 /** 他人を指す形。値のすぐ後ろにこれが続けば maybeOther（日本語：「物流の同僚」、英語：「a logistics coworker」） */
