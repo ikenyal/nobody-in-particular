@@ -16,7 +16,8 @@
   "routes": {
     "/report": { "to": "/index.html" },
     "/status": { "to": "/index.html" },
-    "/staff": { "to": "/index.html" }
+    "/staff": { "to": "/index.html" },
+    "/exec": { "to": "/index.html" }
   },
   "backend": {}
 }

@@ -20,6 +20,10 @@ export default function Home() {
           <strong>{t('home.staff.title')}</strong>
           <span>{t('home.staff.body')}</span>
         </Link>
+        <Link className="card" to="/exec">
+          <strong>{t('home.exec.title')}</strong>
+          <span>{t('home.exec.body')}</span>
+        </Link>
       </div>
     </>
   )

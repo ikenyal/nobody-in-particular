@@ -69,9 +69,10 @@ const rejects = async (p) => { try { await p; return false; } catch { return tru
 const A = await login('nip-intake-a@example.com');
 const B = await login('nip-intake-b@example.com');
 const C = await login('nip-user-c@example.com');
+const D = await login('nip-exec-d@example.com');
 const q = (s) => `'${s.replace(/'/g, "''")}'`;
 sql(`insert into public.staff (user_id, display_name, role) values
-  (${q(A.id)}, 'Intake A (fictional)', 'intake'), (${q(B.id)}, 'Intake B (fictional)', 'intake')
+  (${q(A.id)}, 'Intake A (fictional)', 'intake'), (${q(B.id)}, 'Intake B (fictional)', 'intake'), (${q(D.id)}, 'Executive D (fictional)', 'exec')
   on conflict (user_id) do update set display_name = excluded.display_name`);
 
 // 復旧用の鍵：無ければ作る。秘密鍵はテスト用に .secrets に置く（本番は紙に印刷してオフライン）
@@ -259,6 +260,60 @@ console.log('== 期限の時計');
   const logs = sql(`select detail from private.access_log where case_id = ${q(caseId)} and action = 'deadline' order by id`).map((r) => r.detail);
   check('A: 漏えいの印（2回）と済みの印（1回）が閲覧の記録に残る（遅い日を送っても、記録は保存された早い日）',
     logs.length === 3 && logs[0] === `pi:${early}` && logs[1] === `pi:${early}:malicious` && logs[2] === 'done:notice', JSON.stringify(logs));
+}
+
+console.log('== 役員 D（件数だけ）');
+{
+  const ov = await call('POST', '/rest/rpc/exec_overview', { jwt: D.jwt, body: {} });
+  const o = ov.json ?? {};
+  check('D: 役員の集計を取れる', ov.code === 200 && typeof o.now?.open === 'number', `${ov.code} ${JSON.stringify(o).slice(0, 120)}`);
+  check('D: 返る項目は決めたものだけ', Object.keys(o).sort().join() === 'by_kind,by_month,counted_until,deadlines,notice,now,today'
+    && Object.keys(o.by_kind ?? {}).sort().join() === 'fraud,harassment,other,safety'
+    && (o.by_month ?? []).every((m) => Object.keys(m).sort().join() === 'month,received'), JSON.stringify(Object.keys(o)));
+  const dump = JSON.stringify(o);
+  check('D: 集計に案件の id・暗号文・受付番号のハッシュ・本文が無い',
+    !dump.includes(caseId) && !dump.includes('v1.') && !dump.includes(receiptHash) && !['倉庫B', '夜勤', '山田'].some((w) => dump.includes(w)), dump.slice(0, 120));
+  const truth = sql(`select
+      count(*) filter (where (created_at at time zone 'Asia/Tokyo')::date < date_trunc('month', now() at time zone 'Asia/Tokyo')::date)::int as before,
+      count(*) filter (where status <> 'closed')::int as open from public.cases`)[0];
+  const kindSum = Object.values(o.by_kind ?? {}).reduce((a, k) => a + k.received, 0);
+  check('D: 種類別は前月末までに受け付けた分だけ（今月の案件は入らない）', kindSum === Number(truth.before), `${kindSum} vs ${truth.before}`);
+  check('D: 今の対応中の件数は合計で出る', o.now?.open === Number(truth.open), `${o.now?.open} vs ${truth.open}`);
+  // テスト案件の受付日時を一時的に40日前にずらすと、前月末までの分として種類別に1件入る（確かめたら戻す）
+  const kindOf = sql(`select kind from public.cases where id = ${q(caseId)}`)[0].kind;
+  sql(`update public.cases set created_at = created_at - interval '40 days' where id = ${q(caseId)}`);
+  const ov2 = (await call('POST', '/rest/rpc/exec_overview', { jwt: D.jwt, body: {} })).json ?? {};
+  sql(`update public.cases set created_at = created_at + interval '40 days' where id = ${q(caseId)}`);
+  check('D: 前月以前に受け付けた案件は、種類別と月ごとに数えられる',
+    ov2.by_kind?.[kindOf]?.received === (o.by_kind?.[kindOf]?.received ?? 0) + 1
+    && ov2.by_month.reduce((a, m) => a + m.received, 0) === o.by_month.reduce((a, m) => a + m.received, 0) + 1, `${kindOf} ${JSON.stringify(ov2.by_kind?.[kindOf])}`);
+  check('D: 月ごとは12か月分で、種類と組み合わせない', (o.by_month ?? []).length === 12, (o.by_month ?? []).length);
+
+  const dc = await call('GET', `/rest/cases?select=id,kind,status&id=eq.${caseId}`, { jwt: D.jwt });
+  check('D: 案件の行は見えない', dc.code === 200 && dc.json.length === 0, dc.code);
+  const dall = await call('GET', '/rest/cases?select=id', { jwt: D.jwt });
+  check('D: 案件の一覧は0件', dall.code === 200 && dall.json.length === 0, dall.code);
+  const dopen = await call('POST', '/rest/rpc/open_case', { jwt: D.jwt, body: { p_case_id: caseId } });
+  check('D: open_case で何も返らない', dopen.code === 200 && dopen.json.length === 0, dopen.code);
+  const ddl = await call('POST', '/rest/rpc/my_case_deadlines', { jwt: D.jwt, body: {} });
+  check('D: 案件ごとの期限は見えない', ddl.code === 200 && ddl.json.length === 0, ddl.code);
+  const dlog = await call('POST', '/rest/rpc/case_access_log', { jwt: D.jwt, body: { p_case_id: caseId } });
+  check('D: 操作履歴は見えない', dlog.code === 200 && dlog.json.length === 0, dlog.code);
+  const dmsg = await call('POST', '/rest/rpc/staff_messages', { jwt: D.jwt, body: { p_case_id: caseId } });
+  check('D: メッセージは見えない', dmsg.code === 200 && dmsg.json.length === 0, dmsg.code);
+  const dg = await call('GET', `/rest/case_grants?select=case_id`, { jwt: D.jwt });
+  check('D: 鍵の配布は見えない', dg.code === 200 && dg.json.length === 0, dg.code);
+  const dpeople = await call('POST', '/rest/rpc/case_people', { jwt: A.jwt, body: { p_case_id: caseId } });
+  check('A: 案件に足せる人の一覧に役員は出ない', dpeople.code === 200 && !dpeople.json.some((p) => p.user_id === D.id), dpeople.code);
+  const dadd = await call('POST', '/rest/rpc/add_case_member', { jwt: A.jwt, body: { p_case_id: caseId, p_user_id: D.id, p_scope: 'summary', p_grants: [] } });
+  check('A: 役員を案件のメンバーに足せない', dadd.code >= 400, dadd.code);
+
+  for (const [u, label] of [[A, 'A（担当者）'], [C, 'C（担当者でない）']]) {
+    const r = await call('POST', '/rest/rpc/exec_overview', { jwt: u.jwt, body: {} });
+    check(`${label}: 役員の集計は取れない（自分が入っていない案件の件数も見えない）`, is42501(r), r.code);
+  }
+  const an = await call('POST', '/rest/rpc/exec_overview', { body: {} });
+  check('anon: 役員の集計は取れない', an.code >= 400, an.code);
 }
 
 console.log('== 報告者が受付番号と合言葉で読む');

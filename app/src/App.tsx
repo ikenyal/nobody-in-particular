@@ -5,6 +5,7 @@ import Home from './pages/Home'
 import Report from './pages/Report'
 import Status from './pages/Status'
 import Staff from './pages/Staff'
+import Exec from './pages/Exec'
 
 export default function App() {
   const { t, lang, setLang } = useI18n()
@@ -18,6 +19,7 @@ export default function App() {
           <NavLink to="/report">{t('nav.report')}</NavLink>
           <NavLink to="/status">{t('nav.status')}</NavLink>
           <NavLink to="/staff">{t('nav.staff')}</NavLink>
+          <NavLink to="/exec">{t('nav.exec')}</NavLink>
         </nav>
         <button
           type="button"
@@ -36,6 +38,7 @@ export default function App() {
           <Route path="/report" element={<Report key={key} />} />
           <Route path="/status" element={<Status key={key} />} />
           <Route path="/staff" element={<Staff />} />
+          <Route path="/exec" element={<Exec />} />
           <Route path="*" element={<p>{t('app.notFound')}</p>} />
         </Routes>
       </main>

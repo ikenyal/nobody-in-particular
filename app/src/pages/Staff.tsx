@@ -10,7 +10,7 @@ import Deadlines, { DeadlineBadge } from './Deadlines'
 import { loadMyDeadlines, nextDeadline, type CaseDeadlines } from '../lib/deadlines'
 import Members from './Members'
 
-type Session = { userId: string; email: string | null }
+export type Session = { userId: string; email: string | null }
 
 // 段階：ログイン → 鍵（作る／開ける）→ 案件。開けた秘密鍵はこの画面のメモリにだけ置く（保存しない）。
 export default function Staff() {
@@ -132,7 +132,8 @@ function shown(cases: OpenedCase[], filter: string): OpenedCase[] {
   return q ? cases.filter((c) => caseRef(c.id).startsWith(q)) : cases
 }
 
-function SignIn({ onDone }: { onDone: (s: Session) => void }) {
+/** 担当者と役員で共通のログイン（title だけ変える） */
+export function SignIn({ onDone, title }: { onDone: (s: Session) => void; title?: string }) {
   const { t, errorMessage } = useI18n()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -155,7 +156,7 @@ function SignIn({ onDone }: { onDone: (s: Session) => void }) {
 
   return (
     <>
-      <h1>{t('staff.signin.title')}</h1>
+      <h1>{title ?? t('staff.signin.title')}</h1>
       <form onSubmit={onSubmit}>
         <label>
           {t('staff.signin.email')}
