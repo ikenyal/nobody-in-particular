@@ -98,8 +98,8 @@ button:disabled { opacity: 0.6; cursor: default; }
 .deadline-ok.deadline-badge { background: #eef5ee; color: #245c2a; }
 .deadline-warn.deadline-badge { background: #fff4d6; color: #7a4b00; }
 .deadline-overdue.deadline-badge { background: #fde2e1; color: #8a1c14; font-weight: 600; }
-.deadlines label.check { display: flex; align-items: center; gap: 0.4rem; }
-.deadlines label.check input { width: auto; margin: 0; }
+label.check { display: flex; align-items: flex-start; gap: 0.5rem; }
+label.check input { width: auto; margin: 0.3rem 0 0; flex: none; }
 .exec table { border-collapse: collapse; margin: 0.5rem 0 1rem; min-width: 20rem; }
 .exec th, .exec td { padding: 0.3rem 0.8rem; border-bottom: 1px solid #e3e3e3; text-align: left; font-weight: normal; }
 .exec thead th { font-size: 0.85em; color: #555; }
@@ -125,3 +125,9 @@ button:disabled { opacity: 0.6; cursor: default; }
 .triage dd { margin-left: 0; }
 .triage-diff { color: #8a6d00; }
 .triage-flag { color: #8a1f11; }
+/* ファイル選択：ブラウザ標準のボタンは OS の言語で出るので隠し、画面の言語の文言のボタンを出す */
+.file-pick { display: inline-block; }
+.file-pick input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.file-pick span { display: inline-block; padding: 0.45rem 0.9rem; border: 1px solid #1f5f8b; border-radius: 0.3rem; color: #1f5f8b; cursor: pointer; }
+.file-pick input:focus-visible + span { outline: 2px solid #1f5f8b; outline-offset: 2px; }
+.file-pick input:disabled + span { opacity: 0.5; cursor: default; }

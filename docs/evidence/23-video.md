@@ -1,0 +1,41 @@
+# 23 動画（Polly のナレーション、2026-12-14）
+
+PLAN.md 9章。3分未満・「AWS Amplify your Ideas Competition のために作った」と言う・説明文の先頭に `#AWSAmplifyCompetition`。
+
+## できたもの
+
+- `docs/submission/video/out/nobody-in-particular.mp4`：**2分03秒**、1920×1080、H.264＋AAC、英語の字幕トラック（mov_text）。約4MB。git には入れていない（`.gitignore`）。作り直しは下の手順
+- ナレーション：Amazon Polly、ニューラルの声 Ruth（en-US）、8場面、1,917文字（約 $0.03。東京のニューラルは100万文字あたり $16）
+- 「built for the AWS Amplify your Ideas Competition」は2場面目のナレーションと題名のスライドにある
+
+## 作り方（`docs/submission/video/`）
+
+| ファイル | 役目 |
+|---|---|
+| `scenes.json` | 場面ごとのナレーション（台本 `video-script.md` から） |
+| `cdp.mjs` | この Mac の Chrome をヘッドレスで起動し、DevTools のプロトコルで操作して 1920×1080 で撮る（依存なし） |
+| `capture.mjs` | preview の `/try?tour=1`：見本の文→AI の確認（1回）→言い換え→練習の送信→担当者が開く→役員 |
+| `photo.mjs` | 通報の画面で、ページの中で作った架空の写真（位置・機種・日時のタグ入り）を選ぶ。送信はしない |
+| `slides/slides.html`・`slides.mjs` | スライド5枚（題名、数字と法律、3つの鍵、権限テスト、費用と守れないもの） |
+| `build.mjs` | 静止画と音声をつなぐ。画面の切り替えは、音声の文の切れ目（silencedetect）に合わせた |
+
+```bash
+cd docs/submission/video
+# 音声（scenes.json の各場面）: aws polly synthesize-speech --engine neural --voice-id Ruth --output-format mp3 --sample-rate 24000 --text "…" audio/<id>.mp3
+node capture.mjs && node photo.mjs && node slides.mjs && node build.mjs
+```
+
+## 撮っていて気づき、直したこと
+
+- 内蔵ブラウザの撮影は 800×450 で小さすぎたので、Chrome をヘッドレスで動かした
+- 言い換えの後の人数は、AI の手がかりで揺れる。同じ言い換えで、1回目は12人、2回目は24人だった。動画とナレーションは、2回目に撮ったもの（24人）にそろえた
+- **アプリの不具合を2つ直した**（preview に出した）
+  - 写真を選ぶボタンが「ファイル選択」と OS の言語で出ていた（ブラウザ標準の部品は画面の言語の切り替えが効かない）。画面の言語の「Choose photos／写真を選ぶ」ボタンに替えた
+  - 振り分けの下書きのチェックボックスが、文の上に1つだけ中央に出ていた。`label.check` の形を期限の欄だけでなく全体に効くようにした
+- スライドの日付に「2026-12-15」と書いていたが、今日は 2026-12-14。19〜22 の記録と確認表にも同じ誤りがあったので、まとめて直した
+
+## まだのこと
+
+- Kento さんが見て確かめる（声、速さ、画面の見やすさ、言っていることが正しいか）
+- 公開（YouTube など）は Kento さんの OK の後。説明文は `video-script.md` にある
+- 権限テストのスライドの行は日本語のまま（「Test names are in Japanese」と注記）

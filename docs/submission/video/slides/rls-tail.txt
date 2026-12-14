@@ -1,0 +1,11 @@
+PASS  anon: cases を読めない
+PASS  anon: case_members を読めない
+PASS  anon: case_grants を読めない
+PASS  anon: member_keys を読めない
+PASS  anon: staff を読めない
+PASS  anon: messages を読めない
+PASS  anon: cases に直接書けない
+PASS  A: 中身の列は直接読めない（閲覧の記録を飛ばせない）
+PASS  A: 受付番号のハッシュの列は読めない
+
+PASS 205 / FAIL 0

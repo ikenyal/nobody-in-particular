@@ -46,7 +46,10 @@ export function AttachPicker({ images, onChange }: { images: Cleaned[]; onChange
       <legend>{t('attach.title')}</legend>
       <p className="note">{t('attach.note', { n: String(MAX_ATTACHMENTS) })}</p>
       {images.length < MAX_ATTACHMENTS && (
-        <input type="file" accept="image/*" multiple disabled={busy} onChange={(e) => { void onFiles(e.target.files); e.target.value = '' }} aria-label={t('attach.choose')} />
+        <label className="file-pick">
+          <input type="file" accept="image/*" multiple disabled={busy} onChange={(e) => { void onFiles(e.target.files); e.target.value = '' }} />
+          <span>{t('attach.choose')}</span>
+        </label>
       )}
       {busy && <p>{t('attach.cleaning')}</p>}
       {error !== null && <p className="error" role="alert">{errorMessage(error)}</p>}
