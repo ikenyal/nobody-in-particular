@@ -17,7 +17,8 @@
     "/report": { "to": "/index.html" },
     "/status": { "to": "/index.html" },
     "/staff": { "to": "/index.html" },
-    "/exec": { "to": "/index.html" }
+    "/exec": { "to": "/index.html" },
+    "/try": { "to": "/index.html" }
   },
   "backend": {}
 }

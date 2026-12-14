@@ -56,10 +56,13 @@ export interface CheckedRewrite {
   text: string;
   k: number | null;
   level: Level;
+  /** AI が「まだ分かる」と答え、言い換えの後も残して数えた手がかり */
+  kept: Clue[];
 }
 export function clueId(c: Clue): string;
 export function cluesOf(text: string, assist: Assist | null, notMe?: ReadonlySet<string>): Clue[];
 export function measure(table: MeterTable, clues: Clue[]): { k: number | null; level: Level };
 export function checkedRewrites(text: string, assist: Assist, table: MeterTable, now: { k: number | null; level: Level }): CheckedRewrite[];
-export function applyAll(text: string, assist: Assist, table: MeterTable, chosen: CheckedRewrite[]): { text: string; k: number | null; level: Level };
+export function applyAll(text: string, assist: Assist, table: MeterTable, chosen: CheckedRewrite[]): { text: string; k: number | null; level: Level; kept: Clue[] };
+export function carryClues(text: string, kept: Clue[]): Clue[];
 export function rewriteProblem(text: string, rewrite: Rewrite, next: string): 'language' | 'determiner' | 'particle' | 'repeat' | null;

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useI18n } from '../i18n'
-import { applyAll, askAssist, checkedRewrites, clueId, cluesOf, loadMeterTable, measure, type Assist, type Clue, type MeterTable } from '../lib/meter'
+import { applyAll, askAssist, carryClues, checkedRewrites, clueId, cluesOf, loadMeterTable, measure, type Assist, type Clue, type MeterTable } from '../lib/meter'
 
 /**
  * 通報文の下に出す、特定しやすさのメーター。
@@ -17,12 +17,21 @@ export default function Meter({ text, onRewrite }: { text: string; onRewrite: (n
   const [assistText, setAssistText] = useState<string | null>(null)
   const [aiBusy, setAiBusy] = useState(false)
   const [aiError, setAiError] = useState<unknown>(null)
+  // 当てはめた言い換えに、AI が「まだ分かる」と答えた手がかり。候補の見込みと同じ数え方を、当てはめた後も続ける
+  const [carried, setCarried] = useState<Clue[]>([])
 
   useEffect(() => {
     loadMeterTable().then(setTable, setError)
   }, [])
 
-  const clues = useMemo(() => cluesOf(text, assist, notMe), [text, assist, notMe])
+  const clues = useMemo(() => {
+    const base = cluesOf(text, assist, notMe)
+    const ids = new Set(base.map(clueId))
+    const extra = carryClues(text, carried)
+      .filter((c) => !ids.has(clueId(c)))
+      .map((c) => (notMe.has(clueId(c)) ? { ...c, counted: false } : c))
+    return [...base, ...extra]
+  }, [text, assist, notMe, carried])
   const now = table ? measure(table, clues) : null
   const rewrites = useMemo(() => (table && assist && now ? checkedRewrites(text, assist, table, now) : []), [text, assist, table, now?.k, now?.level]) // eslint-disable-line react-hooks/exhaustive-deps
   const all = table && assist && rewrites.length > 1 ? applyAll(text, assist, table, rewrites) : null
@@ -45,6 +54,7 @@ export default function Meter({ text, onRewrite }: { text: string; onRewrite: (n
       const sent = text
       setAssist(await askAssist(sent))
       setAssistText(sent)
+      setCarried([]) // 新しい AI の確認が今の本文をまとめて見直すので、引き継ぎは要らない
     } catch (e) {
       setAiError(e)
     } finally {
@@ -97,7 +107,7 @@ export default function Meter({ text, onRewrite }: { text: string; onRewrite: (n
               <li key={`${r.rewrite.quote}→${r.rewrite.replacement}`}>
                 <q className="from">{r.rewrite.quote}</q> → {r.rewrite.replacement === '' ? <span className="to">{t('meter.rewrite.deleted')}</span> : <q className="to">{r.rewrite.replacement}</q>}{' '}
                 <span className="kind">{t('meter.rewrite.after', { people: people(r.k, table.total) })}</span>{' '}
-                <button type="button" className="link" onClick={() => onRewrite(r.text)}>
+                <button type="button" className="link" onClick={() => { setCarried([...carryClues(r.text, carried), ...r.kept]); onRewrite(r.text) }}>
                   {r.rewrite.replacement === '' ? t('meter.rewrite.delete') : t('meter.rewrite.use')}
                 </button>
               </li>
@@ -106,7 +116,7 @@ export default function Meter({ text, onRewrite }: { text: string; onRewrite: (n
           {all && table && (
             <p>
               <span className="kind">{t('meter.rewrite.allAfter', { people: people(all.k, table.total) })}</span>{' '}
-              <button type="button" className="link" onClick={() => onRewrite(all.text)}>
+              <button type="button" className="link" onClick={() => { setCarried([...carryClues(all.text, carried), ...all.kept]); onRewrite(all.text) }}>
                 {t('meter.rewrite.useAll')}
               </button>
             </p>

@@ -106,3 +106,12 @@ button:disabled { opacity: 0.6; cursor: default; }
 .exec td.num, .exec th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .exec td.exec-bad { color: #8a1c14; font-weight: 600; }
 .exec thead th { white-space: nowrap; }
+.try-cta { display: inline-block; font-weight: 600; }
+.try-tabs { display: flex; gap: 0.4rem; flex-wrap: wrap; margin: 1rem 0 0.5rem; }
+.try-tabs button { background: transparent; color: inherit; border: 1px solid #c9c9c9; }
+.try-tabs button.on { background: #1f3a5f; color: #fff; border-color: #1f3a5f; }
+.try-tour { background: #f3f6fb; border-left: 4px solid #1f3a5f; padding: 0.6rem 0.8rem; }
+.try-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1.2rem; }
+.try-row { border-collapse: collapse; width: 100%; font-size: 0.9em; }
+.try-row th, .try-row td { text-align: left; padding: 0.25rem 0.5rem; border-bottom: 1px solid #e3e3e3; vertical-align: top; font-weight: normal; }
+.try-row code.ct { word-break: break-all; }

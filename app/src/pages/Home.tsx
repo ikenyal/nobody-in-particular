@@ -7,6 +7,9 @@ export default function Home() {
     <>
       <h1>{t('home.title')}</h1>
       <p>{t('home.lead')}</p>
+      <p>
+        <Link className="try-cta" to="/try?tour=1">{t('home.try')}</Link>
+      </p>
       <div className="cards">
         <Link className="card" to="/report">
           <strong>{t('home.report.title')}</strong>

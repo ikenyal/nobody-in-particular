@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { extractByRules, toRosterQueries, level, kFromTable, mergeLLM, applyRewrite, ROSTER_VALUES, cluesAfterRewrite, rewriteProblem, measure } from '../src/index.mjs';
+import { extractByRules, toRosterQueries, level, kFromTable, mergeLLM, applyRewrite, ROSTER_VALUES, cluesAfterRewrite, rewriteProblem, measure, cluesOf, carryClues } from '../src/index.mjs';
 
 const brief = (cs) => cs.map((c) => `${c.kind}=${c.value}${c.maybeOther ? '(other?)' : ''}`);
 const JA_VALUE = { 物流: 'Logistics', 営業: 'Sales', 総務: 'General Affairs', 製造: 'Manufacturing', 本社: 'HQ', 倉庫A: 'Warehouse A', 倉庫B: 'Warehouse B', 夜勤: 'Night', 日勤: 'Day', '1年未満': 'Under 1 year', '1年以上': '1 year or more' };
@@ -168,6 +168,21 @@ test('言い換えの数え直し：AI が「まだ分かる値」を挙げた�
   assert.deepEqual(cluesAfterRewrite(text, { ...r, still_reveals: [{ kind: 'shift', value: 'shift' }] }, before, after), after);
   assert.deepEqual(cluesAfterRewrite(text, { ...r, still_reveals: [{ kind: 'tenure', value: '1 year or more' }] }, before, after), after);
   assert.deepEqual(cluesAfterRewrite(text, { ...r, still_reveals: [{ kind: 'evil', value: 'x' }] }, before, after), after);
+});
+
+test('言い換えを当てはめた後も、AI が「まだ分かる」と答えた手がかりを引き継ぐ（見込みと同じ人数になる）', () => {
+  const text = '遅番に入って間もない私が（架空）';
+  const assist = { clues: [{ kind: 'shift', about: 'reporter', quote: '遅番', roster_value: 'Night' }],
+    rewrites: [{ quote: '遅番に入って間もない', replacement: 'シフトに入って日が浅い', still_reveals: [{ kind: 'tenure', value: 'Under 1 year' }] }] };
+  const before = cluesOf(text, assist);
+  const r = assist.rewrites[0];
+  const next = applyRewrite(text, r);
+  const kept = cluesAfterRewrite(text, r, before, []).filter((c) => c.kept);
+  assert.deepEqual(brief(cluesOf(next, assist)), [], '引き継がないと何も残らない（危険側）');
+  assert.deepEqual(brief(carryClues(next, kept)), ['tenure=Under 1 year'], '引き継ぐと在籍期間が残る');
+  assert.deepEqual(carryClues(next + '追記', kept)[0].start, next.indexOf('シフトに入って日が浅い'), '位置は今の本文で取り直す');
+  assert.deepEqual(carryClues(next.replace('日が浅い', '少したつ'), kept), [], '引き継いだ文が消えたら外す');
+  assert.deepEqual(carryClues(next, [{ ...kept[0], quote: '' }]), [], '削除の言い換え（空の文）は引き継がない');
 });
 
 test('その場に一人：言い換えで残りやすい言い回しも拾う', () => {

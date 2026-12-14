@@ -1,12 +1,12 @@
 // 特定しやすさのメーター。抜き出しも人数を数えるのも、このブラウザの中。
 // サーバーからは「5人未満を伏せた人数の表」をページを開いたときに1回だけ取る。打っている途中は何も送らない。
 // AI の補い（assist）だけは本文を /api に送る。本人がボタンを押したときだけ。
-import { applyAll, checkedRewrites, clueId, cluesOf, measure, type Assist, type CheckedRewrite, type Clue, type Level, type MeterTable, type Rewrite } from '@nip/meter'
+import { applyAll, carryClues, checkedRewrites, clueId, cluesOf, measure, type Assist, type CheckedRewrite, type Clue, type Level, type MeterTable, type Rewrite } from '@nip/meter'
 import { UserError } from '../i18n/errors'
 import { backend, backendError } from './backend'
 
 export type { Assist, CheckedRewrite, Clue, Level, MeterTable, Rewrite }
-export { applyAll, checkedRewrites, clueId, cluesOf, measure }
+export { applyAll, carryClues, checkedRewrites, clueId, cluesOf, measure }
 
 let tablePromise: Promise<MeterTable> | null = null
 export function loadMeterTable(): Promise<MeterTable> {

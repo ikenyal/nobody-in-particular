@@ -405,7 +405,7 @@ export function checkedRewrites(text, assist, table, now) {
     const m = measure(table, after);
     // 新しい手がかりを足す言い換えは、人数が増えても出さない（4セット目 q08「若手」→「最近入った」で在籍期間が読めるようになった）
     if (adds) continue;
-    if (RANK[m.level] > RANK[now.level] || (m.k ?? 0) > (now.k ?? 0) || removes) ok.push({ rewrite: r, text: next, ...m });
+    if (RANK[m.level] > RANK[now.level] || (m.k ?? 0) > (now.k ?? 0) || removes) ok.push({ rewrite: r, text: next, ...m, kept: after.filter((c) => c.kept) });
   }
   return ok;
 }
@@ -420,5 +420,23 @@ export function applyAll(text, assist, table, chosen) {
     kept.push(...cluesAfterRewrite(cur, c.rewrite, cluesOf(cur, assist), []));
     cur = next;
   }
-  return { text: cur, ...measure(table, [...cluesOf(cur, assist), ...kept]) };
+  return { text: cur, ...measure(table, [...cluesOf(cur, assist), ...kept]), kept };
+}
+
+/**
+ * 言い換えを当てはめた後も、AI が「まだ分かる」と答えた手がかり（kept）を本文に引き継ぐ。
+ * 候補の見込み（checkedRewrites・applyAll）はこれを残して数えるので、当てはめた後のメーターも同じに数える
+ * （引き継がないと、当てはめた途端に見込みより大きな人数＝危険側が出る）。
+ * 引き継いだ文が本文から消えたら（本人がさらに書き換えたら）外す。そのときは AI の確認し直しを促す。
+ */
+export function carryClues(text, kept) {
+  const src = String(text ?? '');
+  const out = [];
+  for (const c of Array.isArray(kept) ? kept : []) {
+    if (!c || typeof c.quote !== 'string' || c.quote.length === 0) continue;
+    const start = src.indexOf(c.quote);
+    if (start === -1) continue;
+    out.push({ ...c, start, end: start + c.quote.length });
+  }
+  return out;
 }

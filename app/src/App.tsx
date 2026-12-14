@@ -6,6 +6,7 @@ import Report from './pages/Report'
 import Status from './pages/Status'
 import Staff from './pages/Staff'
 import Exec from './pages/Exec'
+import Try from './pages/Try'
 
 export default function App() {
   const { t, lang, setLang } = useI18n()
@@ -16,6 +17,7 @@ export default function App() {
       <header className="site">
         <NavLink to="/" className="brand">{t('app.name')}</NavLink>
         <nav>
+          <NavLink to="/try?tour=1">{t('nav.try')}</NavLink>
           <NavLink to="/report">{t('nav.report')}</NavLink>
           <NavLink to="/status">{t('nav.status')}</NavLink>
           <NavLink to="/staff">{t('nav.staff')}</NavLink>
@@ -39,6 +41,7 @@ export default function App() {
           <Route path="/status" element={<Status key={key} />} />
           <Route path="/staff" element={<Staff />} />
           <Route path="/exec" element={<Exec />} />
+          <Route path="/try" element={<Try />} />
           <Route path="*" element={<p>{t('app.notFound')}</p>} />
         </Routes>
       </main>
