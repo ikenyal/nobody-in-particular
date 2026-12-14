@@ -4,13 +4,15 @@ import { useI18n } from '../i18n'
 import Meter from './Meter'
 import { AttachPicker } from './Attachments'
 import type { Cleaned } from '../lib/attachments'
+import type { NameShare } from '../lib/cases'
 import { KINDS, loadRecipients, submitReport, type Kind, type Recipient, type Submitted } from '../lib/cases'
 
 export default function Report() {
   const { t, errorMessage } = useI18n()
   const [kind, setKind] = useState<Kind>('harassment')
   const [body, setBody] = useState('')
-  const [giveName, setGiveName] = useState(false)
+  const [nameChoice, setNameChoice] = useState<'none' | NameShare>('none')
+  const giveName = nameChoice !== 'none'
   const [name, setName] = useState('')
   const [images, setImages] = useState<Cleaned[]>([])
   const [recipients, setRecipients] = useState<Recipient[] | null>(null)
@@ -28,7 +30,7 @@ export default function Report() {
     setBusy(true)
     setError(null)
     try {
-      setDone(await submitReport({ kind, body, reporterName: giveName ? name : null, recipients, images }))
+      setDone(await submitReport({ kind, body, reporterName: giveName ? name : null, recipients, images, nameShare: giveName ? nameChoice : undefined }))
     } catch (err) {
       setError(err)
     } finally {
@@ -41,6 +43,7 @@ export default function Report() {
       <>
         <h1>{t('report.done.title')}</h1>
         {done.attachFailed && <p className="error" role="alert">{t('attach.failed')}</p>}
+        {done.nameShareFailed && <p className="error" role="alert">{t('nameShare.failed')}</p>}
         <p className="warn">
           <strong>{t('report.done.warnStrong')}</strong> {t('report.done.warn')}
         </p>
@@ -83,13 +86,18 @@ export default function Report() {
         <fieldset>
           <legend>{t('report.name')}</legend>
           <label className="choice">
-            <input type="radio" name="name" checked={!giveName} onChange={() => setGiveName(false)} />
+            <input type="radio" name="name" checked={nameChoice === 'none'} onChange={() => setNameChoice('none')} />
             {t('report.name.none')}
           </label>
           <label className="choice">
-            <input type="radio" name="name" checked={giveName} onChange={() => setGiveName(true)} />
+            <input type="radio" name="name" checked={nameChoice === 'intake'} onChange={() => setNameChoice('intake')} />
             {t('report.name.intake')}
           </label>
+          <label className="choice">
+            <input type="radio" name="name" checked={nameChoice === 'members'} onChange={() => setNameChoice('members')} />
+            {t('report.name.members')}
+          </label>
+          <p className="meta">{t('report.name.note')}</p>
           {giveName && (
             <input type="text" value={name} onChange={(e) => setName(e.target.value)} maxLength={80} autoComplete="off" aria-label={t('report.name.input')} />
           )}

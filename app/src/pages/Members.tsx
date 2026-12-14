@@ -15,6 +15,8 @@ export default function Members({ c, onChanged }: { c: OpenedCase; onChanged: ()
   const [prints, setPrints] = useState<Record<string, string>>({})
   const [pick, setPick] = useState('')
   const [scope, setScope] = useState<Scope>('summary')
+  // 通報者が氏名を「窓口担当者にだけ」と選んだ案件では、氏名の鍵を配る「全文」で足せない（DB も拒む）
+  const nameLocked = c.reporterName !== null && c.nameShare !== 'members'
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<unknown>(null)
 
@@ -89,7 +91,7 @@ export default function Members({ c, onChanged }: { c: OpenedCase; onChanged: ()
             {t('members.scope')}
             <select value={scope} onChange={(e) => setScope(e.target.value as Scope)} disabled={busy}>
               {SCOPES.map((s) => (
-                <option key={s} value={s}>
+                <option key={s} value={s} disabled={s === 'full' && nameLocked}>
                   {t(`scope.${s}`)}
                 </option>
               ))}
@@ -105,6 +107,7 @@ export default function Members({ c, onChanged }: { c: OpenedCase; onChanged: ()
           </button>
         </div>
       )}
+      {nameLocked && <p className="meta">{t('members.nameLocked')}</p>}
       <p className="meta">{t('members.note')}</p>
       {error !== null && <p className="error" role="alert">{errorMessage(error)}</p>}
     </section>

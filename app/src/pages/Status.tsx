@@ -6,6 +6,7 @@ import ReporterSeen from './ReporterSeen'
 import CaseView from './CaseView'
 import Thread from './Thread'
 import { MyAttachments } from './Attachments'
+import NameShareControl from './NameShare'
 
 export default function Status() {
   const { t, errorMessage } = useI18n()
@@ -51,6 +52,7 @@ export default function Status() {
         <CaseView c={opened}>
           <ReporterSeen load={() => loadReporterSeen(opened)} />
           <MyAttachments c={opened} />
+          <NameShareControl c={opened} />
           <Thread viewer="reporter" load={() => loadReporterThread(opened)} post={(text) => postReporterMessage(opened, text)} />
         </CaseView>
       )}

@@ -26,12 +26,16 @@ export async function loadRecipients(): Promise<Recipient[]> {
   return Promise.all(rows.map(async (r) => ({ ...r, fingerprint: await cc.fingerprint(r.public_key) })))
 }
 
+export type NameShare = 'intake' | 'members'
+
 export interface Submitted {
   caseId: string
   receiptNo: string
   passphrase: string
   /** 添付を送れなかった（通報そのものは受け付け済み） */
   attachFailed?: boolean
+  /** 氏名を関係者にも明かす設定にできなかった（窓口担当者だけのまま。狭い側に倒れる） */
+  nameShareFailed?: boolean
 }
 
 export async function submitReport(input: {
@@ -41,6 +45,8 @@ export async function submitReport(input: {
   recipients: Recipient[]
   /** 撮影情報を消した画像（lib/attachments の prepareImage） */
   images?: Cleaned[]
+  /** 氏名を出すとき、誰に明かすか。既定は窓口担当者だけ */
+  nameShare?: NameShare
 }): Promise<Submitted> {
   if (input.recipients.length < 1) throw new UserError('err.noRecipients')
   if (input.recipients.length > 10) throw new UserError('err.tooManyRecipients')
@@ -82,7 +88,12 @@ export async function submitReport(input: {
   if (input.images?.length) {
     attachFailed = await uploadAttachments(ks, hash, proof, input.images).then(() => false, () => true)
   }
-  return { caseId, receiptNo, passphrase, attachFailed }
+  // 氏名を「関係者にも」と選んだときだけ広げる。失敗すれば既定（窓口担当者だけ）のまま
+  let nameShareFailed = false
+  if (name && input.nameShare === 'members') {
+    nameShareFailed = await setNameShare(hash, proof, 'members').then((v) => v !== 'members', () => true)
+  }
+  return { caseId, receiptNo, passphrase, attachFailed, nameShareFailed }
 }
 
 async function registerReporterKey(receiptHash: string, proof: string, receiptNo: string, passphrase: string): Promise<void> {
@@ -100,6 +111,8 @@ export interface OpenedCase {
   summary: string | null
   reporterName: string | null
   scope: cc.Scope | null
+  /** 通報者が氏名を誰に明かすと選んだか（intake：窓口担当者だけ／members：後から足す人にも） */
+  nameShare?: NameShare
   failed?: 'err.noGrant' | 'err.decrypt'
   /** 担当者の一覧では、中身はまだ取り出していない（開いたときに open_case で取り出し、閲覧の記録が残る） */
   sealed?: boolean
@@ -177,6 +190,13 @@ export async function openMyReport(receiptInput: string, passphrase: string): Pr
   return { ...(await decryptCase(row, cc.keyring(...sets), 'full')), receiptHash, proof }
 }
 
+/** 報告者：氏名を誰に明かすかを読む（share なし）・変える。証明が違えば null */
+export async function setNameShare(receiptHash: string, proof: string, share: NameShare | null): Promise<NameShare | null> {
+  const { data, error } = await backend.rpc('reporter_name_share', { p_receipt_hash: receiptHash, p_proof: proof, p_share: share })
+  if (error) throw backendError(error)
+  return (data as NameShare | null) ?? null
+}
+
 // ---------- 担当者 ----------
 
 export interface MemberKeyRow {
@@ -222,7 +242,7 @@ export async function loadMyCases(privateKey: CryptoKey): Promise<OpenedCase[]> 
   const [cases, grants] = await Promise.all([
     backend
       .from('cases')
-      .select('id, kind, status, key_gen, created_at')
+      .select('id, kind, status, key_gen, created_at, name_share')
       .order('created_at', { ascending: false }),
     backend.from('case_grants').select('case_id, gen, scope, grant_data'),
   ])
@@ -233,9 +253,9 @@ export async function loadMyCases(privateKey: CryptoKey): Promise<OpenedCase[]> 
     byCase.set(g.case_id, [...(byCase.get(g.case_id) ?? []), g])
   }
   return Promise.all(
-    ((cases.data ?? []) as Pick<CaseRow, 'id' | 'kind' | 'status' | 'key_gen' | 'created_at'>[]).map(async (row): Promise<OpenedCase> => {
+    ((cases.data ?? []) as (Pick<CaseRow, 'id' | 'kind' | 'status' | 'key_gen' | 'created_at'> & { name_share: NameShare })[]).map(async (row): Promise<OpenedCase> => {
       const mine = byCase.get(row.id) ?? []
-      const base: OpenedCase = { id: row.id, kind: row.kind, status: row.status, createdAt: row.created_at, body: null, summary: null, reporterName: null, scope: null }
+      const base: OpenedCase = { id: row.id, kind: row.kind, status: row.status, createdAt: row.created_at, body: null, summary: null, reporterName: null, scope: null, nameShare: row.name_share }
       if (mine.length === 0) return { ...base, failed: 'err.noGrant' }
       try {
         const sets = await Promise.all(mine.map((g) => cc.openGrant(g.grant_data, { privateKey }, { caseId: row.id, gen: g.gen })))
@@ -266,7 +286,7 @@ export async function openStaffCase(c: OpenedCase): Promise<OpenedCase> {
 export interface AccessEntry {
   displayName: string
   isMe: boolean
-  action: 'open' | 'messages' | 'member_add' | 'member_remove' | 'deadline' | 'attachment'
+  action: 'open' | 'messages' | 'member_add' | 'member_remove' | 'deadline' | 'attachment' | 'name_share'
   detail: string | null
   at: string
 }
