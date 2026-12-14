@@ -5,7 +5,6 @@ import { loadExecOverview, type ExecOverview } from '../lib/exec'
 import { SignIn, type Session } from './Staff'
 
 const KINDS = ['harassment', 'safety', 'fraud', 'other'] as const
-const MILESTONES = ['notice', 'pi_prelim', 'pi_final'] as const
 
 /**
  * 役員の画面。件数だけを出す。案件の中身・通報者・案件ごとの日時は、サーバーの段階で含まれない。
@@ -66,9 +65,6 @@ export function ExecBody({ data }: { data: ExecOverview }) {
       <table>
         <tbody>
           <tr><th scope="row">{t('exec.now.open')}</th><td className="num">{data.now.open}</td></tr>
-          <tr><th scope="row">{t('status.new')}</th><td className="num">{data.now.new}</td></tr>
-          <tr><th scope="row">{t('status.triage')}</th><td className="num">{data.now.triage}</td></tr>
-          <tr><th scope="row">{t('status.investigating')}</th><td className="num">{data.now.investigating}</td></tr>
           <tr><th scope="row">{t('status.closed')}</th><td className="num">{data.now.closed}</td></tr>
         </tbody>
       </table>
@@ -78,20 +74,14 @@ export function ExecBody({ data }: { data: ExecOverview }) {
       <h2>{t('exec.deadlines.title')}</h2>
       <table>
         <thead>
-          <tr><th scope="col"></th><th scope="col" className="num">{t('exec.deadlines.overdue')}</th><th scope="col" className="num">{t('exec.deadlines.warn')}</th><th scope="col" className="num">{t('exec.deadlines.ok')}</th></tr>
+          <tr><th scope="col" className="num">{t('exec.deadlines.overdue')}</th><th scope="col" className="num">{t('exec.deadlines.warn')}</th><th scope="col" className="num">{t('exec.deadlines.ok')}</th></tr>
         </thead>
         <tbody>
-          {MILESTONES.map((m) => {
-            const d = data.deadlines[m] ?? { overdue: 0, warn: 0, ok: 0 }
-            return (
-              <tr key={m}>
-                <th scope="row">{t(`deadline.${m}`)}</th>
-                <td className={`num${d.overdue ? ' exec-bad' : ''}`}>{d.overdue}</td>
-                <td className="num">{d.warn}</td>
-                <td className="num">{d.ok}</td>
-              </tr>
-            )
-          })}
+          <tr>
+            <td className={`num${data.deadlines.overdue ? ' exec-bad' : ''}`}>{data.deadlines.overdue}</td>
+            <td className="num">{data.deadlines.warn}</td>
+            <td className="num">{data.deadlines.ok}</td>
+          </tr>
         </tbody>
       </table>
       <p className="meta">{t('exec.deadlines.note')}</p>
@@ -106,14 +96,13 @@ export function ExecBody({ data }: { data: ExecOverview }) {
       </p>
       <table>
         <thead>
-          <tr><th scope="col"></th><th scope="col" className="num">{t('exec.kind.received')}</th><th scope="col" className="num">{t('exec.kind.closed')}</th></tr>
+          <tr><th scope="col"></th><th scope="col" className="num">{t('exec.kind.received')}</th></tr>
         </thead>
         <tbody>
           {KINDS.map((k) => (
             <tr key={k}>
               <th scope="row">{t(`kind.${k}`)}</th>
-              <td className="num">{data.by_kind[k]?.received ?? 0}</td>
-              <td className="num">{data.by_kind[k]?.closed ?? 0}</td>
+              <td className="num">{data.by_kind[k] ?? 0}</td>
             </tr>
           ))}
         </tbody>

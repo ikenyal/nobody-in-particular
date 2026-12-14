@@ -267,8 +267,11 @@ console.log('== 役員 D（件数だけ）');
   const ov = await call('POST', '/rest/rpc/exec_overview', { jwt: D.jwt, body: {} });
   const o = ov.json ?? {};
   check('D: 役員の集計を取れる', ov.code === 200 && typeof o.now?.open === 'number', `${ov.code} ${JSON.stringify(o).slice(0, 120)}`);
-  check('D: 返る項目は決めたものだけ', Object.keys(o).sort().join() === 'by_kind,by_month,counted_until,deadlines,notice,now,today'
+  check('D: 返る項目は決めたものだけ（種類別は受付件数だけ、今と期限は合計だけ）', Object.keys(o).sort().join() === 'by_kind,by_month,counted_until,deadlines,notice,now,today'
     && Object.keys(o.by_kind ?? {}).sort().join() === 'fraud,harassment,other,safety'
+    && Object.values(o.by_kind ?? {}).every((n) => typeof n === 'number')
+    && Object.keys(o.now ?? {}).sort().join() === 'closed,open'
+    && Object.keys(o.deadlines ?? {}).sort().join() === 'ok,overdue,warn'
     && (o.by_month ?? []).every((m) => Object.keys(m).sort().join() === 'month,received'), JSON.stringify(Object.keys(o)));
   const dump = JSON.stringify(o);
   check('D: 集計に案件の id・暗号文・受付番号のハッシュ・本文が無い',
@@ -276,7 +279,7 @@ console.log('== 役員 D（件数だけ）');
   const truth = sql(`select
       count(*) filter (where (created_at at time zone 'Asia/Tokyo')::date < date_trunc('month', now() at time zone 'Asia/Tokyo')::date)::int as before,
       count(*) filter (where status <> 'closed')::int as open from public.cases`)[0];
-  const kindSum = Object.values(o.by_kind ?? {}).reduce((a, k) => a + k.received, 0);
+  const kindSum = Object.values(o.by_kind ?? {}).reduce((a, n) => a + n, 0);
   check('D: 種類別は前月末までに受け付けた分だけ（今月の案件は入らない）', kindSum === Number(truth.before), `${kindSum} vs ${truth.before}`);
   check('D: 今の対応中の件数は合計で出る', o.now?.open === Number(truth.open), `${o.now?.open} vs ${truth.open}`);
   // テスト案件の受付日時を一時的に40日前にずらすと、前月末までの分として種類別に1件入る（確かめたら戻す）
@@ -285,7 +288,7 @@ console.log('== 役員 D（件数だけ）');
   const ov2 = (await call('POST', '/rest/rpc/exec_overview', { jwt: D.jwt, body: {} })).json ?? {};
   sql(`update public.cases set created_at = created_at + interval '40 days' where id = ${q(caseId)}`);
   check('D: 前月以前に受け付けた案件は、種類別と月ごとに数えられる',
-    ov2.by_kind?.[kindOf]?.received === (o.by_kind?.[kindOf]?.received ?? 0) + 1
+    ov2.by_kind?.[kindOf] === (o.by_kind?.[kindOf] ?? 0) + 1
     && ov2.by_month.reduce((a, m) => a + m.received, 0) === o.by_month.reduce((a, m) => a + m.received, 0) + 1, `${kindOf} ${JSON.stringify(ov2.by_kind?.[kindOf])}`);
   check('D: 月ごとは12か月分で、種類と組み合わせない', (o.by_month ?? []).length === 12, (o.by_month ?? []).length);
 

@@ -3,16 +3,17 @@ import { UserError } from '../i18n/errors'
 import { backend, backendError } from './backend'
 
 type Kind = 'harassment' | 'safety' | 'fraud' | 'other'
-type Milestone = 'notice' | 'pi_prelim' | 'pi_final'
 
 export interface ExecOverview {
   today: string
   /** 種類別・月ごと・通知の割合は、この日（前月末）までに受け付けた分 */
   counted_until: string
-  by_kind: Record<Kind, { received: number; closed: number }>
+  /** 受付件数だけ（完了を種類別に出すと、閉じた日の差で種類が分かるため） */
+  by_kind: Record<Kind, number>
   by_month: { month: string; received: number }[]
-  now: { open: number; new: number; triage: number; investigating: number; closed: number }
-  deadlines: Record<Milestone, { overdue: number; warn: number; ok: number }>
+  now: { open: number; closed: number }
+  /** すべての期限を合わせた合計（期限ごとに分けると、漏えいの案件があることが分かるため） */
+  deadlines: { overdue: number; warn: number; ok: number }
   notice: { due: number; on_time: number; late: number }
 }
 
