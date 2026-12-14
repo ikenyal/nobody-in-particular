@@ -282,6 +282,8 @@ console.log('== 役員 D（件数だけ）');
   const kindSum = Object.values(o.by_kind ?? {}).reduce((a, n) => a + n, 0);
   check('D: 種類別は前月末までに受け付けた分だけ（今月の案件は入らない）', kindSum === Number(truth.before), `${kindSum} vs ${truth.before}`);
   check('D: 今の対応中の件数は合計で出る', o.now?.open === Number(truth.open), `${o.now?.open} vs ${truth.open}`);
+  const dsum = (o.deadlines?.overdue ?? 0) + (o.deadlines?.warn ?? 0) + (o.deadlines?.ok ?? 0);
+  check('D: 期限は案件の数で出る（超過＋もうすぐ＋余裕 ≦ 対応中。漏えいの案件の期限の数で増えない）', dsum <= o.now?.open, `${dsum} vs ${o.now?.open}`);
   // テスト案件の受付日時を一時的に40日前にずらすと、前月末までの分として種類別に1件入る（確かめたら戻す）
   const kindOf = sql(`select kind from public.cases where id = ${q(caseId)}`)[0].kind;
   sql(`update public.cases set created_at = created_at - interval '40 days' where id = ${q(caseId)}`);

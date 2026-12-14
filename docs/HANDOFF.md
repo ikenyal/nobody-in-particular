@@ -65,7 +65,7 @@
    - ~~報告者の証明と回数の制限~~ → 2026-12-14（`docs/evidence/10-reporter-proof-rate-limits.md`）。アドレスごとの制限は WAF（有料プラン）なので人の判断待ち
    - ~~閲覧の記録~~ → 2026-12-14（権限テスト 81 PASS、`docs/evidence/11-access-log.md`）
    - ~~期限の時計~~ → 2026-12-14（公益通報者保護法 第3条第3号ホの20日、個人情報の漏えいの速報・確報。権限テスト 138 PASS、`docs/evidence/16-deadlines.md`）。済みの印は足すだけ、操作履歴に残る。祝日の表は2027年まで（毎年足す）。**Kento**：ホスト上の preview で担当者の画面の期限の欄を見る
-   - ~~役員の画面（C）~~ → 2026-12-14（`/exec`、`exec_overview()` が数字だけを返す。種類別と月ごとは前月末までの分だけ。権限テスト 157 PASS、`docs/evidence/17-exec.md`）。**Kento**：ホスト上の preview で役員としてログインして見る
+   - ~~役員の画面（C）~~ → 2026-12-14（`/exec`、`exec_overview()` が数字だけを返す。種類別と月ごとは前月末までの分だけ、今と期限は合計だけ（自動レビューの指摘で2回粗くした）。権限テスト 158 PASS、`docs/evidence/17-exec.md`）。**Kento**：ホスト上の preview で役員としてログインして見る
    - ~~メンバーの追加と鍵の作り直し~~ → 2026-12-14（権限テスト 108 PASS、ブラウザでも確認済み、`docs/evidence/12-members-rotation.md`）。やり取りの読み取りも記録つきに（レビューの指摘）
    - ~~メーター（抜き出しの規則、英語と日本語）~~ → 2026-12-14 規則だけの方式を画面に入れた（`docs/evidence/13-meter.md`、権限テスト 115 PASS）
    - ~~メーターに LLM の見落とし補いと言い換えの候補~~ → 2026-12-14 Nova 2 Lite で入れた（`docs/evidence/14-meter-ai.md`）。Bedrock の連携 `nip_meter_nova` は preview だけ。悪用されたときの費用は1日最大 約1ドル
