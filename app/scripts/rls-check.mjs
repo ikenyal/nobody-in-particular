@@ -396,20 +396,18 @@ check('admin: DB には証明そのものでなく、その SHA-256 だけがあ
 const vcol = await call('GET', `/rest/cases?select=reporter_verifier&id=eq.${caseId}`, { jwt: A.jwt });
 check('A: 担当者には reporter_verifier の列が見えない', is42501(vcol), vcol.code);
 
-console.log('== 特定しやすさのメーター（組織図は架空 120 人）');
+console.log('== 特定しやすさのメーター（組織図は架空 120 人。人数はブラウザで数える）');
 {
-  const all = await call('POST', '/rest/rpc/meter_k', { body: { p_queries: [{}] } });
-  check('anon: 手がかりなしなら全員', all.code === 200 && all.json?.k === 120 && all.json?.total === 120, `${all.code} ${JSON.stringify(all.json)}`);
-  const one = await call('POST', '/rest/rpc/meter_k', { body: { p_queries: [{ p_dept: 'Sales' }] } });
-  check('anon: 部署だけなら 30 人', one.code === 200 && one.json?.k === 30, JSON.stringify(one.json));
-  const min = await call('POST', '/rest/rpc/meter_k', { body: { p_queries: [{ p_dept: 'Sales' }, { p_dept: 'Sales', p_shift: 'Night' }] } });
-  check('組み合わせはいちばん小さい人数を返す', min.code === 200 && min.json?.k === 6, JSON.stringify(min.json));
-  const small = await call('POST', '/rest/rpc/meter_k', { body: { p_queries: [{ p_dept: 'Sales', p_site: 'HQ', p_shift: 'Night', p_tenure: 'Under 1 year' }] } });
-  check('5人未満は人数を出さない（null）', small.code === 200 && small.json?.k === null, JSON.stringify(small.json));
-  const badKey = await call('POST', '/rest/rpc/meter_k', { body: { p_queries: [{ p_name: 'x' }] } });
-  check('組織図の値以外の項目は断る', badKey.code === 400, `${badKey.code}`);
-  const tooMany = await call('POST', '/rest/rpc/meter_k', { body: { p_queries: Array.from({ length: 17 }, () => ({})) } });
-  check('17件以上の組み合わせは断る', tooMany.code === 400, `${tooMany.code}`);
+  const tb = await call('POST', '/rest/rpc/meter_table', { body: {} });
+  const cells = tb.json?.cells ?? [];
+  const at = (d, si, sh, te) => cells.find((c) => c.dept === d && c.site === si && c.shift === sh && c.tenure === te);
+  check('anon: 人数の表を取れる（全体 120 人）', tb.code === 200 && tb.json?.total === 120 && at(null, null, null, null)?.k === 120, `${tb.code}`);
+  check('表：部署だけなら 30 人、営業・本社で 10 人、営業・夜勤で 6 人',
+    at('Sales', null, null, null)?.k === 30 && at('Sales', 'HQ', null, null)?.k === 10 && at('Sales', null, 'Night', null)?.k === 6);
+  check('表：5人未満の組は人数を出さない（null）', at('Sales', 'HQ', 'Night', null)?.k === null && cells.every((c) => c.k === null || c.k >= 5));
+  check('表：組み合わせは 180 通り以下（行や名前は含まない）', cells.length <= 180 && cells.every((c) => Object.keys(c).sort().join() === 'dept,k,shift,site,tenure'), `${cells.length}`);
+  const old = await call('POST', '/rest/rpc/meter_k', { body: { p_queries: [{}] } });
+  check('手がかりを送る形の meter_k は呼べない', old.code !== 200, `${old.code}`);
   const direct = await call('GET', '/rest/roster?select=*');
   check('組織図の表そのものは Data API から見えない', direct.code !== 200 || (Array.isArray(direct.json) && direct.json.length === 0), `${direct.code}`);
 }

@@ -1,17 +1,10 @@
-// 特定しやすさのメーター。抜き出しは @nip/meter の規則（このブラウザの中）。
-// サーバーに送るのは組織図の値の組だけで、文は送らない。
-import { extractByRules, level, toRosterQueries, type Clue, type RosterQuery } from '@nip/meter'
+// 特定しやすさのメーター。抜き出しも人数を数えるのも、このブラウザの中。
+// サーバーからは「5人未満を伏せた人数の表」をページを開いたときに1回だけ取る。打っている途中は何も送らない。
+import { extractByRules, kFromTable, level, toRosterQueries, type Clue, type MeterTable } from '@nip/meter'
 import { backend, backendError } from './backend'
 
-export type { Clue }
+export type { Clue, MeterTable }
 export type Level = 'red' | 'yellow' | 'green'
-export interface Measure {
-  clues: Clue[]
-  /** 当てはまる人数。null は5人未満 */
-  k: number | null
-  total: number
-  level: Level
-}
 
 export const clueId = (c: Clue) => `${c.kind}:${c.start}:${c.end}`
 
@@ -19,11 +12,18 @@ export function cluesOf(text: string, notMe: ReadonlySet<string>): Clue[] {
   return extractByRules(text).map((c) => (notMe.has(clueId(c)) ? { ...c, counted: false } : c))
 }
 
-export async function countRoster(queries: RosterQuery[]): Promise<{ k: number | null; total: number }> {
-  const { data, error } = await backend.rpc('meter_k', { p_queries: queries })
-  if (error) throw backendError(error)
-  const o = data as { k: number | null; total: number }
-  return { k: o.k === null ? null : Number(o.k), total: Number(o.total) }
+let tablePromise: Promise<MeterTable> | null = null
+export function loadMeterTable(): Promise<MeterTable> {
+  tablePromise ??= (async () => {
+    const { data, error } = await backend.rpc('meter_table')
+    if (error) throw backendError(error)
+    const t = data as MeterTable
+    return { total: Number(t.total), cells: t.cells.map((c) => ({ ...c, k: c.k === null ? null : Number(c.k) })) }
+  })().catch((e) => {
+    tablePromise = null
+    throw e
+  })
+  return tablePromise
 }
 
-export { level, toRosterQueries }
+export { kFromTable, level, toRosterQueries }

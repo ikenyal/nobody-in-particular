@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { extractByRules, toRosterQueries, level } from '../src/index.mjs';
+import { extractByRules, toRosterQueries, level, kFromTable } from '../src/index.mjs';
 
 const brief = (cs) => cs.map((c) => `${c.kind}=${c.value}${c.maybeOther ? '(other?)' : ''}`);
 const JA_VALUE = { 物流: 'Logistics', 営業: 'Sales', 総務: 'General Affairs', 製造: 'Manufacturing', 本社: 'HQ', 倉庫A: 'Warehouse A', 倉庫B: 'Warehouse B', 夜勤: 'Night', 日勤: 'Day', '1年未満': 'Under 1 year', '1年以上': '1 year or more' };
@@ -90,4 +90,18 @@ test('段階：5人未満は赤、5〜19は黄、20以上は緑。日時・そ�
   assert.equal(level(10, dt), 'red');
   assert.equal(level(30, dt), 'yellow');
   assert.equal(level(120, alone), 'red');
+});
+
+test('人数の表から数える：組み合わせの最小、5人未満と表に無い組は null', () => {
+  const table = { total: 120, cells: [
+    { dept: null, site: null, shift: null, tenure: null, k: 120 },
+    { dept: 'Sales', site: null, shift: null, tenure: null, k: 30 },
+    { dept: 'Logistics', site: null, shift: null, tenure: null, k: 30 },
+    { dept: 'Sales', site: 'HQ', shift: null, tenure: null, k: 10 },
+    { dept: 'Sales', site: 'HQ', shift: 'Night', tenure: null, k: null },
+  ] };
+  assert.equal(kFromTable(table, [{}]), 120);
+  assert.equal(kFromTable(table, [{ p_dept: 'Sales' }, { p_dept: 'Sales', p_site: 'HQ' }]), 10);
+  assert.equal(kFromTable(table, [{ p_dept: 'Sales', p_site: 'HQ', p_shift: 'Night' }]), null);
+  assert.equal(kFromTable(table, [{ p_dept: 'Manufacturing', p_site: 'Warehouse B' }]), null);
 });

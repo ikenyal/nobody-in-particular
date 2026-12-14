@@ -131,6 +131,23 @@ export function toRosterQueries(clues) {
 }
 
 /**
+ * 人数の表（サーバーの meter_table）から、組み合わせのうちいちばん小さい人数を引く。ブラウザの中で数える。
+ * 表に無い組み合わせは0人＝5人未満（null）とみなす。null が1つでもあれば null（安全側）。
+ * @param {{ total: number, cells: { dept: string|null, site: string|null, shift: string|null, tenure: string|null, k: number|null }[] }} table
+ */
+export function kFromTable(table, queries) {
+  const at = new Map(table.cells.map((c) => [[c.dept, c.site, c.shift, c.tenure].map((v) => v ?? '*').join('|'), c.k]));
+  let min;
+  for (const q of queries) {
+    const key = [q.p_dept, q.p_site, q.p_shift, q.p_tenure].map((v) => v ?? '*').join('|');
+    const k = at.has(key) ? at.get(key) : null;
+    if (k === null) return null;
+    if (min === undefined || k < min) min = k;
+  }
+  return min ?? table.total;
+}
+
+/**
  * 表示の段階。k は組織図で当てはまる人数（5人未満はサーバーが null で返す）。
  * 組織図に無い手がかり（日時・その場に一人）は人数を数えられないが、絞り込みを強めるので段階を1つ上げる。
  */
