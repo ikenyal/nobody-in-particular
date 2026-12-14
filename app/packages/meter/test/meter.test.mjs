@@ -244,3 +244,9 @@ test('一文ごとの言い換え：文全体を置き換える候補は通す',
   const en = 'Last Tuesday on the night shift my manager shouted at me. I was alone. (fictional)';
   assert.notEqual(applyRewrite(en, { quote: 'Last Tuesday on the night shift my manager shouted at me.', replacement: 'Recently my manager shouted at me during a shift.' }), null);
 });
+
+test('言い換えの崩れ：言語が変わる候補は当てはめない', () => {
+  const text = '製造部門のA倉庫で働いていますが、マネージャーから暴言を受けています。（架空）';
+  const r = { quote: '製造部門のA倉庫で働いていますが、マネージャーから暴言を受けています。', replacement: 'workplace harassment is occurring.' };
+  assert.equal(applyRewrite(text, r), null);
+});

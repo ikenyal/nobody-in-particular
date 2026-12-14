@@ -221,6 +221,9 @@ export function rewriteProblem(text, rewrite, next) {
   const before = next.slice(Math.max(0, i - 40), i);
   const after = next.slice(i + rep.length, i + rep.length + 40);
   // 1. 冠詞のぶつかり（新しくできたものだけ）
+  // 0. 言語が変わる（5セット目 t13：日本語の文が英語の一文に置き換わった）
+  const ja = (t) => /[\u3040-\u30ff\u4e00-\u9fff]/.test(t);
+  if (ja(rewrite.quote) !== ja(rep)) return 'language';
   const clash = (t) => (t.match(DETERMINER_CLASH) ?? []).length;
   if (clash(next) > clash(text)) return 'determiner';
   // 2. 境目で同じかなが重なる（がが・のの）

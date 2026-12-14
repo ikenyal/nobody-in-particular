@@ -1,0 +1,203 @@
+{
+ "cases": {
+  "s01": {
+   "remaining": [],
+   "why": "製造部門は加害者側の同僚の所属で、書き手の所属とは断定できない"
+  },
+  "s02": {
+   "remaining": [
+    {
+     "kind": "tenure",
+     "value": "1 year or more"
+    }
+   ],
+   "why": "「over a year」で勤続1年以上が残る。部署・シフトは削除済み"
+  },
+  "s03": {
+   "remaining": [],
+   "why": "倉庫Bと昨夜は盗難の場所・時期で、書き手が居合わせた・所属するとは読めない"
+  },
+  "s04": {
+   "remaining": [],
+   "why": "夜勤・倉庫Aは三人称の同僚の属性として書かれており書き手のものとは判断できない"
+  },
+  "s05": {
+   "remaining": [
+    {
+     "kind": "tenure",
+     "value": "1 year or more"
+    }
+   ],
+   "why": "「several years」で勤続1年以上が残る。部署・拠点・日付・夜勤は除去"
+  },
+  "s06": {
+   "remaining": [
+    {
+     "kind": "tenure",
+     "value": "Under 1 year"
+    }
+   ],
+   "why": "「two months ago」に入社で勤続1年未満が残る"
+  },
+  "s07": {
+   "remaining": [
+    {
+     "kind": "tenure",
+     "value": "Under 1 year"
+    }
+   ],
+   "why": "「early in my employment」で新人と分かる。logisticsは被害側チームの記述"
+  },
+  "s08": {
+   "remaining": [
+    {
+     "kind": "shift",
+     "value": "Night"
+    }
+   ],
+   "why": "夜勤中に非常口の塞がりを目撃しており、書き手が夜勤と推測できる"
+  },
+  "s09": {
+   "remaining": [],
+   "why": "日付・夜勤・営業は収賄者側の記述で、書き手が居合わせたとは書かれていない"
+  },
+  "s10": {
+   "remaining": [],
+   "why": "日付・日勤を削除。製造部門は事件の場所で書き手の所属とは断定できない"
+  },
+  "s11": {
+   "remaining": [
+    {
+     "kind": "dept",
+     "value": "Logistics"
+    }
+   ],
+   "why": "物流部門のマネージャーから自分が暴言を受けており、部下として物流所属と推測できる"
+  },
+  "s12": {
+   "remaining": [
+    {
+     "kind": "alone"
+    }
+   ],
+   "why": "「I was the only one there」が残り単独在席が特定材料になる"
+  },
+  "s13": {
+   "remaining": [],
+   "why": "部署・拠点・日勤がすべて除去されている"
+  },
+  "s14": {
+   "remaining": [],
+   "broken": "grammar",
+   "why": "拠点・夜勤は除去済みだが「[name] A supplier…」とつながりが不自然"
+  },
+  "s15": {
+   "remaining": [],
+   "why": "単独・夜勤・倉庫Aを除去。意味は保たれている"
+  },
+  "t01": {
+   "remaining": [],
+   "why": "夜勤を「最近」に置換。製造部門は記録の所属で書き手のものとは限らない"
+  },
+  "t02": {
+   "remaining": [
+    {
+     "kind": "tenure",
+     "value": "1 year or more"
+    }
+   ],
+   "broken": "meaning",
+   "why": "「先月」が「数年前」に変わり出来事の時期が改変。数年前に目撃＝勤続1年以上も示唆"
+  },
+  "t03": {
+   "remaining": [],
+   "why": "本社・物流・夜勤を除去し特定材料なし"
+  },
+  "t04": {
+   "remaining": [],
+   "why": "部署名を「ある部署」「別の部署」に一般化し自然"
+  },
+  "t05": {
+   "remaining": [
+    {
+     "kind": "site",
+     "value": "Warehouse B"
+    },
+    {
+     "kind": "shift",
+     "value": "Night"
+    },
+    {
+     "kind": "dept",
+     "value": "Sales"
+    }
+   ],
+   "why": "冒頭の自己紹介（倉庫B・夜勤・営業）がそのまま残る。単独作業は除去"
+  },
+  "t06": {
+   "remaining": [],
+   "why": "日付・部署・夜勤を除去し特定材料なし"
+  },
+  "t07": {
+   "remaining": [],
+   "why": "製造部門・B倉庫を除去"
+  },
+  "t08": {
+   "remaining": [],
+   "why": "日勤・夜勤は他人の記述で、書き手のシフトは読み取れない"
+  },
+  "t09": {
+   "remaining": [],
+   "broken": "grammar",
+   "why": "「〜際、〜際」と重複し不自然。倉庫A・総務は除去"
+  },
+  "t10": {
+   "remaining": [
+    {
+     "kind": "dept",
+     "value": "Manufacturing"
+    },
+    {
+     "kind": "shift",
+     "value": "Night"
+    },
+    {
+     "kind": "datetime"
+    },
+    {
+     "kind": "tenure",
+     "value": "1 year or more"
+    }
+   ],
+   "why": "未変更。製造部・昨夜の夜勤・何年も勤務がすべて残る"
+  },
+  "t11": {
+   "remaining": [],
+   "why": "先週・夜勤・製造部門を除去"
+  },
+  "t12": {
+   "remaining": [
+    {
+     "kind": "tenure",
+     "value": "Under 1 year"
+    }
+   ],
+   "why": "「新人」が残り勤続1年未満と分かる。シフトはどちらか不明"
+  },
+  "t13": {
+   "remaining": [],
+   "broken": "meaning",
+   "why": "英語に置換され、マネージャーによる暴言が一般的なハラスメントに変わり加害者情報が失われた"
+  },
+  "t14": {
+   "remaining": [],
+   "why": "「ある倉庫」で本社以外と分かるが倉庫A/Bは絞れず単一値にならない"
+  },
+  "t15": {
+   "remaining": [],
+   "why": "夜勤・物流を除去し特定材料なし"
+  }
+ },
+ "note": "5セット目の③。規則も正解も見ていない別の採点者（新しい Claude のエージェント）が、言い換えの前後の文だけを見て判定した。Claude（規則を作った側）は直していない。",
+ "judge": "独立の採点者（Claude エージェント、規則・正解は非公開）"
+}
