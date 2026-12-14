@@ -1,0 +1,135 @@
+# Nobody in Particular
+
+**A whistleblowing desk that helps reporters stay anonymous, even from the people who run it.**
+
+Built for the **AWS Amplify your Ideas** competition, on AWS Amplify Gen 3.
+Category: #workplace-efficiency
+
+- Live app (preview): https://preview-isdf--nobody-in-particular.amplify.app
+- Try it in 60 seconds, with no sign-in (nothing is stored; text leaves the page only if you press the AI check): https://preview-isdf--nobody-in-particular.amplify.app/try?tour=1
+- Demo video: _to be added_
+
+> Everything in this repository is fictional: the company, the 120-person org chart, the staff accounts and every report.
+> Nothing here is legal advice.
+
+---
+
+## The problem
+
+When someone removes their name from a report, the report is still not anonymous.
+"Last Tuesday, on the night shift at Warehouse A, I was the only one there" points to one person,
+even though it contains no name.
+
+We tested this on 180 fictional reports, written in English and Japanese and checked against a fictional 120-person org chart:
+
+| What the desk does | Reports narrowed to **fewer than 5 people** |
+|---|---|
+| Removes the name only (how most desks work) | **34 / 180 (19%)** |
+| Removes the name and offers this app's rewrites | **9 / 180 (5%)** |
+
+The numbers are from fictional data, not from a real company. The method and every report are in [`app/eval/`](app/eval/), so you can run it again.
+The reports were written by AI models. For sets 3 to 6, the writer never saw the rules, and separate AI graders marked the answers and judged each rewrite. For sets 1 and 2, the judgement of each rewrite is still provisional and waits for a human check.
+
+The second problem is the people who run the desk.
+In many companies, IT administrators can read every private channel and every ticket.
+Japan's amended Whistleblower Protection Act (in force from 1 December 2026) prohibits employers from trying to identify a whistleblower without a legitimate reason (Article 11-3).
+It also fines the people who handle reports if they leak information that identifies the whistleblower (Articles 12 and 22).
+We checked these articles in the current text published by the government's e-Gov law API.
+
+## What it does
+
+### For the reporter
+
+- **Identifiability meter.** As you type, the meter counts how many people in the org chart match what you have written, for example "1 of 120" or "about 30 of 120".
+  - Counting is done by rules in your browser.
+  - Only if you press a button, an AI on AWS (Amazon Bedrock, Nova 2 Lite) adds clues the rules missed. It also suggests rewrites.
+  - The app counts every rewrite again before showing it. If a rewrite does not make you harder to identify, it is not shown.
+- **End-to-end encrypted report.** The report is encrypted in your browser before it is sent. You get a receipt number and a password, which you use to read replies and talk to the staff.
+- **Photos without hidden details.** Photos are redrawn in the browser. Location, phone model and time are left behind. The app checks the result byte by byte and refuses a photo if anything is left.
+- **Who sees your name.** You choose one of three options: nobody, the intake staff only, or also people the staff add later. You can change it later. Anyone who already has your name keeps it.
+
+### For the staff
+
+- **Who sees what depends on the keys each person holds, not on the screen.** Each case has three keys: report body, summary, and reporter name.
+  - When a staff member adds someone, they choose how much that person sees: everything, the report without the name, or a summary only. That person receives only the matching keys.
+  - Full members write the summary, with the same identifiability meter beside it.
+- **Access log.** Every time someone opens a case, a photo, the messages or changes a deadline, it is recorded. The log is append-only, and every member of the case can see it.
+- **Legal deadline clock.** Three deadlines under Japanese law, each with its legal basis on one line:
+  - 20 days to tell the reporter whether the case will be investigated
+  - the preliminary report on a personal data leak (about 3 to 5 days)
+  - the final report on a personal data leak (30 days, or 60 days if the leak was for an improper purpose). When the last day falls on a weekend, a holiday or the New Year break, it moves to the next working day
+- **AI triage draft (optional, chosen by the reporter).** Just before sending, the AI suggests the kind of report, which teams to involve and urgent signs. The draft is encrypted together with the report. The staff decide.
+
+### For executives
+
+- **Numbers only.** Counts by kind and month, up to the end of last month only, so that a new case cannot be singled out. Open and closed totals, and how many 20-day notices are on time.
+
+## How it is built
+
+```text
+Browser (React + Vite)
+  ├─ @nip/case-crypto  WebCrypto: AES-GCM per field, RSA-OAEP per member, PBKDF2 for passwords
+  ├─ @nip/meter        rule-based clue extraction (English + Japanese) and rewrite checks
+  ├─ @nip/image-clean  redraw photos as JPEG, strip metadata segments, verify
+  │
+  ├─ Amplify Gen 3 backend (managed Postgres + sign-in + Data API)
+  │     row level security on every table; private tables reachable only through
+  │     security-definer functions; append-only access log; rate limits in SQL
+  │
+  └─ /api (Node on Amplify Gen 3 hosting)
+        Amazon Bedrock (Nova 2 Lite) via an Amplify integration: no keys in code.
+        Text is passed through once, and never stored or logged.
+```
+
+- **The server never sees plain text after a report is sent.**
+  - The AI sees text only when the reporter presses a button, before the text is encrypted.
+  - The AI triage draft is made at that moment too, and is then encrypted in the reporter's browser.
+- **Ciphertext is bound to its place.** Each field is bound to its case, field name, key generation and row. A server that swaps ciphertexts between cases or fields makes decryption fail.
+- **Removing a member rotates the keys.** Remaining members get new keys. The removed member can still read what they could read before. We say so instead of hiding it.
+- **Tests.** The permission test logs in as each role and calls the real Data API on the preview backend, with 205 checks that all pass. Other test suites:
+  - case-crypto: 22
+  - meter: 28
+  - image-clean: 7
+  - triage clean-up: 2
+
+## What it cannot protect against
+
+- **A malicious server at the moment a case is created.** The reporter is anonymous and has no verified key, so the first set of keys cannot be signed.
+  - Fingerprints are shown, so staff can compare keys with each other.
+  - Re-shared keys between staff are not signed yet.
+- **A member who already holds a key can pass on what they read.** No system stops a person from telling someone else.
+- **The meter is a guide, not a guarantee.**
+  - It knows only the org chart. It does not know shift rotas, badge logs or who your friends are.
+  - Faces, name tags and windows in a photo can still identify you.
+- **The AI triage draft is attached by the reporter's browser.** The server cannot prove that the AI made it unchanged. The staff screen says so.
+
+## Running it
+
+You need Node 22, the AWS CLI with `aws amplifygen3`, and an AWS account.
+
+```bash
+cd app
+npm ci
+npm test                      # case-crypto, meter, image-clean
+npm run dev                   # local UI; point AMPLIFY_BACKEND_URL at a backend
+aws amplifygen3 deploy -e preview
+node scripts/rls-check.mjs preview   # permission tests against the deployed backend
+```
+
+- Schema changes are new files in [`app/migrations/`](app/migrations/). Never edit an applied one.
+- The fictional org chart is seeded by a migration.
+- The Bedrock integration is connected per environment.
+
+## Cost
+
+- **Hosting and backend.** The Amplify free plan. On the free plan, a backend that has not been used for 7 days is paused.
+- **AI.** One meter check sends about 1,650 input tokens and receives about 170 output tokens. At the Tokyo on-demand price for Nova 2 Lite ($0.000396 per 1K input, $0.003311 per 1K output tokens, AWS Price List, December 2026), that is about **$0.0012 per check**.
+- **Cost cap.** Calls are capped in the database for the whole app (30 per minute, 300 per hour, 1,500 per day).
+
+## Evidence
+
+Every step was recorded as it was built, in Japanese, in [`docs/evidence/`](docs/evidence/). It covers the commands that were run, the test results, the review findings and how each was fixed. [`docs/HANDOFF.md`](docs/HANDOFF.md) is the running log.
+
+## License
+
+To be decided before the repository is made public.
