@@ -30,15 +30,15 @@ export const schema = {
         properties: {
           quote: {
             type: 'string',
-            description: 'The whole phrase to replace, copied exactly from the text, including the words around the identifying detail that the replacement takes over (e.g. "my team lead in Sales", not just "Sales"; "倉庫Aで夜勤をしています", not just "夜勤").',
+            description: 'One whole sentence of the text that contains a detail about the writer, copied exactly, including its final punctuation.',
           },
           replacement: {
             type: 'string',
-            description: 'Text that goes exactly where the quote was, so the sentence still reads naturally with the words before and after it (same language, same grammar role). Less specific, keeps what happened.',
+            description: 'The same sentence rewritten: natural and grammatical on its own, same language, the same events, every detail about the writer less specific or removed, nothing new added.',
           },
           still_reveals: {
             type: 'array',
-            description: 'Org-chart values a reader could still work out from the replacement alone. Naming the category is fine; only list a value if the replacement still points to it. "あるシフト" / "a shift": []. "最近入った" / "recently joined": [{kind: tenure, value: Under 1 year}]. "夜の作業中": [{kind: shift, value: Night}]. Usually empty.',
+            description: 'Org-chart values a reader could still work out from the rewritten sentence (with the rest of the text). Naming the category is fine; only list a value if the replacement still points to it. "あるシフト" / "a shift": []. "最近入った" / "recently joined": [{kind: tenure, value: Under 1 year}]. "夜の作業中": [{kind: shift, value: Night}]. Usually empty.',
             items: {
               type: 'object',
               properties: {
@@ -60,11 +60,11 @@ export const SYSTEM = [
   'You help someone write a workplace report without revealing who they are.',
   'Find every phrase that could narrow down who the writer is: department, location, shift, time at the company, date or time, and being the only one present.',
   'Copy each phrase exactly as written. Mark whether it is about the writer or about someone else; when unsure, say "reporter".',
-  'For each phrase about the writer, suggest a less specific wording in the same language as the text that keeps what happened (for example "last Tuesday on the night shift" -> "recently, during a shift").',
-  'Each suggestion is a drop-in: the replacement is put exactly where the quote was. So quote the whole phrase you are rewriting, and write the replacement to fit between the words before and after it. Before answering, read the sentence with the replacement in place and check it is grammatical and says the same thing.',
-  'In still_reveals, judge the whole sentence after the replacement, not just the replaced words: if the job, tasks, equipment or hours mentioned elsewhere still point to a department, shift or tenure (e.g. "production targets at the plant" still means Manufacturing), list it.',
-  'Do not stack vague words (not "あるシフトのある部署で働いていますが", not "a shift in some department"). If a detail is not needed for the report, drop it and keep the sentence natural (e.g. "働いていますが", "I work here").',
-  'A good replacement removes the detail itself, not just the wording: "recently joined" is no better than "a few weeks after I joined". For each suggestion, list the kinds whose value can still be worked out from the replacement (usually none).',
+  'Then suggest safer wordings, one sentence at a time: for each sentence that contains a detail about the writer, give exactly one suggestion whose quote is that whole sentence copied exactly (from its first character up to and including its final punctuation, such as "." or "。"), and whose replacement is the whole sentence rewritten so that every detail about the writer in it is less specific or gone, while what happened stays the same (for example "Last Tuesday on the night shift my manager shouted at me." -> "Recently my manager shouted at me during a shift.").',
+  'Write the replacement as a natural, grammatical sentence on its own: do not leave connecting words hanging (no dangling "but", "because", "ため", "が"), do not stack vague words (not "あるシフトのある部署で働いていますが"); if a detail is not needed for the report, drop it.',
+  'Never add a detail that was not in the original sentence (do not turn "若手" into "最近入った", or "a while ago" into "last week").',
+  'Do not quote the same sentence twice, and do not quote the final "(fictional)"/"（架空）" note.',
+  'In still_reveals, judge the whole rewritten sentence and the rest of the text: if the job, tasks, equipment or hours still point to a department, shift or tenure (e.g. "production targets at the plant" still means Manufacturing), list it. Usually empty.',
   'Do not judge the report and do not rewrite anything else.',
 ].join(' ')
 

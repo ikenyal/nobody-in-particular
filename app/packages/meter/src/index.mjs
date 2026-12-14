@@ -231,12 +231,14 @@ export function rewriteProblem(text, rewrite, next) {
   const isJa = /[぀-ヿ一-鿿]/.test(rep);
   const chunks = new Set();
   if (isJa) {
-    for (let a = 0; a < rep.length; a++) for (let b = a + 2; b <= rep.length; b++) chunks.add(rep.slice(a, b));
+    for (let a = 0; a < rep.length; a++) for (let b = a + 2; b <= Math.min(rep.length, a + 12); b++) chunks.add(rep.slice(a, b));
   } else {
     const w = rep.split(/\s+/).filter(Boolean);
-    for (let a = 0; a < w.length; a++) for (let b = a + 1; b <= w.length; b++) chunks.add(w.slice(a, b).join(' '));
+    for (let a = 0; a < w.length; a++) for (let b = a + 1; b <= Math.min(w.length, a + 5); b++) chunks.add(w.slice(a, b).join(' '));
   }
   for (const ch of chunks) {
+    // 元の句にもあった語は、置き換えでできた重なりではない（一文ごとの言い換えでは、ほとんどの語が元の文にある）
+    if (rewrite.quote.includes(ch)) continue;
     const generic = !isJa && /^(?:the|a|an|my|our|in|at|on|of|to|and|or|one|of the)$/i.test(ch);
     if (generic) continue;
     // 前後の近く（日本語は「の」「、」などを挟んで4文字以内、英語は2語以内）に同じかたまりがあるか
@@ -251,7 +253,7 @@ export function rewriteProblem(text, rewrite, next) {
 /** 言い換えの候補を本文に当てはめる。quote が本文に無い・長すぎる・当てはめた文が崩れる候補は null */
 export function applyRewrite(text, rewrite) {
   if (!rewrite || typeof rewrite.quote !== 'string' || typeof rewrite.replacement !== 'string') return null;
-  if (rewrite.quote.length === 0 || rewrite.replacement.length > 120 || rewrite.replacement === rewrite.quote) return null;
+  if (rewrite.quote.length === 0 || rewrite.replacement.length > 600 || rewrite.replacement === rewrite.quote) return null;
   const i = text.indexOf(rewrite.quote);
   if (i === -1) return null;
   const next = text.slice(0, i) + rewrite.replacement + text.slice(i + rewrite.quote.length);
@@ -357,7 +359,9 @@ export function checkedRewrites(text, assist, table, now) {
     const removes = [...beforeKeys].some((k) => !afterKeys.has(k));
     const adds = [...afterKeys].some((k) => !beforeKeys.has(k));
     const m = measure(table, after);
-    if (RANK[m.level] > RANK[now.level] || (m.k ?? 0) > (now.k ?? 0) || (removes && !adds)) ok.push({ rewrite: r, text: next, ...m });
+    // 新しい手がかりを足す言い換えは、人数が増えても出さない（4セット目 q08「若手」→「最近入った」で在籍期間が読めるようになった）
+    if (adds) continue;
+    if (RANK[m.level] > RANK[now.level] || (m.k ?? 0) > (now.k ?? 0) || removes) ok.push({ rewrite: r, text: next, ...m });
   }
   return ok;
 }

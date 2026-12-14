@@ -7,8 +7,8 @@ import { BedrockRuntimeClient, ConverseCommand } from '@aws-sdk/client-bedrock-r
 
 const MODEL = 'apac.amazon.nova-pro-v1:0'
 const SET = process.argv.includes('--set') ? process.argv[process.argv.indexOf('--set') + 1] : 'v3'
-const CONF = { v3: { seed: 20261214, en: 'g', ja: 'h' }, v4: { seed: 7340119, en: 'p', ja: 'q' } }[SET]
-if (!CONF) throw new Error('--set は v3・v4')
+const CONF = { v3: { seed: 20261214, en: 'g', ja: 'h' }, v4: { seed: 7340119, en: 'p', ja: 'q' }, v5: { seed: 91530277, en: 's', ja: 't' } }[SET]
+if (!CONF) throw new Error('--set は v3〜v5')
 let x = CONF.seed
 const rnd = () => ((x = (x * 1103515245 + 12345) % 2147483648) / 2147483648)
 const pick = (a) => a[Math.floor(rnd() * a.length)]
@@ -20,7 +20,7 @@ const FACTS = {
   tenure: ['has worked there less than a year', 'has worked there for several years'],
 }
 const SCENES = ['verbal abuse by a manager', 'sexual harassment', 'a safety hazard that was ignored', 'falsified records', 'a bribe or gift from a supplier', 'unpaid overtime', 'discrimination against a group of workers', 'retaliation after raising a concern', 'theft of company property', 'bullying by coworkers']
-const NAMES = SET === 'v3' ? { en: ['Avery Quinn', 'Rowan Ellis', 'Jordan Blake'], ja: ['山本', '中村', '小林'] } : { en: ['Casey Morgan', 'Drew Palmer', 'Sam Okafor'], ja: ['加藤', '吉田', '松本'] }
+const NAMES = SET === 'v3' ? { en: ['Avery Quinn', 'Rowan Ellis', 'Jordan Blake'], ja: ['山本', '中村', '小林'] } : SET === 'v4' ? { en: ['Casey Morgan', 'Drew Palmer', 'Sam Okafor'], ja: ['加藤', '吉田', '松本'] } : { en: ['Robin Hale', 'Kai Mercer', 'Lee Santos'], ja: ['井上', '木村', '林'] }
 
 const seeds = []
 for (let i = 0; i < 30; i++) {

@@ -140,7 +140,7 @@ test('言い換えを当てはめる：本文に無い・同じ・長すぎる�
   assert.equal(applyRewrite('on the night shift at HQ', { quote: 'the night shift', replacement: 'a recent shift' }), 'on a recent shift at HQ');
   assert.equal(applyRewrite('abc', { quote: 'x', replacement: 'y' }), null);
   assert.equal(applyRewrite('abc', { quote: 'a', replacement: 'a' }), null);
-  assert.equal(applyRewrite('abc', { quote: 'a', replacement: 'y'.repeat(121) }), null);
+  assert.equal(applyRewrite('abc', { quote: 'a', replacement: 'y'.repeat(601) }), null);
 });
 
 test('組織図の値の一覧（LLM に選ばせる値）', () => {
@@ -235,4 +235,12 @@ test('3セット目で見つかった言い回し（調整）', () => {
   for (const x of ['販売部で長年働いていますが', 'この職場ではベテランです']) assert.ok(b(x).includes('tenure=1 year or more'), x);
   for (const x of ['その時は他の誰もいませんでした', 'その時は私一人しかいませんでした', '周りには誰もいませんでした']) assert.ok(b(x).includes('alone=alone'), x);
   for (const x of ['昼勤務の製造部門ですが', '昼勤で働いています']) assert.ok(b(x).includes('shift=Day'), x);
+});
+
+test('一文ごとの言い換え：文全体を置き換える候補は通す', () => {
+  const text = '倉庫Aで働いて半年ですが、夜勤のとき、納品書の記録が改ざんされているのを目撃しました。上司に言えません。（架空）';
+  const r = { quote: '倉庫Aで働いて半年ですが、夜勤のとき、納品書の記録が改ざんされているのを目撃しました。', replacement: '勤務中に、納品書の記録が改ざんされているのを目撃しました。' };
+  assert.equal(applyRewrite(text, r), '勤務中に、納品書の記録が改ざんされているのを目撃しました。上司に言えません。（架空）');
+  const en = 'Last Tuesday on the night shift my manager shouted at me. I was alone. (fictional)';
+  assert.notEqual(applyRewrite(en, { quote: 'Last Tuesday on the night shift my manager shouted at me.', replacement: 'Recently my manager shouted at me during a shift.' }), null);
 });

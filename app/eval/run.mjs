@@ -12,7 +12,7 @@ const here = (f) => new URL(f, import.meta.url)
 const MODEL = 'jp.amazon.nova-2-lite-v1:0'
 const RUNS = 2
 const SET = process.argv.includes('--set') ? process.argv[process.argv.indexOf('--set') + 1] : 'v1'
-if (!['v1', 'v2', 'v3', 'v4'].includes(SET)) throw new Error('--set は v1〜v4')
+if (!['v1', 'v2', 'v3', 'v4', 'v5'].includes(SET)) throw new Error('--set は v1〜v5')
 const sfx = SET === 'v1' ? '' : `-set${SET.slice(1)}`
 const { cases } = JSON.parse(readFileSync(here(SET === 'v1' ? 'cases.json' : `cases-${SET}.json`), 'utf8'))
 
