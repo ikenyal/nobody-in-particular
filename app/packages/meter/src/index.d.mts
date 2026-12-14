@@ -62,3 +62,4 @@ export function cluesOf(text: string, assist: Assist | null, notMe?: ReadonlySet
 export function measure(table: MeterTable, clues: Clue[]): { k: number | null; level: Level };
 export function checkedRewrites(text: string, assist: Assist, table: MeterTable, now: { k: number | null; level: Level }): CheckedRewrite[];
 export function applyAll(text: string, assist: Assist, table: MeterTable, chosen: CheckedRewrite[]): { text: string; k: number | null; level: Level };
+export function rewriteProblem(text: string, rewrite: Rewrite, next: string): 'determiner' | 'particle' | 'repeat' | null;

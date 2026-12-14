@@ -28,8 +28,14 @@ export const schema = {
       items: {
         type: 'object',
         properties: {
-          quote: { type: 'string', description: 'The exact identifying words copied from the text' },
-          replacement: { type: 'string', description: 'A less specific wording in the same language that keeps what happened' },
+          quote: {
+            type: 'string',
+            description: 'The whole phrase to replace, copied exactly from the text, including the words around the identifying detail that the replacement takes over (e.g. "my team lead in Sales", not just "Sales"; "倉庫Aで夜勤をしています", not just "夜勤").',
+          },
+          replacement: {
+            type: 'string',
+            description: 'Text that goes exactly where the quote was, so the sentence still reads naturally with the words before and after it (same language, same grammar role). Less specific, keeps what happened.',
+          },
           still_reveals: {
             type: 'array',
             description: 'Org-chart values a reader could still work out from the replacement alone. Naming the category is fine; only list a value if the replacement still points to it. "あるシフト" / "a shift": []. "最近入った" / "recently joined": [{kind: tenure, value: Under 1 year}]. "夜の作業中": [{kind: shift, value: Night}]. Usually empty.',
@@ -55,6 +61,7 @@ export const SYSTEM = [
   'Find every phrase that could narrow down who the writer is: department, location, shift, time at the company, date or time, and being the only one present.',
   'Copy each phrase exactly as written. Mark whether it is about the writer or about someone else; when unsure, say "reporter".',
   'For each phrase about the writer, suggest a less specific wording in the same language as the text that keeps what happened (for example "last Tuesday on the night shift" -> "recently, during a shift").',
+  'Each suggestion is a drop-in: the replacement is put exactly where the quote was. So quote the whole phrase you are rewriting, and write the replacement to fit between the words before and after it. Before answering, read the sentence with the replacement in place and check it is grammatical and says the same thing.',
   'A good replacement removes the detail itself, not just the wording: "recently joined" is no better than "a few weeks after I joined". For each suggestion, list the kinds whose value can still be worked out from the replacement (usually none).',
   'Do not judge the report and do not rewrite anything else.',
 ].join(' ')

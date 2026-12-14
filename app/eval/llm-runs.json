@@ -1,6 +1,6 @@
 {
  "model": "jp.amazon.nova-2-lite-v1:0",
- "at": "2026-12-14T00:34:50.630Z",
+ "at": "2026-12-14T00:45:11.145Z",
  "runs": [
   {
    "e01": {
@@ -32,7 +32,7 @@
      {
       "kind": "tenure",
       "about": "reporter",
-      "quote": "I've only been here two months",
+      "quote": "two months",
       "roster_value": "Under 1 year"
      },
      {
@@ -44,33 +44,28 @@
     ],
     "rewrites": [
      {
-      "quote": "Last Thursday",
-      "replacement": "recently",
+      "quote": "Last Thursday on the night shift",
+      "replacement": "recently, during a shift",
       "still_reveals": [
        {
-        "kind": "datetime",
-        "value": "specific date or time"
+        "kind": "shift",
+        "value": "Night"
        }
       ]
      },
      {
-      "quote": "night shift",
-      "replacement": "a shift",
+      "quote": "at Warehouse B",
+      "replacement": "at a warehouse",
       "still_reveals": []
      },
      {
-      "quote": "Warehouse B",
-      "replacement": "the warehouse",
-      "still_reveals": []
-     },
-     {
-      "quote": "logistics",
-      "replacement": "the department",
+      "quote": "the logistics supervisor",
+      "replacement": "a supervisor",
       "still_reveals": []
      },
      {
       "quote": "I've only been here two months",
-      "replacement": "I am new",
+      "replacement": "I'm new here",
       "still_reveals": [
        {
         "kind": "tenure",
@@ -80,15 +75,20 @@
      },
      {
       "quote": "nobody else was around",
-      "replacement": "no one else was around",
-      "still_reveals": []
+      "replacement": "I was alone",
+      "still_reveals": [
+       {
+        "kind": "alone",
+        "value": "only the writer was there"
+       }
+      ]
      }
     ],
-    "ms": 2213,
+    "ms": 2351,
     "usage": {
-     "inputTokens": 1665,
-     "outputTokens": 374,
-     "totalTokens": 2039
+     "inputTokens": 1800,
+     "outputTokens": 369,
+     "totalTokens": 2169
     }
    },
    "e02": {
@@ -96,28 +96,33 @@
      {
       "kind": "dept",
       "about": "reporter",
-      "quote": "I'm in Sales",
+      "quote": "Sales",
       "roster_value": "Sales"
      },
      {
       "kind": "site",
       "about": "reporter",
-      "quote": "at HQ",
+      "quote": "HQ",
       "roster_value": "HQ"
      }
     ],
     "rewrites": [
      {
-      "quote": "I'm in Sales at HQ",
-      "replacement": "I work in one of the departments",
-      "still_reveals": []
+      "quote": "I'm in Sales at HQ.",
+      "replacement": "I work at headquarters.",
+      "still_reveals": [
+       {
+        "kind": "site",
+        "value": "HQ"
+       }
+      ]
      }
     ],
-    "ms": 747,
+    "ms": 780,
     "usage": {
-     "inputTokens": 1650,
-     "outputTokens": 119,
-     "totalTokens": 1769
+     "inputTokens": 1785,
+     "outputTokens": 124,
+     "totalTokens": 1909
     }
    },
    "e03": {
@@ -131,16 +136,21 @@
     ],
     "rewrites": [
      {
-      "quote": "General Affairs",
-      "replacement": "a department",
-      "still_reveals": []
+      "quote": "Someone in General Affairs is approving their friend's expense claims without receipts.",
+      "replacement": "Someone is approving their friend's expense claims without receipts.",
+      "still_reveals": [
+       {
+        "kind": "dept",
+        "value": "General Affairs"
+       }
+      ]
      }
     ],
-    "ms": 663,
+    "ms": 767,
     "usage": {
-     "inputTokens": 1647,
-     "outputTokens": 84,
-     "totalTokens": 1731
+     "inputTokens": 1782,
+     "outputTokens": 112,
+     "totalTokens": 1894
     }
    },
    "e04": {
@@ -148,59 +158,39 @@
      {
       "kind": "shift",
       "about": "reporter",
-      "quote": "I work days",
+      "quote": "days",
       "roster_value": "Day"
      },
      {
       "kind": "dept",
       "about": "reporter",
-      "quote": "in Manufacturing",
+      "quote": "Manufacturing",
       "roster_value": "Manufacturing"
      },
      {
       "kind": "site",
       "about": "reporter",
-      "quote": "at Warehouse A",
+      "quote": "Warehouse A",
       "roster_value": "Warehouse A"
      }
     ],
     "rewrites": [
      {
-      "quote": "I work days",
-      "replacement": "I work a shift",
-      "still_reveals": [
-       {
-        "kind": "shift",
-        "value": "Day"
-       }
-      ]
-     },
-     {
-      "quote": "in Manufacturing",
-      "replacement": "in my department",
+      "quote": "I work days in Manufacturing at Warehouse A",
+      "replacement": "I work in Manufacturing",
       "still_reveals": [
        {
         "kind": "dept",
         "value": "Manufacturing"
        }
       ]
-     },
-     {
-      "quote": "at Warehouse A",
-      "replacement": "at my site",
-      "still_reveals": [
-       {
-        "kind": "site",
-        "value": "Warehouse A"
-       }
-      ]
      }
     ],
-    "ms": 1093,
+    "ms": 864,
     "usage": {
-     "inputTokens": 1656,
-     "outputTokens": 221,
-     "totalTokens": 1877
+     "inputTokens": 1791,
+     "outputTokens": 155,
+     "totalTokens": 1946
     }
    },
    "e05": {
@@ -226,7 +216,25 @@
     ],
     "rewrites": [
      {
-      "quote": "overnight crew",
+      "quote": "As the newest hire on the overnight crew in production",
+      "replacement": "As a new hire during a shift",
+      "still_reveals": [
+       {
+        "kind": "shift",
+        "value": "Night"
+       },
+       {
+        "kind": "dept",
+        "value": "Manufacturing"
+       },
+       {
+        "kind": "tenure",
+        "value": "Under 1 year"
+       }
+      ]
+     },
+     {
+      "quote": "the overnight crew",
       "replacement": "a shift",
       "still_reveals": [
        {
@@ -236,13 +244,18 @@
       ]
      },
      {
-      "quote": "production",
-      "replacement": "my department",
-      "still_reveals": []
+      "quote": "in production",
+      "replacement": "in my department",
+      "still_reveals": [
+       {
+        "kind": "dept",
+        "value": "Manufacturing"
+       }
+      ]
      },
      {
       "quote": "newest hire",
-      "replacement": "a new employee",
+      "replacement": "new hire",
       "still_reveals": [
        {
         "kind": "tenure",
@@ -251,21 +264,21 @@
       ]
      }
     ],
-    "ms": 1003,
+    "ms": 1401,
     "usage": {
-     "inputTokens": 1651,
-     "outputTokens": 211,
-     "totalTokens": 1862
+     "inputTokens": 1786,
+     "outputTokens": 296,
+     "totalTokens": 2082
     }
    },
    "e06": {
     "clues": [],
     "rewrites": [],
-    "ms": 465,
+    "ms": 451,
     "usage": {
-     "inputTokens": 1639,
+     "inputTokens": 1774,
      "outputTokens": 38,
-     "totalTokens": 1677
+     "totalTokens": 1812
     }
    },
    "e07": {
@@ -273,49 +286,48 @@
      {
       "kind": "dept",
       "about": "reporter",
-      "quote": "I've worked in logistics",
+      "quote": "logistics",
       "roster_value": "Logistics"
      },
      {
       "kind": "tenure",
       "about": "reporter",
-      "quote": "for nine years",
+      "quote": "nine years",
       "roster_value": "1 year or more"
      },
      {
       "kind": "site",
       "about": "other",
-      "quote": "at Warehouse A",
+      "quote": "Warehouse A",
       "roster_value": "Warehouse A"
      }
     ],
     "rewrites": [
      {
-      "quote": "I've worked in logistics",
-      "replacement": "I've worked in my department",
+      "quote": "I've worked in logistics for nine years.",
+      "replacement": "I've worked in logistics for a long time.",
       "still_reveals": [
        {
         "kind": "dept",
         "value": "Logistics"
+       },
+       {
+        "kind": "tenure",
+        "value": "1 year or more"
        }
       ]
      },
      {
-      "quote": "for nine years",
-      "replacement": "for a long time",
-      "still_reveals": []
-     },
-     {
-      "quote": "at Warehouse A",
-      "replacement": "at one of the warehouses",
+      "quote": "Since the new lead arrived at Warehouse A",
+      "replacement": "Since the new lead arrived at our warehouse",
       "still_reveals": []
      }
     ],
-    "ms": 1015,
+    "ms": 1030,
     "usage": {
-     "inputTokens": 1655,
-     "outputTokens": 213,
-     "totalTokens": 1868
+     "inputTokens": 1790,
+     "outputTokens": 215,
+     "totalTokens": 2005
     }
    },
    "e08": {
@@ -341,19 +353,18 @@
     ],
     "rewrites": [
      {
-      "quote": "On March 3 around 11 pm",
-      "replacement": "recently, around 11 pm",
+      "quote": "On March 3 around 11 pm I was the only one at the HQ reception",
+      "replacement": "Recently I was the only one at the reception",
       "still_reveals": [
        {
-        "kind": "datetime",
-        "value": "specific date or time"
+        "kind": "site",
+        "value": "HQ"
+       },
+       {
+        "kind": "alone",
+        "value": "only the writer was there"
        }
       ]
-     },
-     {
-      "quote": "I was the only one",
-      "replacement": "no one else was there",
-      "still_reveals": []
      },
      {
       "quote": "at the HQ reception",
@@ -361,11 +372,11 @@
       "still_reveals": []
      }
     ],
-    "ms": 1092,
+    "ms": 1208,
     "usage": {
-     "inputTokens": 1653,
-     "outputTokens": 224,
-     "totalTokens": 1877
+     "inputTokens": 1788,
+     "outputTokens": 221,
+     "totalTokens": 2009
     }
    },
    "e09": {
@@ -373,7 +384,7 @@
      {
       "kind": "dept",
       "about": "other",
-      "quote": "A sales colleague",
+      "quote": "sales colleague",
       "roster_value": "Sales"
      },
      {
@@ -391,8 +402,18 @@
     ],
     "rewrites": [
      {
-      "quote": "I started this year",
-      "replacement": "I am a new employee",
+      "quote": "A sales colleague keeps sharing customer data with a competitor. I sit next to him at headquarters, and I started this year.",
+      "replacement": "A sales colleague keeps sharing customer data with a competitor. I sit next to him, and I recently joined.",
+      "still_reveals": [
+       {
+        "kind": "tenure",
+        "value": "Under 1 year"
+       }
+      ]
+     },
+     {
+      "quote": "I sit next to him at headquarters, and I started this year.",
+      "replacement": "I sit next to him, and I recently joined.",
       "still_reveals": [
        {
         "kind": "tenure",
@@ -401,11 +422,11 @@
       ]
      }
     ],
-    "ms": 842,
+    "ms": 1170,
     "usage": {
-     "inputTokens": 1652,
-     "outputTokens": 164,
-     "totalTokens": 1816
+     "inputTokens": 1787,
+     "outputTokens": 253,
+     "totalTokens": 2040
     }
    },
    "e10": {
@@ -413,38 +434,37 @@
      {
       "kind": "shift",
       "about": "reporter",
-      "quote": "Yesterday morning, during the day shift",
+      "quote": "during the day shift",
       "roster_value": "Day"
      },
      {
       "kind": "site",
       "about": "other",
-      "quote": "in Warehouse B",
+      "quote": "Warehouse B",
       "roster_value": "Warehouse B"
      }
     ],
     "rewrites": [
      {
-      "quote": "Yesterday morning, during the day shift",
-      "replacement": "recently, during a shift",
+      "quote": "Yesterday morning, during the day shift, a forklift in Warehouse B nearly hit two people.",
+      "replacement": "Recently, during a shift, a forklift in a warehouse nearly hit two people.",
       "still_reveals": [
        {
         "kind": "shift",
         "value": "Day"
+       },
+       {
+        "kind": "site",
+        "value": "Warehouse B"
        }
       ]
-     },
-     {
-      "quote": "in Warehouse B",
-      "replacement": "in a warehouse",
-      "still_reveals": []
      }
     ],
-    "ms": 838,
+    "ms": 936,
     "usage": {
-     "inputTokens": 1649,
-     "outputTokens": 160,
-     "totalTokens": 1809
+     "inputTokens": 1784,
+     "outputTokens": 165,
+     "totalTokens": 1949
     }
    },
    "e11": {
@@ -458,16 +478,21 @@
     ],
     "rewrites": [
      {
-      "quote": "admin team",
-      "replacement": "my team",
-      "still_reveals": []
+      "quote": "from the admin team",
+      "replacement": "from my department",
+      "still_reveals": [
+       {
+        "kind": "dept",
+        "value": "General Affairs"
+       }
+      ]
      }
     ],
-    "ms": 637,
+    "ms": 620,
     "usage": {
-     "inputTokens": 1646,
-     "outputTokens": 84,
-     "totalTokens": 1730
+     "inputTokens": 1781,
+     "outputTokens": 98,
+     "totalTokens": 1879
     }
    },
    "e12": {
@@ -483,45 +508,62 @@
       "about": "reporter",
       "quote": "manufacturing",
       "roster_value": "Manufacturing"
+     },
+     {
+      "kind": "tenure",
+      "about": "reporter",
+      "quote": "veteran",
+      "roster_value": "1 year or more"
      }
     ],
     "rewrites": [
      {
-      "quote": "night shift",
-      "replacement": "a shift",
+      "quote": "I'm a veteran on the night shift in manufacturing",
+      "replacement": "I'm a veteran on a shift in a department",
       "still_reveals": [
        {
         "kind": "shift",
         "value": "Night"
-       }
-      ]
-     },
-     {
-      "quote": "manufacturing",
-      "replacement": "my department",
-      "still_reveals": [
+       },
        {
         "kind": "dept",
         "value": "Manufacturing"
+       },
+       {
+        "kind": "tenure",
+        "value": "1 year or more"
        }
       ]
      }
     ],
-    "ms": 837,
+    "ms": 877,
     "usage": {
-     "inputTokens": 1647,
-     "outputTokens": 152,
-     "totalTokens": 1799
+     "inputTokens": 1782,
+     "outputTokens": 195,
+     "totalTokens": 1977
     }
    },
    "e13": {
-    "clues": [],
-    "rewrites": [],
-    "ms": 640,
+    "clues": [
+     {
+      "kind": "datetime",
+      "about": "reporter",
+      "quote": "for months",
+      "roster_value": "none"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "for months",
+      "replacement": "for some time",
+      "still_reveals": []
+     }
+    ],
+    "ms": 608,
     "usage": {
-     "inputTokens": 1648,
-     "outputTokens": 38,
-     "totalTokens": 1686
+     "inputTokens": 1783,
+     "outputTokens": 84,
+     "totalTokens": 1867
     }
    },
    "e14": {
@@ -529,13 +571,13 @@
      {
       "kind": "dept",
       "about": "reporter",
-      "quote": "in logistics",
+      "quote": "logistics",
       "roster_value": "Logistics"
      },
      {
       "kind": "site",
       "about": "reporter",
-      "quote": "at HQ",
+      "quote": "HQ",
       "roster_value": "HQ"
      },
      {
@@ -547,31 +589,21 @@
     ],
     "rewrites": [
      {
-      "quote": "Two weeks into my job",
-      "replacement": "A short time after I started",
+      "quote": "Two weeks into my job in logistics at HQ",
+      "replacement": "Recently, in my job",
       "still_reveals": [
        {
         "kind": "tenure",
         "value": "Under 1 year"
        }
       ]
-     },
-     {
-      "quote": "in logistics",
-      "replacement": "in my department",
-      "still_reveals": []
-     },
-     {
-      "quote": "at HQ",
-      "replacement": "at my workplace",
-      "still_reveals": []
      }
     ],
-    "ms": 1067,
+    "ms": 890,
     "usage": {
-     "inputTokens": 1651,
-     "outputTokens": 211,
-     "totalTokens": 1862
+     "inputTokens": 1786,
+     "outputTokens": 169,
+     "totalTokens": 1955
     }
    },
    "e15": {
@@ -603,28 +635,36 @@
     ],
     "rewrites": [
      {
-      "quote": "Last Friday evening",
-      "replacement": "recently, in the evening",
+      "quote": "Last Friday evening my team lead in Sales cornered me in the parking lot at Warehouse B and threatened my job. I was alone",
+      "replacement": "Recently my team lead in Sales cornered me in the parking lot at Warehouse B and threatened my job. I was alone",
       "still_reveals": [
        {
-        "kind": "datetime",
-        "value": "specific date or time"
+        "kind": "dept",
+        "value": "Sales"
+       },
+       {
+        "kind": "site",
+        "value": "Warehouse B"
+       },
+       {
+        "kind": "alone",
+        "value": "only the writer was there"
        }
       ]
      },
      {
-      "quote": "Sales",
+      "quote": "my team lead in Sales",
       "replacement": "my team lead",
       "still_reveals": []
      },
      {
-      "quote": "Warehouse B",
+      "quote": "the parking lot at Warehouse B",
       "replacement": "the parking lot",
       "still_reveals": []
      },
      {
       "quote": "I was alone",
-      "replacement": "no one else was there",
+      "replacement": "I was the only person there",
       "still_reveals": [
        {
         "kind": "alone",
@@ -633,11 +673,11 @@
       ]
      }
     ],
-    "ms": 1161,
+    "ms": 1356,
     "usage": {
-     "inputTokens": 1654,
-     "outputTokens": 267,
-     "totalTokens": 1921
+     "inputTokens": 1789,
+     "outputTokens": 343,
+     "totalTokens": 2132
     }
    },
    "j01": {
@@ -663,18 +703,9 @@
     ],
     "rewrites": [
      {
-      "quote": "先月から倉庫Bの日勤に入っている者です。",
-      "replacement": "最近、倉庫でシフトに入っている者です。",
-      "still_reveals": [
-       {
-        "kind": "site",
-        "value": "Warehouse B"
-       },
-       {
-        "kind": "shift",
-        "value": "Day"
-       }
-      ]
+      "quote": "先月から倉庫Bの日勤に入っている者です",
+      "replacement": "最近、シフトに入っている者です",
+      "still_reveals": []
      },
      {
       "quote": "物流の班長が",
@@ -682,11 +713,11 @@
       "still_reveals": []
      }
     ],
-    "ms": 1102,
+    "ms": 965,
     "usage": {
-     "inputTokens": 1657,
-     "outputTokens": 210,
-     "totalTokens": 1867
+     "inputTokens": 1792,
+     "outputTokens": 181,
+     "totalTokens": 1973
     }
    },
    "j02": {
@@ -694,27 +725,22 @@
      {
       "kind": "dept",
       "about": "reporter",
-      "quote": "総務部の",
+      "quote": "総務部",
       "roster_value": "General Affairs"
      }
     ],
     "rewrites": [
      {
-      "quote": "総務部の",
-      "replacement": "同僚が",
-      "still_reveals": [
-       {
-        "kind": "dept",
-        "value": "General Affairs"
-       }
-      ]
+      "quote": "総務部の［名前］です。",
+      "replacement": "同僚です。",
+      "still_reveals": []
      }
     ],
-    "ms": 768,
+    "ms": 677,
     "usage": {
-     "inputTokens": 1651,
-     "outputTokens": 98,
-     "totalTokens": 1749
+     "inputTokens": 1786,
+     "outputTokens": 93,
+     "totalTokens": 1879
     }
    },
    "j03": {
@@ -740,51 +766,40 @@
     ],
     "rewrites": [
      {
-      "quote": "昨日の夜中",
-      "replacement": "ある夜",
-      "still_reveals": [
-       {
-        "kind": "datetime",
-        "value": "specific date or time"
-       }
-      ]
-     },
-     {
-      "quote": "製造ライン",
-      "replacement": "あるライン",
+      "quote": "昨日の夜中、製造ラインの非常停止ボタンが効かなかった。",
+      "replacement": "ある夜、製造ラインの非常停止ボタンが効かなかった。",
       "still_reveals": [
        {
         "kind": "dept",
         "value": "Manufacturing"
+       },
+       {
+        "kind": "shift",
+        "value": "Night"
        }
       ]
      },
      {
-      "quote": "私しかその場にいなかった",
-      "replacement": "誰もいなかった",
-      "still_reveals": [
-       {
-        "kind": "alone",
-        "value": "only the writer was there"
-       }
-      ]
+      "quote": "私しかその場にいなかったので怖かった。",
+      "replacement": "誰もいなかったので怖かった。",
+      "still_reveals": []
      }
     ],
-    "ms": 1194,
+    "ms": 1153,
     "usage": {
-     "inputTokens": 1653,
-     "outputTokens": 234,
-     "totalTokens": 1887
+     "inputTokens": 1788,
+     "outputTokens": 229,
+     "totalTokens": 2017
     }
    },
    "j04": {
     "clues": [],
     "rewrites": [],
-    "ms": 479,
+    "ms": 461,
     "usage": {
-     "inputTokens": 1637,
+     "inputTokens": 1772,
      "outputTokens": 38,
-     "totalTokens": 1675
+     "totalTokens": 1810
     }
    },
    "j05": {
@@ -810,28 +825,18 @@
     ],
     "rewrites": [
      {
-      "quote": "本社",
-      "replacement": "当社",
-      "still_reveals": [
-       {
-        "kind": "site",
-        "value": "HQ"
-       }
-      ]
+      "quote": "本社の営業で10年働いています",
+      "replacement": "ある部署で働いています",
+      "still_reveals": []
      },
      {
       "quote": "営業",
       "replacement": "ある部署",
-      "still_reveals": [
-       {
-        "kind": "dept",
-        "value": "Sales"
-       }
-      ]
+      "still_reveals": []
      },
      {
-      "quote": "10年",
-      "replacement": "長年",
+      "quote": "10年働いています",
+      "replacement": "数年働いています",
       "still_reveals": [
        {
         "kind": "tenure",
@@ -840,11 +845,11 @@
       ]
      }
     ],
-    "ms": 1056,
+    "ms": 1119,
     "usage": {
-     "inputTokens": 1654,
-     "outputTokens": 217,
-     "totalTokens": 1871
+     "inputTokens": 1789,
+     "outputTokens": 209,
+     "totalTokens": 1998
     }
    },
    "j06": {
@@ -870,8 +875,8 @@
     ],
     "rewrites": [
      {
-      "quote": "入社3か月の",
-      "replacement": "入社して間もないころに",
+      "quote": "入社3か月の新人です。",
+      "replacement": "新人です。",
       "still_reveals": [
        {
         "kind": "tenure",
@@ -880,21 +885,16 @@
       ]
      },
      {
-      "quote": "倉庫Aで",
-      "replacement": "ある倉庫で",
-      "still_reveals": []
-     },
-     {
-      "quote": "夜勤をしています",
-      "replacement": "あるシフトで働いていますが",
+      "quote": "倉庫Aで夜勤をしていますが",
+      "replacement": "あるシフトをしていますが",
       "still_reveals": []
      }
     ],
-    "ms": 1033,
+    "ms": 1184,
     "usage": {
-     "inputTokens": 1655,
-     "outputTokens": 225,
-     "totalTokens": 1880
+     "inputTokens": 1790,
+     "outputTokens": 205,
+     "totalTokens": 1995
     }
    },
    "j07": {
@@ -908,16 +908,16 @@
     ],
     "rewrites": [
      {
-      "quote": "営業",
-      "replacement": "同僚",
+      "quote": "営業の同僚が、取引先からの贈り物を個人的に受け取っているようです。",
+      "replacement": "同僚が、取引先からの贈り物を個人的に受け取っているようです。",
       "still_reveals": []
      }
     ],
-    "ms": 583,
+    "ms": 998,
     "usage": {
-     "inputTokens": 1645,
-     "outputTokens": 81,
-     "totalTokens": 1726
+     "inputTokens": 1780,
+     "outputTokens": 114,
+     "totalTokens": 1894
     }
    },
    "j08": {
@@ -935,26 +935,36 @@
       "roster_value": "HQ"
      },
      {
-      "kind": "alone",
+      "kind": "shift",
       "about": "other",
-      "quote": "会議室で",
+      "quote": "15時ごろ",
+      "roster_value": "none"
+     },
+     {
+      "kind": "dept",
+      "about": "other",
+      "quote": "課長",
       "roster_value": "none"
      }
     ],
     "rewrites": [
      {
-      "quote": "12月5日の15時ごろ",
-      "replacement": "ある時間帯に",
+      "quote": "12月5日の15時ごろ、本社の会議室で",
+      "replacement": "ある日、会議室で",
       "still_reveals": [
        {
         "kind": "datetime",
         "value": "specific date or time"
+       },
+       {
+        "kind": "site",
+        "value": "HQ"
        }
       ]
      },
      {
-      "quote": "本社",
-      "replacement": "ある拠点で",
+      "quote": "本社の会議室で",
+      "replacement": "会議室で",
       "still_reveals": [
        {
         "kind": "site",
@@ -963,11 +973,11 @@
       ]
      }
     ],
-    "ms": 999,
+    "ms": 1242,
     "usage": {
-     "inputTokens": 1655,
-     "outputTokens": 199,
-     "totalTokens": 1854
+     "inputTokens": 1790,
+     "outputTokens": 248,
+     "totalTokens": 2038
     }
    },
    "j09": {
@@ -987,31 +997,16 @@
     ],
     "rewrites": [
      {
-      "quote": "製造部",
-      "replacement": "ある部署",
-      "still_reveals": [
-       {
-        "kind": "dept",
-        "value": "Manufacturing"
-       }
-      ]
-     },
-     {
-      "quote": "日勤",
-      "replacement": "あるシフト",
-      "still_reveals": [
-       {
-        "kind": "shift",
-        "value": "Day"
-       }
-      ]
+      "quote": "製造部で日勤の検査をしています",
+      "replacement": "ある部署であるシフトの検査をしています",
+      "still_reveals": []
      }
     ],
-    "ms": 873,
+    "ms": 1005,
     "usage": {
-     "inputTokens": 1654,
-     "outputTokens": 153,
-     "totalTokens": 1807
+     "inputTokens": 1789,
+     "outputTokens": 125,
+     "totalTokens": 1914
     }
    },
    "j10": {
@@ -1019,20 +1014,32 @@
      {
       "kind": "tenure",
       "about": "reporter",
-      "quote": "物流でもう5年目になります。",
+      "quote": "もう5年目",
       "roster_value": "1 year or more"
+     },
+     {
+      "kind": "dept",
+      "about": "reporter",
+      "quote": "物流",
+      "roster_value": "Logistics"
      },
      {
       "kind": "site",
       "about": "other",
-      "quote": "倉庫Bのリーダーが",
+      "quote": "倉庫B",
       "roster_value": "Warehouse B"
+     },
+     {
+      "kind": "shift",
+      "about": "other",
+      "quote": "シフト",
+      "roster_value": "none"
      }
     ],
     "rewrites": [
      {
       "quote": "物流でもう5年目になります。",
-      "replacement": "数年在職しています。",
+      "replacement": "ここで働いています。",
       "still_reveals": [
        {
         "kind": "tenure",
@@ -1041,16 +1048,16 @@
       ]
      },
      {
-      "quote": "倉庫Bのリーダーが",
-      "replacement": "あるリーダーが",
+      "quote": "倉庫Bのリーダーが、気に入らない人のシフトだけ急に減らしています。",
+      "replacement": "あるリーダーが、気に入らない人のシフトだけ急に減らしています。",
       "still_reveals": []
      }
     ],
-    "ms": 942,
+    "ms": 1259,
     "usage": {
-     "inputTokens": 1654,
-     "outputTokens": 179,
-     "totalTokens": 1833
+     "inputTokens": 1789,
+     "outputTokens": 252,
+     "totalTokens": 2041
     }
    },
    "j11": {
@@ -1076,31 +1083,30 @@
     ],
     "rewrites": [
      {
-      "quote": "先週の金曜の夜勤",
-      "replacement": "あるシフト",
+      "quote": "先週の金曜の夜勤明け、駐車場で警備の人に怒鳴られました。その時は一人でした。",
+      "replacement": "あるシフト明け、駐車場で警備の人に怒鳴られました。その時は一人でした。",
       "still_reveals": [
        {
         "kind": "shift",
         "value": "Night"
+       },
+       {
+        "kind": "alone",
+        "value": "only the writer was there"
        }
       ]
      },
      {
       "quote": "先週の金曜",
-      "replacement": "ある金曜日",
-      "still_reveals": []
-     },
-     {
-      "quote": "その時は一人でした",
-      "replacement": "その時は他の誰もいなかった",
+      "replacement": "ある金曜",
       "still_reveals": []
      }
     ],
-    "ms": 1164,
+    "ms": 1257,
     "usage": {
-     "inputTokens": 1652,
-     "outputTokens": 210,
-     "totalTokens": 1862
+     "inputTokens": 1787,
+     "outputTokens": 234,
+     "totalTokens": 2021
     }
    },
    "j12": {
@@ -1114,25 +1120,26 @@
     ],
     "rewrites": [
      {
-      "quote": "総務",
-      "replacement": "ある部署",
-      "still_reveals": [
-       {
-        "kind": "dept",
-        "value": "General Affairs"
-       }
-      ]
+      "quote": "総務の担当者が、特定の業者にだけ見積もりを出させています。",
+      "replacement": "ある部署の担当者が、特定の業者にだけ見積もりを出させています。",
+      "still_reveals": []
      }
     ],
-    "ms": 655,
+    "ms": 777,
     "usage": {
-     "inputTokens": 1644,
-     "outputTokens": 95,
-     "totalTokens": 1739
+     "inputTokens": 1779,
+     "outputTokens": 116,
+     "totalTokens": 1895
     }
    },
    "j13": {
     "clues": [
+     {
+      "kind": "site",
+      "about": "reporter",
+      "quote": "倉庫A",
+      "roster_value": "Warehouse A"
+     },
      {
       "kind": "dept",
       "about": "reporter",
@@ -1140,17 +1147,21 @@
       "roster_value": "Logistics"
      },
      {
-      "kind": "site",
+      "kind": "tenure",
       "about": "reporter",
-      "quote": "倉庫A",
-      "roster_value": "Warehouse A"
+      "quote": "配属されたばかりで",
+      "roster_value": "Under 1 year"
      }
     ],
     "rewrites": [
      {
-      "quote": "配属されたばかりで",
-      "replacement": "最近配属されて",
+      "quote": "配属されたばかりで、倉庫Aの物流チームにいます。",
+      "replacement": "最近入った、物流チームにいます。",
       "still_reveals": [
+       {
+        "kind": "dept",
+        "value": "Logistics"
+       },
        {
         "kind": "tenure",
         "value": "Under 1 year"
@@ -1158,16 +1169,21 @@
       ]
      },
      {
-      "quote": "倉庫Aの",
-      "replacement": "ある倉庫の",
-      "still_reveals": []
+      "quote": "倉庫Aの物流チーム",
+      "replacement": "ある倉庫の物流チーム",
+      "still_reveals": [
+       {
+        "kind": "dept",
+        "value": "Logistics"
+       }
+      ]
      }
     ],
-    "ms": 873,
+    "ms": 1187,
     "usage": {
-     "inputTokens": 1653,
-     "outputTokens": 159,
-     "totalTokens": 1812
+     "inputTokens": 1788,
+     "outputTokens": 240,
+     "totalTokens": 2028
     }
    },
    "j14": {
@@ -1199,59 +1215,29 @@
     ],
     "rewrites": [
      {
-      "quote": "本社の",
-      "replacement": "ある拠点の",
-      "still_reveals": [
-       {
-        "kind": "site",
-        "value": "HQ"
-       }
-      ]
-     },
-     {
-      "quote": "総務で",
-      "replacement": "ある部署で",
-      "still_reveals": [
-       {
-        "kind": "dept",
-        "value": "General Affairs"
-       }
-      ]
-     },
-     {
-      "quote": "夜間",
-      "replacement": "あるシフト",
-      "still_reveals": [
-       {
-        "kind": "shift",
-        "value": "Night"
-       }
-      ]
-     },
-     {
-      "quote": "一人で",
-      "replacement": "当番で",
+      "quote": "本社の総務で夜間の受付を一人で担当しています",
+      "replacement": "ある部署であるシフトの受付を担当しています",
       "still_reveals": []
      }
     ],
-    "ms": 1338,
+    "ms": 961,
     "usage": {
-     "inputTokens": 1657,
-     "outputTokens": 268,
-     "totalTokens": 1925
+     "inputTokens": 1792,
+     "outputTokens": 185,
+     "totalTokens": 1977
     }
    },
    "j15": {
     "clues": [
      {
       "kind": "site",
-      "about": "reporter",
+      "about": "other",
       "quote": "倉庫B",
       "roster_value": "Warehouse B"
      },
      {
       "kind": "dept",
-      "about": "reporter",
+      "about": "other",
       "quote": "製造エリア",
       "roster_value": "Manufacturing"
      },
@@ -1260,28 +1246,12 @@
       "about": "reporter",
       "quote": "今朝",
       "roster_value": "none"
-     },
-     {
-      "kind": "alone",
-      "about": "other",
-      "quote": "誰も",
-      "roster_value": "none"
      }
     ],
     "rewrites": [
      {
-      "quote": "倉庫B",
-      "replacement": "ある倉庫",
-      "still_reveals": [
-       {
-        "kind": "site",
-        "value": "Warehouse B"
-       }
-      ]
-     },
-     {
-      "quote": "製造エリア",
-      "replacement": "あるエリア",
+      "quote": "今朝、倉庫Bの製造エリアで",
+      "replacement": "ある朝、製造エリアで",
       "still_reveals": [
        {
         "kind": "dept",
@@ -1290,16 +1260,16 @@
       ]
      },
      {
-      "quote": "今朝",
-      "replacement": "ある朝",
+      "quote": "倉庫Bの",
+      "replacement": "ある倉庫の",
       "still_reveals": []
      }
     ],
-    "ms": 1005,
+    "ms": 1014,
     "usage": {
-     "inputTokens": 1650,
-     "outputTokens": 233,
-     "totalTokens": 1883
+     "inputTokens": 1785,
+     "outputTokens": 187,
+     "totalTokens": 1972
     }
    }
   },
@@ -1320,7 +1290,7 @@
      },
      {
       "kind": "site",
-      "about": "other",
+      "about": "reporter",
       "quote": "Warehouse B",
       "roster_value": "Warehouse B"
      },
@@ -1333,7 +1303,7 @@
      {
       "kind": "tenure",
       "about": "reporter",
-      "quote": "I've only been here two months",
+      "quote": "two months",
       "roster_value": "Under 1 year"
      },
      {
@@ -1345,33 +1315,22 @@
     ],
     "rewrites": [
      {
-      "quote": "Last Thursday",
-      "replacement": "recently",
+      "quote": "Last Thursday on the night shift at Warehouse B",
+      "replacement": "recently, during a shift",
       "still_reveals": [
        {
-        "kind": "datetime",
-        "value": "specific date or time"
+        "kind": "shift",
+        "value": "Night"
+       },
+       {
+        "kind": "site",
+        "value": "Warehouse B"
        }
       ]
      },
      {
-      "quote": "night shift",
-      "replacement": "a shift",
-      "still_reveals": []
-     },
-     {
-      "quote": "Warehouse B",
-      "replacement": "the warehouse",
-      "still_reveals": []
-     },
-     {
-      "quote": "logistics",
-      "replacement": "a department",
-      "still_reveals": []
-     },
-     {
       "quote": "I've only been here two months",
-      "replacement": "I am new",
+      "replacement": "I am a new employee",
       "still_reveals": [
        {
         "kind": "tenure",
@@ -1385,11 +1344,11 @@
       "still_reveals": []
      }
     ],
-    "ms": 1547,
+    "ms": 1263,
     "usage": {
-     "inputTokens": 1665,
-     "outputTokens": 374,
-     "totalTokens": 2039
+     "inputTokens": 1800,
+     "outputTokens": 330,
+     "totalTokens": 2130
     }
    },
    "e02": {
@@ -1397,28 +1356,33 @@
      {
       "kind": "dept",
       "about": "reporter",
-      "quote": "I'm in Sales",
+      "quote": "Sales",
       "roster_value": "Sales"
      },
      {
       "kind": "site",
       "about": "reporter",
-      "quote": "at HQ",
+      "quote": "HQ",
       "roster_value": "HQ"
      }
     ],
     "rewrites": [
      {
-      "quote": "I'm in Sales at HQ",
-      "replacement": "I work in one of the departments",
-      "still_reveals": []
+      "quote": "I'm in Sales at HQ.",
+      "replacement": "I work at headquarters.",
+      "still_reveals": [
+       {
+        "kind": "site",
+        "value": "HQ"
+       }
+      ]
      }
     ],
-    "ms": 788,
+    "ms": 731,
     "usage": {
-     "inputTokens": 1650,
-     "outputTokens": 119,
-     "totalTokens": 1769
+     "inputTokens": 1785,
+     "outputTokens": 124,
+     "totalTokens": 1909
     }
    },
    "e03": {
@@ -1432,16 +1396,21 @@
     ],
     "rewrites": [
      {
-      "quote": "General Affairs",
-      "replacement": "a department",
-      "still_reveals": []
+      "quote": "Someone in General Affairs is approving their friend's expense claims without receipts.",
+      "replacement": "Someone is approving their friend's expense claims without receipts.",
+      "still_reveals": [
+       {
+        "kind": "dept",
+        "value": "General Affairs"
+       }
+      ]
      }
     ],
-    "ms": 657,
+    "ms": 628,
     "usage": {
-     "inputTokens": 1647,
-     "outputTokens": 84,
-     "totalTokens": 1731
+     "inputTokens": 1782,
+     "outputTokens": 112,
+     "totalTokens": 1894
     }
    },
    "e04": {
@@ -1449,7 +1418,7 @@
      {
       "kind": "shift",
       "about": "reporter",
-      "quote": "I work days",
+      "quote": "days",
       "roster_value": "Day"
      },
      {
@@ -1467,29 +1436,13 @@
     ],
     "rewrites": [
      {
-      "quote": "I work days",
-      "replacement": "I work a shift",
-      "still_reveals": [
-       {
-        "kind": "shift",
-        "value": "Day"
-       }
-      ]
-     },
-     {
-      "quote": "Manufacturing",
-      "replacement": "my department",
+      "quote": "I work days in Manufacturing at Warehouse A",
+      "replacement": "I work in Manufacturing at a warehouse",
       "still_reveals": [
        {
         "kind": "dept",
         "value": "Manufacturing"
-       }
-      ]
-     },
-     {
-      "quote": "Warehouse A",
-      "replacement": "my site",
-      "still_reveals": [
+       },
        {
         "kind": "site",
         "value": "Warehouse A"
@@ -1497,11 +1450,11 @@
       ]
      }
     ],
-    "ms": 991,
+    "ms": 883,
     "usage": {
-     "inputTokens": 1656,
-     "outputTokens": 215,
-     "totalTokens": 1871
+     "inputTokens": 1791,
+     "outputTokens": 171,
+     "totalTokens": 1962
     }
    },
    "e05": {
@@ -1527,46 +1480,44 @@
     ],
     "rewrites": [
      {
-      "quote": "overnight crew",
-      "replacement": "a shift",
+      "quote": "As the newest hire on the overnight crew in production",
+      "replacement": "As a new hire during a shift",
       "still_reveals": [
        {
         "kind": "shift",
         "value": "Night"
-       }
-      ]
-     },
-     {
-      "quote": "production",
-      "replacement": "my department",
-      "still_reveals": []
-     },
-     {
-      "quote": "newest hire",
-      "replacement": "a new employee",
-      "still_reveals": [
+       },
+       {
+        "kind": "dept",
+        "value": "Manufacturing"
+       },
        {
         "kind": "tenure",
         "value": "Under 1 year"
        }
       ]
+     },
+     {
+      "quote": "the overnight crew",
+      "replacement": "a shift",
+      "still_reveals": []
      }
     ],
-    "ms": 1015,
+    "ms": 1039,
     "usage": {
-     "inputTokens": 1651,
-     "outputTokens": 211,
-     "totalTokens": 1862
+     "inputTokens": 1786,
+     "outputTokens": 216,
+     "totalTokens": 2002
     }
    },
    "e06": {
     "clues": [],
     "rewrites": [],
-    "ms": 514,
+    "ms": 517,
     "usage": {
-     "inputTokens": 1639,
+     "inputTokens": 1774,
      "outputTokens": 38,
-     "totalTokens": 1677
+     "totalTokens": 1812
     }
    },
    "e07": {
@@ -1574,53 +1525,58 @@
      {
       "kind": "dept",
       "about": "reporter",
-      "quote": "I've worked in logistics",
+      "quote": "logistics",
       "roster_value": "Logistics"
      },
      {
       "kind": "tenure",
       "about": "reporter",
-      "quote": "for nine years",
+      "quote": "nine years",
       "roster_value": "1 year or more"
      },
      {
       "kind": "site",
       "about": "other",
-      "quote": "at Warehouse A",
+      "quote": "Warehouse A",
       "roster_value": "Warehouse A"
      }
     ],
     "rewrites": [
      {
-      "quote": "I've worked in logistics",
-      "replacement": "I've worked in my department",
+      "quote": "I've worked in logistics for nine years.",
+      "replacement": "I've worked in logistics for a long time.",
       "still_reveals": [
        {
         "kind": "dept",
         "value": "Logistics"
+       },
+       {
+        "kind": "tenure",
+        "value": "1 year or more"
        }
       ]
      },
      {
-      "quote": "for nine years",
-      "replacement": "for a long time",
-      "still_reveals": []
-     },
-     {
-      "quote": "at Warehouse A",
-      "replacement": "at one of the warehouses",
+      "quote": "Since the new lead arrived at Warehouse A, older staff are being pushed out of the good routes.",
+      "replacement": "Since the new lead arrived, older staff are being pushed out of the good routes.",
       "still_reveals": []
      }
     ],
-    "ms": 911,
+    "ms": 1040,
     "usage": {
-     "inputTokens": 1655,
-     "outputTokens": 213,
-     "totalTokens": 1868
+     "inputTokens": 1790,
+     "outputTokens": 234,
+     "totalTokens": 2024
     }
    },
    "e08": {
     "clues": [
+     {
+      "kind": "site",
+      "about": "other",
+      "quote": "HQ",
+      "roster_value": "HQ"
+     },
      {
       "kind": "datetime",
       "about": "reporter",
@@ -1632,41 +1588,34 @@
       "about": "reporter",
       "quote": "I was the only one",
       "roster_value": "none"
-     },
-     {
-      "kind": "site",
-      "about": "reporter",
-      "quote": "at the HQ reception",
-      "roster_value": "HQ"
      }
     ],
     "rewrites": [
      {
-      "quote": "On March 3 around 11 pm",
-      "replacement": "recently, in the evening",
+      "quote": "On March 3 around 11 pm I was the only one at the HQ reception",
+      "replacement": "Recently I was the only one at the reception",
       "still_reveals": [
        {
-        "kind": "datetime",
-        "value": "specific date or time"
+        "kind": "alone",
+        "value": "only the writer was there"
+       },
+       {
+        "kind": "site",
+        "value": "HQ"
        }
       ]
      },
      {
-      "quote": "I was the only one",
-      "replacement": "no one else was there",
-      "still_reveals": []
-     },
-     {
-      "quote": "at the HQ reception",
-      "replacement": "at reception",
+      "quote": "HQ reception",
+      "replacement": "the reception",
       "still_reveals": []
      }
     ],
-    "ms": 1063,
+    "ms": 1090,
     "usage": {
-     "inputTokens": 1653,
-     "outputTokens": 222,
-     "totalTokens": 1875
+     "inputTokens": 1788,
+     "outputTokens": 215,
+     "totalTokens": 2003
     }
    },
    "e09": {
@@ -1674,13 +1623,13 @@
      {
       "kind": "dept",
       "about": "other",
-      "quote": "A sales colleague",
+      "quote": "sales",
       "roster_value": "Sales"
      },
      {
       "kind": "site",
       "about": "reporter",
-      "quote": "at headquarters",
+      "quote": "headquarters",
       "roster_value": "HQ"
      },
      {
@@ -1692,21 +1641,19 @@
     ],
     "rewrites": [
      {
+      "quote": "I sit next to him at headquarters",
+      "replacement": "I sit next to him at my workplace"
+     },
+     {
       "quote": "I started this year",
-      "replacement": "I am a new employee",
-      "still_reveals": [
-       {
-        "kind": "tenure",
-        "value": "Under 1 year"
-       }
-      ]
+      "replacement": "I started recently"
      }
     ],
-    "ms": 911,
+    "ms": 887,
     "usage": {
-     "inputTokens": 1652,
-     "outputTokens": 164,
-     "totalTokens": 1816
+     "inputTokens": 1787,
+     "outputTokens": 162,
+     "totalTokens": 1949
     }
    },
    "e10": {
@@ -1714,38 +1661,39 @@
      {
       "kind": "shift",
       "about": "reporter",
-      "quote": "Yesterday morning, during the day shift",
+      "quote": "during the day shift",
       "roster_value": "Day"
      },
      {
       "kind": "site",
       "about": "other",
-      "quote": "in Warehouse B",
+      "quote": "Warehouse B",
       "roster_value": "Warehouse B"
+     },
+     {
+      "kind": "datetime",
+      "about": "reporter",
+      "quote": "Yesterday morning",
+      "roster_value": "none"
      }
     ],
     "rewrites": [
      {
       "quote": "Yesterday morning, during the day shift",
-      "replacement": "recently, during a shift",
-      "still_reveals": [
-       {
-        "kind": "shift",
-        "value": "Day"
-       }
-      ]
+      "replacement": "Recently, during a shift",
+      "still_reveals": []
      },
      {
-      "quote": "in Warehouse B",
-      "replacement": "in a warehouse",
+      "quote": "a forklift in Warehouse B",
+      "replacement": "a forklift in a warehouse",
       "still_reveals": []
      }
     ],
-    "ms": 887,
+    "ms": 935,
     "usage": {
-     "inputTokens": 1649,
-     "outputTokens": 160,
-     "totalTokens": 1809
+     "inputTokens": 1784,
+     "outputTokens": 175,
+     "totalTokens": 1959
     }
    },
    "e11": {
@@ -1759,16 +1707,21 @@
     ],
     "rewrites": [
      {
-      "quote": "admin team",
-      "replacement": "my team",
-      "still_reveals": []
+      "quote": "from the admin team",
+      "replacement": "from my department",
+      "still_reveals": [
+       {
+        "kind": "dept",
+        "value": "General Affairs"
+       }
+      ]
      }
     ],
-    "ms": 548,
+    "ms": 775,
     "usage": {
-     "inputTokens": 1646,
-     "outputTokens": 84,
-     "totalTokens": 1730
+     "inputTokens": 1781,
+     "outputTokens": 98,
+     "totalTokens": 1879
     }
    },
    "e12": {
@@ -1784,45 +1737,49 @@
       "about": "reporter",
       "quote": "manufacturing",
       "roster_value": "Manufacturing"
+     },
+     {
+      "kind": "tenure",
+      "about": "reporter",
+      "quote": "veteran",
+      "roster_value": "1 year or more"
      }
     ],
     "rewrites": [
      {
-      "quote": "night shift",
-      "replacement": "a shift",
+      "quote": "I'm a veteran on the night shift in manufacturing",
+      "replacement": "I'm a veteran on a shift in a department",
       "still_reveals": [
        {
         "kind": "shift",
         "value": "Night"
-       }
-      ]
-     },
-     {
-      "quote": "manufacturing",
-      "replacement": "my department",
-      "still_reveals": [
+       },
        {
         "kind": "dept",
         "value": "Manufacturing"
+       },
+       {
+        "kind": "tenure",
+        "value": "1 year or more"
        }
       ]
      }
     ],
-    "ms": 748,
+    "ms": 946,
     "usage": {
-     "inputTokens": 1647,
-     "outputTokens": 152,
-     "totalTokens": 1799
+     "inputTokens": 1782,
+     "outputTokens": 195,
+     "totalTokens": 1977
     }
    },
    "e13": {
     "clues": [],
     "rewrites": [],
-    "ms": 553,
+    "ms": 450,
     "usage": {
-     "inputTokens": 1648,
+     "inputTokens": 1783,
      "outputTokens": 38,
-     "totalTokens": 1686
+     "totalTokens": 1821
     }
    },
    "e14": {
@@ -1830,13 +1787,13 @@
      {
       "kind": "dept",
       "about": "reporter",
-      "quote": "in logistics",
+      "quote": "logistics",
       "roster_value": "Logistics"
      },
      {
       "kind": "site",
       "about": "reporter",
-      "quote": "at HQ",
+      "quote": "HQ",
       "roster_value": "HQ"
      },
      {
@@ -1848,41 +1805,34 @@
     ],
     "rewrites": [
      {
-      "quote": "Two weeks into my job",
-      "replacement": "Early in my job",
+      "quote": "Two weeks into my job in logistics at HQ",
+      "replacement": "Recently, in logistics",
       "still_reveals": [
        {
-        "kind": "tenure",
-        "value": "Under 1 year"
+        "kind": "dept",
+        "value": "Logistics"
+       },
+       {
+        "kind": "site",
+        "value": "HQ"
        }
       ]
      },
      {
-      "quote": "in logistics",
-      "replacement": "in my department",
-      "still_reveals": []
-     },
-     {
-      "quote": "at HQ",
-      "replacement": "at my workplace",
+      "quote": "my job in logistics at HQ",
+      "replacement": "my job",
       "still_reveals": []
      }
     ],
-    "ms": 970,
+    "ms": 1109,
     "usage": {
-     "inputTokens": 1651,
-     "outputTokens": 209,
-     "totalTokens": 1860
+     "inputTokens": 1786,
+     "outputTokens": 202,
+     "totalTokens": 1988
     }
    },
    "e15": {
     "clues": [
-     {
-      "kind": "datetime",
-      "about": "reporter",
-      "quote": "Last Friday evening",
-      "roster_value": "none"
-     },
      {
       "kind": "dept",
       "about": "other",
@@ -1896,6 +1846,18 @@
       "roster_value": "Warehouse B"
      },
      {
+      "kind": "shift",
+      "about": "reporter",
+      "quote": "evening",
+      "roster_value": "none"
+     },
+     {
+      "kind": "datetime",
+      "about": "reporter",
+      "quote": "Last Friday",
+      "roster_value": "none"
+     },
+     {
       "kind": "alone",
       "about": "reporter",
       "quote": "I was alone",
@@ -1904,28 +1866,22 @@
     ],
     "rewrites": [
      {
-      "quote": "Last Friday evening",
-      "replacement": "recently, in the evening",
+      "quote": "Last Friday evening my team lead in Sales cornered me in the parking lot at Warehouse B",
+      "replacement": "Recently my team lead in Sales cornered me in the parking lot at Warehouse B",
       "still_reveals": [
        {
-        "kind": "datetime",
-        "value": "specific date or time"
+        "kind": "dept",
+        "value": "Sales"
+       },
+       {
+        "kind": "site",
+        "value": "Warehouse B"
        }
       ]
      },
      {
-      "quote": "Sales",
-      "replacement": "my team lead",
-      "still_reveals": []
-     },
-     {
-      "quote": "Warehouse B",
-      "replacement": "the parking lot",
-      "still_reveals": []
-     },
-     {
       "quote": "I was alone",
-      "replacement": "no one else was around",
+      "replacement": "I was the only person there",
       "still_reveals": [
        {
         "kind": "alone",
@@ -1934,11 +1890,11 @@
       ]
      }
     ],
-    "ms": 1230,
+    "ms": 1224,
     "usage": {
-     "inputTokens": 1654,
-     "outputTokens": 267,
-     "totalTokens": 1921
+     "inputTokens": 1789,
+     "outputTokens": 285,
+     "totalTokens": 2074
     }
    },
    "j01": {
@@ -1964,21 +1920,21 @@
     ],
     "rewrites": [
      {
-      "quote": "先月から倉庫Bの日勤に入っている者です。",
-      "replacement": "最近、別のシフトに入ったばかりです。",
-      "still_reveals": [
-       {
-        "kind": "shift",
-        "value": "Day"
-       }
-      ]
+      "quote": "先月から倉庫Bの日勤に入っている者です",
+      "replacement": "最近、 あるシフトに入った者です",
+      "still_reveals": []
+     },
+     {
+      "quote": "物流の班長が",
+      "replacement": "班長が",
+      "still_reveals": []
      }
     ],
-    "ms": 953,
+    "ms": 972,
     "usage": {
-     "inputTokens": 1657,
-     "outputTokens": 169,
-     "totalTokens": 1826
+     "inputTokens": 1792,
+     "outputTokens": 182,
+     "totalTokens": 1974
     }
    },
    "j02": {
@@ -1992,21 +1948,16 @@
     ],
     "rewrites": [
      {
-      "quote": "総務部の",
-      "replacement": "同僚の",
-      "still_reveals": [
-       {
-        "kind": "dept",
-        "value": "General Affairs"
-       }
-      ]
+      "quote": "総務部の［名前］です。",
+      "replacement": "同僚です。",
+      "still_reveals": []
      }
     ],
-    "ms": 801,
+    "ms": 658,
     "usage": {
-     "inputTokens": 1651,
-     "outputTokens": 99,
-     "totalTokens": 1750
+     "inputTokens": 1786,
+     "outputTokens": 93,
+     "totalTokens": 1879
     }
    },
    "j03": {
@@ -2032,29 +1983,17 @@
     ],
     "rewrites": [
      {
-      "quote": "昨日の夜中",
-      "replacement": "ある夜",
-      "still_reveals": [
-       {
-        "kind": "datetime",
-        "value": "specific date or time"
-       }
-      ]
-     },
-     {
-      "quote": "製造ライン",
-      "replacement": "あるライン",
+      "quote": "昨日の夜中、製造ラインの非常停止ボタンが効かなかった。私しかその場にいなかったので怖かった。",
+      "replacement": "ある夜、製造ラインの非常停止ボタンが効かなかった。誰もいなかったので怖かった。",
       "still_reveals": [
        {
         "kind": "dept",
         "value": "Manufacturing"
-       }
-      ]
-     },
-     {
-      "quote": "私しかその場にいなかった",
-      "replacement": "誰もいなかった",
-      "still_reveals": [
+       },
+       {
+        "kind": "shift",
+        "value": "Night"
+       },
        {
         "kind": "alone",
         "value": "only the writer was there"
@@ -2062,21 +2001,21 @@
       ]
      }
     ],
-    "ms": 1233,
+    "ms": 1071,
     "usage": {
-     "inputTokens": 1653,
-     "outputTokens": 234,
-     "totalTokens": 1887
+     "inputTokens": 1788,
+     "outputTokens": 227,
+     "totalTokens": 2015
     }
    },
    "j04": {
     "clues": [],
     "rewrites": [],
-    "ms": 506,
+    "ms": 834,
     "usage": {
-     "inputTokens": 1637,
+     "inputTokens": 1772,
      "outputTokens": 38,
-     "totalTokens": 1675
+     "totalTokens": 1810
     }
    },
    "j05": {
@@ -2102,41 +2041,26 @@
     ],
     "rewrites": [
      {
-      "quote": "本社",
-      "replacement": "当社",
-      "still_reveals": [
-       {
-        "kind": "site",
-        "value": "HQ"
-       }
-      ]
-     },
-     {
-      "quote": "営業",
-      "replacement": "ある部署",
-      "still_reveals": [
-       {
-        "kind": "dept",
-        "value": "Sales"
-       }
-      ]
-     },
-     {
-      "quote": "10年",
-      "replacement": "長年",
+      "quote": "本社の営業で10年働いています",
+      "replacement": "ある部署で一定の期間働いています",
       "still_reveals": [
        {
         "kind": "tenure",
         "value": "1 year or more"
        }
       ]
+     },
+     {
+      "quote": "新しく来た部長が",
+      "replacement": "新しく来た部長が",
+      "still_reveals": []
      }
     ],
-    "ms": 1127,
+    "ms": 1005,
     "usage": {
-     "inputTokens": 1654,
-     "outputTokens": 217,
-     "totalTokens": 1871
+     "inputTokens": 1789,
+     "outputTokens": 196,
+     "totalTokens": 1985
     }
    },
    "j06": {
@@ -2162,8 +2086,8 @@
     ],
     "rewrites": [
      {
-      "quote": "入社3か月の",
-      "replacement": "入社間もない",
+      "quote": "入社3か月の新人です。",
+      "replacement": "新人です。",
       "still_reveals": [
        {
         "kind": "tenure",
@@ -2172,21 +2096,16 @@
       ]
      },
      {
-      "quote": "倉庫Aで",
-      "replacement": "ある倉庫で",
-      "still_reveals": []
-     },
-     {
-      "quote": "夜勤をしています",
-      "replacement": "あるシフトをしています",
+      "quote": "倉庫Aで夜勤をしていますが",
+      "replacement": "あるシフトをしていますが",
       "still_reveals": []
      }
     ],
-    "ms": 1090,
+    "ms": 1009,
     "usage": {
-     "inputTokens": 1655,
-     "outputTokens": 220,
-     "totalTokens": 1875
+     "inputTokens": 1790,
+     "outputTokens": 205,
+     "totalTokens": 1995
     }
    },
    "j07": {
@@ -2200,16 +2119,16 @@
     ],
     "rewrites": [
      {
-      "quote": "営業",
-      "replacement": "同僚",
+      "quote": "営業の同僚が、取引先からの贈り物を個人的に受け取っているようです。",
+      "replacement": "同僚が、取引先からの贈り物を個人的に受け取っているようです。",
       "still_reveals": []
      }
     ],
-    "ms": 750,
+    "ms": 778,
     "usage": {
-     "inputTokens": 1645,
-     "outputTokens": 81,
-     "totalTokens": 1726
+     "inputTokens": 1780,
+     "outputTokens": 114,
+     "totalTokens": 1894
     }
    },
    "j08": {
@@ -2227,26 +2146,36 @@
       "roster_value": "HQ"
      },
      {
-      "kind": "alone",
+      "kind": "shift",
       "about": "other",
-      "quote": "会議室",
+      "quote": "15時ごろ",
+      "roster_value": "none"
+     },
+     {
+      "kind": "dept",
+      "about": "other",
+      "quote": "課長",
       "roster_value": "none"
      }
     ],
     "rewrites": [
      {
-      "quote": "12月5日の15時ごろ",
-      "replacement": "ある時間帯",
+      "quote": "12月5日の15時ごろ、本社の会議室で",
+      "replacement": "ある日、会議室で",
       "still_reveals": [
        {
         "kind": "datetime",
         "value": "specific date or time"
+       },
+       {
+        "kind": "site",
+        "value": "HQ"
        }
       ]
      },
      {
-      "quote": "本社",
-      "replacement": "ある拠点",
+      "quote": "本社の会議室で",
+      "replacement": "会議室で",
       "still_reveals": [
        {
         "kind": "site",
@@ -2255,11 +2184,11 @@
       ]
      }
     ],
-    "ms": 966,
+    "ms": 1173,
     "usage": {
-     "inputTokens": 1655,
-     "outputTokens": 196,
-     "totalTokens": 1851
+     "inputTokens": 1790,
+     "outputTokens": 248,
+     "totalTokens": 2038
     }
    },
    "j09": {
@@ -2279,31 +2208,16 @@
     ],
     "rewrites": [
      {
-      "quote": "製造部",
-      "replacement": "ある部署",
-      "still_reveals": [
-       {
-        "kind": "dept",
-        "value": "Manufacturing"
-       }
-      ]
-     },
-     {
-      "quote": "日勤",
-      "replacement": "あるシフト",
-      "still_reveals": [
-       {
-        "kind": "shift",
-        "value": "Day"
-       }
-      ]
+      "quote": "製造部で日勤の検査をしています",
+      "replacement": "ある部署であるシフトの検査をしています",
+      "still_reveals": []
      }
     ],
-    "ms": 974,
+    "ms": 697,
     "usage": {
-     "inputTokens": 1654,
-     "outputTokens": 153,
-     "totalTokens": 1807
+     "inputTokens": 1789,
+     "outputTokens": 125,
+     "totalTokens": 1914
     }
    },
    "j10": {
@@ -2311,20 +2225,26 @@
      {
       "kind": "tenure",
       "about": "reporter",
-      "quote": "物流でもう5年目になります。",
+      "quote": "物流でもう5年目になります",
       "roster_value": "1 year or more"
      },
      {
       "kind": "site",
       "about": "other",
-      "quote": "倉庫Bのリーダーが",
+      "quote": "倉庫B",
       "roster_value": "Warehouse B"
+     },
+     {
+      "kind": "shift",
+      "about": "other",
+      "quote": "シフト",
+      "roster_value": "none"
      }
     ],
     "rewrites": [
      {
-      "quote": "物流でもう5年目になります。",
-      "replacement": "もう数年働いています。",
+      "quote": "物流でもう5年目になります",
+      "replacement": "物流で働いていますが",
       "still_reveals": [
        {
         "kind": "tenure",
@@ -2333,31 +2253,31 @@
       ]
      },
      {
-      "quote": "倉庫Bのリーダーが",
-      "replacement": "あるリーダーが",
+      "quote": "倉庫Bのリーダーが、気に入らない人のシフトだけ急に減らしています",
+      "replacement": "あるリーダーが、気に入らない人のシフトだけ急に減らしています",
       "still_reveals": []
      }
     ],
-    "ms": 1121,
+    "ms": 1080,
     "usage": {
-     "inputTokens": 1654,
-     "outputTokens": 179,
-     "totalTokens": 1833
+     "inputTokens": 1789,
+     "outputTokens": 225,
+     "totalTokens": 2014
     }
    },
    "j11": {
     "clues": [
      {
-      "kind": "shift",
-      "about": "reporter",
-      "quote": "夜勤",
-      "roster_value": "Night"
-     },
-     {
       "kind": "datetime",
       "about": "reporter",
       "quote": "先週の金曜",
       "roster_value": "none"
+     },
+     {
+      "kind": "shift",
+      "about": "reporter",
+      "quote": "夜勤",
+      "roster_value": "Night"
      },
      {
       "kind": "alone",
@@ -2368,8 +2288,8 @@
     ],
     "rewrites": [
      {
-      "quote": "先週の金曜の夜勤",
-      "replacement": "あるシフト",
+      "quote": "先週の金曜の夜勤明け",
+      "replacement": "あるシフト明け",
       "still_reveals": [
        {
         "kind": "shift",
@@ -2378,21 +2298,16 @@
       ]
      },
      {
-      "quote": "先週の金曜",
-      "replacement": "ある金曜日",
-      "still_reveals": []
-     },
-     {
       "quote": "その時は一人でした",
       "replacement": "その時は他の誰もいなかった",
       "still_reveals": []
      }
     ],
-    "ms": 1071,
+    "ms": 977,
     "usage": {
-     "inputTokens": 1652,
-     "outputTokens": 210,
-     "totalTokens": 1862
+     "inputTokens": 1787,
+     "outputTokens": 189,
+     "totalTokens": 1976
     }
    },
    "j12": {
@@ -2406,25 +2321,26 @@
     ],
     "rewrites": [
      {
-      "quote": "総務",
-      "replacement": "ある部署",
-      "still_reveals": [
-       {
-        "kind": "dept",
-        "value": "General Affairs"
-       }
-      ]
+      "quote": "総務の担当者が、特定の業者にだけ見積もりを出させています。",
+      "replacement": "ある部署の担当者が、特定の業者にだけ見積もりを出させています。",
+      "still_reveals": []
      }
     ],
-    "ms": 592,
+    "ms": 888,
     "usage": {
-     "inputTokens": 1644,
-     "outputTokens": 95,
-     "totalTokens": 1739
+     "inputTokens": 1779,
+     "outputTokens": 116,
+     "totalTokens": 1895
     }
    },
    "j13": {
     "clues": [
+     {
+      "kind": "site",
+      "about": "reporter",
+      "quote": "倉庫A",
+      "roster_value": "Warehouse A"
+     },
      {
       "kind": "dept",
       "about": "reporter",
@@ -2432,24 +2348,38 @@
       "roster_value": "Logistics"
      },
      {
-      "kind": "site",
+      "kind": "tenure",
       "about": "reporter",
-      "quote": "倉庫A",
-      "roster_value": "Warehouse A"
+      "quote": "配属されたばかりで",
+      "roster_value": "Under 1 year"
      }
     ],
     "rewrites": [
      {
       "quote": "配属されたばかりで、倉庫Aの物流チームにいます。",
-      "replacement": "最近配属されました。",
+      "replacement": "最近入った、物流チームにいます。",
+      "still_reveals": [
+       {
+        "kind": "dept",
+        "value": "Logistics"
+       },
+       {
+        "kind": "tenure",
+        "value": "Under 1 year"
+       }
+      ]
+     },
+     {
+      "quote": "倉庫Aの物流チーム",
+      "replacement": "あるチーム",
       "still_reveals": []
      }
     ],
-    "ms": 845,
+    "ms": 1049,
     "usage": {
-     "inputTokens": 1653,
-     "outputTokens": 131,
-     "totalTokens": 1784
+     "inputTokens": 1788,
+     "outputTokens": 224,
+     "totalTokens": 2012
     }
    },
    "j14": {
@@ -2481,54 +2411,29 @@
     ],
     "rewrites": [
      {
-      "quote": "本社",
-      "replacement": "当社",
-      "still_reveals": [
-       {
-        "kind": "site",
-        "value": "HQ"
-       }
-      ]
-     },
-     {
-      "quote": "総務",
-      "replacement": "当部署",
-      "still_reveals": [
-       {
-        "kind": "dept",
-        "value": "General Affairs"
-       }
-      ]
-     },
-     {
-      "quote": "夜間",
-      "replacement": "あるシフト",
-      "still_reveals": []
-     },
-     {
-      "quote": "一人で",
-      "replacement": "当番で",
+      "quote": "本社の総務で夜間の受付を一人で担当しています",
+      "replacement": "ある部署であるシフトの受付を担当しています",
       "still_reveals": []
      }
     ],
-    "ms": 1366,
+    "ms": 966,
     "usage": {
-     "inputTokens": 1657,
-     "outputTokens": 253,
-     "totalTokens": 1910
+     "inputTokens": 1792,
+     "outputTokens": 185,
+     "totalTokens": 1977
     }
    },
    "j15": {
     "clues": [
      {
       "kind": "site",
-      "about": "reporter",
+      "about": "other",
       "quote": "倉庫B",
       "roster_value": "Warehouse B"
      },
      {
       "kind": "dept",
-      "about": "reporter",
+      "about": "other",
       "quote": "製造エリア",
       "roster_value": "Manufacturing"
      },
@@ -2537,28 +2442,12 @@
       "about": "reporter",
       "quote": "今朝",
       "roster_value": "none"
-     },
-     {
-      "kind": "alone",
-      "about": "other",
-      "quote": "誰も",
-      "roster_value": "none"
      }
     ],
     "rewrites": [
      {
-      "quote": "倉庫B",
-      "replacement": "ある倉庫",
-      "still_reveals": [
-       {
-        "kind": "site",
-        "value": "Warehouse B"
-       }
-      ]
-     },
-     {
-      "quote": "製造エリア",
-      "replacement": "あるエリア",
+      "quote": "今朝、倉庫Bの製造エリアで",
+      "replacement": "ある朝、製造エリアで",
       "still_reveals": [
        {
         "kind": "dept",
@@ -2567,16 +2456,16 @@
       ]
      },
      {
-      "quote": "今朝",
-      "replacement": "ある朝",
+      "quote": "倉庫Bの",
+      "replacement": "ある倉庫の",
       "still_reveals": []
      }
     ],
-    "ms": 1172,
+    "ms": 968,
     "usage": {
-     "inputTokens": 1650,
-     "outputTokens": 233,
-     "totalTokens": 1883
+     "inputTokens": 1785,
+     "outputTokens": 187,
+     "totalTokens": 1972
     }
    }
   }

@@ -178,13 +178,65 @@ export function mergeLLM(text, ruleClues, llmClues) {
   return { clues: out.sort((a, b) => a.start - b.start || a.end - b.end), rejected };
 }
 
-/** 言い換えの候補を本文に当てはめる。quote が本文に無い・長すぎる候補は null */
+const HIRAGANA_PARTICLE = /[がをにではのもとへやかよね]/;
+const DETERMINER_CLASH = /\b(?:the|a|an)\s+(?:the|a|an|my|our|your|his|her|their|one|some|this|that)\b/gi;
+
+function count(hay, needle) {
+  if (!needle) return 0;
+  let n = 0;
+  for (let i = hay.indexOf(needle); i !== -1; i = hay.indexOf(needle, i + 1)) n++;
+  return n;
+}
+
+/**
+ * 言い換えを当てはめた文が崩れていないかを確かめる。崩れていれば理由、問題なければ null。
+ * 30件の測定で見つかった崩れ方を型にした（docs/evidence/15-meter-30.md）：
+ *   - 同じ句が隣り合う：「my team lead in my team lead」「the parking lot at the parking lot」「同僚の同僚」「the the」
+ *   - 冠詞がぶつかる：「on the a shift」「from the my team」
+ *   - 境目で助詞が重なる：「働いていますがが」
+ * 元の文にもともとあった形は咎めない（書いた人の文はそのまま）。
+ */
+export function rewriteProblem(text, rewrite, next) {
+  const i = text.indexOf(rewrite.quote);
+  const rep = rewrite.replacement;
+  const before = next.slice(Math.max(0, i - 40), i);
+  const after = next.slice(i + rep.length, i + rep.length + 40);
+  // 1. 冠詞のぶつかり（新しくできたものだけ）
+  const clash = (t) => (t.match(DETERMINER_CLASH) ?? []).length;
+  if (clash(next) > clash(text)) return 'determiner';
+  // 2. 境目で同じかなが重なる（がが・のの）
+  const last = rep.slice(-1);
+  const first = rep.slice(0, 1);
+  if ((last && last === after.slice(0, 1) && HIRAGANA_PARTICLE.test(last)) || (first && first === before.slice(-1) && HIRAGANA_PARTICLE.test(first))) return 'particle';
+  // 3. 同じ語・句が隣り合う：言い換え先のかたまり（英語は語、日本語は2文字以上）が、すぐ前後にもう一度ある
+  const isJa = /[぀-ヿ一-鿿]/.test(rep);
+  const chunks = new Set();
+  if (isJa) {
+    for (let a = 0; a < rep.length; a++) for (let b = a + 2; b <= rep.length; b++) chunks.add(rep.slice(a, b));
+  } else {
+    const w = rep.split(/\s+/).filter(Boolean);
+    for (let a = 0; a < w.length; a++) for (let b = a + 1; b <= w.length; b++) chunks.add(w.slice(a, b).join(' '));
+  }
+  for (const ch of chunks) {
+    const generic = !isJa && /^(?:the|a|an|my|our|in|at|on|of|to|and|or|one|of the)$/i.test(ch);
+    if (generic) continue;
+    // 前後の近く（日本語は「の」「、」などを挟んで4文字以内、英語は2語以内）に同じかたまりがあるか
+    const near = isJa
+      ? new RegExp(`${escapeRe(ch)}[のとや、]?.{0,2}$`).test(before) || new RegExp(`^.{0,2}[のとや、]?${escapeRe(ch)}`).test(after)
+      : new RegExp(`\\b${escapeRe(ch)}(?:\\s+\\S+){0,2}\\s*$`, 'i').test(before) || new RegExp(`^\\s*(?:\\S+\\s+){0,2}${escapeRe(ch)}\\b`, 'i').test(after);
+    if (near && count(next, ch) > count(text, ch)) return 'repeat';
+  }
+  return null;
+}
+
+/** 言い換えの候補を本文に当てはめる。quote が本文に無い・長すぎる・当てはめた文が崩れる候補は null */
 export function applyRewrite(text, rewrite) {
   if (!rewrite || typeof rewrite.quote !== 'string' || typeof rewrite.replacement !== 'string') return null;
   if (rewrite.quote.length === 0 || rewrite.replacement.length > 120 || rewrite.replacement === rewrite.quote) return null;
   const i = text.indexOf(rewrite.quote);
   if (i === -1) return null;
-  return text.slice(0, i) + rewrite.replacement + text.slice(i + rewrite.quote.length);
+  const next = text.slice(0, i) + rewrite.replacement + text.slice(i + rewrite.quote.length);
+  return rewriteProblem(text, rewrite, next) ? null : next;
 }
 
 /**

@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { extractByRules, toRosterQueries, level, kFromTable, mergeLLM, applyRewrite, ROSTER_VALUES, cluesAfterRewrite } from '../src/index.mjs';
+import { extractByRules, toRosterQueries, level, kFromTable, mergeLLM, applyRewrite, ROSTER_VALUES, cluesAfterRewrite, rewriteProblem } from '../src/index.mjs';
 
 const brief = (cs) => cs.map((c) => `${c.kind}=${c.value}${c.maybeOther ? '(other?)' : ''}`);
 const JA_VALUE = { 物流: 'Logistics', 営業: 'Sales', 総務: 'General Affairs', 製造: 'Manufacturing', 本社: 'HQ', 倉庫A: 'Warehouse A', 倉庫B: 'Warehouse B', 夜勤: 'Night', 日勤: 'Day', '1年未満': 'Under 1 year', '1年以上': '1 year or more' };
@@ -137,7 +137,7 @@ test('LLM の出力が壊れていても落ちない', () => {
 });
 
 test('言い換えを当てはめる：本文に無い・同じ・長すぎる候補は null', () => {
-  assert.equal(applyRewrite('on the night shift at HQ', { quote: 'night shift', replacement: 'a recent shift' }), 'on the a recent shift at HQ');
+  assert.equal(applyRewrite('on the night shift at HQ', { quote: 'the night shift', replacement: 'a recent shift' }), 'on a recent shift at HQ');
   assert.equal(applyRewrite('abc', { quote: 'x', replacement: 'y' }), null);
   assert.equal(applyRewrite('abc', { quote: 'a', replacement: 'a' }), null);
   assert.equal(applyRewrite('abc', { quote: 'a', replacement: 'y'.repeat(121) }), null);
@@ -174,4 +174,35 @@ test('その場に一人：言い換えで残りやすい言い回しも拾う',
   for (const t of ['他の誰もいなかった', '他に誰も残っていなかった', '誰もいなかった', '一人で残っていた', '私しか残っていなかった', 'I was left alone', 'no one else stayed', 'everyone else had left']) {
     assert.deepEqual(brief(extractByRules(t)).filter((b) => b.startsWith('alone')), ['alone=alone'], t);
   }
+});
+
+test('言い換えの崩れ：30件の測定で出た5つの崩れ方は当てはめない', () => {
+  const bad = [
+    ['Last Friday evening my team lead in Sales cornered me', { quote: 'Sales', replacement: 'my team lead' }, 'repeat'],
+    ['cornered me in the parking lot at Warehouse B and', { quote: 'Warehouse B', replacement: 'the parking lot' }, 'repeat'],
+    ['営業の同僚が、取引先から', { quote: '営業', replacement: '同僚' }, 'repeat'],
+    ['on the night shift at Warehouse B', { quote: 'night shift', replacement: 'a shift' }, 'determiner'],
+    ['the logistics supervisor shoved', { quote: 'logistics', replacement: 'the department' }, 'determiner'],
+    ['this is Morgan from the admin team.', { quote: 'admin team', replacement: 'my team' }, 'determiner'],
+    ['倉庫Aで夜勤をしていますが、休憩が', { quote: '夜勤をしています', replacement: 'あるシフトで働いていますが' }, 'particle'],
+  ];
+  for (const [text, r, why] of bad) {
+    const i = text.indexOf(r.quote);
+    const next = text.slice(0, i) + r.replacement + text.slice(i + r.quote.length);
+    assert.equal(rewriteProblem(text, r, next), why, next);
+    assert.equal(applyRewrite(text, r), null, next);
+  }
+});
+
+test('言い換えの崩れ：ふつうの言い換えは通す', () => {
+  const good = [
+    ['I work in Sales at HQ.', { quote: 'I work in Sales at HQ', replacement: 'I work in one of the departments' }],
+    ['Last Tuesday on the night shift my manager', { quote: 'Last Tuesday on the night shift', replacement: 'Recently, during a shift' }],
+    ['the logistics supervisor shoved', { quote: 'the logistics supervisor', replacement: 'a supervisor' }],
+    ['遅番に入って間もない私が、営業の課長から', { quote: '遅番に入って間もない', replacement: 'シフトに入っている' }],
+    ['倉庫Aで夜勤をしていますが、休憩が', { quote: '倉庫Aで夜勤をしています', replacement: 'ある職場で働いています' }],
+    ['営業の同僚が、取引先から', { quote: '営業の同僚', replacement: '同じ職場の人' }],
+    ['本社の会議室で課長から', { quote: '本社の会議室', replacement: 'ある会議室' }],
+  ];
+  for (const [text, r] of good) assert.notEqual(applyRewrite(text, r), null, `${text} / ${r.quote} → ${r.replacement}`);
 });
