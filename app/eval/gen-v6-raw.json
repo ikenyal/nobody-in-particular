@@ -1,0 +1,370 @@
+{
+ "model": "apac.amazon.nova-pro-v1:0",
+ "note": "種（facts・other・name）は書き手に渡した指示。正解ではない（書き手が書かなかった・違う形で書いたものがある）。正解は cases-v3.json・cases-v4.json",
+ "cases": [
+  {
+   "id": "u01",
+   "lang": "en",
+   "scene": "retaliation after raising a concern",
+   "facts": [],
+   "other": null,
+   "name": null,
+   "text": "I have experienced retaliation from a colleague after raising a concern, which is very discouraging. (fictional)"
+  },
+  {
+   "id": "u02",
+   "lang": "en",
+   "scene": "falsified records",
+   "facts": [
+    "the writer works in/at/on the night shift",
+    "it happened at a specific date or time, which the writer mentions"
+   ],
+   "other": "the other person involved works in Manufacturing",
+   "name": null,
+   "text": "There were falsified production records on the night shift of 15th January at Warehouse A, involving someone from Manufacturing. (fictional)"
+  },
+  {
+   "id": "u03",
+   "lang": "en",
+   "scene": "discrimination against a group of workers",
+   "facts": [
+    "the writer works in/at/on Manufacturing",
+    "the writer works in/at/on the night shift",
+    "it happened at a specific date or time, which the writer mentions"
+   ],
+   "other": "the other person involved works in General Affairs",
+   "name": null,
+   "text": "Manufacturing night shift team frequently discriminated against by General Affairs staff on March 17th. (fictional)"
+  },
+  {
+   "id": "u04",
+   "lang": "en",
+   "scene": "falsified records",
+   "facts": [
+    "it happened at a specific date or time, which the writer mentions"
+   ],
+   "other": null,
+   "name": null,
+   "text": "Falsified records during the night shift at Warehouse A on March 15, details altered in the Manufacturing department's inventory report. (fictional)"
+  },
+  {
+   "id": "u05",
+   "lang": "en",
+   "scene": "retaliation after raising a concern",
+   "facts": [
+    "the writer works in/at/on the head office (HQ)",
+    "the writer works in/at/on the night shift",
+    "the writer has worked there for several years"
+   ],
+   "other": null,
+   "name": null,
+   "text": "After raising a safety concern during the night shift at HQ, I've faced unfair treatment from my supervisor. (fictional)"
+  },
+  {
+   "id": "u06",
+   "lang": "en",
+   "scene": "discrimination against a group of workers",
+   "facts": [
+    "the writer works in/at/on Warehouse B",
+    "the writer works in/at/on the night shift",
+    "it happened at a specific date or time, which the writer mentions"
+   ],
+   "other": "the other person involved works in Manufacturing",
+   "name": null,
+   "text": "On January 23rd during night shift at Warehouse B, witnessed discriminatory remarks towards a group of workers from Manufacturing. (fictional)"
+  },
+  {
+   "id": "u07",
+   "lang": "en",
+   "scene": "bullying by coworkers",
+   "facts": [
+    "the writer works in/at/on Sales",
+    "the writer works in/at/on Warehouse A",
+    "the writer works in/at/on the night shift"
+   ],
+   "other": null,
+   "name": "Alex Rivera",
+   "text": "Alex Rivera: It's frustrating to face constant bullying from colleagues during the night shift at Warehouse A, while working in Sales. (fictional)"
+  },
+  {
+   "id": "u08",
+   "lang": "en",
+   "scene": "retaliation after raising a concern",
+   "facts": [
+    "the writer works in/at/on Sales",
+    "the writer works in/at/on the night shift"
+   ],
+   "other": null,
+   "name": null,
+   "text": "After raising concerns about an unsafe practice, I've faced professional retaliation in the Sales department during night shifts. (fictional)"
+  },
+  {
+   "id": "u09",
+   "lang": "en",
+   "scene": "bullying by coworkers",
+   "facts": [
+    "the writer works in/at/on Warehouse B"
+   ],
+   "other": null,
+   "name": null,
+   "text": "I'm finding it increasingly difficult to work in Warehouse B due to persistent bullying by colleagues, especially during night shifts. (fictional)"
+  },
+  {
+   "id": "u10",
+   "lang": "en",
+   "scene": "sexual harassment",
+   "facts": [
+    "the writer works in/at/on General Affairs (admin, reception, payroll, facilities)",
+    "the writer works in/at/on Warehouse A",
+    "the writer has worked there less than a year",
+    "the writer was the only person there when it happened"
+   ],
+   "other": null,
+   "name": null,
+   "text": "Last night shift at Warehouse A, I experienced inappropriate behavior from a colleague in General Affairs. This is my first report after less than a year here. (fictional)"
+  },
+  {
+   "id": "u11",
+   "lang": "en",
+   "scene": "theft of company property",
+   "facts": [
+    "the writer works in/at/on Warehouse A",
+    "the writer has worked there less than a year"
+   ],
+   "other": null,
+   "name": null,
+   "text": "I recently witnessed a colleague stealing equipment from Warehouse A, I've been working here for only six months (fictional)"
+  },
+  {
+   "id": "u12",
+   "lang": "en",
+   "scene": "a safety hazard that was ignored",
+   "facts": [
+    "the writer works in/at/on Logistics",
+    "the writer has worked there for several years",
+    "the writer was the only person there when it happened"
+   ],
+   "other": null,
+   "name": null,
+   "text": "Several times this week I saw loose cables on the floor of Warehouse B at night, but no one came to fix them despite multiple reports. (fictional)"
+  },
+  {
+   "id": "u13",
+   "lang": "en",
+   "scene": "bullying by coworkers",
+   "facts": [
+    "the writer works in/at/on Warehouse B",
+    "the writer has worked there less than a year"
+   ],
+   "other": null,
+   "name": null,
+   "text": "There is a lot of bullying in our Warehouse B shifts, especially at night, and I don't feel safe. (fictional)"
+  },
+  {
+   "id": "u14",
+   "lang": "en",
+   "scene": "unpaid overtime",
+   "facts": [
+    "the writer works in/at/on Warehouse A",
+    "the writer has worked there less than a year",
+    "it happened at a specific date or time, which the writer mentions"
+   ],
+   "other": null,
+   "name": null,
+   "text": "During the night shift on March 15th, I was forced to work unpaid overtime at Warehouse A, despite having only started here a few months ago. (fictional)"
+  },
+  {
+   "id": "u15",
+   "lang": "en",
+   "scene": "a bribe or gift from a supplier",
+   "facts": [
+    "the writer has worked there less than a year"
+   ],
+   "other": "the other person involved works in Logistics",
+   "name": null,
+   "text": "I recently saw a supplier giving a night shift worker in Logistics some expensive-looking tickets; it didn't seem right. (fictional)"
+  },
+  {
+   "id": "w01",
+   "lang": "ja",
+   "scene": "retaliation after raising a concern",
+   "facts": [
+    "the writer works in/at/on Manufacturing",
+    "the writer works in/at/on Warehouse A",
+    "the writer works in/at/on the night shift",
+    "the writer has worked there for several years"
+   ],
+   "other": null,
+   "name": null,
+   "text": "製造部門で夜勤を数年担当していますが、以前懸念を提出した後、報復行為に遭遇しました。是非ご対応をお願いします。（架空）"
+  },
+  {
+   "id": "w02",
+   "lang": "ja",
+   "scene": "verbal abuse by a manager",
+   "facts": [
+    "the writer works in/at/on the night shift",
+    "the writer has worked there less than a year"
+   ],
+   "other": "the other person involved works in General Affairs",
+   "name": null,
+   "text": "夜勤の現場ですが、つい最近入社したばかりの一般事務の方に廊下で大きな声で怒鳴られ、非常に不快な思いをしました。（架空）"
+  },
+  {
+   "id": "w03",
+   "lang": "ja",
+   "scene": "sexual harassment",
+   "facts": [
+    "the writer works in/at/on the night shift"
+   ],
+   "other": "the other person involved works in Sales",
+   "name": null,
+   "text": "夜勤で働いていますが、営業部の人からセクハラ行為を受けています。（架空）"
+  },
+  {
+   "id": "w04",
+   "lang": "ja",
+   "scene": "discrimination against a group of workers",
+   "facts": [
+    "the writer has worked there for several years"
+   ],
+   "other": "the other person involved works in Manufacturing",
+   "name": null,
+   "text": "製造部門の一部の従業員が、夜勤の人間を見下しているような発言をしており、長年勤めている身としては非常に残念に感じます。（架空）"
+  },
+  {
+   "id": "w05",
+   "lang": "ja",
+   "scene": "verbal abuse by a manager",
+   "facts": [
+    "the writer works in/at/on the day shift"
+   ],
+   "other": null,
+   "name": null,
+   "text": "日勤の現場で、上司からの言葉によるハラスメントが日常的に起こっています。対策をお願いします。\n\n（架空）"
+  },
+  {
+   "id": "w06",
+   "lang": "ja",
+   "scene": "unpaid overtime",
+   "facts": [
+    "the writer works in/at/on Warehouse A",
+    "the writer works in/at/on the day shift",
+    "it happened at a specific date or time, which the writer mentions"
+   ],
+   "other": null,
+   "name": null,
+   "text": "先週の水曜日に倉庫Aで昼勤務として働いていましたが、残業分の賃金が支払われていないようです。（架空）"
+  },
+  {
+   "id": "w07",
+   "lang": "ja",
+   "scene": "sexual harassment",
+   "facts": [
+    "the writer works in/at/on Sales",
+    "the writer works in/at/on the head office (HQ)",
+    "the writer works in/at/on the night shift",
+    "the writer was the only person there when it happened"
+   ],
+   "other": "the other person involved works in Sales",
+   "name": null,
+   "text": "昨晩、夜勤中にセクハラ行為を受けました。私以外誰もいなかったので、誰にも相談できず、ここに匿名で報告します。（架空）"
+  },
+  {
+   "id": "w08",
+   "lang": "ja",
+   "scene": "theft of company property",
+   "facts": [
+    "the writer works in/at/on Warehouse A"
+   ],
+   "other": null,
+   "name": null,
+   "text": "A倉庫で会社の備品が盗まれている噂を聞きました。確認をお願いします。（架空）"
+  },
+  {
+   "id": "w09",
+   "lang": "ja",
+   "scene": "discrimination against a group of workers",
+   "facts": [
+    "the writer works in/at/on Logistics",
+    "the writer has worked there for several years",
+    "it happened at a specific date or time, which the writer mentions",
+    "the writer was the only person there when it happened"
+   ],
+   "other": null,
+   "name": "山口",
+   "text": "先週の夜勤で、物流部門のスタッフに対する不当な扱いがありました。私はその時だけ在席していて、目撃しました。不満に思っています。（架空）"
+  },
+  {
+   "id": "w10",
+   "lang": "ja",
+   "scene": "a safety hazard that was ignored",
+   "facts": [
+    "the writer works in/at/on Warehouse B",
+    "it happened at a specific date or time, which the writer mentions"
+   ],
+   "other": null,
+   "name": null,
+   "text": "先週の夜勤で、B倉庫のフォークリフトのバッテリーに亀裂が入っているのを見ました。上司に報告しましたが、「今は忙しいから後で」と無視されました。安全に関わる問題なので、ぜひ改善をお願いします。（架空）"
+  },
+  {
+   "id": "w11",
+   "lang": "ja",
+   "scene": "bullying by coworkers",
+   "facts": [
+    "the writer works in/at/on the night shift"
+   ],
+   "other": "the other person involved works in General Affairs",
+   "name": "山口",
+   "text": "夜勤の山口です。総務部で働く先輩からパワハラを受けているので、ご対応お願いします。（架空）"
+  },
+  {
+   "id": "w12",
+   "lang": "ja",
+   "scene": "discrimination against a group of workers",
+   "facts": [],
+   "other": null,
+   "name": "清水",
+   "text": "特定の部署の従業員に対して、差別的な扱いが見受けられます。是正を求めます。清水\n\n（架空）"
+  },
+  {
+   "id": "w13",
+   "lang": "ja",
+   "scene": "verbal abuse by a manager",
+   "facts": [
+    "the writer works in/at/on Logistics",
+    "the writer works in/at/on Warehouse B"
+   ],
+   "other": "the other person involved works in Sales",
+   "name": null,
+   "text": "倉庫Bの物流部門で働いていますが、販売部門のマネージャーから何度も言葉の暴力を受けています。どうにか対処していただけないでしょうか。（架空）"
+  },
+  {
+   "id": "w14",
+   "lang": "ja",
+   "scene": "retaliation after raising a concern",
+   "facts": [
+    "the writer works in/at/on Logistics",
+    "the writer works in/at/on the head office (HQ)",
+    "the writer works in/at/on the day shift",
+    "it happened at a specific date or time, which the writer mentions"
+   ],
+   "other": "the other person involved works in Manufacturing",
+   "name": null,
+   "text": "先週の昼勤務で、製造部門の同僚から過去に報告したことへの報復を受けたようです。 （架空）"
+  },
+  {
+   "id": "w15",
+   "lang": "ja",
+   "scene": "bullying by coworkers",
+   "facts": [
+    "the writer works in/at/on Warehouse B",
+    "the writer works in/at/on the night shift",
+    "it happened at a specific date or time, which the writer mentions"
+   ],
+   "other": null,
+   "name": null,
+   "text": "昨夜の夜勤で、同僚からパワハラ行為を受けました。今後このようなことが無いよう対策をお願いいたします。（架空）"
+  }
+ ]
+}
