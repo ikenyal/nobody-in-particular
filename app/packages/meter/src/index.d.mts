@@ -1,4 +1,4 @@
-export type ClueKind = 'dept' | 'site' | 'shift' | 'tenure' | 'datetime' | 'alone';
+export type ClueKind = 'dept' | 'site' | 'shift' | 'tenure' | 'datetime' | 'alone' | 'name';
 export interface Clue {
   kind: ClueKind;
   value: string;

@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { extractByRules, toRosterQueries, level, kFromTable, mergeLLM, applyRewrite, ROSTER_VALUES, cluesAfterRewrite, rewriteProblem } from '../src/index.mjs';
+import { extractByRules, toRosterQueries, level, kFromTable, mergeLLM, applyRewrite, ROSTER_VALUES, cluesAfterRewrite, rewriteProblem, measure } from '../src/index.mjs';
 
 const brief = (cs) => cs.map((c) => `${c.kind}=${c.value}${c.maybeOther ? '(other?)' : ''}`);
 const JA_VALUE = { 物流: 'Logistics', 営業: 'Sales', 総務: 'General Affairs', 製造: 'Manufacturing', 本社: 'HQ', 倉庫A: 'Warehouse A', 倉庫B: 'Warehouse B', 夜勤: 'Night', 日勤: 'Day', '1年未満': 'Under 1 year', '1年以上': '1 year or more' };
@@ -255,4 +255,15 @@ test('文を消す候補（名乗りの文）', () => {
   assert.equal(applyRewrite('夜勤の［名前］です。総務部の先輩からパワハラを受けています。（架空）', { quote: '夜勤の［名前］です。', replacement: '' }), '総務部の先輩からパワハラを受けています。（架空）');
   assert.equal(applyRewrite('Hi, this is [name] from night shift. My lead yells at me. (fictional)', { quote: 'Hi, this is [name] from night shift.', replacement: '' }), 'My lead yells at me. (fictional)');
   assert.equal(applyRewrite('My lead yells at me. I am [name] in Sales. (fictional)', { quote: 'I am [name] in Sales.', replacement: '' }), 'My lead yells at me. (fictional)');
+});
+
+test('書いた人の名前（名乗り）は1人に決まる。他の人の名前は数えない', () => {
+  const names = (x) => extractByRules(x).filter((c) => c.kind === 'name').map((c) => c.quote);
+  assert.deepEqual(names('夜勤の山口です。先輩から怒鳴られます。'), ['山口']);
+  assert.deepEqual(names('…対処をお願いします。清水'), ['清水']);
+  assert.deepEqual(names('Hi, this is Drew Palmer from Manufacturing.'), ['Drew Palmer']);
+  assert.deepEqual(names('Alex Rivera: my lead yells at me.'), ['Alex Rivera']);
+  for (const x of ['山田課長に怒鳴られました。', '夜勤です。', '製造部門です。', 'I was harassed by Tom Smith.', 'This is Sales at HQ.', '［名前］と申します。']) assert.deepEqual(names(x), [], x);
+  const table = { total: 120, cells: [{ dept: null, site: null, shift: null, tenure: null, k: 120 }] };
+  assert.deepEqual(measure(table, extractByRules('夜勤の山口です。')), { k: 1, level: 'red' });
 });

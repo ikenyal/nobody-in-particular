@@ -67,6 +67,7 @@ export default function Meter({ text, onRewrite }: { text: string; onRewrite: (n
         <>
           <p className="meter-k">{people(now.k, table.total)}</p>
           <p>{t(`meter.level.${now.level}`)}</p>
+          {clues.some((c) => c.kind === 'name' && c.counted) && <p className="meter-stale">{t('meter.name')}</p>}
           {stale && <p className="meter-stale">{t('meter.ai.stale')}</p>}
         </>
       )}
@@ -79,7 +80,7 @@ export default function Meter({ text, onRewrite }: { text: string; onRewrite: (n
               <q>{c.quote}</q> <span className="kind">{t(`meter.kind.${c.kind}`)}</span>
               {c.source === 'llm' && <span className="ai">{t('meter.ai.tag')}</span>}
               {c.maybeOther && c.counted && <span className="maybe">{t('meter.maybeOther')}</span>}
-              {(c.maybeOther || !c.counted) && (
+              {(c.maybeOther || !c.counted || c.kind === 'name') && (
                 <button type="button" className="link" onClick={() => toggle(c)}>
                   {c.counted ? t('meter.notMe') : t('meter.isMe')}
                 </button>

@@ -11,7 +11,7 @@ export const schema = {
       items: {
         type: 'object',
         properties: {
-          kind: { type: 'string', enum: ['dept', 'site', 'shift', 'tenure', 'datetime', 'alone'] },
+          kind: { type: 'string', enum: ['dept', 'site', 'shift', 'tenure', 'datetime', 'alone', 'name'] },
           about: { type: 'string', enum: ['reporter', 'other'], description: 'Is this about the writer, or about someone else?' },
           quote: { type: 'string', description: 'The exact words copied from the text, unchanged' },
           roster_value: {
@@ -58,7 +58,7 @@ export const schema = {
 
 export const SYSTEM = [
   'You help someone write a workplace report without revealing who they are.',
-  'Find every phrase that could narrow down who the writer is: department, location, shift, time at the company, date or time, and being the only one present.',
+  'Find every phrase that could narrow down who the writer is: department, location, shift, time at the company, date or time, being the only one present, and the writer\'s own name (kind "name": only when the writer names themself, e.g. a signature or "this is …"; names of other people are not clues about the writer). A placeholder such as [name] or ［名前］ is not a name.',
   'Copy each phrase exactly as written. Mark whether it is about the writer or about someone else; when unsure, say "reporter".',
   'Then suggest safer wordings, one sentence at a time: for each sentence that contains a detail about the writer, give exactly one suggestion whose quote is that whole sentence copied exactly (from its first character up to and including its final punctuation, such as "." or "。"), and whose replacement is the whole sentence rewritten so that every detail about the writer in it is less specific or gone, while what happened stays the same (for example "Last Tuesday on the night shift my manager shouted at me." -> "Recently my manager shouted at me during a shift.").',
   'Write the replacement as a natural, grammatical sentence on its own: do not leave connecting words hanging (no dangling "but", "because", "ため", "が"), do not stack vague words (not "あるシフトのある部署で働いていますが"); if a detail is not needed for the report, drop it.',

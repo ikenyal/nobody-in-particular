@@ -26,7 +26,7 @@ export const ROSTER = {
   },
 };
 export const TENURE = { short: 'Under 1 year', long: '1 year or more' };
-export const KINDS = ['dept', 'site', 'shift', 'tenure', 'datetime', 'alone'];
+export const KINDS = ['dept', 'site', 'shift', 'tenure', 'datetime', 'alone', 'name'];
 
 const NUM_JA = '[0-9０-９一二三四五六七八九十]+|数';
 const NUM_EN = '\\d+|a few|a couple of|one|two|three|four|five|six|seven|eight|nine|ten|several';
@@ -60,6 +60,32 @@ const DATETIME_RULES = [
   /(?:先週|今週|先月|今月|昨日|おととい|一昨日|今朝|昨夜)(?:の)?(?:[月火水木金土日]曜(?:日)?)?(?:の(?:夜勤|日勤|夕方|朝|昼|夜))?|[0-9０-９]{1,2}月[0-9０-９]{1,2}日|[0-9０-９]{1,2}時(?:[0-9０-９]{1,2}分)?(?:ごろ|頃)?/g,
   /\b(?:(?:last|this|on|next) (?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)(?: (?:night|morning|evening|afternoon))?|last (?:week|month|night)|yesterday(?: (?:morning|afternoon|evening))?|this morning|the day before yesterday|(?:on )?(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]* \d{1,2}(?:st|nd|rd|th)?|(?:at|around) \d{1,2}(?::\d{2})?(?: ?(?:a\.m\.|p\.m\.)|(?: ?(?:am|pm))?\b))(?!\w)/gi,
 ];
+
+/**
+ * 書いた人の名前（名乗り）。名前は組織図に無いので、規則は「名乗る形」だけを見る（他の人の名前は数えない）。
+ * 本文に名前があれば1人に決まる。名前を明かすなら、本文ではなく送信の「氏名」で選ぶ。
+ */
+const NAME_JA = '[\u4e00-\u9fff々]{1,4}|[\u30a0-\u30ff]{2,8}';
+// 名前ではない語（部署・勤務帯・立場など）。名乗りの形でもこれらは数えない
+const NOT_NAME_JA = /^(?:名前|新人|新入社員|社員|従業員|同僚|担当|担当者|作業員|現場作業員|者|私|自分|本人|夜勤|日勤|昼勤|夜間|総務|営業|製造|物流|販売|倉庫|本社|事務|受付|検品|管理|派遣|パート|アルバイト|リーダー|マネージャー|スタッフ)$|(?:者|員|部|課|係|勤|務|班|担当|部門|チーム|シフト)$/;
+const NOT_NAME_EN = /^(?:Sales|HQ|Head|Office|Warehouse|Manufacturing|Logistics|General|Affairs|Admin|Night|Day|Shift|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|January|February|March|April|May|June|July|August|September|October|November|December|I|The|A|An|Just|New|Still|Not|Here|Writing|Reporting|Hello|Hi|Hey|Urgent|Important|Please|Thanks|Sorry|Also|Recently|Last|This|That|Someone|Everyone|Nobody|My|Our|We)$/;
+const NAME_RULES = [
+  // 「山口です。」「夜勤の山口です。」「伊藤と申します」
+  { re: new RegExp(`(?:^|[。！？\\n、]|\\s)(?:私は|わたしは)?(?:[^\\s。、！？]{0,12}?の)?(${NAME_JA})(?:と申します|といいます|と言います|です[。！\\s]|です$)`, 'g'), lang: 'ja' },
+  // 文の終わりの署名：「…お願いします。清水」「…受けました。加藤（架空）」「山本（総務、本社勤務）」
+  { re: new RegExp(`(?:^|[。！？\\n])\\s*(${NAME_JA})\\s*(?:[（(][^）)]*[）)])?\\s*$`, 'g'), lang: 'ja' },
+  // 「My name is Riley Chen」「this is Jamie Park」「I'm Casey Morgan」
+  { re: /\b(?:[Mm]y name is|[Tt]his is|[Ii]t's|[Ii]t is|I'm|I am|I, )\s*([A-Z][a-z]+(?: [A-Z][a-z]+)?)\b/g, lang: 'en' },
+  // 行の頭の「Alex Rivera: …」「Casey Morgan from Logistics …」「Kai Mercer here」
+  { re: /(?:^|\n)\s*([A-Z][a-z]+ [A-Z][a-z]+)(?=\s*(?::|,|\bfrom\b|\bhere\b|\bin\b))/g, lang: 'en' },
+  // 文の終わりの署名：「… Thanks, Morgan Kade」「… — Jesse Lin」
+  { re: /[.!?]\s*(?:-|—|–|[Rr]egards,|[Tt]hanks,|[Bb]est,|[Ss]incerely,)?\s*([A-Z][a-z]+ [A-Z][a-z]+)\.?\s*(?:\(fictional\))?\s*$/g, lang: 'en' },
+];
+
+function isName(n, lang) {
+  if (lang === 'ja') return !NOT_NAME_JA.test(n);
+  return n.split(' ').every((w) => !NOT_NAME_EN.test(w));
+}
 
 /** 夜の時刻は夜勤の手がかりにもなる（「Around 2 a.m.」「深夜2時」） */
 const NIGHT_TIME_RULES = [
@@ -123,6 +149,14 @@ export function extractByRules(text) {
       addClue(clues, { kind: 'datetime', value: m[0], quote: m[0], start: m.index, end: m.index + m[0].length, source: 'rule', maybeOther: false, counted: true });
     }
   }
+  for (const { re, lang } of NAME_RULES) {
+    for (const m of src.matchAll(re)) {
+      const n = m[1];
+      if (!isName(n, lang)) continue;
+      const start = m.index + m[0].indexOf(n);
+      addClue(clues, { kind: 'name', value: 'name', quote: n, start, end: start + n.length, source: 'rule', maybeOther: false, counted: true });
+    }
+  }
   for (const re of NIGHT_TIME_RULES) {
     for (const m of src.matchAll(re)) {
       addClue(clues, { kind: 'shift', value: 'Night', quote: m[0], start: m.index, end: m.index + m[0].length, source: 'rule', maybeOther: false, counted: true });
@@ -178,6 +212,7 @@ export function mergeLLM(text, ruleClues, llmClues) {
     let value;
     if (l.kind === 'datetime') value = l.quote;
     else if (l.kind === 'alone') value = 'alone';
+    else if (l.kind === 'name') value = 'name';
     else {
       value = toRosterValue(l.kind, l.roster_value) ?? toRosterValue(l.kind, l.quote);
       if (!value) {
@@ -345,6 +380,8 @@ export function cluesOf(text, assist, notMe = new Set()) {
 }
 
 export function measure(table, clues) {
+  // 書いた人の名前があれば、それだけで1人に決まる
+  if (clues.some((c) => c.counted && c.kind === 'name' && !c.maybeOther)) return { k: 1, level: 'red' };
   const k = kFromTable(table, toRosterQueries(clues));
   return { k, level: level(k, clues) };
 }
