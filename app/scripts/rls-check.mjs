@@ -210,6 +210,57 @@ check('C: 担当者でないので鍵を登録できない', ck.code === 409 || 
 check('B: A あての配布を手に入れても、B の秘密鍵では開かない',
   await rejects(cc.openGrant(ga.json[0].grant_data, { privateKey: KB.privateKey }, { caseId, gen: 1 })));
 
+console.log('== 期限の時計');
+{
+  const recv = sql(`select (created_at at time zone 'Asia/Tokyo')::date::text as d, ((created_at at time zone 'Asia/Tokyo')::date + 20)::text as due
+    from public.cases where id = ${q(caseId)}`)[0];
+  const dl = await call('POST', '/rest/rpc/my_case_deadlines', { jwt: A.jwt, body: {} });
+  const mine = (dl.json ?? []).filter?.((r) => r.case_id === caseId) ?? [];
+  check('A: 通知の期限は「受け付けた日（日本時間）＋20日」で、漏えいの時計はまだ無い',
+    dl.code === 200 && mine.length === 1 && mine[0].milestone === 'notice' && mine[0].due_on === recv.due && mine[0].done_at === null, `${dl.code} ${JSON.stringify(mine)}`);
+  for (const [u, label] of [[B, 'B'], [C, 'C']]) {
+    const d2 = await call('POST', '/rest/rpc/my_case_deadlines', { jwt: u.jwt, body: {} });
+    check(`${label}: メンバーでない案件の期限は見えない`, d2.code === 200 && !(d2.json ?? []).some?.((r) => r.case_id === caseId), d2.code);
+    const mk = await call('POST', '/rest/rpc/mark_case_milestone', { jwt: u.jwt, body: { p_case_id: caseId, p_milestone: 'notice' } });
+    check(`${label}: メンバーでない案件に済みの印を付けられない`, is42501(mk), `${mk.code} ${JSON.stringify(mk.json).slice(0, 80)}`);
+    const pl = await call('POST', '/rest/rpc/set_case_pi_leak', { jwt: u.jwt, body: { p_case_id: caseId, p_malicious: false, p_aware_on: null } });
+    check(`${label}: メンバーでない案件に漏えいの印を付けられない`, is42501(pl), pl.code);
+  }
+  const an = await call('POST', '/rest/rpc/my_case_deadlines', { body: {} });
+  check('anon: 期限の一覧を取れない', an.code >= 400 || (Array.isArray(an.json) && an.json.length === 0), an.code);
+  for (const t of ['case_milestones', 'case_pi_leak', 'jp_holidays']) {
+    const r = await call('GET', `/rest/${t}?select=*`, { jwt: A.jwt });
+    check(`A: ${t} の表は Data API から直接は読み書きできない`, r.code >= 400, r.code);
+  }
+
+  const tomorrow = sql(`select ((now() at time zone 'Asia/Tokyo')::date + 1)::text as d`)[0].d;
+  const later = sql(`select ((created_at at time zone 'Asia/Tokyo')::date + 1)::text as d from public.cases where id = ${q(caseId)}`)[0].d;
+  const p1 = await call('POST', '/rest/rpc/set_case_pi_leak', { jwt: A.jwt, body: { p_case_id: caseId, p_malicious: false, p_aware_on: tomorrow } });
+  check('A: 知った日に未来の日は入れられない', p1.code === 400, p1.code);
+  const p2 = await call('POST', '/rest/rpc/set_case_pi_leak', { jwt: A.jwt, body: { p_case_id: caseId, p_malicious: false, p_aware_on: later } });
+  check('A: 知った日を受け付けた日より後にはできない（期限を延ばせない）', p2.code === 400, p2.code);
+  const early = sql(`select ((created_at at time zone 'Asia/Tokyo')::date - 3)::text as d from public.cases where id = ${q(caseId)}`)[0].d;
+  const p3 = await call('POST', '/rest/rpc/set_case_pi_leak', { jwt: A.jwt, body: { p_case_id: caseId, p_malicious: false, p_aware_on: early } });
+  check('A: 受け付けより前に知っていたなら、その日を入れられる', p3.code === 200 || p3.code === 204, `${p3.code} ${JSON.stringify(p3.json)}`);
+  const p4 = await call('POST', '/rest/rpc/set_case_pi_leak', { jwt: A.jwt, body: { p_case_id: caseId, p_malicious: true, p_aware_on: recv.d } });
+  check('A: 「不正の目的」を付けられる', p4.code === 200 || p4.code === 204, p4.code);
+  const expect = sql(`select (${q(early)}::date + 4)::text as pre, private.jp_next_open(${q(early)}::date + 59)::text as fin`)[0];
+  const dl2 = await call('POST', '/rest/rpc/my_case_deadlines', { jwt: A.jwt, body: {} });
+  const by = Object.fromEntries((dl2.json ?? []).filter((r) => r.case_id === caseId).map((r) => [r.milestone, r]));
+  check('A: 知った日は遅らせられない（後から受付日を送っても早い日のまま）', by.pi_prelim?.pi_aware_on === early, JSON.stringify(by.pi_prelim));
+  check('A: 速報は知った日を1日目として5日目、確報は不正の目的で60日目（休みなら翌開庁日）',
+    by.pi_prelim?.due_on === expect.pre && by.pi_final?.due_on === expect.fin, `${JSON.stringify(expect)} ${by.pi_prelim?.due_on} ${by.pi_final?.due_on}`);
+
+  const m1 = await call('POST', '/rest/rpc/mark_case_milestone', { jwt: A.jwt, body: { p_case_id: caseId, p_milestone: 'notice' } });
+  const m2 = await call('POST', '/rest/rpc/mark_case_milestone', { jwt: A.jwt, body: { p_case_id: caseId, p_milestone: 'notice' } });
+  check('A: 通知を済みにでき、二度押しても最初の時刻のまま', m1.code === 200 && m2.code === 200 && m1.json === m2.json, `${m1.code} ${m1.json} ${m2.json}`);
+  const bad = await call('POST', '/rest/rpc/mark_case_milestone', { jwt: A.jwt, body: { p_case_id: caseId, p_milestone: 'whatever' } });
+  check('A: 知らない期限の名前は拒まれる', bad.code === 400, bad.code);
+  const logs = sql(`select detail from private.access_log where case_id = ${q(caseId)} and action = 'deadline' order by id`).map((r) => r.detail);
+  check('A: 漏えいの印（2回）と済みの印（1回）が閲覧の記録に残る',
+    logs.length === 3 && logs[0] === `pi:${early}` && logs[1] === `pi:${recv.d}:malicious` && logs[2] === 'done:notice', JSON.stringify(logs));
+}
+
 console.log('== 報告者が受付番号と合言葉で読む');
 const wrongProof = await cc.reporterProof(receipt, cc.newPassphrase());
 const hashOnly = await call('POST', '/rest/rpc/reporter_case', { body: { p_receipt_hash: receiptHash } });
@@ -310,6 +361,10 @@ console.log('== メンバーの追加と、鍵の作り直し');
   const bMsg = await call('POST', '/rest/rpc/staff_messages', { jwt: B.jwt, body: { p_case_id: caseId } });
   check('B: summary なのでやり取りは返らない', bMsg.code === 200 && bMsg.json.length === 0, bMsg.code);
   const bAdd = await call('POST', '/rest/rpc/add_case_member', { jwt: B.jwt, body: { p_case_id: caseId, p_user_id: C.id, p_scope: 'summary', p_grants: [] } });
+  const bMark = await call('POST', '/rest/rpc/mark_case_milestone', { jwt: B.jwt, body: { p_case_id: caseId, p_milestone: 'pi_prelim' } });
+  check('B: summary のメンバーは期限の印を付けられない', is42501(bMark), bMark.code);
+  const bDl = await call('POST', '/rest/rpc/my_case_deadlines', { jwt: B.jwt, body: {} });
+  check('B: summary のメンバーも期限は見える', bDl.code === 200 && bDl.json.some((r) => r.case_id === caseId && r.milestone === 'notice' && r.done_at), bDl.code);
   check('B: summary のメンバーは人を足せない', is42501(bAdd, [400, 401, 403]), `${bAdd.code} ${JSON.stringify(bAdd.json).slice(0, 80)}`);
 
   // A が B を外し、世代2を作る（残る A・復旧用・報告者に配る）

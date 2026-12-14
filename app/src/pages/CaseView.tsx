@@ -8,10 +8,12 @@ interface Props {
   collapsible?: boolean
   /** 開いたときに中身を取り出す（担当者：このときサーバーに閲覧の記録が残る）。最初に開いたときだけ呼ぶ */
   load?: () => Promise<OpenedCase>
+  /** 1行目の終わりに足す印（担当者：いちばん近い期限） */
+  badge?: ReactNode
   children?: ReactNode
 }
 
-export default function CaseView({ c: listed, collapsible = false, load, children }: Props) {
+export default function CaseView({ c: listed, collapsible = false, load, badge, children }: Props) {
   const { t, locale, errorMessage } = useI18n()
   const [open, setOpen] = useState(!collapsible)
   const [loaded, setLoaded] = useState<OpenedCase | null>(load ? null : listed)
@@ -37,6 +39,7 @@ export default function CaseView({ c: listed, collapsible = false, load, childre
       <span className="tag">{t(`status.${c.status}` as 'status.new')}</span>
       <time dateTime={c.createdAt}>{new Date(c.createdAt).toLocaleString(locale)}</time>
       {c.scope && <span className="scope">{t('case.scope', { scope: t(`scope.${c.scope}`) })}</span>}
+      {badge}
     </>
   )
 

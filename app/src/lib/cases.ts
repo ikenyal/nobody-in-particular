@@ -254,7 +254,7 @@ export async function openStaffCase(c: OpenedCase): Promise<OpenedCase> {
 export interface AccessEntry {
   displayName: string
   isMe: boolean
-  action: 'open' | 'messages' | 'member_add' | 'member_remove'
+  action: 'open' | 'messages' | 'member_add' | 'member_remove' | 'deadline'
   detail: string | null
   at: string
 }

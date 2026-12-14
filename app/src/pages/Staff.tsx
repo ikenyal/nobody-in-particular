@@ -6,6 +6,8 @@ import { caseRef, fingerprint, loadAccessLog, loadMyCases, openStaffCase, loadMy
 import CaseView from './CaseView'
 import Thread from './Thread'
 import AccessLog from './AccessLog'
+import Deadlines, { DeadlineBadge } from './Deadlines'
+import { loadMyDeadlines, nextDeadline, type CaseDeadlines } from '../lib/deadlines'
 import Members from './Members'
 
 type Session = { userId: string; email: string | null }
@@ -18,6 +20,7 @@ export default function Staff() {
   const [myFingerprint, setMyFingerprint] = useState('')
   const [privateKey, setPrivateKey] = useState<CryptoKey | null>(null)
   const [cases, setCases] = useState<OpenedCase[] | null>(null)
+  const [deadlines, setDeadlines] = useState<Map<string, CaseDeadlines>>(new Map())
   const [error, setError] = useState<unknown>(null)
   const [filter, setFilter] = useState('')
 
@@ -47,7 +50,12 @@ export default function Staff() {
   useEffect(() => {
     if (!privateKey) return
     loadMyCases(privateKey).then(setCases, setError)
+    loadMyDeadlines().then(setDeadlines, setError)
   }, [privateKey])
+
+  function reloadDeadlines() {
+    loadMyDeadlines().then(setDeadlines, setError)
+  }
 
   // メンバーを足した・外した後は、鍵の世代や配布が変わるので一覧ごと読み直す
   function reloadCases() {
@@ -97,7 +105,8 @@ export default function Staff() {
           )}
           {cases && filter.trim() && shown(cases, filter).length === 0 && <p className="meta">{t('staff.filter.none')}</p>}
           {cases && shown(cases, filter).map((c) => (
-            <CaseView key={c.id} c={c} collapsible load={() => openStaffCase(c)}>
+            <CaseView key={c.id} c={c} collapsible load={() => openStaffCase(c)} badge={<DeadlineBadge withName d={nextDeadline(deadlines.get(c.id))} />}>
+              <Deadlines caseId={c.id} cd={deadlines.get(c.id)} canEdit={c.scope === 'full'} receivedOn={jstDate(c.createdAt)} onChanged={reloadDeadlines} />
               {/* やり取りは本文の鍵を持つ見せる範囲だけ（summary のメンバーには DB も行を返さない） */}
               {c.scope !== 'summary' && c.current && (
                 <Thread viewer="staff" selfId={session.userId} load={() => loadStaffThread(c)} post={(text) => postStaffMessage(c, text)} />
@@ -110,6 +119,11 @@ export default function Staff() {
       )}
     </>
   )
+}
+
+/** 日本時間の日付（YYYY-MM-DD）。期限の起点はサーバーと同じく日本時間の日付 */
+function jstDate(iso: string): string {
+  return new Date(iso).toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' })
 }
 
 /** 案件番号（先頭8文字）の前方一致で絞る。空白・小文字・「案件」「Case」の付け方の違いは無視する */

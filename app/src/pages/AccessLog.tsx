@@ -21,6 +21,14 @@ export default function AccessLog({ load }: { load: () => Promise<AccessEntry[]>
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
+  // 期限の記録の detail：「done:notice」「pi:2026-12-10」「pi:2026-12-10:malicious」
+  function deadlineText(detail: string | null): string {
+    const [what, a, b] = (detail ?? '').split(':')
+    if (what === 'done' && (a === 'notice' || a === 'pi_prelim' || a === 'pi_final')) return t('access.deadline.done', { what: t(`deadline.${a}`) })
+    if (what === 'pi') return t('access.deadline.pi', { date: a ?? '' }) + (b === 'malicious' ? ` ${t('deadline.pi.malicious.on')}` : '')
+    return detail ?? ''
+  }
+
   return (
     <details className="access">
       <summary>{t('access.title', { n: entries ? String(entries.length) : '…' })}</summary>
@@ -31,7 +39,7 @@ export default function AccessLog({ load }: { load: () => Promise<AccessEntry[]>
             <li key={i}>
               <time dateTime={e.at}>{new Date(e.at).toLocaleString(locale)}</time> {e.isMe ? t('access.me') : e.displayName}
               {' · '}
-              {t(`access.${e.action}`, { detail: e.detail ?? '' })}
+              {e.action === 'deadline' ? deadlineText(e.detail) : t(`access.${e.action}`, { detail: e.detail ?? '' })}
             </li>
           ))}
         </ul>

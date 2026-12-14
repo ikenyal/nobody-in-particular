@@ -28,6 +28,23 @@
         "app/packages/case-crypto"
       ],
       "port": 8788
+    },
+    {
+      "name": "app-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "app",
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "5179",
+        "--strictPort",
+        "--host",
+        "127.0.0.1"
+      ],
+      "port": 5179
     }
   ]
 }
