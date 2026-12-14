@@ -39,7 +39,10 @@ export interface LlmClue {
 export interface Rewrite {
   quote: string;
   replacement: string;
+  /** AI の答え：この言い方でもまだ分かる値 */
+  still_reveals?: { kind: ClueKind; value: string }[];
 }
 export const ROSTER_VALUES: string[];
 export function mergeLLM(text: string, ruleClues: Clue[], llmClues: LlmClue[] | null | undefined): { clues: Clue[]; rejected: (LlmClue & { why: string })[] };
 export function applyRewrite(text: string, rewrite: Rewrite): string | null;
+export function cluesAfterRewrite(text: string, rewrite: Rewrite, beforeClues: Clue[], afterClues: Clue[]): Clue[];

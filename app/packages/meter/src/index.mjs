@@ -33,12 +33,14 @@ const NUM_EN = '\\d+|a few|a couple of|one|two|three|four|five|six|seven|eight|n
 
 /** 在籍の長さ：組織図は「1年未満」「1年以上」。あいまいなときは絞り込みが強いほう（1年未満）に寄せる＝安全側 */
 const TENURE_RULES = [
-  { re: /異動してきたばかり|配属されたばかり|入ったばかり|新人|新入社員|1年目|一年目/g, value: TENURE.short },
+  { re: /異動してきたばかり|配属されたばかり|入ったばかり|来たばかり|(?:就いた|始めた|なった|移った|働き始めた|勤め始めた)ばかり|新人|新入社員|新入り|1年目|一年目/g, value: TENURE.short },
+  // 言い換えで残りやすい言い回し（AI の候補「遅番に入って間もない → 最近入った」で見つけた）
+  { re: /(?:最近|この前|先日|先月|今年)[^、。\s]{0,8}?(?:入った|入社した|配属された|異動してきた|異動した|来た)|(?:入社|配属|異動|入って)(?:して)?(?:間もない|間もなく|すぐ|早々)|入社したて|新しく(?:入った|来た)/g, value: TENURE.short },
   { re: new RegExp(`入って(?:${NUM_JA})(?:日|週間|か月|ヶ月|カ月)`, 'g'), value: TENURE.short },
   { re: /(?:[0-9０-９]+|[二三四五六七八九十]+)年目|ベテラン|古株/g, value: TENURE.long },
   {
     re: new RegExp(
-      `\\b(?:just (?:transferred|joined|started|moved here)|new hires?|i'?m (?:still )?new|i am (?:still )?new|first year|first month|first week|(?:${NUM_EN}) (?:days?|weeks?|months?) (?:after|since) (?:i )?(?:joined|started|transferred)|joined (?:only )?(?:${NUM_EN}) (?:days?|weeks?|months?) ago)\\b`,
+      `\\b(?:just (?:transferred|joined|started|moved here)|(?:recently|newly) (?:joined|hired|started|transferred)|new (?:here|to the (?:team|company|job))|still new|haven'?t been here long|not been here long|new hires?|i'?m (?:still )?new|i am (?:still )?new|first year|first month|first week|(?:${NUM_EN}) (?:days?|weeks?|months?) (?:after|since) (?:i )?(?:joined|started|transferred)|joined (?:only )?(?:${NUM_EN}) (?:days?|weeks?|months?) ago)\\b`,
       'gi',
     ),
     value: TENURE.short,
@@ -52,8 +54,8 @@ const DATETIME_RULES = [
 ];
 
 const ALONE_RULES = [
-  /(?:私|わたし|自分)(?:しか|だけ(?:が|しか)?)(?:その場に)?(?:い(?:なかった|た)|残っていた)|(?:一人|ひとり|1人)(?:だった|きり|で(?:いた|作業))/g,
-  /\b(?:i was (?:the only one|alone|by myself|on my own)|only i was there|nobody else was there|no one else was (?:there|around))\b/gi,
+  /(?:私|わたし|自分)(?:しか|だけ(?:が|しか)?)(?:その場に)?(?:い(?:なかった|た)|残っていた|残っていなかった)|(?:一人|ひとり|1人)(?:だった|きり|で(?:いた|作業|残って))|(?:ほか|他)(?:に|の人?は?|の誰も|の人も)?(?:誰も|だれも)?(?:い|残って)(?:い)?なかった|誰も(?:い|残って)(?:い)?なかった/g,
+  /\b(?:i was (?:the only one|(?:left )?alone|by myself|on my own)|i was left by myself|only i was there|(?:nobody|no one) else (?:was|stayed|remained)(?: there| around| behind)?|everyone else had (?:left|gone))\b/gi,
 ];
 
 /** 他人を指す形。値のすぐ後ろにこれが続けば maybeOther（日本語：「物流の同僚」、英語：「a logistics coworker」） */
@@ -183,6 +185,26 @@ export function applyRewrite(text, rewrite) {
   const i = text.indexOf(rewrite.quote);
   if (i === -1) return null;
   return text.slice(0, i) + rewrite.replacement + text.slice(i + rewrite.quote.length);
+}
+
+/**
+ * 言い換えた後の手がかり。AI が「この言い方でもまだ分かる値」と答えたもの（still_reveals: [{kind, value}]）は、
+ * 置き換えた部分にあった元の手がかりのうち、種類と値が一致するものを残したまま数える。
+ * 組織図の種類（部署・拠点・勤務帯・在籍）は値まで一致したときだけ。日時・その場に一人は種類が一致すれば残す。
+ * AI の答えは候補を出さない方向にしか効かない（安全側）。
+ */
+export function cluesAfterRewrite(text, rewrite, beforeClues, afterClues) {
+  const said = Array.isArray(rewrite?.still_reveals) ? rewrite.still_reveals.filter((x) => x && KINDS.includes(x.kind)) : [];
+  const i = typeof rewrite?.quote === 'string' ? String(text).indexOf(rewrite.quote) : -1;
+  if (said.length === 0 || i === -1) return afterClues;
+  const end = i + rewrite.quote.length;
+  const newEnd = i + String(rewrite.replacement ?? '').length;
+  const matches = (c) =>
+    said.some((x) => x.kind === c.kind && (c.kind === 'datetime' || c.kind === 'alone' || x.value === c.value));
+  const kept = beforeClues
+    .filter((c) => c.counted && c.start < end && i < c.end && matches(c))
+    .map((c) => ({ ...c, quote: rewrite.replacement, start: i, end: newEnd, kept: true }));
+  return [...afterClues, ...kept];
 }
 
 /**

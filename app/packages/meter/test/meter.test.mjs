@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { extractByRules, toRosterQueries, level, kFromTable, mergeLLM, applyRewrite, ROSTER_VALUES } from '../src/index.mjs';
+import { extractByRules, toRosterQueries, level, kFromTable, mergeLLM, applyRewrite, ROSTER_VALUES, cluesAfterRewrite } from '../src/index.mjs';
 
 const brief = (cs) => cs.map((c) => `${c.kind}=${c.value}${c.maybeOther ? '(other?)' : ''}`);
 const JA_VALUE = { 物流: 'Logistics', 営業: 'Sales', 総務: 'General Affairs', 製造: 'Manufacturing', 本社: 'HQ', 倉庫A: 'Warehouse A', 倉庫B: 'Warehouse B', 夜勤: 'Night', 日勤: 'Day', '1年未満': 'Under 1 year', '1年以上': '1 year or more' };
@@ -145,4 +145,33 @@ test('言い換えを当てはめる：本文に無い・同じ・長すぎる�
 
 test('組織図の値の一覧（LLM に選ばせる値）', () => {
   assert.deepEqual(ROSTER_VALUES, ['Logistics', 'Sales', 'General Affairs', 'Manufacturing', 'HQ', 'Warehouse A', 'Warehouse B', 'Night', 'Day', 'Under 1 year', '1 year or more']);
+});
+
+test('言い換えで残りやすい在籍期間の言い回しも拾う', () => {
+  for (const t of ['最近入った私が', '入社して間もない頃', '入社したてで', '新しく入ったので', 'この前異動してきた', '最近シフトに入った', '夜勤に就いたばかりの頃', '働き始めたばかり']) {
+    assert.deepEqual(brief(extractByRules(t)).filter((b) => b.startsWith('tenure')), ['tenure=Under 1 year'], t);
+  }
+  for (const t of ['I recently joined', "I'm new here", 'still new to the team', "I haven't been here long"]) {
+    assert.deepEqual(brief(extractByRules(t)).filter((b) => b.startsWith('tenure')), ['tenure=Under 1 year'], t);
+  }
+});
+
+test('言い換えの数え直し：AI が「まだ分かる値」を挙げたら、同じ値の元の手がかりを残して数える', () => {
+  const text = '遅番に入って間もない私が（架空）';
+  const before = mergeLLM(text, extractByRules(text), [{ kind: 'shift', about: 'reporter', quote: '遅番', roster_value: 'Night' }]).clues;
+  const r = { quote: '遅番に入って間もない', replacement: 'シフトに入って日が浅い', still_reveals: [{ kind: 'tenure', value: 'Under 1 year' }] };
+  const after = extractByRules(applyRewrite(text, r));
+  assert.deepEqual(brief(after), [], '規則だけだと何も残らない（「日が浅い」は拾えない）');
+  assert.deepEqual(brief(cluesAfterRewrite(text, r, before, after)), ['tenure=Under 1 year'], '在籍期間は残す。勤務帯は消えてよい');
+  // 値を挙げない・値が違う・知らない種類なら、規則の数え直しのまま（「あるシフト」で勤務帯が分かると言うだけでは残さない）
+  assert.deepEqual(cluesAfterRewrite(text, { ...r, still_reveals: undefined }, before, after), after);
+  assert.deepEqual(cluesAfterRewrite(text, { ...r, still_reveals: [{ kind: 'shift', value: 'shift' }] }, before, after), after);
+  assert.deepEqual(cluesAfterRewrite(text, { ...r, still_reveals: [{ kind: 'tenure', value: '1 year or more' }] }, before, after), after);
+  assert.deepEqual(cluesAfterRewrite(text, { ...r, still_reveals: [{ kind: 'evil', value: 'x' }] }, before, after), after);
+});
+
+test('その場に一人：言い換えで残りやすい言い回しも拾う', () => {
+  for (const t of ['他の誰もいなかった', '他に誰も残っていなかった', '誰もいなかった', '一人で残っていた', '私しか残っていなかった', 'I was left alone', 'no one else stayed', 'everyone else had left']) {
+    assert.deepEqual(brief(extractByRules(t)).filter((b) => b.startsWith('alone')), ['alone=alone'], t);
+  }
 });

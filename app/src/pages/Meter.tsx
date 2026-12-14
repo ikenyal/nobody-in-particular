@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useI18n } from '../i18n'
-import { askAssist, checkedRewrites, clueId, cluesOf, loadMeterTable, measure, type Assist, type Clue, type MeterTable } from '../lib/meter'
+import { applyAll, askAssist, checkedRewrites, clueId, cluesOf, loadMeterTable, measure, type Assist, type Clue, type MeterTable } from '../lib/meter'
 
 /**
  * 通報文の下に出す、特定しやすさのメーター。
@@ -23,6 +23,7 @@ export default function Meter({ text, onRewrite }: { text: string; onRewrite: (n
   const clues = useMemo(() => cluesOf(text, assist, notMe), [text, assist, notMe])
   const now = table ? measure(table, clues) : null
   const rewrites = useMemo(() => (table && assist && now ? checkedRewrites(text, assist, table, now) : []), [text, assist, table, now?.k, now?.level]) // eslint-disable-line react-hooks/exhaustive-deps
+  const all = table && assist && rewrites.length > 1 ? applyAll(text, assist, table, rewrites) : null
   if (text.trim().length === 0) return null
 
   function toggle(c: Clue) {
@@ -92,6 +93,14 @@ export default function Meter({ text, onRewrite }: { text: string; onRewrite: (n
               </li>
             ))}
           </ul>
+          {all && table && (
+            <p>
+              <span className="kind">{t('meter.rewrite.allAfter', { people: people(all.k, table.total) })}</span>{' '}
+              <button type="button" className="link" onClick={() => onRewrite(all.text)}>
+                {t('meter.rewrite.useAll')}
+              </button>
+            </p>
+          )}
         </div>
       )}
       {assist && rewrites.length === 0 && <p className="note">{t('meter.ai.done')}</p>}

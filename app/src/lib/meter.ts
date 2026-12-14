@@ -3,6 +3,7 @@
 // AI の補い（assist）だけは本文を /api に送る。本人がボタンを押したときだけ。
 import {
   applyRewrite,
+  cluesAfterRewrite,
   extractByRules,
   kFromTable,
   level,
@@ -37,20 +38,50 @@ export function measure(table: MeterTable, clues: Clue[]): { k: number | null; l
 }
 
 const RANK: Record<Level, number> = { red: 0, yellow: 1, green: 2 }
+const keys = (cs: Clue[]) => new Set(cs.filter((c) => c.counted).map((c) => `${c.kind}|${c.value}`))
+
+export interface CheckedRewrite {
+  rewrite: Rewrite
+  text: string
+  k: number | null
+  level: Level
+}
 
 /**
- * 言い換えの候補を、当てはめた後の本文で数え直し、本当に人数が増える（段階が良くなる）ものだけ返す。
- * AI はもう一度呼ばない（規則 ＋ 先にもらった AI の手がかりで数え直す）。
+ * 言い換えの候補を、当てはめた後の本文で数え直して選ぶ。AI はもう一度呼ばない（規則 ＋ 先にもらった AI の手がかり）。
+ * 出す条件：人数が増える・段階が良くなる、または、手がかりが本当に1つ以上消えて新しい手がかりが増えない。
+ * （手がかりが重なった文では、1つ消しても人数は変わらないことが多い。それでも消す価値はある）
+ * AI が「まだ分かる値」と答えたものは、消えたと見なさない（cluesAfterRewrite）。
  */
 export function checkedRewrites(text: string, assist: Assist, table: MeterTable, now: { k: number | null; level: Level }) {
-  const out: { rewrite: Rewrite; text: string; k: number | null; level: Level }[] = []
+  const before = cluesOf(text, assist)
+  const beforeKeys = keys(before)
+  const ok: CheckedRewrite[] = []
   for (const r of assist.rewrites) {
     const next = applyRewrite(text, r)
     if (next === null) continue
-    const m = measure(table, cluesOf(next, assist))
-    if (RANK[m.level] > RANK[now.level] || (m.k ?? 0) > (now.k ?? 0)) out.push({ rewrite: r, text: next, ...m })
+    const after = cluesAfterRewrite(text, r, before, cluesOf(next, assist))
+    const afterKeys = keys(after)
+    const removes = [...beforeKeys].some((k) => !afterKeys.has(k))
+    const adds = [...afterKeys].some((k) => !beforeKeys.has(k))
+    const m = measure(table, after)
+    if (RANK[m.level] > RANK[now.level] || (m.k ?? 0) > (now.k ?? 0) || (removes && !adds)) ok.push({ rewrite: r, text: next, ...m })
   }
-  return out
+  return ok
+}
+
+/** 選んだ候補を全部当てはめた本文と、そのときの人数。AI が「まだ分かる」と答えた手がかりは残して数える */
+export function applyAll(text: string, assist: Assist, table: MeterTable, chosen: CheckedRewrite[]) {
+  let cur = text
+  const kept: Clue[] = []
+  for (const c of chosen) {
+    const next = applyRewrite(cur, c.rewrite)
+    if (next === null) continue
+    const k = cluesAfterRewrite(cur, c.rewrite, cluesOf(cur, assist), [])
+    kept.push(...k)
+    cur = next
+  }
+  return { text: cur, ...measure(table, [...cluesOf(cur, assist), ...kept]) }
 }
 
 let tablePromise: Promise<MeterTable> | null = null
