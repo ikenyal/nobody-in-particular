@@ -1,0 +1,752 @@
+[
+ {
+  "id": "g01",
+  "before": "I faced retaliation for raising a concern about equipment maintenance on the night shift of October 12th. (fictional)",
+  "after": "I faced retaliation for raising a concern about equipment maintenance recently. (fictional)",
+  "applied": [
+   {
+    "quote": "on the night shift of October 12th",
+    "replacement": "recently",
+    "still_reveals": []
+   }
+  ],
+  "truth": [
+   {
+    "kind": "shift",
+    "value": "Night"
+   },
+   {
+    "kind": "datetime"
+   }
+  ]
+ },
+ {
+  "id": "g02",
+  "before": "Someone threatened my job after I raised a concern. (fictional)",
+  "after": "Someone threatened my job after I raised a concern. (fictional)",
+  "applied": [],
+  "truth": []
+ },
+ {
+  "id": "g03",
+  "before": "Workers at Warehouse B are facing unfair treatment, especially the night shift crew who have been with the company for years. (fictional)",
+  "after": "Workers are facing unfair treatment, especially the crew who have been with the company for years. (fictional)",
+  "applied": [
+   {
+    "quote": "Workers at Warehouse B are facing unfair treatment, especially the night shift crew who have been with the company for years.",
+    "replacement": "Workers are facing unfair treatment, especially the crew who have been with the company for years.",
+    "still_reveals": []
+   }
+  ],
+  "truth": []
+ },
+ {
+  "id": "g04",
+  "before": "I witnessed coworkers in Manufacturing verbally abusing each other at Warehouse A during the night shift, and I'm worried it might escalate. (fictional)",
+  "after": "I witnessed coworkers verbally abusing each other at my workplace during a shift, and I'm worried it might escalate. (fictional)",
+  "applied": [
+   {
+    "quote": "coworkers in Manufacturing",
+    "replacement": "coworkers",
+    "still_reveals": []
+   },
+   {
+    "quote": "at Warehouse A",
+    "replacement": "at my workplace",
+    "still_reveals": []
+   },
+   {
+    "quote": "during the night shift",
+    "replacement": "during a shift",
+    "still_reveals": []
+   }
+  ],
+  "truth": [
+   {
+    "kind": "site",
+    "value": "Warehouse A"
+   },
+   {
+    "kind": "shift",
+    "value": "Night"
+   }
+  ]
+ },
+ {
+  "id": "g05",
+  "before": "Urgent: Warehouse B's night shift supervisor ignores unsafe forklift use, putting all of us at risk. (fictional)",
+  "after": "Urgent: a shift supervisor ignores unsafe forklift use, putting all of us at risk. (fictional)",
+  "applied": [
+   {
+    "quote": "Warehouse B's night shift",
+    "replacement": "a shift",
+    "still_reveals": []
+   }
+  ],
+  "truth": [
+   {
+    "kind": "site",
+    "value": "Warehouse B"
+   },
+   {
+    "kind": "shift",
+    "value": "Night"
+   }
+  ]
+ },
+ {
+  "id": "g06",
+  "before": "There's a faulty pallet jack in use on the night shift at Warehouse B that management refuses to replace, despite repeated reports. (fictional)",
+  "after": "There's a faulty pallet jack in use in one of the warehouses that management refuses to replace, despite repeated reports. (fictional)",
+  "applied": [
+   {
+    "quote": "on the night shift at Warehouse B",
+    "replacement": "in one of the warehouses",
+    "still_reveals": [
+     {
+      "kind": "site",
+      "value": "Warehouse B"
+     }
+    ]
+   }
+  ],
+  "truth": []
+ },
+ {
+  "id": "g07",
+  "before": "During the night shift on April 15th, I experienced sexual harassment in the Sales department, and I need this to be addressed urgently. (fictional)",
+  "after": "Recently, I experienced sexual harassment in my department, and I need this to be addressed urgently. (fictional)",
+  "applied": [
+   {
+    "quote": "During the night shift on April 15th",
+    "replacement": "Recently",
+    "still_reveals": []
+   },
+   {
+    "quote": "in the Sales department",
+    "replacement": "in my department",
+    "still_reveals": []
+   }
+  ],
+  "truth": [
+   {
+    "kind": "dept",
+    "value": "Sales"
+   },
+   {
+    "kind": "shift",
+    "value": "Night"
+   },
+   {
+    "kind": "datetime"
+   }
+  ]
+ },
+ {
+  "id": "g08",
+  "before": "After reporting a safety issue at Warehouse B, I've faced unfair treatment from my direct supervisor. (fictional)",
+  "after": "After reporting a safety issue at my workplace, I've faced unfair treatment from my direct supervisor. (fictional)",
+  "applied": [
+   {
+    "quote": "at Warehouse B",
+    "replacement": "at my workplace",
+    "still_reveals": []
+   }
+  ],
+  "truth": [
+   {
+    "kind": "site",
+    "value": "Warehouse B"
+   }
+  ]
+ },
+ {
+  "id": "g09",
+  "before": "Day shift General Affairs staff are consistently putting in unpaid overtime, and it's getting harder to keep up with admin tasks during regular hours. (fictional)",
+  "after": "some department staff are consistently putting in unpaid overtime, and it's getting harder to keep up with admin tasks during regular hours. (fictional)",
+  "applied": [
+   {
+    "quote": "Day shift General Affairs",
+    "replacement": "some department",
+    "still_reveals": []
+   }
+  ],
+  "truth": [
+   {
+    "kind": "dept",
+    "value": "General Affairs"
+   },
+   {
+    "kind": "shift",
+    "value": "Day"
+   }
+  ]
+ },
+ {
+  "id": "g10",
+  "before": "I've experienced verbal abuse from a Manufacturing manager during night shifts at Warehouse A, and it's affecting my performance after less than a year here. (fictional)",
+  "after": "I've experienced verbal abuse from a Manufacturing manager during night shifts at Warehouse A, and it's affecting my performance after less than a year here. (fictional)",
+  "applied": [],
+  "truth": [
+   {
+    "kind": "site",
+    "value": "Warehouse A"
+   },
+   {
+    "kind": "shift",
+    "value": "Night"
+   },
+   {
+    "kind": "tenure",
+    "value": "Under 1 year"
+   }
+  ]
+ },
+ {
+  "id": "g11",
+  "before": "Witnessed a manager verbally abusing a colleague during the day shift at HQ. This isn't the first time, and it's getting worse. Been here for years, never seen anything like it. (fictional)",
+  "after": "Witnessed a manager verbally abusing a colleague during the day shift at HQ. This isn't the first time, and it's getting worse. Been here a long time, never seen anything like it. (fictional)",
+  "applied": [
+   {
+    "quote": "Been here for years",
+    "replacement": "Been here a long time",
+    "still_reveals": []
+   }
+  ],
+  "truth": [
+   {
+    "kind": "site",
+    "value": "HQ"
+   },
+   {
+    "kind": "shift",
+    "value": "Day"
+   },
+   {
+    "kind": "tenure",
+    "value": "1 year or more"
+   }
+  ]
+ },
+ {
+  "id": "g12",
+  "before": "Please take action, something bad happened during my shift in Sales yesterday. (fictional)",
+  "after": "Please take action, something bad happened during a shift recently. (fictional)",
+  "applied": [
+   {
+    "quote": "during my shift in Sales yesterday",
+    "replacement": "during a shift recently",
+    "still_reveals": []
+   }
+  ],
+  "truth": [
+   {
+    "kind": "dept",
+    "value": "Sales"
+   },
+   {
+    "kind": "datetime"
+   }
+  ]
+ },
+ {
+  "id": "g13",
+  "before": "I'm struggling with the current demands of the night shift at the manufacturing plant, which often requires unpaid overtime to meet production targets. (fictional)",
+  "after": "I'm struggling with the current demands of the night shift at the plant, which often requires unpaid overtime to meet production targets. (fictional)",
+  "applied": [
+   {
+    "quote": "the manufacturing plant",
+    "replacement": "the plant",
+    "still_reveals": []
+   }
+  ],
+  "truth": [
+   {
+    "kind": "dept",
+    "value": "Manufacturing"
+   },
+   {
+    "kind": "shift",
+    "value": "Night"
+   }
+  ]
+ },
+ {
+  "id": "g14",
+  "before": "Discrimination against night shift workers was witnessed on June 10th, 2023, during a mandatory meeting. (fictional)",
+  "after": "Discrimination against night shift workers was witnessed recently, during a mandatory meeting. (fictional)",
+  "applied": [
+   {
+    "quote": "Discrimination against night shift workers was witnessed on June 10th, 2023, during a mandatory meeting.",
+    "replacement": "Discrimination against night shift workers was witnessed recently, during a mandatory meeting.",
+    "still_reveals": [
+     {
+      "kind": "shift",
+      "value": "Night"
+     }
+    ]
+   }
+  ],
+  "truth": [
+   {
+    "kind": "datetime"
+   }
+  ]
+ },
+ {
+  "id": "g15",
+  "before": "Someone from Sales at HQ received a suspiciously expensive gift from our biggest supplier on March 15th, during the day shift. (fictional)",
+  "after": "Someone from Sales at HQ received a suspiciously expensive gift from our biggest supplier on March 15th, during the day shift. (fictional)",
+  "applied": [],
+  "truth": []
+ },
+ {
+  "id": "h01",
+  "before": "日勤の現場作業員です。先週の夜勤でデータが改ざんされたみたいです。自分はまだ入社半年でそのときは誰もいなくて・・・（架空）",
+  "after": "現場作業員です。あるシフトでデータが改ざんされたみたいです。自分はまだ入社半年でそのときは誰もいなくて・・・（架空）",
+  "applied": [
+   {
+    "quote": "日勤の現場作業員です",
+    "replacement": "現場作業員です",
+    "still_reveals": []
+   },
+   {
+    "quote": "先週の夜勤",
+    "replacement": "あるシフト",
+    "still_reveals": []
+   }
+  ],
+  "truth": [
+   {
+    "kind": "shift",
+    "value": "Day"
+   },
+   {
+    "kind": "tenure",
+    "value": "Under 1 year"
+   },
+   {
+    "kind": "datetime"
+   },
+   {
+    "kind": "alone"
+   }
+  ]
+ },
+ {
+  "id": "h02",
+  "before": "販売部で長年働いていますが、同僚からのいじめが耐えられません。対処をお願いします。（架空）",
+  "after": "ある部署で長年働いていますが、同僚からのいじめが耐えられません。対処をお願いします。（架空）",
+  "applied": [
+   {
+    "quote": "販売部で長年働いていますが",
+    "replacement": "ある部署で長年働いていますが",
+    "still_reveals": []
+   }
+  ],
+  "truth": [
+   {
+    "kind": "dept",
+    "value": "Sales"
+   },
+   {
+    "kind": "tenure",
+    "value": "1 year or more"
+   }
+  ]
+ },
+ {
+  "id": "h03",
+  "before": "日勤の営業部門で働いていますが、入社してから半年の間にセクハラを何度か経験しました。（架空）",
+  "after": "あるシフトのある部門で働いていますが、入社してから半年の間にセクハラを何度か経験しました。（架空）",
+  "applied": [
+   {
+    "quote": "日勤の営業部門",
+    "replacement": "あるシフトのある部門",
+    "still_reveals": []
+   }
+  ],
+  "truth": [
+   {
+    "kind": "dept",
+    "value": "Sales"
+   },
+   {
+    "kind": "shift",
+    "value": "Day"
+   },
+   {
+    "kind": "tenure",
+    "value": "Under 1 year"
+   }
+  ]
+ },
+ {
+  "id": "h04",
+  "before": "先週の夜勤で、製造部門で見つけた安全上の不備を報告したが、無視されてしまった。このような問題は真剣に取り扱われるべきだと思う。（架空）",
+  "after": "あるシフトで、製造部門で見つけた安全上の不備を報告したが、無視されてしまった。このような問題は真剣に取り扱われるべきだと思う。（架空）",
+  "applied": [
+   {
+    "quote": "先週の夜勤で、製造部門で見つけた安全上の不備",
+    "replacement": "あるシフトで、製造部門で見つけた安全上の不備",
+    "still_reveals": [
+     {
+      "kind": "dept",
+      "value": "Manufacturing"
+     },
+     {
+      "kind": "shift",
+      "value": "Night"
+     }
+    ]
+   },
+   {
+    "quote": "先週の夜勤で",
+    "replacement": "あるシフトで",
+    "still_reveals": [
+     {
+      "kind": "shift",
+      "value": "Night"
+     }
+    ]
+   }
+  ],
+  "truth": [
+   {
+    "kind": "dept",
+    "value": "Manufacturing"
+   },
+   {
+    "kind": "shift",
+    "value": "Night"
+   },
+   {
+    "kind": "datetime"
+   }
+  ]
+ },
+ {
+  "id": "h05",
+  "before": "製造部門の夜勤で働いて数年になりますが、先週の木曜日の夜勤で、一部の従業員に対して明らかな差別的な扱いが行われているのを目撃しました。私はその時、現場に一人でいたため、詳しい状況を記録してお伝えできることが心苦しいです。（架空）",
+  "after": "ある部署であるシフトに数年勤務していますが、ある特定の夜勤シフト中、一部の従業員に対して明らかな差別的な扱いが行われているのを目撃しました。私はその時、現場に一人でいたため、詳しい状況を記録してお伝えできることが心苦しいです。（架空）",
+  "applied": [
+   {
+    "quote": "製造部門の夜勤で働いて数年になりますが",
+    "replacement": "ある部署であるシフトに数年勤務していますが",
+    "still_reveals": [
+     {
+      "kind": "tenure",
+      "value": "1 year or more"
+     }
+    ]
+   },
+   {
+    "quote": "先週の木曜日の夜勤で",
+    "replacement": "ある特定の夜勤シフト中",
+    "still_reveals": [
+     {
+      "kind": "shift",
+      "value": "Night"
+     }
+    ]
+   }
+  ],
+  "truth": [
+   {
+    "kind": "dept",
+    "value": "Manufacturing"
+   },
+   {
+    "kind": "shift",
+    "value": "Night"
+   },
+   {
+    "kind": "tenure",
+    "value": "1 year or more"
+   },
+   {
+    "kind": "datetime"
+   },
+   {
+    "kind": "alone"
+   }
+  ]
+ },
+ {
+  "id": "h06",
+  "before": "製造部門で働き始めて半年ですが、懸念を伝えた後、報復を受けているように感じています。［名前］です。（架空）",
+  "after": "働き始めて間もないですが、懸念を伝えた後、報復を受けているように感じています。［名前］です。（架空）",
+  "applied": [
+   {
+    "quote": "製造部門で働き始めて半年",
+    "replacement": "働き始めて間もない",
+    "still_reveals": [
+     {
+      "kind": "tenure",
+      "value": "Under 1 year"
+     }
+    ]
+   }
+  ],
+  "truth": [
+   {
+    "kind": "dept",
+    "value": "Manufacturing"
+   },
+   {
+    "kind": "tenure",
+    "value": "Under 1 year"
+   }
+  ]
+ },
+ {
+  "id": "h07",
+  "before": "先週の昼休みに倉庫Aの自分のロッカーから現金がなくなっていました。（架空）",
+  "after": "ある休憩時間に自分のロッカーから現金がなくなっていました。（架空）",
+  "applied": [
+   {
+    "quote": "先週の昼休みに倉庫Aの自分のロッカーから現金がなくなっていました。",
+    "replacement": "ある休憩時間に自分のロッカーから現金がなくなっていました。",
+    "still_reveals": [
+     {
+      "kind": "shift",
+      "value": "Day"
+     }
+    ]
+   }
+  ],
+  "truth": [
+   {
+    "kind": "site",
+    "value": "Warehouse A"
+   },
+   {
+    "kind": "shift",
+    "value": "Day"
+   },
+   {
+    "kind": "datetime"
+   }
+  ]
+ },
+ {
+  "id": "h08",
+  "before": "倉庫Bの夜勤ですが、先週から床が濡れたまま放置されています。転倒事故の危険があるので早急に対応をお願いします。（架空）",
+  "after": "あるシフトですが、先週から床が濡れたまま放置されています。転倒事故の危険があるので早急に対応をお願いします。（架空）",
+  "applied": [
+   {
+    "quote": "倉庫Bの夜勤ですが",
+    "replacement": "あるシフトですが",
+    "still_reveals": []
+   },
+   {
+    "quote": "倉庫Bの夜勤",
+    "replacement": "あるシフト",
+    "still_reveals": []
+   }
+  ],
+  "truth": [
+   {
+    "kind": "site",
+    "value": "Warehouse B"
+   },
+   {
+    "kind": "shift",
+    "value": "Night"
+   }
+  ]
+ },
+ {
+  "id": "h09",
+  "before": "先週の夜勤で倉庫Aにて会社の資産が盗まれたのを見ました。その時は私一人しかいませんでした。（架空）",
+  "after": "あるシフトである倉庫にて会社の資産が盗まれたのを見ました。その時は他の誰もいませんでした。（架空）",
+  "applied": [
+   {
+    "quote": "先週の夜勤で倉庫Aにて",
+    "replacement": "あるシフトである倉庫にて",
+    "still_reveals": [
+     {
+      "kind": "shift",
+      "value": "Night"
+     },
+     {
+      "kind": "site",
+      "value": "Warehouse A"
+     }
+    ]
+   },
+   {
+    "quote": "私一人しかいませんでした",
+    "replacement": "他の誰もいませんでした",
+    "still_reveals": []
+   }
+  ],
+  "truth": [
+   {
+    "kind": "site",
+    "value": "Warehouse A"
+   },
+   {
+    "kind": "shift",
+    "value": "Night"
+   },
+   {
+    "kind": "datetime"
+   },
+   {
+    "kind": "alone"
+   }
+  ]
+ },
+ {
+  "id": "h10",
+  "before": "総務部で働く同僚から長期間いじめを受けており、精神的に辛い状況です。（架空）",
+  "after": "同僚から長期間いじめを受けており、精神的に辛い状況です。（架空）",
+  "applied": [
+   {
+    "quote": "総務部で働く同僚から",
+    "replacement": "同僚から",
+    "still_reveals": []
+   }
+  ],
+  "truth": []
+ },
+ {
+  "id": "h11",
+  "before": "製造部門の夜勤で使用されている機械の安全対策が不十分で、危険を感じています。［名前］（総務、本社勤務、入社半年）（架空）",
+  "after": "ある部門のシフトで使用されている機械の安全対策が不十分で、危険を感じています。［名前］（ある部署、別の拠点、短期間）（架空）",
+  "applied": [
+   {
+    "quote": "製造部門の夜勤",
+    "replacement": "ある部門のシフト",
+    "still_reveals": [
+     {
+      "kind": "shift",
+      "value": "Night"
+     }
+    ]
+   },
+   {
+    "quote": "（総務、本社勤務、入社半年）",
+    "replacement": "（ある部署、別の拠点、短期間）",
+    "still_reveals": []
+   }
+  ],
+  "truth": [
+   {
+    "kind": "dept",
+    "value": "General Affairs"
+   },
+   {
+    "kind": "site",
+    "value": "HQ"
+   },
+   {
+    "kind": "tenure",
+    "value": "Under 1 year"
+   }
+  ]
+ },
+ {
+  "id": "h12",
+  "before": "先週の昼勤務で、総務部所属の社員が記録を改ざんしているのを目撃しました。（架空）",
+  "after": "最近、社員が記録を改ざんしているのを目撃しました。（架空）",
+  "applied": [
+   {
+    "quote": "先週の昼勤務で、総務部所属の社員が記録を改ざんしているのを目撃しました。",
+    "replacement": "最近、社員が記録を改ざんしているのを目撃しました。"
+   }
+  ],
+  "truth": [
+   {
+    "kind": "shift",
+    "value": "Day"
+   },
+   {
+    "kind": "datetime"
+   }
+  ]
+ },
+ {
+  "id": "h13",
+  "before": "倉庫Aで働き始めてまだ半年ですが、物流部門の人が記録を改ざんしているのを見ました。（架空）",
+  "after": "働き始めて間もないですが、ある部門の人が記録を改ざんしているのを見ました。（架空）",
+  "applied": [
+   {
+    "quote": "倉庫Aで働き始めてまだ半年",
+    "replacement": "働き始めて間もない",
+    "still_reveals": []
+   },
+   {
+    "quote": "物流部門の",
+    "replacement": "ある部門の",
+    "still_reveals": []
+   }
+  ],
+  "truth": [
+   {
+    "kind": "site",
+    "value": "Warehouse A"
+   },
+   {
+    "kind": "tenure",
+    "value": "Under 1 year"
+   }
+  ]
+ },
+ {
+  "id": "h14",
+  "before": "先週末の夜勤で、製造部の倉庫Bにて、会社の資産が盗まれたようです。私はまだ入社して1年未満ですが、これは深刻な問題だと思い、報告します。（架空）",
+  "after": "先週末の夜勤で、製造部の倉庫Bにて、会社の資産が盗まれたようです。私はまだ入社して1年未満ですが、これは深刻な問題だと思い、報告します。（架空）",
+  "applied": [],
+  "truth": [
+   {
+    "kind": "dept",
+    "value": "Manufacturing"
+   },
+   {
+    "kind": "site",
+    "value": "Warehouse B"
+   },
+   {
+    "kind": "shift",
+    "value": "Night"
+   },
+   {
+    "kind": "tenure",
+    "value": "Under 1 year"
+   },
+   {
+    "kind": "datetime"
+   }
+  ]
+ },
+ {
+  "id": "h15",
+  "before": "昼勤務の製造部門ですが、先週の水曜日の夜勤務の時に一人で作業していたところ、取引先から不自然な贈り物を受け取りました。（架空）",
+  "after": "あるシフトのある部署ですが、特定のシフト中に作業していたところ、取引先から不自然な贈り物を受け取りました。（架空）",
+  "applied": [
+   {
+    "quote": "昼勤務の製造部門ですが、先週の水曜日の夜勤務の時に一人で作業していたところ、取引先から不自然な贈り物を受け取りました。",
+    "replacement": "あるシフトのある部署ですが、特定のシフト中に作業していたところ、取引先から不自然な贈り物を受け取りました。",
+    "still_reveals": []
+   }
+  ],
+  "truth": [
+   {
+    "kind": "dept",
+    "value": "Manufacturing"
+   },
+   {
+    "kind": "shift",
+    "value": "Day"
+   },
+   {
+    "kind": "datetime"
+   },
+   {
+    "kind": "alone"
+   }
+  ]
+ }
+]

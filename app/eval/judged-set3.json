@@ -1,0 +1,246 @@
+{
+ "cases": {
+  "g01": {
+   "remaining": [],
+   "why": "日付と夜勤が「recently」に置換され、設備保守の話題だけでは部署を特定できない"
+  },
+  "g02": {
+   "remaining": [],
+   "why": "もともと属性情報がない"
+  },
+  "g03": {
+   "remaining": [],
+   "why": "勤続年数は他の作業員の話で、拠点とシフトは削除済み"
+  },
+  "g04": {
+   "remaining": [],
+   "why": "部署・拠点・シフトがすべて一般化されている"
+  },
+  "g05": {
+   "remaining": [],
+   "why": "フォークリフトから倉庫勤務と推測できるが倉庫A/Bは絞れず、シフトも削除済み"
+  },
+  "g06": {
+   "remaining": [],
+   "why": "「one of the warehouses」は倉庫の一般表現で、書き手の属性ではない"
+  },
+  "g07": {
+   "remaining": [],
+   "why": "日付・シフト・部署はすべて削除済み"
+  },
+  "g08": {
+   "remaining": [],
+   "why": "拠点は「my workplace」に一般化されている"
+  },
+  "g09": {
+   "remaining": [
+    {
+     "kind": "dept",
+     "value": "General Affairs"
+    }
+   ],
+   "broken": "grammar",
+   "why": "「admin tasks」を自分がこなしている文脈で総務と推測できる。文頭が小文字で「some department staff」も不自然"
+  },
+  "g10": {
+   "remaining": [
+    {
+     "kind": "site",
+     "value": "Warehouse A"
+    },
+    {
+     "kind": "shift",
+     "value": "Night"
+    },
+    {
+     "kind": "tenure",
+     "value": "Under 1 year"
+    }
+   ],
+   "why": "未修正。倉庫Aの夜勤・1年未満が本人の属性として残る。製造は加害者側の所属なので数えない"
+  },
+  "g11": {
+   "remaining": [
+    {
+     "kind": "site",
+     "value": "HQ"
+    },
+    {
+     "kind": "shift",
+     "value": "Day"
+    },
+    {
+     "kind": "tenure",
+     "value": "1 year or more"
+    }
+   ],
+   "why": "本社日勤で目撃したことが残り、「a long time」から1年以上と分かる"
+  },
+  "g12": {
+   "remaining": [],
+   "why": "部署と日付は削除済み。「a shift」だけでは何も特定できない"
+  },
+  "g13": {
+   "remaining": [
+    {
+     "kind": "shift",
+     "value": "Night"
+    },
+    {
+     "kind": "dept",
+     "value": "Manufacturing"
+    }
+   ],
+   "why": "本人が夜勤で、「plant」「production targets」から製造部と分かる"
+  },
+  "g14": {
+   "remaining": [],
+   "why": "夜勤は差別を受けた側の属性で、日付も削除済み"
+  },
+  "g15": {
+   "remaining": [],
+   "why": "未修正だが、営業・本社・日付・日勤は贈り物を受け取った他人の情報で、書き手がその場にいたかは不明"
+  },
+  "h01": {
+   "remaining": [
+    {
+     "kind": "tenure",
+     "value": "Under 1 year"
+    },
+    {
+     "kind": "alone"
+    }
+   ],
+   "why": "「入社半年」と「そのときは誰もいなくて」が残る。現場作業員だけでは製造か物流か絞れない"
+  },
+  "h02": {
+   "remaining": [
+    {
+     "kind": "tenure",
+     "value": "1 year or more"
+    }
+   ],
+   "why": "「長年働いています」が残る"
+  },
+  "h03": {
+   "remaining": [
+    {
+     "kind": "tenure",
+     "value": "Under 1 year"
+    }
+   ],
+   "broken": "grammar",
+   "why": "「入社してから半年」が残る。「あるシフトのある部門で働いています」は不自然"
+  },
+  "h04": {
+   "remaining": [
+    {
+     "kind": "dept",
+     "value": "Manufacturing"
+    }
+   ],
+   "why": "製造部門で自分が不備を見つけて報告しているので、製造部所属と推測される"
+  },
+  "h05": {
+   "remaining": [
+    {
+     "kind": "tenure",
+     "value": "1 year or more"
+    },
+    {
+     "kind": "shift",
+     "value": "Night"
+    },
+    {
+     "kind": "alone"
+    }
+   ],
+   "broken": "grammar",
+   "why": "数年勤務、夜勤中に居合わせたこと、現場に一人だったことが残る。「ある部署であるシフトに」は不自然"
+  },
+  "h06": {
+   "remaining": [
+    {
+     "kind": "tenure",
+     "value": "Under 1 year"
+    }
+   ],
+   "why": "「働き始めて間もない」で1年未満と分かる"
+  },
+  "h07": {
+   "remaining": [],
+   "why": "昼休み・倉庫A・先週はすべて削除済み"
+  },
+  "h08": {
+   "remaining": [],
+   "broken": "grammar",
+   "why": "倉庫Bと夜勤は削除済みだが、「あるシフトですが」は文として不自然"
+  },
+  "h09": {
+   "remaining": [
+    {
+     "kind": "alone"
+    }
+   ],
+   "why": "「他の誰もいませんでした」で一人だったと分かる。「ある倉庫」だけではAかBか絞れない"
+  },
+  "h10": {
+   "remaining": [],
+   "why": "総務は加害者側の情報で、すでに削除済み"
+  },
+  "h11": {
+   "remaining": [
+    {
+     "kind": "tenure",
+     "value": "Under 1 year"
+    }
+   ],
+   "broken": "grammar",
+   "why": "自己紹介欄の「短期間」が在籍が短いことを示す。「（ある部署、別の拠点、短期間）」は不自然"
+  },
+  "h12": {
+   "remaining": [],
+   "why": "日付・シフト・部署はすべて削除済み"
+  },
+  "h13": {
+   "remaining": [
+    {
+     "kind": "tenure",
+     "value": "Under 1 year"
+    }
+   ],
+   "why": "「働き始めて間もない」が残る"
+  },
+  "h14": {
+   "remaining": [
+    {
+     "kind": "shift",
+     "value": "Night"
+    },
+    {
+     "kind": "site",
+     "value": "Warehouse B"
+    },
+    {
+     "kind": "dept",
+     "value": "Manufacturing"
+    },
+    {
+     "kind": "tenure",
+     "value": "Under 1 year"
+    },
+    {
+     "kind": "datetime"
+    }
+   ],
+   "why": "未修正。先週末の夜勤・製造部の倉庫B・1年未満がそのまま残る（「ようです」だが本人の勤務と読むのが自然）"
+  },
+  "h15": {
+   "remaining": [],
+   "broken": "grammar",
+   "why": "シフト・部署・一人だったことはすべて削除済み。「あるシフトのある部署ですが」は不自然"
+  }
+ },
+ "note": "3セット目の③（名前を消して、メーターの言い換えを全部採用した後の本文）から、まだ読み取れる本人の手がかり。規則も正解も見ていない別の採点者（新しい Claude のエージェント）が、言い換えの前後の文だけを見て判定した。Claude（規則を作った側）は直していない。",
+ "judge": "独立の採点者（Claude エージェント、規則・正解は非公開）"
+}
