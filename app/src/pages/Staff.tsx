@@ -9,6 +9,7 @@ import AccessLog from './AccessLog'
 import Deadlines, { DeadlineBadge } from './Deadlines'
 import { loadMyDeadlines, nextDeadline, type CaseDeadlines } from '../lib/deadlines'
 import Members from './Members'
+import { StaffAttachments } from './Attachments'
 
 export type Session = { userId: string; email: string | null }
 
@@ -111,6 +112,8 @@ export default function Staff() {
               {c.scope !== 'summary' && c.current && (
                 <Thread viewer="staff" selfId={session.userId} load={() => loadStaffThread(c)} post={(text) => postStaffMessage(c, text)} />
               )}
+              {/* 写真も本文の鍵で暗号化しているので、本文の鍵を持つ範囲だけ（summary には DB も一覧を返さない） */}
+              {c.scope !== 'summary' && <StaffAttachments c={c} />}
               {c.scope === 'full' && c.current && <Members c={c} onChanged={reloadCases} />}
               <AccessLog load={() => loadAccessLog(c)} />
             </CaseView>

@@ -2,6 +2,8 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { Link } from 'react-router'
 import { useI18n } from '../i18n'
 import Meter from './Meter'
+import { AttachPicker } from './Attachments'
+import type { Cleaned } from '../lib/attachments'
 import { KINDS, loadRecipients, submitReport, type Kind, type Recipient, type Submitted } from '../lib/cases'
 
 export default function Report() {
@@ -10,6 +12,7 @@ export default function Report() {
   const [body, setBody] = useState('')
   const [giveName, setGiveName] = useState(false)
   const [name, setName] = useState('')
+  const [images, setImages] = useState<Cleaned[]>([])
   const [recipients, setRecipients] = useState<Recipient[] | null>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<unknown>(null)
@@ -25,7 +28,7 @@ export default function Report() {
     setBusy(true)
     setError(null)
     try {
-      setDone(await submitReport({ kind, body, reporterName: giveName ? name : null, recipients }))
+      setDone(await submitReport({ kind, body, reporterName: giveName ? name : null, recipients, images }))
     } catch (err) {
       setError(err)
     } finally {
@@ -37,6 +40,7 @@ export default function Report() {
     return (
       <>
         <h1>{t('report.done.title')}</h1>
+        {done.attachFailed && <p className="error" role="alert">{t('attach.failed')}</p>}
         <p className="warn">
           <strong>{t('report.done.warnStrong')}</strong> {t('report.done.warn')}
         </p>
@@ -75,6 +79,7 @@ export default function Report() {
           <textarea value={body} onChange={(e) => setBody(e.target.value)} rows={8} maxLength={20000} required />
         </label>
         <Meter text={body} onRewrite={setBody} />
+        <AttachPicker images={images} onChange={setImages} />
         <fieldset>
           <legend>{t('report.name')}</legend>
           <label className="choice">

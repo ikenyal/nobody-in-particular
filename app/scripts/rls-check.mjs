@@ -262,6 +262,58 @@ console.log('== 期限の時計');
     logs.length === 3 && logs[0] === `pi:${early}` && logs[1] === `pi:${early}:malicious` && logs[2] === 'done:notice', JSON.stringify(logs));
 }
 
+const wrongProofForAttach = await cc.reporterProof(receipt, cc.newPassphrase());
+let attachIds = [];
+console.log('== 添付の写真');
+{
+  const MARK = 'FICTIONAL-GPS-35.68N-139.76E';
+  const img = new TextEncoder().encode(`\xff\xd8 fake jpeg ${MARK}`);
+  const put = async (body) => call('POST', '/rest/rpc/reporter_add_attachment', { body: { p_receipt_hash: receiptHash, p_proof: proof, p_gen: 1, p_size: img.length, ...body } });
+  const ids = [randomUUID(), randomUUID(), randomUUID()];
+  const a1 = await put({ p_id: ids[0], p_body_ct: await cc.encryptField(ks, 'attachment', ids[0], img) });
+  check('anon: 受付番号のハッシュと証明で、暗号化した写真を足せる', a1.code === 200 && a1.json === ids[0], `${a1.code} ${JSON.stringify(a1.json)}`);
+  const bad = await put({ p_id: randomUUID(), p_proof: wrongProofForAttach, p_body_ct: await cc.encryptField(ks, 'attachment', ids[1], img) });
+  check('anon: 違う証明では足せない', bad.code === 200 && bad.json === null, `${bad.code} ${JSON.stringify(bad.json)}`);
+  const gen2 = await put({ p_id: randomUUID(), p_gen: 2, p_body_ct: await cc.encryptField(ks, 'attachment', ids[1], img) });
+  check('anon: 鍵の世代が合わないと足せない', gen2.code === 400, gen2.code);
+  const plain = await put({ p_id: randomUUID(), p_body_ct: 'not encrypted ' + MARK });
+  check('anon: 暗号文の形でないものは置けない', plain.code >= 400, plain.code);
+  const huge = await put({ p_id: randomUUID(), p_body_ct: 'v1.1.' + 'A'.repeat(2_200_000) + '.B' });
+  check('anon: 大きすぎる写真は置けない', huge.code >= 400, huge.code);
+  for (const id of ids.slice(1)) await put({ p_id: id, p_body_ct: await cc.encryptField(ks, 'attachment', id, img) });
+  const a4 = await put({ p_id: randomUUID(), p_body_ct: await cc.encryptField(ks, 'attachment', ids[0], img) });
+  check('anon: 1案件に4枚目は足せない', a4.code === 400, a4.code);
+  const direct = await call('GET', '/rest/case_attachments?select=*', { jwt: A.jwt });
+  check('A: 添付の表は Data API から直接読めない', direct.code >= 400, direct.code);
+  const mine = await call('POST', '/rest/rpc/reporter_attachments', { body: { p_receipt_hash: receiptHash, p_proof: proof } });
+  check('anon: 報告者は自分の写真を読んで復号できる', mine.code === 200 && mine.json.length === 3
+    && new TextDecoder().decode(await cc.decryptField(ks, 'attachment', mine.json[0].id, mine.json[0].body_ct, { asBytes: true })).includes(MARK), mine.code);
+  const mineBad = await call('POST', '/rest/rpc/reporter_attachments', { body: { p_receipt_hash: receiptHash, p_proof: wrongProofForAttach } });
+  check('anon: 違う証明では写真は返らない', mineBad.code === 200 && mineBad.json.length === 0, mineBad.code);
+
+  const logN = () => Number(sql(`select count(*)::int as n from private.access_log where case_id = ${q(caseId)} and action = 'attachment'`)[0]?.n);
+  const al = await call('POST', '/rest/rpc/staff_attachment_list', { jwt: A.jwt, body: { p_case_id: caseId } });
+  check('A: 写真の一覧（暗号文なし）を見られ、一覧では記録されない',
+    al.code === 200 && al.json.length === 3 && al.json.every((r) => !('body_ct' in r)) && logN() === 0, `${al.code} ${logN()}`);
+  const one = await call('POST', '/rest/rpc/staff_attachment', { jwt: A.jwt, body: { p_case_id: caseId, p_id: ids[0] } });
+  check('A: 1枚を開いて復号でき、開いたことが操作履歴に残る',
+    one.code === 200 && one.json.length === 1 && logN() === 1
+    && new TextDecoder().decode(await cc.decryptField(opened, 'attachment', ids[0], one.json[0].body_ct, { asBytes: true })).includes(MARK), `${one.code} ${logN()}`);
+  const other = await call('POST', '/rest/rpc/staff_attachment', { jwt: A.jwt, body: { p_case_id: randomUUID(), p_id: ids[0] } });
+  check('A: 案件の id を変えても、ほかの案件の写真としては取れない', other.code === 200 && other.json.length === 0, other.code);
+  for (const [u, label] of [[B, 'B'], [C, 'C'], [D, 'D（役員）']]) {
+    const l = await call('POST', '/rest/rpc/staff_attachment_list', { jwt: u.jwt, body: { p_case_id: caseId } });
+    const g = await call('POST', '/rest/rpc/staff_attachment', { jwt: u.jwt, body: { p_case_id: caseId, p_id: ids[0] } });
+    check(`${label}: メンバーでない案件の写真は一覧も中身も返らない`, l.code === 200 && l.json.length === 0 && g.code === 200 && g.json.length === 0, `${l.code} ${g.code}`);
+  }
+  check('B・C・D: 失敗は操作履歴に残らない', logN() === 1, logN());
+  const an = await call('POST', '/rest/rpc/staff_attachment', { body: { p_case_id: caseId, p_id: ids[0] } });
+  check('anon: 担当者の写真の口は呼べない', an.code >= 400 || (Array.isArray(an.json) && an.json.length === 0), an.code);
+  const dump = JSON.stringify(sql(`select body_ct from private.case_attachments where case_id = ${q(caseId)}`));
+  check('admin: DB の写真は暗号文だけ（中の文字列が無い）', dump.includes('v1.1.') && !dump.includes(MARK), dump.slice(0, 60));
+  attachIds = ids;
+}
+
 console.log('== 役員 D（件数だけ）');
 {
   const ov = await call('POST', '/rest/rpc/exec_overview', { jwt: D.jwt, body: {} });
@@ -421,6 +473,9 @@ console.log('== メンバーの追加と、鍵の作り直し');
   check('B: 要約は読める', (await cc.decryptField(cc.keyring(bKs), 'summary', caseId, bOpen.json[0].summary_ct)) === '夜勤帯での出来事（架空）');
   check('B: 本文の鍵は配られていないので本文は読めない', await rejects(cc.decryptField(cc.keyring(bKs), 'report_body', caseId, bOpen.json[0].report_body_ct)));
   const bMsg = await call('POST', '/rest/rpc/staff_messages', { jwt: B.jwt, body: { p_case_id: caseId } });
+  const bAtt = await call('POST', '/rest/rpc/staff_attachment_list', { jwt: B.jwt, body: { p_case_id: caseId } });
+  const bAtt1 = await call('POST', '/rest/rpc/staff_attachment', { jwt: B.jwt, body: { p_case_id: caseId, p_id: attachIds[0] } });
+  check('B: summary なので写真は一覧も中身も返らない', bAtt.code === 200 && bAtt.json.length === 0 && bAtt1.code === 200 && bAtt1.json.length === 0, `${bAtt.code} ${bAtt1.code}`);
   check('B: summary なのでやり取りは返らない', bMsg.code === 200 && bMsg.json.length === 0, bMsg.code);
   const bAdd = await call('POST', '/rest/rpc/add_case_member', { jwt: B.jwt, body: { p_case_id: caseId, p_user_id: C.id, p_scope: 'summary', p_grants: [] } });
   const bMark = await call('POST', '/rest/rpc/mark_case_milestone', { jwt: B.jwt, body: { p_case_id: caseId, p_milestone: 'pi_prelim' } });

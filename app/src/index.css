@@ -115,3 +115,7 @@ button:disabled { opacity: 0.6; cursor: default; }
 .try-row { border-collapse: collapse; width: 100%; font-size: 0.9em; }
 .try-row th, .try-row td { text-align: left; padding: 0.25rem 0.5rem; border-bottom: 1px solid #e3e3e3; vertical-align: top; font-weight: normal; }
 .try-row code.ct { word-break: break-all; }
+.attach-list { list-style: none; padding: 0; display: grid; gap: 0.8rem; }
+.attach-list li { display: flex; gap: 0.8rem; align-items: flex-start; }
+.attach-list img { max-width: 14rem; max-height: 14rem; border: 1px solid #ddd; border-radius: 0.3rem; }
+.attach-removed { margin: 0; font-weight: 600; color: #245c2a; }

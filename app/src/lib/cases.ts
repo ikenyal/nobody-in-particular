@@ -3,6 +3,7 @@
 import * as cc from '@nip/case-crypto'
 import { UserError } from '../i18n/errors'
 import { backend, backendError } from './backend'
+import { uploadAttachments, type Cleaned } from './attachments'
 
 export const KINDS = ['safety', 'harassment', 'fraud', 'other'] as const
 export type Kind = (typeof KINDS)[number]
@@ -29,6 +30,8 @@ export interface Submitted {
   caseId: string
   receiptNo: string
   passphrase: string
+  /** 添付を送れなかった（通報そのものは受け付け済み） */
+  attachFailed?: boolean
 }
 
 export async function submitReport(input: {
@@ -36,6 +39,8 @@ export async function submitReport(input: {
   body: string
   reporterName: string | null
   recipients: Recipient[]
+  /** 撮影情報を消した画像（lib/attachments の prepareImage） */
+  images?: Cleaned[]
 }): Promise<Submitted> {
   if (input.recipients.length < 1) throw new UserError('err.noRecipients')
   if (input.recipients.length > 10) throw new UserError('err.tooManyRecipients')
@@ -68,9 +73,16 @@ export async function submitReport(input: {
     p_recovery_grant: recovery ? await cc.grantToPublicKey(ks, recovery.public_key, 'full', 'recovery') : null,
   })
   if (error) throw backendError(error)
+  const hash = await cc.receiptHash(receiptNo)
+  const proof = await cc.reporterProof(receiptNo, passphrase)
   // 報告者の鍵の組（鍵を作り直した後の世代を受け取るため）。失敗しても、次に開いたときに登録し直す
-  await registerReporterKey(await cc.receiptHash(receiptNo), await cc.reporterProof(receiptNo, passphrase), receiptNo, passphrase).catch(() => undefined)
-  return { caseId, receiptNo, passphrase }
+  await registerReporterKey(hash, proof, receiptNo, passphrase).catch(() => undefined)
+  // 添付は通報を受け付けた後に送る。失敗しても通報は受け付け済みなので、受付番号は必ず見せる
+  let attachFailed = false
+  if (input.images?.length) {
+    attachFailed = await uploadAttachments(ks, hash, proof, input.images).then(() => false, () => true)
+  }
+  return { caseId, receiptNo, passphrase, attachFailed }
 }
 
 async function registerReporterKey(receiptHash: string, proof: string, receiptNo: string, passphrase: string): Promise<void> {
@@ -254,7 +266,7 @@ export async function openStaffCase(c: OpenedCase): Promise<OpenedCase> {
 export interface AccessEntry {
   displayName: string
   isMe: boolean
-  action: 'open' | 'messages' | 'member_add' | 'member_remove' | 'deadline'
+  action: 'open' | 'messages' | 'member_add' | 'member_remove' | 'deadline' | 'attachment'
   detail: string | null
   at: string
 }
