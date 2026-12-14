@@ -329,6 +329,10 @@ console.log('== 振り分けの下書き（AI）');
   check('anon: 証明つきで暗号化した下書きを1回付けられる', t1.code === 200 && t1.json === true, `${t1.code} ${JSON.stringify(t1.json)}`);
   const t2 = await tr(await cc.encryptField(ks, 'triage', caseId, '{"kind":"other"}'));
   check('anon: 2回目は置き直せない', t2.code === 200 && t2.json === false, `${t2.code} ${JSON.stringify(t2.json)}`);
+  sql(`update public.cases set created_at = created_at - interval '11 minutes' where id = ${q(caseId)}`);
+  const tLate = await tr(await cc.encryptField(ks, 'triage', caseId, '{"kind":"other"}'));
+  sql(`update public.cases set created_at = created_at + interval '11 minutes' where id = ${q(caseId)}`);
+  check('anon: 通報から10分を過ぎたら付けられない', tLate.code === 400 && JSON.stringify(tLate.json).includes('right after sending'), `${tLate.code} ${JSON.stringify(tLate.json)}`);
   const ta = await call('POST', '/rest/rpc/staff_triage', { jwt: A.jwt, body: { p_case_id: caseId } });
   check('A: 本文の鍵で下書きを復号でき、1回目のものが残っている',
     ta.code === 200 && ta.json.length === 1 && (await cc.decryptField(opened, 'triage', caseId, ta.json[0].triage_ct)) === DRAFT, ta.code);

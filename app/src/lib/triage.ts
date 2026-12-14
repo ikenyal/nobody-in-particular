@@ -15,13 +15,31 @@ export interface TriageDraft {
   model?: string
 }
 
+const KIND_SET: readonly string[] = ['safety', 'harassment', 'fraud', 'other']
+const str = (v: unknown, n: number) => (typeof v === 'string' ? v.trim().slice(0, n) : '')
+
+/**
+ * 下書きを決めた値だけに絞る（server/triage.mjs の cleanTriage と同じ規則）。
+ * 下書きは通報者のブラウザから届くので、担当者の側でも中身を信じずに絞ってから出す。
+ */
+export function cleanDraft(x: unknown): TriageDraft {
+  const d = (x ?? {}) as Record<string, unknown>
+  const seen = new Set<string>()
+  const involve = (Array.isArray(d.involve) ? d.involve : [])
+    .filter((i): i is { role: (typeof ROLES)[number]; reason: unknown } => (ROLES as readonly string[]).includes((i as { role?: string })?.role ?? '') && !seen.has(i.role) && !!seen.add(i.role))
+    .slice(0, 3)
+    .map((i) => ({ role: i.role, reason: str(i.reason, 200) }))
+  const flags = [...new Set((Array.isArray(d.flags) ? d.flags : []).filter((f): f is (typeof FLAGS)[number] => (FLAGS as readonly string[]).includes(f as string)))]
+  return { kind: (KIND_SET.includes(d.kind as string) ? d.kind : 'other') as Kind, kind_reason: str(d.kind_reason, 200), involve, flags }
+}
+
 /** 送る直前に1回。失敗したら null（通報は止めない） */
 export async function askTriage(text: string): Promise<TriageDraft | null> {
   try {
     const r = await fetch('/api/triage', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text }) })
     if (!r.ok) return null
     const j = (await r.json()) as TriageDraft
-    return { kind: j.kind, kind_reason: j.kind_reason, involve: j.involve ?? [], flags: j.flags ?? [], model: j.model }
+    return { ...cleanDraft(j), model: str(j.model, 80) }
   } catch {
     return null
   }
@@ -42,6 +60,11 @@ export async function loadTriage(c: OpenedCase): Promise<(TriageDraft & { create
   if (error) throw backendError(error)
   const row = ((data ?? []) as { triage_ct: string; created_at: string }[])[0]
   if (!row) return null
-  const draft = JSON.parse(await cc.decryptField(c.keys, 'triage', c.id, row.triage_ct)) as TriageDraft
-  return { ...draft, createdAt: row.created_at }
+  let parsed: unknown
+  try {
+    parsed = JSON.parse(await cc.decryptField(c.keys, 'triage', c.id, row.triage_ct))
+  } catch {
+    return null
+  }
+  return { ...cleanDraft(parsed), createdAt: row.created_at }
 }
