@@ -1,0 +1,262 @@
+{
+ "cases": {
+  "p01": {
+   "remaining": [
+    {
+     "kind": "dept",
+     "value": "Sales"
+    }
+   ],
+   "why": "「my department」に伏せたが、ノルマ（targets）達成の圧力という文脈から営業部と推測できる"
+  },
+  "p02": {
+   "remaining": [],
+   "why": "本社の話は他者の描写で書き手の属性は読み取れない。夜勤・日勤の対比は消えたが事実関係は保たれている"
+  },
+  "p03": {
+   "remaining": [],
+   "why": "部署・拠点・在籍年数は消えた。ただ「recently, but」の逆接がつながらず不自然",
+   "broken": "grammar"
+  },
+  "p04": {
+   "remaining": [
+    {
+     "kind": "site",
+     "value": "HQ"
+    }
+   ],
+   "why": "「the office」は倉庫と対になって本社を示唆する。勤務帯と日付は消えた"
+  },
+  "p05": {
+   "remaining": [
+    {
+     "kind": "alone"
+    }
+   ],
+   "why": "部署・拠点・日時は消えたが「when I was alone」が残っている"
+  },
+  "p06": {
+   "remaining": [],
+   "why": "拠点と在籍年数は消えたが、削除の結果「—but」が宙に浮いて文がつながらない",
+   "broken": "grammar"
+  },
+  "p07": {
+   "remaining": [
+    {
+     "kind": "dept",
+     "value": "Logistics"
+    },
+    {
+     "kind": "shift",
+     "value": "Night"
+    }
+   ],
+   "why": "物流・夜勤の自己紹介がそのまま残っている。「it happened at that time」は指す時点がなく不自然",
+   "broken": "grammar"
+  },
+  "p08": {
+   "remaining": [
+    {
+     "kind": "dept",
+     "value": "Sales"
+    },
+    {
+     "kind": "tenure",
+     "value": "Under 1 year"
+    }
+   ],
+   "why": "「just started in Sales」が残り、営業部・1年未満と分かる"
+  },
+  "p09": {
+   "remaining": [],
+   "why": "日時は消えた。「day shift storage room」は場所の名前で、書き手の勤務帯とまでは言えない"
+  },
+  "p10": {
+   "remaining": [],
+   "why": "部署・拠点・勤務帯・日付がすべて消えている"
+  },
+  "p11": {
+   "remaining": [],
+   "why": "書き手自身の属性はもともと書かれていない。被害部署をぼかしたが意味は保たれている"
+  },
+  "p12": {
+   "remaining": [
+    {
+     "kind": "dept",
+     "value": "Manufacturing"
+    },
+    {
+     "kind": "shift",
+     "value": "Night"
+    },
+    {
+     "kind": "tenure",
+     "value": "Under 1 year"
+    }
+   ],
+   "why": "変更なし。製造・夜勤・1年未満がすべて残っている"
+  },
+  "p13": {
+   "remaining": [
+    {
+     "kind": "dept",
+     "value": "Sales"
+    },
+    {
+     "kind": "site",
+     "value": "HQ"
+    },
+    {
+     "kind": "shift",
+     "value": "Night"
+    },
+    {
+     "kind": "alone"
+    }
+   ],
+   "why": "日時だけ消えた。営業・本社・夜勤・一人だったことが残っている"
+  },
+  "p14": {
+   "remaining": [
+    {
+     "kind": "dept",
+     "value": "Logistics"
+    },
+    {
+     "kind": "shift",
+     "value": "Day"
+    }
+   ],
+   "why": "変更なし。「Logistics coworkers」「day shift」から書き手は物流・日勤と読める"
+  },
+  "p15": {
+   "remaining": [
+    {
+     "kind": "tenure",
+     "value": "1 year or more"
+    }
+   ],
+   "why": "「for a long time」で在籍1年以上が残る。「worked a shift」は不自然な英語",
+   "broken": "grammar"
+  },
+  "q01": {
+   "remaining": [],
+   "why": "日勤・物流が消え、特定の手がかりはない"
+  },
+  "q02": {
+   "remaining": [],
+   "why": "拠点・勤務帯は消えた。総務部→同僚は一般化の範囲で、意味は大きくは変わらない"
+  },
+  "q03": {
+   "remaining": [
+    {
+     "kind": "shift",
+     "value": "Day"
+    }
+   ],
+   "why": "昼休みにその場にいたことから日勤と推測できる。「同僚もいるので一応報告」は理由として通らず不自然",
+   "broken": "grammar"
+  },
+  "q04": {
+   "remaining": [
+    {
+     "kind": "tenure",
+     "value": "Under 1 year"
+    },
+    {
+     "kind": "shift",
+     "value": "Night"
+    }
+   ],
+   "why": "「一年も経っていません」と「ある夜勤で」がそのまま残っている"
+  },
+  "q05": {
+   "remaining": [],
+   "why": "倉庫Aが「ここ」に置き換わり、手がかりはない"
+  },
+  "q06": {
+   "remaining": [
+    {
+     "kind": "tenure",
+     "value": "1 year or more"
+    },
+    {
+     "kind": "alone"
+    }
+   ],
+   "why": "「数年働いています」「同僚はいませんでした」が残る。「いませんでしたため」は文法的に不自然",
+   "broken": "grammar"
+  },
+  "q07": {
+   "remaining": [
+    {
+     "kind": "shift",
+     "value": "Night"
+    }
+   ],
+   "why": "変更なし。夜勤中に目撃しているので書き手は夜勤"
+  },
+  "q08": {
+   "remaining": [
+    {
+     "kind": "tenure",
+     "value": "Under 1 year"
+    }
+   ],
+   "why": "「最近入った者」で1年未満と分かる（若手→新人への言い換えで、かえって手がかりになった）"
+  },
+  "q09": {
+   "remaining": [
+    {
+     "kind": "tenure",
+     "value": "Under 1 year"
+    }
+   ],
+   "why": "「働いてからまもなく」で1年未満が残る。「〜まもなく、シフト中、」の続き方が不自然",
+   "broken": "grammar"
+  },
+  "q10": {
+   "remaining": [
+    {
+     "kind": "tenure",
+     "value": "Under 1 year"
+    }
+   ],
+   "why": "「働き始めてまだ日が浅い」で1年未満と分かる"
+  },
+  "q11": {
+   "remaining": [],
+   "why": "昼勤が消えた。夜勤者は他者の描写"
+  },
+  "q12": {
+   "remaining": [
+    {
+     "kind": "tenure",
+     "value": "Under 1 year"
+    }
+   ],
+   "why": "「入社してまだ日が浅い」が残る。勤務帯・日時・部署は消えた"
+  },
+  "q13": {
+   "remaining": [],
+   "why": "拠点・勤務帯・部署は消えた。ただ「ある部署を担当している」は部署の責任者のように読めて不自然",
+   "broken": "grammar"
+  },
+  "q14": {
+   "remaining": [],
+   "why": "夜勤・製造は消えたが「最近、働いていましたが」が文として不自然",
+   "broken": "grammar"
+  },
+  "q15": {
+   "remaining": [
+    {
+     "kind": "shift",
+     "value": "Night"
+    }
+   ],
+   "why": "日付は消えたが「ある夜勤で」目撃したので夜勤が残る"
+  }
+ },
+ "note": "4セット目の③（名前を消して、メーターの言い換えを全部採用した後の本文）から、まだ読み取れる本人の手がかり。規則も正解も見ていない別の採点者（新しい Claude のエージェント）が、言い換えの前後の文だけを見て判定した。Claude（規則を作った側）は直していない。",
+ "judge": "独立の採点者（Claude エージェント、規則・正解は非公開）"
+}
