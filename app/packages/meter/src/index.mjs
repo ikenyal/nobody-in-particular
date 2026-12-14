@@ -21,7 +21,7 @@ export const ROSTER = {
   },
   shift: {
     // 「夜中」「深夜」は時刻だけのこともあるが、勤務帯として数える（見落とすほうが危険）
-    Night: { ja: ['夜勤', '夜のシフト', '夜番', '夜間シフト', '夜中', '深夜'], en: ['night shift', 'nights', 'graveyard shift', 'overnight shift', 'night crew'] },
+    Night: { ja: ['夜勤', '夜のシフト', '夜番', '夜間シフト', '夜間', '夜中', '深夜'], en: ['night shift', 'nights', 'graveyard shift', 'overnight shift', 'night crew'] },
     Day: { ja: ['日勤', '昼のシフト'], en: ['day shift', 'day crew'] },
   },
 };
@@ -36,11 +36,14 @@ const TENURE_RULES = [
   { re: /異動してきたばかり|配属されたばかり|入ったばかり|来たばかり|(?:就いた|始めた|なった|移った|働き始めた|勤め始めた)ばかり|新人|新入社員|新入り|1年目|一年目/g, value: TENURE.short },
   // 言い換えで残りやすい言い回し（AI の候補「遅番に入って間もない → 最近入った」で見つけた）
   { re: /(?:最近|この前|先日|先月|今年)[^、。\s]{0,8}?(?:入った|入社した|配属された|異動してきた|異動した|来た)|(?:入社|配属|異動|入って)(?:して)?(?:間もない|間もなく|すぐ|早々)|入社したて|新しく(?:入った|来た)/g, value: TENURE.short },
-  { re: new RegExp(`入って(?:${NUM_JA})(?:日|週間|か月|ヶ月|カ月)`, 'g'), value: TENURE.short },
+  { re: new RegExp(`(?:入って|入社(?:して)?|配属(?:されて)?|異動(?:して)?)(?:まだ)?(?:${NUM_JA})(?:日|週間|か月|ヶ月|カ月)`, 'g'), value: TENURE.short },
+  // 「先月から倉庫Bの日勤に入っている」（30件の1回目で規則も AI も見落とした）
+  { re: /(?:先月|今月|先週|今週|今年|最近)から[^、。]{0,16}?(?:入って|働いて|勤めて|配属|担当して)/g, value: TENURE.short },
+  { re: new RegExp(`(?:${NUM_JA})年(?:間|以上)?(?:働いて|勤めて|在籍|勤務|になります|やって)|数年(?:間)?(?:働いて|勤めて|在籍|勤務)`, 'g'), value: TENURE.long },
   { re: /(?:[0-9０-９]+|[二三四五六七八九十]+)年目|ベテラン|古株/g, value: TENURE.long },
   {
     re: new RegExp(
-      `\\b(?:just (?:transferred|joined|started|moved here)|(?:recently|newly) (?:joined|hired|started|transferred)|new (?:here|to the (?:team|company|job))|still new|haven'?t been here long|not been here long|new hires?|i'?m (?:still )?new|i am (?:still )?new|first year|first month|first week|(?:${NUM_EN}) (?:days?|weeks?|months?) (?:after|since) (?:i )?(?:joined|started|transferred)|joined (?:only )?(?:${NUM_EN}) (?:days?|weeks?|months?) ago)\\b`,
+      `\\b(?:just (?:transferred|joined|started|moved here)|(?:only )?been here (?:for )?(?:${NUM_EN}) (?:days?|weeks?|months?)|(?:${NUM_EN}) (?:days?|weeks?|months?) into (?:my|the|this) (?:job|role|position)|started (?:this year|last month|this month|recently)|(?:recently|newly) (?:joined|hired|started|transferred)|new (?:here|to the (?:team|company|job))|still new|haven'?t been here long|not been here long|new hires?|i'?m (?:still )?new|i am (?:still )?new|first year|first month|first week|(?:${NUM_EN}) (?:days?|weeks?|months?) (?:after|since) (?:i )?(?:joined|started|transferred)|joined (?:only )?(?:${NUM_EN}) (?:days?|weeks?|months?) ago)\\b`,
       'gi',
     ),
     value: TENURE.short,
@@ -54,7 +57,7 @@ const DATETIME_RULES = [
 ];
 
 const ALONE_RULES = [
-  /(?:私|わたし|自分)(?:しか|だけ(?:が|しか)?)(?:その場に)?(?:い(?:なかった|た)|残っていた|残っていなかった)|(?:一人|ひとり|1人)(?:だった|きり|で(?:いた|作業|残って))|(?:ほか|他)(?:に|の人?は?|の誰も|の人も)?(?:誰も|だれも)?(?:い|残って)(?:い)?なかった|誰も(?:い|残って)(?:い)?なかった/g,
+  /(?:私|わたし|自分)(?:しか|だけ(?:が|しか)?)(?:その場に)?(?:い(?:なかった|た)|残っていた|残っていなかった)|(?:一人|ひとり|1人)(?:だった|でした|きり|で(?:いた|作業|残って|担当))|(?:ほか|他)(?:に|の人?は?|の誰も|の人も)?(?:誰も|だれも)?(?:い|残って)(?:い)?なかった|誰も(?:い|残って)(?:い)?なかった/g,
   /\b(?:i was (?:the only (?:one|person|employee|worker|staff member)(?: (?:there|left|around|on (?:the )?(?:floor|shift|site)))?|(?:left )?alone|by myself|on my own)|i was left by myself|only i was there|(?:nobody|no one) else (?:was|stayed|remained)(?: there| around| behind)?|everyone else had (?:left|gone))\b/gi,
 ];
 

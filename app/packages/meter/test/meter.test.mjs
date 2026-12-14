@@ -206,3 +206,11 @@ test('言い換えの崩れ：ふつうの言い換えは通す', () => {
   ];
   for (const [text, r] of good) assert.notEqual(applyRewrite(text, r), null, `${text} / ${r.quote} → ${r.replacement}`);
 });
+
+test('30件の1回目で見つかった言い回し（調整）', () => {
+  const tenure = (x) => [...new Set(brief(extractByRules(x)).filter((b) => b.startsWith('tenure')))];
+  for (const x of ["I've only been here two months", 'Two weeks into my job', 'I started this year', '入社3か月の新人', '先月から倉庫Bの日勤に入っている者です']) assert.deepEqual(tenure(x), ['tenure=Under 1 year'], x);
+  for (const x of ['本社の営業で10年働いています', '数年勤めています']) assert.deepEqual(tenure(x), ['tenure=1 year or more'], x);
+  assert.deepEqual(brief(extractByRules('夜間の受付を一人で担当しています')), ['shift=Night', 'alone=alone']);
+  assert.deepEqual(brief(extractByRules('その時は一人でした')), ['alone=alone']);
+});
