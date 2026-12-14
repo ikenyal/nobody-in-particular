@@ -257,8 +257,8 @@ console.log('== 期限の時計');
   const bad = await call('POST', '/rest/rpc/mark_case_milestone', { jwt: A.jwt, body: { p_case_id: caseId, p_milestone: 'whatever' } });
   check('A: 知らない期限の名前は拒まれる', bad.code === 400, bad.code);
   const logs = sql(`select detail from private.access_log where case_id = ${q(caseId)} and action = 'deadline' order by id`).map((r) => r.detail);
-  check('A: 漏えいの印（2回）と済みの印（1回）が閲覧の記録に残る',
-    logs.length === 3 && logs[0] === `pi:${early}` && logs[1] === `pi:${recv.d}:malicious` && logs[2] === 'done:notice', JSON.stringify(logs));
+  check('A: 漏えいの印（2回）と済みの印（1回）が閲覧の記録に残る（遅い日を送っても、記録は保存された早い日）',
+    logs.length === 3 && logs[0] === `pi:${early}` && logs[1] === `pi:${early}:malicious` && logs[2] === 'done:notice', JSON.stringify(logs));
 }
 
 console.log('== 報告者が受付番号と合言葉で読む');
