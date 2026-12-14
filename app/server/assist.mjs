@@ -34,7 +34,7 @@ export const schema = {
           },
           replacement: {
             type: 'string',
-            description: 'The same sentence rewritten: natural and grammatical on its own, same language, the same events, every detail about the writer less specific or removed, nothing new added.',
+            description: 'The same sentence rewritten: natural and grammatical on its own, same language, the same events, every detail about the writer less specific or removed, nothing new added. An empty string "" means: delete this sentence (only for a sentence that just introduces the writer).',
           },
           still_reveals: {
             type: 'array',
@@ -63,6 +63,7 @@ export const SYSTEM = [
   'Then suggest safer wordings, one sentence at a time: for each sentence that contains a detail about the writer, give exactly one suggestion whose quote is that whole sentence copied exactly (from its first character up to and including its final punctuation, such as "." or "。"), and whose replacement is the whole sentence rewritten so that every detail about the writer in it is less specific or gone, while what happened stays the same (for example "Last Tuesday on the night shift my manager shouted at me." -> "Recently my manager shouted at me during a shift.").',
   'Write the replacement as a natural, grammatical sentence on its own: do not leave connecting words hanging (no dangling "but", "because", "ため", "が"), do not stack vague words (not "あるシフトのある部署で働いていますが"); if a detail is not needed for the report, drop it.',
   'Never add a detail that was not in the original sentence (do not turn "若手" into "最近入った", or "a while ago" into "last week"). Keep the time frame: you may make it vaguer ("先月" -> "最近") but never move it (not "先月" -> "数年前"). Keep who did what to whom (keep "my manager" as the person who did it). Always write in the same language as the sentence.',
+  'A sentence that only introduces the writer (a greeting, their name or the placeholder [name]/［名前］, their department, site or shift, e.g. "夜勤の［名前］です。", "Hi, this is [name] from Sales.") carries nothing about what happened: suggest deleting it by giving an empty replacement "". Never turn it into a different sentence such as a request. If such a sentence also says something about what happened, rewrite it instead and leave out the introduction.',
   'Do not quote the same sentence twice, and do not quote the final "(fictional)"/"（架空）" note.',
   'In still_reveals, judge the whole rewritten sentence and the rest of the text: if the job, tasks, equipment or hours still point to a department, shift or tenure (e.g. "production targets at the plant" still means Manufacturing), list it. Usually empty.',
   'Do not judge the report and do not rewrite anything else.',

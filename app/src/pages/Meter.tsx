@@ -94,10 +94,10 @@ export default function Meter({ text, onRewrite }: { text: string; onRewrite: (n
           <ul>
             {rewrites.map((r) => (
               <li key={`${r.rewrite.quote}→${r.rewrite.replacement}`}>
-                <q className="from">{r.rewrite.quote}</q> → <q className="to">{r.rewrite.replacement}</q>{' '}
+                <q className="from">{r.rewrite.quote}</q> → {r.rewrite.replacement === '' ? <span className="to">{t('meter.rewrite.deleted')}</span> : <q className="to">{r.rewrite.replacement}</q>}{' '}
                 <span className="kind">{t('meter.rewrite.after', { people: people(r.k, table.total) })}</span>{' '}
                 <button type="button" className="link" onClick={() => onRewrite(r.text)}>
-                  {t('meter.rewrite.use')}
+                  {r.rewrite.replacement === '' ? t('meter.rewrite.delete') : t('meter.rewrite.use')}
                 </button>
               </li>
             ))}

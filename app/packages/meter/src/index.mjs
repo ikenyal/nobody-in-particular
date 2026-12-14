@@ -223,6 +223,8 @@ export function rewriteProblem(text, rewrite, next) {
   // 1. 冠詞のぶつかり（新しくできたものだけ）
   // 0. 言語が変わる（5セット目 t13：日本語の文が英語の一文に置き換わった）
   const ja = (t) => /[\u3040-\u30ff\u4e00-\u9fff]/.test(t);
+  // 空の言い換えは「この文を消す」（名乗りの文など）。言語や重なりの確かめは要らない
+  if (rep === '') return null;
   if (ja(rewrite.quote) !== ja(rep)) return 'language';
   const clash = (t) => (t.match(DETERMINER_CLASH) ?? []).length;
   if (clash(next) > clash(text)) return 'determiner';
@@ -259,7 +261,9 @@ export function applyRewrite(text, rewrite) {
   if (rewrite.quote.length === 0 || rewrite.replacement.length > 600 || rewrite.replacement === rewrite.quote) return null;
   const i = text.indexOf(rewrite.quote);
   if (i === -1) return null;
-  const next = text.slice(0, i) + rewrite.replacement + text.slice(i + rewrite.quote.length);
+  let next = text.slice(0, i) + rewrite.replacement + text.slice(i + rewrite.quote.length);
+  // 文を消したときは、つなぎ目の空白を1つにする（英語の文の間）
+  if (rewrite.replacement === '') next = (text.slice(0, i).replace(/\s+$/, '') + (text.slice(0, i).trim() && text.slice(i + rewrite.quote.length).trim() && /\s$/.test(text.slice(0, i)) ? ' ' : '') + text.slice(i + rewrite.quote.length).replace(/^\s+/, ''));
   return rewriteProblem(text, rewrite, next) ? null : next;
 }
 

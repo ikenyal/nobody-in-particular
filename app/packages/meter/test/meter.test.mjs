@@ -250,3 +250,9 @@ test('言い換えの崩れ：言語が変わる候補は当てはめない', ()
   const r = { quote: '製造部門のA倉庫で働いていますが、マネージャーから暴言を受けています。', replacement: 'workplace harassment is occurring.' };
   assert.equal(applyRewrite(text, r), null);
 });
+
+test('文を消す候補（名乗りの文）', () => {
+  assert.equal(applyRewrite('夜勤の［名前］です。総務部の先輩からパワハラを受けています。（架空）', { quote: '夜勤の［名前］です。', replacement: '' }), '総務部の先輩からパワハラを受けています。（架空）');
+  assert.equal(applyRewrite('Hi, this is [name] from night shift. My lead yells at me. (fictional)', { quote: 'Hi, this is [name] from night shift.', replacement: '' }), 'My lead yells at me. (fictional)');
+  assert.equal(applyRewrite('My lead yells at me. I am [name] in Sales. (fictional)', { quote: 'I am [name] in Sales.', replacement: '' }), 'My lead yells at me. (fictional)');
+});
