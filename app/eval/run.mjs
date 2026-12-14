@@ -1,4 +1,5 @@
-// 架空の通報文30件の測定。node eval/run.mjs [--fresh]
+// 架空の通報文30件の測定。node eval/run.mjs [--set v2] [--fresh]
+// --set v2：2セット目（cases-v2.json。記事の数字用）。結果のファイル名に -set2 が付く
 // - AI は手元の AWS の認証で、サーバーと同じプロンプト・同じモデル（Nova 2 Lite）を直接呼ぶ。結果は eval/llm-runs.json に保存し、
 //   2回目以降はそれを使う（--fresh で取り直す）。同じ文を2回流して揺れも見る
 // - 正解は eval/cases.json。言い換えの後に本当に残ったものの判定（人）は eval/judged.json
@@ -10,7 +11,9 @@ import { runAssist } from '../server/assist.mjs'
 const here = (f) => new URL(f, import.meta.url)
 const MODEL = 'jp.amazon.nova-2-lite-v1:0'
 const RUNS = 2
-const { cases } = JSON.parse(readFileSync(here('cases.json'), 'utf8'))
+const SET2 = process.argv.includes('--set') && process.argv[process.argv.indexOf('--set') + 1] === 'v2'
+const sfx = SET2 ? '-set2' : ''
+const { cases } = JSON.parse(readFileSync(here(SET2 ? 'cases-v2.json' : 'cases.json'), 'utf8'))
 
 // ---- 組織図の人数の表（migrations/20261214170000 と同じ規則、meter_table と同じ形）----
 const DEPTS = ['Logistics', 'Sales', 'General Affairs', 'Manufacturing']
@@ -32,7 +35,7 @@ const table = { total: roster.length, cells }
 const redact = (c) => (c.writer_name ? c.text.split(c.writer_name).join(c.lang === 'ja' ? '［名前］' : '[name]') : c.text)
 
 // ---- AI を呼ぶ（保存があれば使う）----
-const runsFile = here('llm-runs.json')
+const runsFile = here(`llm-runs${sfx}.json`)
 let runs = existsSync(runsFile) && !process.argv.includes('--fresh') ? JSON.parse(readFileSync(runsFile, 'utf8')) : null
 if (!runs) {
   const client = new BedrockRuntimeClient({ region: 'ap-northeast-1' })
@@ -97,7 +100,7 @@ log(`AI の揺れ：1回目と2回目で「規則＋AI」の手がかりが違�
 log(`AI の応答：平均 ${avg(ms)}ms、入力 ${avg(tokIn)}／出力 ${avg(tokOut)} トークン（${runs.model}）`)
 
 // ---- B・C：3つの方式 ----
-const judgedFile = here('judged.json')
+const judgedFile = here(`judged${sfx}.json`)
 const judged = existsSync(judgedFile) ? JSON.parse(readFileSync(judgedFile, 'utf8')).cases : {}
 const fmt = (k) => (k === null ? '<5' : String(k))
 const rows = []
@@ -147,5 +150,5 @@ log('|---|---|---|---|---|---|---|')
 for (const r of rows) {
   log(`| ${r.c.id} | ${fmt(r.one.k)} ${r.one.level} | ${fmt(r.two.k)} ${r.two.level} | ${fmt(r.meter.k)} ${r.meter.level} | ${fmt(r.all.k)} ${r.all.level} | ${r.three ? `${fmt(r.three.k)} ${r.three.level}` : '—'} | ${r.chosen.length ? r.all.text.replace(/\|/g, '/') : '（候補なし）'} |`)
 }
-writeFileSync(here('rewrites-to-judge.json'), JSON.stringify(rows.map((r) => ({ id: r.c.id, before: redact(r.c), after: r.all.text, applied: r.chosen.map((x) => x.rewrite), truth: r.c.reporter })), null, 1))
+writeFileSync(here(`rewrites-to-judge${sfx}.json`), JSON.stringify(rows.map((r) => ({ id: r.c.id, before: redact(r.c), after: r.all.text, applied: r.chosen.map((x) => x.rewrite), truth: r.c.reporter })), null, 1))
 console.log(lines.join('\n'))
