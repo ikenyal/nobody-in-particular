@@ -408,8 +408,10 @@ console.log('== 特定しやすさのメーター（組織図は架空 120 人�
   check('表：組み合わせは 180 通り以下（行や名前は含まない）', cells.length <= 180 && cells.every((c) => Object.keys(c).sort().join() === 'dept,k,shift,site,tenure'), `${cells.length}`);
   const old = await call('POST', '/rest/rpc/meter_k', { body: { p_queries: [{}] } });
   check('手がかりを送る形の meter_k は呼べない', old.code !== 200, `${old.code}`);
-  const lt = await call('POST', '/rest/rpc/llm_take', { body: {} });
-  check('anon: AI 補いの回数を1回使える（誰が呼んだかは記録しない）', lt.code === 200 || lt.code === 204, `${lt.code}`);
+  const lt0 = await call('POST', '/rest/rpc/llm_take', { body: { p_token: 'wrong' } });
+  check('AI 補いの回数は、サーバーの合言葉が無いと使えない', lt0.code !== 200 && lt0.code !== 204, `${lt0.code}`);
+  const lt1 = await call('POST', '/rest/rpc/llm_take', { body: {} });
+  check('AI 補いの回数は、引数なしでも使えない', lt1.code !== 200 && lt1.code !== 204, `${lt1.code}`);
   const direct = await call('GET', '/rest/roster?select=*');
   check('組織図の表そのものは Data API から見えない', direct.code !== 200 || (Array.isArray(direct.json) && direct.json.length === 0), `${direct.code}`);
 }

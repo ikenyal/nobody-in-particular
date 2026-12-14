@@ -13,6 +13,7 @@ const region = process.env.BEDROCK_REGION
 const modelId = process.env.BEDROCK_MODEL_ID
 const backendUrl = process.env.AMPLIFY_BACKEND_URL
 const backendKey = process.env.AMPLIFY_BACKEND_PUBLISHABLE_KEY
+const quotaToken = process.env.LLM_QUOTA_TOKEN // 秘密の変数。llm_take はこれが無いと呼べない
 const client = region ? new BedrockRuntimeClient({ region }) : null
 
 const schema = {
@@ -59,13 +60,37 @@ const SYSTEM = [
 ].join(' ')
 
 async function takeQuota() {
-  if (!backendUrl || !backendKey) return false
+  if (!backendUrl || !backendKey || !quotaToken) return false
   const r = await fetch(`${backendUrl}/rest/rpc/llm_take`, {
     method: 'POST',
     headers: { apikey: backendKey, 'content-type': 'application/json' },
-    body: '{}',
+    body: JSON.stringify({ p_token: quotaToken }),
   })
   return r.ok
+}
+
+// 相手ごとの小さな上限（1人で全体の上限を使い切れないように）。
+// メモリの中だけで数え、どこにも保存しない・ログに書かない。インスタンスごとなので目安
+const perClient = new Map()
+const PER_MINUTE = 5
+const PER_HOUR = 20
+function clientKey(req) {
+  const xff = String(req.headers['x-forwarded-for'] ?? '')
+  const last = xff.split(',').map((v) => v.trim()).filter(Boolean).pop() // 手前のプロキシが足した値
+  return last || req.socket.remoteAddress || 'unknown'
+}
+function takeClient(req) {
+  const now = Date.now()
+  if (perClient.size > 5000) for (const [k, v] of perClient) if (v.every((t) => now - t > 3_600_000)) perClient.delete(k)
+  const key = clientKey(req)
+  const hits = (perClient.get(key) ?? []).filter((t) => now - t < 3_600_000)
+  if (hits.filter((t) => now - t < 60_000).length >= PER_MINUTE || hits.length >= PER_HOUR) {
+    perClient.set(key, hits)
+    return false
+  }
+  hits.push(now)
+  perClient.set(key, hits)
+  return true
 }
 
 const server = http.createServer(async (req, res) => {
@@ -90,6 +115,7 @@ const server = http.createServer(async (req, res) => {
   if (typeof text !== 'string' || text.trim().length === 0) return send(400, { error: 'no_text' })
   if (text.length > MAX_TEXT) return send(413, { error: 'too_long' })
   if (!client || !modelId) return send(503, { error: 'not_configured' })
+  if (!takeClient(req)) return send(429, { error: 'rate_limited' })
   try {
     if (!(await takeQuota())) return send(429, { error: 'rate_limited' })
   } catch {
