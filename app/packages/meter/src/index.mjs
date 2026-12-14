@@ -11,7 +11,7 @@ export const ROSTER = {
   dept: {
     Logistics: { ja: ['物流'], en: ['logistics'] },
     Sales: { ja: ['営業'], en: ['sales'] },
-    'General Affairs': { ja: ['総務'], en: ['general affairs', 'admin team', 'administration'] },
+    'General Affairs': { ja: ['総務'], en: ['general affairs', 'admin team', 'admin office', 'admin department', 'admin staff', 'administration'] },
     Manufacturing: { ja: ['製造'], en: ['manufacturing', 'production line', 'production team'] },
   },
   site: {
@@ -43,7 +43,7 @@ const TENURE_RULES = [
   { re: /(?:[0-9０-９]+|[二三四五六七八九十]+)年目|ベテラン|古株/g, value: TENURE.long },
   {
     re: new RegExp(
-      `\\b(?:just (?:transferred|joined|started|moved here)|(?:only )?been here (?:for )?(?:${NUM_EN}) (?:days?|weeks?|months?)|(?:${NUM_EN}) (?:days?|weeks?|months?) into (?:my|the|this) (?:job|role|position)|started (?:this year|last month|this month|recently)|(?:recently|newly) (?:joined|hired|started|transferred)|new (?:here|to the (?:team|company|job))|still new|haven'?t been here long|not been here long|new hires?|i'?m (?:still )?new|i am (?:still )?new|first year|first month|first week|(?:${NUM_EN}) (?:days?|weeks?|months?) (?:after|since) (?:i )?(?:joined|started|transferred)|joined (?:only )?(?:${NUM_EN}) (?:days?|weeks?|months?) ago)\\b`,
+      `\\b(?:just (?:transferred|joined|started|moved here)|(?:right|just|shortly|soon) after (?:i )?(?:joined|started|was hired|transferred)|when i (?:first )?(?:joined|started)|(?:only )?been here (?:for )?(?:${NUM_EN}) (?:days?|weeks?|months?)|(?:${NUM_EN}) (?:days?|weeks?|months?) into (?:my|the|this) (?:job|role|position)|started (?:this year|last month|this month|recently)|(?:recently|newly) (?:joined|hired|started|transferred)|new (?:here|to the (?:team|company|job))|still new|haven'?t been here long|not been here long|new hires?|i'?m (?:still )?new|i am (?:still )?new|first year|first month|first week|(?:${NUM_EN}) (?:days?|weeks?|months?) (?:after|since) (?:i )?(?:joined|started|transferred)|joined (?:only )?(?:${NUM_EN}) (?:days?|weeks?|months?) ago)\\b`,
       'gi',
     ),
     value: TENURE.short,
@@ -52,8 +52,17 @@ const TENURE_RULES = [
 ];
 
 const DATETIME_RULES = [
+  // 相対の日時（2セット目 n14「Three weeks ago」が唯一の危険側だった）
+  new RegExp(`\\b(?:${NUM_EN}|a|an) (?:days?|weeks?|months?) ago\\b|\\blast weekend\\b|\\btonight\\b`, 'gi'),
+  new RegExp(`(?:${NUM_JA})(?:日|週間|か月|ヶ月|カ月)前|先週末|今夜`, 'g'),
   /(?:先週|今週|先月|今月|昨日|おととい|一昨日|今朝|昨夜)(?:の)?(?:[月火水木金土日]曜(?:日)?)?(?:の(?:夜勤|日勤|夕方|朝|昼|夜))?|[0-9０-９]{1,2}月[0-9０-９]{1,2}日|[0-9０-９]{1,2}時(?:[0-9０-９]{1,2}分)?(?:ごろ|頃)?/g,
-  /\b(?:(?:last|this|on|next) (?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)(?: (?:night|morning|evening|afternoon))?|last (?:week|month|night)|yesterday(?: (?:morning|afternoon|evening))?|this morning|the day before yesterday|(?:on )?(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]* \d{1,2}(?:st|nd|rd|th)?|(?:at|around) \d{1,2}(?::\d{2})? ?(?:am|pm|a\.m\.|p\.m\.)?)\b/gi,
+  /\b(?:(?:last|this|on|next) (?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)(?: (?:night|morning|evening|afternoon))?|last (?:week|month|night)|yesterday(?: (?:morning|afternoon|evening))?|this morning|the day before yesterday|(?:on )?(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]* \d{1,2}(?:st|nd|rd|th)?|(?:at|around) \d{1,2}(?::\d{2})?(?: ?(?:a\.m\.|p\.m\.)|(?: ?(?:am|pm))?\b))(?!\w)/gi,
+];
+
+/** 夜の時刻は夜勤の手がかりにもなる（「Around 2 a.m.」「深夜2時」） */
+const NIGHT_TIME_RULES = [
+  /\b(?:1[01]|[1-4])(?::\d{2})? ?(?:a\.m\.|am\b)|\b(?:1[01])(?::\d{2})? ?(?:p\.m\.|pm\b)|\bmidnight\b|\bin the middle of the night\b/gi,
+  /(?:深夜|夜中|未明)(?:の)?[0-9０-９一二三四五]{0,2}時?|午前[0-4０-４一二三四]時|(?:2[2-4]|２[２-４])時/g,
 ];
 
 const ALONE_RULES = [
@@ -110,6 +119,11 @@ export function extractByRules(text) {
   for (const re of DATETIME_RULES) {
     for (const m of src.matchAll(re)) {
       addClue(clues, { kind: 'datetime', value: m[0], quote: m[0], start: m.index, end: m.index + m[0].length, source: 'rule', maybeOther: false, counted: true });
+    }
+  }
+  for (const re of NIGHT_TIME_RULES) {
+    for (const m of src.matchAll(re)) {
+      addClue(clues, { kind: 'shift', value: 'Night', quote: m[0], start: m.index, end: m.index + m[0].length, source: 'rule', maybeOther: false, counted: true });
     }
   }
   for (const re of ALONE_RULES) {

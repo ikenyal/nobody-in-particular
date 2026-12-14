@@ -214,3 +214,17 @@ test('30件の1回目で見つかった言い回し（調整）', () => {
   assert.deepEqual(brief(extractByRules('夜間の受付を一人で担当しています')), ['shift=Night', 'alone=alone']);
   assert.deepEqual(brief(extractByRules('その時は一人でした')), ['alone=alone']);
 });
+
+test('2セット目で見つかった言い回し（調整）', () => {
+  const b = (x) => [...new Set(brief(extractByRules(x)))];
+  assert.ok(b('Three weeks ago, right after I joined the production team').includes('tenure=Under 1 year'));
+  assert.ok(extractByRules('Three weeks ago, my lead told me').some((c) => c.kind === 'datetime'));
+  assert.ok(extractByRules('a couple of days ago').some((c) => c.kind === 'datetime'));
+  assert.ok(extractByRules('3日前、倉庫で').some((c) => c.kind === 'datetime'));
+  assert.ok(b('Around 2 a.m. on Sunday').includes('shift=Night'));
+  assert.ok(b('深夜2時ごろ').includes('shift=Night'));
+  assert.ok(b('I transferred to the HQ admin office').includes('dept=General Affairs'));
+  // 昼の時刻は夜勤にしない
+  assert.ok(!b('around 2 pm at lunch').includes('shift=Night'));
+  assert.ok(!b('at 9 am').includes('shift=Night'));
+});
