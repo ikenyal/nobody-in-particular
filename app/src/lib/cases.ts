@@ -4,6 +4,7 @@ import * as cc from '@nip/case-crypto'
 import { UserError } from '../i18n/errors'
 import { backend, backendError } from './backend'
 import { uploadAttachments, type Cleaned } from './attachments'
+import { uploadTriage, type TriageDraft } from './triage'
 
 export const KINDS = ['safety', 'harassment', 'fraud', 'other'] as const
 export type Kind = (typeof KINDS)[number]
@@ -36,6 +37,8 @@ export interface Submitted {
   attachFailed?: boolean
   /** 氏名を関係者にも明かす設定にできなかった（窓口担当者だけのまま。狭い側に倒れる） */
   nameShareFailed?: boolean
+  /** 振り分けの下書きを作れなかった・付けられなかった（通報は受け付け済み） */
+  triageFailed?: boolean
 }
 
 export async function submitReport(input: {
@@ -47,6 +50,8 @@ export async function submitReport(input: {
   images?: Cleaned[]
   /** 氏名を出すとき、誰に明かすか。既定は窓口担当者だけ */
   nameShare?: NameShare
+  /** 送る直前に AI からもらった振り分けの下書き（通報者が選んだときだけ） */
+  triage?: TriageDraft | null
 }): Promise<Submitted> {
   if (input.recipients.length < 1) throw new UserError('err.noRecipients')
   if (input.recipients.length > 10) throw new UserError('err.tooManyRecipients')
@@ -93,7 +98,11 @@ export async function submitReport(input: {
   if (name && input.nameShare === 'members') {
     nameShareFailed = await setNameShare(hash, proof, 'members').then((v) => v !== 'members', () => true)
   }
-  return { caseId, receiptNo, passphrase, attachFailed, nameShareFailed }
+  let triageFailed = false
+  if (input.triage) {
+    triageFailed = await uploadTriage(ks, caseId, hash, proof, input.triage).then(() => false, () => true)
+  }
+  return { caseId, receiptNo, passphrase, attachFailed, nameShareFailed, triageFailed }
 }
 
 async function registerReporterKey(receiptHash: string, proof: string, receiptNo: string, passphrase: string): Promise<void> {

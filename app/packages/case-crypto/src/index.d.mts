@@ -2,7 +2,7 @@
 
 export type KeyName = 'body' | 'summary' | 'reporter';
 export type Scope = 'full' | 'redacted' | 'summary';
-export type Field = 'report_body' | 'message' | 'attachment' | 'summary' | 'reporter_name';
+export type Field = 'report_body' | 'message' | 'attachment' | 'triage' | 'summary' | 'reporter_name';
 
 export interface Keyset {
   caseId: string;

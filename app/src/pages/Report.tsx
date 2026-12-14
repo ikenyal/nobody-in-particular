@@ -5,6 +5,7 @@ import Meter from './Meter'
 import { AttachPicker } from './Attachments'
 import type { Cleaned } from '../lib/attachments'
 import type { NameShare } from '../lib/cases'
+import { askTriage } from '../lib/triage'
 import { KINDS, loadRecipients, submitReport, type Kind, type Recipient, type Submitted } from '../lib/cases'
 
 export default function Report() {
@@ -15,6 +16,7 @@ export default function Report() {
   const giveName = nameChoice !== 'none'
   const [name, setName] = useState('')
   const [images, setImages] = useState<Cleaned[]>([])
+  const [wantTriage, setWantTriage] = useState(false)
   const [recipients, setRecipients] = useState<Recipient[] | null>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<unknown>(null)
@@ -30,7 +32,10 @@ export default function Report() {
     setBusy(true)
     setError(null)
     try {
-      setDone(await submitReport({ kind, body, reporterName: giveName ? name : null, recipients, images, nameShare: giveName ? nameChoice : undefined }))
+      // 選んだときだけ、暗号化する前の本文を AI に1回渡す。失敗しても通報は出す
+      const triage = wantTriage ? await askTriage(body) : null
+      const sent = await submitReport({ kind, body, reporterName: giveName ? name : null, recipients, images, nameShare: giveName ? nameChoice : undefined, triage })
+      setDone(wantTriage && !triage ? { ...sent, triageFailed: true } : sent)
     } catch (err) {
       setError(err)
     } finally {
@@ -44,6 +49,7 @@ export default function Report() {
         <h1>{t('report.done.title')}</h1>
         {done.attachFailed && <p className="error" role="alert">{t('attach.failed')}</p>}
         {done.nameShareFailed && <p className="error" role="alert">{t('nameShare.failed')}</p>}
+        {done.triageFailed && <p className="meta" role="status">{t('triage.failed')}</p>}
         <p className="warn">
           <strong>{t('report.done.warnStrong')}</strong> {t('report.done.warn')}
         </p>
@@ -83,6 +89,13 @@ export default function Report() {
         </label>
         <Meter text={body} onRewrite={setBody} />
         <AttachPicker images={images} onChange={setImages} />
+        <label className="check">
+          <input type="checkbox" checked={wantTriage} onChange={(e) => setWantTriage(e.target.checked)} />
+          <span>
+            {t('triage.opt')}
+            <span className="meta"> {t('triage.optNote')}</span>
+          </span>
+        </label>
         <fieldset>
           <legend>{t('report.name')}</legend>
           <label className="choice">

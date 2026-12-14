@@ -314,6 +314,34 @@ console.log('== 添付の写真');
   attachIds = ids;
 }
 
+console.log('== 振り分けの下書き（AI）');
+{
+  const DRAFT = JSON.stringify({ kind: 'harassment', kind_reason: '架空の理由（rls-check）', involve: [{ role: 'hr', reason: '架空' }], flags: ['ongoing'] });
+  const tr = (ct, pf = proof) => call('POST', '/rest/rpc/reporter_set_triage', { body: { p_receipt_hash: receiptHash, p_proof: pf, p_triage_ct: ct } });
+  const ct1 = await cc.encryptField(ks, 'triage', caseId, DRAFT);
+  const tBad = await tr(ct1, wrongProofForAttach);
+  check('anon: 違う証明では下書きを付けられない', tBad.code === 200 && tBad.json === false, `${tBad.code} ${JSON.stringify(tBad.json)}`);
+  const tGen = await tr(ct1.replace(/^v1\.1\./, 'v1.3.'));
+  check('anon: 今の世代でない暗号文は拒む', tGen.code === 400, tGen.code);
+  const tPlain = await tr('plain triage');
+  check('anon: 暗号文でないものは拒む', tPlain.code >= 400, tPlain.code);
+  const t1 = await tr(ct1);
+  check('anon: 証明つきで暗号化した下書きを1回付けられる', t1.code === 200 && t1.json === true, `${t1.code} ${JSON.stringify(t1.json)}`);
+  const t2 = await tr(await cc.encryptField(ks, 'triage', caseId, '{"kind":"other"}'));
+  check('anon: 2回目は置き直せない', t2.code === 200 && t2.json === false, `${t2.code} ${JSON.stringify(t2.json)}`);
+  const ta = await call('POST', '/rest/rpc/staff_triage', { jwt: A.jwt, body: { p_case_id: caseId } });
+  check('A: 本文の鍵で下書きを復号でき、1回目のものが残っている',
+    ta.code === 200 && ta.json.length === 1 && (await cc.decryptField(opened, 'triage', caseId, ta.json[0].triage_ct)) === DRAFT, ta.code);
+  for (const [u, label] of [[B, 'B'], [C, 'C'], [D, 'D（役員）']]) {
+    const r = await call('POST', '/rest/rpc/staff_triage', { jwt: u.jwt, body: { p_case_id: caseId } });
+    check(`${label}: メンバーでない案件の下書きは返らない`, r.code === 200 && r.json.length === 0, r.code);
+  }
+  const tan = await call('POST', '/rest/rpc/staff_triage', { body: { p_case_id: caseId } });
+  check('anon: 担当者の下書きの口は呼べない', tan.code >= 400 || (Array.isArray(tan.json) && tan.json.length === 0), tan.code);
+  const tdump = JSON.stringify(sql(`select triage_ct from private.case_triage where case_id = ${q(caseId)}`));
+  check('admin: DB の下書きは暗号文だけ', tdump.includes('v1.1.') && !tdump.includes('rls-check'), tdump.slice(0, 40));
+}
+
 console.log('== 役員 D（件数だけ）');
 {
   const ov = await call('POST', '/rest/rpc/exec_overview', { jwt: D.jwt, body: {} });
@@ -516,6 +544,8 @@ console.log('== メンバーの追加と、鍵の作り直し');
   const bMsg = await call('POST', '/rest/rpc/staff_messages', { jwt: B.jwt, body: { p_case_id: caseId } });
   const bAtt = await call('POST', '/rest/rpc/staff_attachment_list', { jwt: B.jwt, body: { p_case_id: caseId } });
   const bAtt1 = await call('POST', '/rest/rpc/staff_attachment', { jwt: B.jwt, body: { p_case_id: caseId, p_id: attachIds[0] } });
+  const bTr = await call('POST', '/rest/rpc/staff_triage', { jwt: B.jwt, body: { p_case_id: caseId } });
+  check('B: summary なので振り分けの下書きは返らない', bTr.code === 200 && bTr.json.length === 0, bTr.code);
   check('B: summary なので写真は一覧も中身も返らない', bAtt.code === 200 && bAtt.json.length === 0 && bAtt1.code === 200 && bAtt1.json.length === 0, `${bAtt.code} ${bAtt1.code}`);
   check('B: summary なのでやり取りは返らない', bMsg.code === 200 && bMsg.json.length === 0, bMsg.code);
   const bAdd = await call('POST', '/rest/rpc/add_case_member', { jwt: B.jwt, body: { p_case_id: caseId, p_user_id: C.id, p_scope: 'summary', p_grants: [] } });

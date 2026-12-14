@@ -30,6 +30,7 @@ export const FIELD_KEY = Object.freeze({
   report_body: 'body',
   message: 'body',
   attachment: 'body',
+  triage: 'body',          // 振り分けの下書き（本文から作るので本文の鍵）
   summary: 'summary',
   reporter_name: 'reporter',
 });

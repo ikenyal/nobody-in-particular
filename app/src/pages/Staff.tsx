@@ -11,6 +11,7 @@ import { loadMyDeadlines, nextDeadline, type CaseDeadlines } from '../lib/deadli
 import Members from './Members'
 import { StaffAttachments } from './Attachments'
 import SummaryEditor from './SummaryEditor'
+import TriageView from './TriageView'
 
 export type Session = { userId: string; email: string | null }
 
@@ -114,6 +115,7 @@ export default function Staff() {
                 <Thread viewer="staff" selfId={session.userId} load={() => loadStaffThread(c)} post={(text) => postStaffMessage(c, text)} />
               )}
               {/* 写真も本文の鍵で暗号化しているので、本文の鍵を持つ範囲だけ（summary には DB も一覧を返さない） */}
+              {c.scope !== 'summary' && <TriageView c={c} />}
               {c.scope !== 'summary' && <StaffAttachments c={c} />}
               {c.scope === 'full' && c.current && (
                 <SummaryEditor c={c} onSaved={(summary) => setCases((cs) => cs && cs.map((x) => (x.id === c.id ? { ...x, summary } : x)))} />

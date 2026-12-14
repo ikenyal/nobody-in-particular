@@ -1,4 +1,5 @@
 // /api/meter/assist：通報文を Bedrock に渡し、規則で拾えない手がかりと、言い換えの候補をもらう。
+// /api/triage：通報者が選んだときだけ、送る直前に1回。振り分けの下書き（triage.mjs）。上限は assist と共通
 // - 本人がボタンを押したときだけ呼ばれる（打っている途中には呼ばない）
 // - 本文を保存しない・ログに書かない。返すのは手がかりと候補だけ
 // - LLM の答えは、ブラウザ側の mergeLLM が「本文にそのまま有るか・組織図の値か」を確かめてから足す（減らせない）
@@ -7,6 +8,7 @@
 import http from 'node:http'
 import { BedrockRuntimeClient } from '@aws-sdk/client-bedrock-runtime'
 import { runAssist } from './assist.mjs'
+import { runTriage } from './triage.mjs'
 
 const MAX_TEXT = 4000
 const region = process.env.BEDROCK_REGION
@@ -58,7 +60,7 @@ const server = http.createServer(async (req, res) => {
     res.writeHead(code, { 'content-type': 'application/json', 'cache-control': 'no-store' })
     res.end(JSON.stringify(body))
   }
-  if (req.url !== '/api/meter/assist') return send(404, { error: 'not_found' })
+  if (req.url !== '/api/meter/assist' && req.url !== '/api/triage') return send(404, { error: 'not_found' })
   if (req.method !== 'POST') return send(405, { error: 'method' })
   if (!String(req.headers['content-type'] ?? '').startsWith('application/json')) return send(415, { error: 'content_type' })
   let raw = ''
@@ -83,6 +85,9 @@ const server = http.createServer(async (req, res) => {
   }
   const t0 = Date.now()
   try {
+    if (req.url === '/api/triage') {
+      return send(200, { ...(await runTriage(client, modelId, text)), model: modelId, ms: Date.now() - t0 })
+    }
     const { tool } = await runAssist(client, modelId, text)
     send(200, {
       clues: Array.isArray(tool.clues) ? tool.clues.slice(0, 40) : [],
