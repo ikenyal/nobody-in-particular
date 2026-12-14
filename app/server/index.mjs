@@ -69,8 +69,9 @@ async function takeQuota() {
   return r.ok
 }
 
-// 相手ごとの小さな上限（1人で全体の上限を使い切れないように）。
-// メモリの中だけで数え、どこにも保存しない・ログに書かない。インスタンスごとなので目安
+// 相手ごとの小さな上限（ふつうの使い方で1人が全体の上限を使い切らないように）。
+// メモリの中だけで数え、どこにも保存しない・ログに書かない。インスタンスごと、かつ x-forwarded-for は
+// 送り手が書き換えられるので、あくまで目安。費用の上限は DB の llm_take（全体・合言葉つき）が受け持つ
 const perClient = new Map()
 const PER_MINUTE = 5
 const PER_HOUR = 20
@@ -81,9 +82,11 @@ function clientKey(req) {
 }
 function takeClient(req) {
   const now = Date.now()
-  if (perClient.size > 5000) for (const [k, v] of perClient) if (v.every((t) => now - t > 3_600_000)) perClient.delete(k)
   const key = clientKey(req)
   const hits = (perClient.get(key) ?? []).filter((t) => now - t < 3_600_000)
+  perClient.delete(key) // Map は入れた順なので、消して入れ直すと「最近使った順」になる
+  // 表の大きさに上限（偽の送り手を大量に作られてもメモリを食いつぶさない）。古い順に捨てる
+  while (perClient.size >= 5000) perClient.delete(perClient.keys().next().value)
   if (hits.filter((t) => now - t < 60_000).length >= PER_MINUTE || hits.length >= PER_HOUR) {
     perClient.set(key, hits)
     return false
