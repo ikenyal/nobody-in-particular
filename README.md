@@ -122,7 +122,7 @@ node scripts/rls-check.mjs preview   # permission tests against the deployed bac
 
 ## Cost
 
-- **Hosting and backend.** The Amplify free plan. On the free plan, a backend that has not been used for 7 days is paused.
+- **Hosting and backend.** The Amplify free plan. On the free plan, a backend that has not been used for 7 days is paused, so a [daily GitHub Actions job](.github/workflows/keepalive.yml) reads the fictional headcount table once.
 - **AI.** One meter check sends about 1,650 input tokens and receives about 170 output tokens. At the Tokyo on-demand price for Nova 2 Lite ($0.000396 per 1K input, $0.003311 per 1K output tokens, AWS Price List, December 2026), that is about **$0.0012 per check**.
 - **Cost cap.** Calls are capped in the database for the whole app (30 per minute, 300 per hour, 1,500 per day).
 

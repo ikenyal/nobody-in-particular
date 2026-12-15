@@ -101,7 +101,7 @@ A few choices that may help others:
 
 ## What it costs to run
 
-- **Hosting and backend.** The app runs on the Amplify free plan, with no monthly fee. On the free plan, a backend that has not been used for 7 days is paused, so I plan a scheduled check to keep it awake during judging.
+- **Hosting and backend.** The app runs on the Amplify free plan, with no monthly fee. On the free plan, a backend that has not been used for 7 days is paused, so a small scheduled job reads the database once a day to keep it awake during judging.
 - **AI.** One meter check is about 1,650 input and 170 output tokens on Nova 2 Lite. At the Tokyo on-demand price in the AWS Price List ($0.000396 per 1,000 input tokens and $0.003311 per 1,000 output tokens), that is about **$0.0012 per check**, so 1,000 checks cost about a dollar. The triage draft is a single call of a similar size.
 
 ## Links
