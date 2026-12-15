@@ -129,7 +129,7 @@ Workplace efficiency (#workplace-efficiency).
 ## Links
 
 - Live app: https://preview-isdf--nobody-in-particular.amplify.app (60-second tour: `/try?tour=1`)
-- Repository: _to be added when public_
+- Repository (Apache-2.0): _to be added when public_
 - Video: _to be added_
 
 *Everything in the app and in this article is fictional: the company, the people and the reports. Nothing here is legal advice. The law was checked in the current text from Japan's e-Gov law API.*

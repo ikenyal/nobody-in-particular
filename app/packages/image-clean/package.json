@@ -1,6 +1,7 @@
 {
   "name": "@nip/image-clean",
   "version": "0.1.0",
+  "license": "Apache-2.0",
   "private": true,
   "type": "module",
   "description": "添付の画像から撮影情報（位置・機種・日時など）を消す：ブラウザで描き直して JPEG にし、残っていないかをバイト列で確かめる（検査は Node でも動く。依存なし）",

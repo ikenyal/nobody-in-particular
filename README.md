@@ -139,4 +139,7 @@ Every step was recorded as it was built, in Japanese, in [`docs/evidence/`](docs
 
 ## License
 
-To be decided before the repository is made public.
+Code: [Apache License 2.0](LICENSE). © 2026 ikenyal
+
+- The license does not cover the name "Nobody in Particular" (section 6 of the license).
+- The software comes with no warranty. The cryptography has not been reviewed by an independent expert. Get that review before you use this for real reports.
