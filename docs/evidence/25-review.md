@@ -27,3 +27,10 @@
 | S4・S5 | EU の指令の一文と、パスワードの総当たりへの守りを書いた |
 | M10 ライセンス | Apache-2.0 に決定（Kento）。`LICENSE` を置いた |
 | S1・S2・S3 | まだ |
+
+## 部品 tar の弱点（2026-12-16）
+
+- `npm audit` が tar 7.5.24 を「高」で知らせた。Amplify のアダプター → `@vercel/nft` → `@mapbox/node-pre-gyp` が使う開発用の部品。アプリのコードは直接使わない
+- 修正は8系だけで、`@mapbox/node-pre-gyp` は7系を指定しているため `npm audit fix` では上がらない。`app/package.json` の `overrides` で、この部品の下の tar だけを 8.1.8 にした
+- 入れ直し（`npm ci`）の後：`npm audit` 0件、型・テスト・ビルドは合格。preview に出し、画面・AI の確認・権限テストも確かめた
+- `@mapbox/node-pre-gyp` が8系を使う版を出したら、`overrides` は外す
