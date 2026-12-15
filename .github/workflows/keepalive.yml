@@ -4,6 +4,7 @@ name: keepalive
 on:
   schedule:
     - cron: '23 21 * * *' # 毎日 06:23（日本時間）
+    - cron: '41 9 * * *' # 毎日 18:41（日本時間）。GitHub の定時実行は遅れたり飛んだりするため、2本にする
   workflow_dispatch:
 permissions:
   contents: read

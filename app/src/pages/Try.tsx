@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useSearchParams } from 'react-router'
 import { useI18n } from '../i18n'
 import { KINDS, caseRef, type Kind } from '../lib/cases'
-import { PRACTICE_EXEC, SAMPLE, openPractice, practiceDeadlines, sealPractice, type PracticeCase } from '../lib/demo'
+import { PRACTICE_EXEC, SAMPLE, SAMPLE_ASSIST, openPractice, practiceDeadlines, sealPractice, type PracticeCase } from '../lib/demo'
 import AccessLog from './AccessLog'
 import CaseView from './CaseView'
 import Deadlines from './Deadlines'
@@ -85,7 +85,7 @@ export default function Try() {
             {t('report.body')}
             <textarea value={body} onChange={(e) => setBody(e.target.value)} rows={6} maxLength={20000} />
           </label>
-          <Meter text={body} onRewrite={setBody} />
+          <Meter text={body} onRewrite={setBody} saved={body === SAMPLE[lang] ? SAMPLE_ASSIST[lang] : undefined} />
           <p className="meta">{t('try.reporter.note')}</p>
           <button type="button" disabled={busy || body.trim().length === 0} onClick={send}>{t('try.send')}</button>
         </section>

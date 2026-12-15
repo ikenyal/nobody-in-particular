@@ -4,7 +4,7 @@
 
 判定の書き方：**できた**＝この手で動かして確かめた／**できない**＝試して失敗した／**分からない**＝確かめきれていない。
 
-環境：検証用アカウント（プロファイル `aws-profile`、SSO の AdministratorAccess）、**ap-northeast-1（東京）**（2026-12-13 Kento が決定）、AWS CLI 2.43.3、Basic（無料）プラン。検証アプリは `spikes/amplify-hello/`（アプリ名 `nip-spike`、preview だけにデプロイ。production には出していない）。
+環境：検証用アカウント（プロファイルは手元のもの、SSO の AdministratorAccess）、**ap-northeast-1（東京）**（2026-12-13 Kento が決定）、AWS CLI 2.43.3、Basic（無料）プラン。検証アプリは `spikes/amplify-hello/`（アプリ名 `nip-spike`、preview だけにデプロイ。production には出していない）。
 
 | # | 確かめること | 判定 | 一言 |
 |---|---|---|---|

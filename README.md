@@ -24,27 +24,28 @@ We tested this on 180 fictional reports, written in English and Japanese and che
 
 | What the desk does | Reports narrowed to **fewer than 5 people** |
 |---|---|
-| Removes the name only (how most desks work) | **34 / 180 (19%)** |
+| Removes the name only | **34 / 180 (19%)** |
 | Removes the name and offers this app's rewrites | **9 / 180 (5%)** |
 
-The numbers are from fictional data, not from a real company. The method and every report are in [`app/eval/`](app/eval/), so you can run it again.
+The numbers are from fictional data, not from a real company. Every number, its source and the command to run it again are in [`results/README.md`](results/README.md).
 The reports were written by AI models. For sets 3 to 6, the writer never saw the rules, and separate AI graders marked the answers and judged each rewrite. For sets 1 and 2, the judgement of each rewrite is still provisional and waits for a human check.
 
 The second problem is the people who run the desk.
-In many companies, IT administrators can read every private channel and every ticket.
+The people who run a company's tools can often read almost everything in them.
 Japan's amended Whistleblower Protection Act (in force from 1 December 2026) prohibits employers from trying to identify a whistleblower without a legitimate reason (Article 11-3).
 It also fines the people who handle reports if they leak information that identifies the whistleblower (Articles 12 and 22).
 We checked these articles in the current text published by the government's e-Gov law API.
+In the EU, [Directive 2019/1937](https://eur-lex.europa.eu/eli/dir/2019/1937/oj/eng) also protects any information from which the reporter could be identified, directly or indirectly (Article 16).
 
 ## What it does
 
 ### For the reporter
 
-- **Identifiability meter.** As you type, the meter counts how many people in the org chart match what you have written, for example "1 of 120" or "about 30 of 120".
+- **Identifiability meter.** As you type, the meter counts how many people in the org chart match what you have written, for example "fewer than 5 of 120" or "between 20 and 59 of 120".
   - Counting is done by rules in your browser.
   - Only if you press a button, an AI on AWS (Amazon Bedrock, Nova 2 Lite) adds clues the rules missed. It also suggests rewrites.
   - The app counts every rewrite again before showing it. If a rewrite does not make you harder to identify, it is not shown.
-- **End-to-end encrypted report.** The report is encrypted in your browser before it is sent. You get a receipt number and a password, which you use to read replies and talk to the staff.
+- **Encrypted in your browser.** The report is encrypted before it is sent. You get a receipt number and a password, which you use to read replies and talk to the staff.
 - **Photos without hidden details.** Photos are redrawn in the browser. Location, phone model and time are left behind. The app checks the result byte by byte and refuses a photo if anything is left.
 - **Who sees your name.** You choose one of three options: nobody, the intake staff only, or also people the staff add later. You can change it later. Anyone who already has your name keeps it.
 
@@ -84,6 +85,11 @@ Browser (React + Vite)
 - **The server never sees plain text after a report is sent.**
   - The AI sees text only when the reporter presses a button, before the text is encrypted.
   - The AI triage draft is made at that moment too, and is then encrypted in the reporter's browser.
+- **The org chart stays on the server.** The meter needs four columns per person (department, site, shift, joined within a year) and no names. A real company would load them from its HR list.
+  - The browser gets only group sizes in bands: 5–19, 20–59, 60 or more. Groups under 5 are left out.
+  - The table can be read without signing in, so it shows outsiders roughly how the company is shaped. It says nothing about reports.
+  - An earlier version published exact sizes, and every hidden group could be worked out by subtraction. [`table-attack.py`](app/scripts/table-attack.py) checks that this no longer works. Run it again for a different org chart.
+- **Guessing a reporter's password does not work in practice.** The app makes it: 100 random bits. Wrong guesses are also stopped after 10 in 15 minutes per receipt number, without locking out the real reporter.
 - **Ciphertext is bound to its place.** Each field is bound to its case, field name, key generation and row. A server that swaps ciphertexts between cases or fields makes decryption fail.
 - **Removing a member rotates the keys.** Remaining members get new keys. The removed member can still read what they could read before. We say so instead of hiding it.
 - **Tests.** The permission test logs in as each role and calls the real Data API on the preview backend, with 205 checks that all pass. Other test suites:
@@ -97,6 +103,7 @@ Browser (React + Vite)
 - **A malicious server at the moment a case is created.** The reporter is anonymous and has no verified key, so the first set of keys cannot be signed.
   - Fingerprints are shown, so staff can compare keys with each other.
   - Re-shared keys between staff are not signed yet.
+- **The AI check, if you use it.** When you press the button, your text passes through this app's server and Amazon Bedrock once, in plain form. It is not stored or logged.
 - **A member who already holds a key can pass on what they read.** No system stops a person from telling someone else.
 - **The meter is a guide, not a guarantee.**
   - It knows only the org chart. It does not know shift rotas, badge logs or who your friends are.
@@ -122,8 +129,8 @@ node scripts/rls-check.mjs preview   # permission tests against the deployed bac
 
 ## Cost
 
-- **Hosting and backend.** The Amplify free plan. On the free plan, a backend that has not been used for 7 days is paused, so a [daily GitHub Actions job](.github/workflows/keepalive.yml) reads the fictional headcount table once.
-- **AI.** One meter check sends about 1,650 input tokens and receives about 170 output tokens. At the Tokyo on-demand price for Nova 2 Lite ($0.000396 per 1K input, $0.003311 per 1K output tokens, AWS Price List, December 2026), that is about **$0.0012 per check**.
+- **Hosting and backend.** The Amplify free plan. On the free plan, a backend that has not been used for 7 days is paused, so a [GitHub Actions job](.github/workflows/keepalive.yml) reads the fictional headcount table twice a day.
+- **AI.** One meter check sends about 1,650 input tokens and receives about 170 output tokens. At the Tokyo on-demand price for Nova 2 Lite ($0.000396 per 1K input, $0.003311 per 1K output tokens, AWS Price List, December 2026), that is about **$0.0012 per check**. We have not confirmed that the `jp.` cross-region profile is billed at the same rate.
 - **Cost cap.** Calls are capped in the database for the whole app (30 per minute, 300 per hour, 1,500 per day).
 
 ## Evidence

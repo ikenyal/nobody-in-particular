@@ -649,9 +649,10 @@ console.log('== 特定しやすさのメーター（組織図は架空 120 人�
   const cells = tb.json?.cells ?? [];
   const at = (d, si, sh, te) => cells.find((c) => c.dept === d && c.site === si && c.shift === sh && c.tenure === te);
   check('anon: 人数の表を取れる（全体 120 人）', tb.code === 200 && tb.json?.total === 120 && at(null, null, null, null)?.k === 120, `${tb.code}`);
-  check('表：部署だけなら 30 人、営業・本社で 10 人、営業・夜勤で 6 人',
-    at('Sales', null, null, null)?.k === 30 && at('Sales', 'HQ', null, null)?.k === 10 && at('Sales', null, 'Night', null)?.k === 6);
-  check('表：5人未満の組は人数を出さない（null）', at('Sales', 'HQ', 'Night', null)?.k === null && cells.every((c) => c.k === null || c.k >= 5));
+  check('表：人数は幅の下の端だけ（部署だけなら 20〜59、営業・本社は 5〜19、日勤は 60 以上）',
+    at('Sales', null, null, null)?.k === 20 && at('Sales', 'HQ', null, null)?.k === 5 && at(null, null, 'Day', null)?.k === 60
+    && cells.every((c) => [5, 20, 60].includes(c.k) || (c.k === 120 && !c.dept && !c.site && !c.shift && !c.tenure)));
+  check('表：5人未満の組は行ごと出さない（0人の組と区別できない）', at('Sales', 'HQ', 'Night', null) === undefined && cells.every((c) => c.k !== null));
   check('表：組み合わせは 180 通り以下（行や名前は含まない）', cells.length <= 180 && cells.every((c) => Object.keys(c).sort().join() === 'dept,k,shift,site,tenure'), `${cells.length}`);
   const old = await call('POST', '/rest/rpc/meter_k', { body: { p_queries: [{}] } });
   check('手がかりを送る形の meter_k は呼べない', old.code !== 200, `${old.code}`);

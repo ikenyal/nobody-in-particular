@@ -1,10 +1,38 @@
 [
-  {"id": "01-meter", "text": "This report has no name in it. But last Tuesday, on the night shift at Warehouse B, two weeks after I joined, points to fewer than five people in a company of a hundred and twenty. Accept a safer wording, and the meter counts again. Now it is twenty-four."},
-  {"id": "02-title", "text": "This is Nobody in Particular, built for the AWS Amplify your Ideas Competition. It is a whistleblowing desk that helps people report without giving themselves away, even to the people who run it."},
-  {"id": "03-problem", "text": "On a hundred and eighty fictional reports, removing the name still left nineteen percent narrowed to fewer than five people. With the meter's rewrites, five percent. And since December 2026, Japanese law forbids employers from trying to identify a whistleblower, and fines handlers who leak it. Yet in many companies, the people who run IT can read everything."},
-  {"id": "04-encrypt", "text": "So the report is encrypted in the reporter's browser. The server stores only ciphertext. Photos are redrawn first, so location and phone model are left behind. The AI sees the text only if the reporter presses a button, before it is encrypted."},
-  {"id": "05-staff", "text": "Each case has three keys: the report, a summary, and the reporter's name. Add someone as summary only, and their browser never receives the key to the report. Every opening is written to an access log that every member can read. And the deadline clock tracks the twenty-day notice and personal data leak reports under Japanese law."},
-  {"id": "06-exec", "text": "Executives see numbers only, counted up to last month, so a new case cannot be singled out."},
-  {"id": "07-tests", "text": "It runs on Amplify Gen 3: managed Postgres with row level security on every table, and Amazon Bedrock through an Amplify integration, with no keys in the code. A permission test logs in as every role and calls the real API. Two hundred and five checks, all passing."},
-  {"id": "08-close", "text": "It runs on the free plan, and an AI check costs about a tenth of a cent. And it says plainly what it cannot protect. Nobody in Particular. Report what happened, not who you are."}
+  {"id": "00-cover", "silent": 2.5, "visual": "s-cover"},
+  {"id": "01-meter", "lines": [
+    {"v": "rec-type", "t": "This report has no name in it."},
+    {"v": "rec-type", "t": "But \"last Tuesday, the night shift at Warehouse B, two weeks after I joined\" points to fewer than five people in a company of a hundred and twenty.", "say": "But last Tuesday, the night shift at Warehouse B, two weeks after I joined... points to fewer than five people in a company of a hundred and twenty."},
+    {"v": "rec-accept", "t": "Accept a safer wording, and the meter counts again."},
+    {"v": "rec-accept", "t": "Now at least twenty people match."}]},
+  {"id": "02-title", "lines": [
+    {"v": "s-title", "t": "This is Nobody in Particular, built for the AWS Amplify your Ideas Competition."},
+    {"v": "s-title", "t": "It is a whistleblowing desk that helps people report without giving themselves away, even to the people who run it."}]},
+  {"id": "03-problem", "lines": [
+    {"v": "s-problem", "t": "On a hundred and eighty fictional reports, removing the name still left nineteen percent narrowed to fewer than five people."},
+    {"v": "s-problem", "t": "With the meter's rewrites, five percent."},
+    {"v": "s-law", "t": "And since December 2026, Japanese law forbids employers from trying to identify a whistleblower, and fines report handlers who leak who it was."},
+    {"v": "s-law", "t": "Yet the people who run a company's tools can often read almost everything."}]},
+  {"id": "04-encrypt", "lines": [
+    {"v": "04-db", "t": "So the report is encrypted in the reporter's browser."},
+    {"v": "04-db", "t": "The server stores only ciphertext."},
+    {"v": "04b-photo", "t": "Photos are redrawn first, so location and phone model are left behind."},
+    {"v": "01b-rewrites", "t": "The AI sees the text only if the reporter presses a button, before it is encrypted."}]},
+  {"id": "05-staff", "lines": [
+    {"v": "s-keys", "t": "Each case has three keys: the report, a summary, and the reporter's name."},
+    {"v": "s-keys", "t": "Add someone as summary only, and their browser never receives the key to the report."},
+    {"v": "05b-deadline-log#log", "t": "Every opening is written to an access log that every member can read."},
+    {"v": "05b-deadline-log#clock", "t": "And the deadline clock tracks the twenty-day notice and personal data leak reports under Japanese law."}]},
+  {"id": "06-exec", "lines": [
+    {"v": "06-exec", "t": "Executives see numbers only, and breakdowns stop at last month, so a new case cannot be singled out."}]},
+  {"id": "07-tests", "lines": [
+    {"v": "s-tests", "t": "It runs on Amplify Gen 3: managed Postgres with row level security on every table, and Amazon Bedrock through an Amplify integration, with no keys in the code."},
+    {"v": "s-tests", "t": "A permission test logs in as every role and calls the real API."},
+    {"v": "s-tests", "t": "Two hundred and five checks, all passing."}]},
+  {"id": "08-close", "lines": [
+    {"v": "s-cost", "t": "It runs on the free plan, and an AI check costs about a tenth of a cent."},
+    {"v": "s-cost", "t": "And it says plainly what it cannot protect."},
+    {"v": "s-close", "t": "Nobody in Particular."},
+    {"v": "s-close", "t": "Report what happened, not who you are."},
+    {"v": "s-close", "t": "And yes, this voice is Amazon Polly."}]}
 ]

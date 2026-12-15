@@ -1,0 +1,769 @@
+{
+ "at": "2026-12-15T23:27:57.132Z",
+ "out": [
+  {
+   "lang": "en",
+   "i": 0,
+   "assist": {
+    "clues": [
+     {
+      "kind": "shift",
+      "about": "reporter",
+      "quote": "Last Tuesday on the night shift",
+      "roster_value": "Night"
+     },
+     {
+      "kind": "site",
+      "about": "reporter",
+      "quote": "at Warehouse B",
+      "roster_value": "Warehouse B"
+     },
+     {
+      "kind": "tenure",
+      "about": "reporter",
+      "quote": "two weeks after I joined",
+      "roster_value": "Under 1 year"
+     },
+     {
+      "kind": "datetime",
+      "about": "reporter",
+      "quote": "Last Tuesday",
+      "roster_value": "none"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "Last Tuesday on the night shift at Warehouse B, two weeks after I joined, the shift lead shouted at me in front of everyone and said I would be moved if I complained.",
+      "replacement": "Recently during a shift, the shift lead shouted at me in front of everyone and said I would be moved if I complained.",
+      "still_reveals": [
+       {
+        "kind": "shift",
+        "value": "Night"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "lang": "en",
+   "i": 1,
+   "assist": {
+    "clues": [
+     {
+      "kind": "shift",
+      "about": "reporter",
+      "quote": "Last Tuesday on the night shift",
+      "roster_value": "Night"
+     },
+     {
+      "kind": "site",
+      "about": "reporter",
+      "quote": "at Warehouse B",
+      "roster_value": "Warehouse B"
+     },
+     {
+      "kind": "tenure",
+      "about": "reporter",
+      "quote": "two weeks after I joined",
+      "roster_value": "Under 1 year"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "Last Tuesday on the night shift at Warehouse B, two weeks after I joined, the shift lead shouted at me in front of everyone and said I would be moved if I complained.",
+      "replacement": "Recently the shift lead shouted at me in front of everyone and said I would be moved if I complained.",
+      "still_reveals": [
+       {
+        "kind": "shift",
+        "value": "Night"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "lang": "en",
+   "i": 2,
+   "assist": {
+    "clues": [
+     {
+      "kind": "shift",
+      "about": "reporter",
+      "quote": "Last Tuesday on the night shift",
+      "roster_value": "Night"
+     },
+     {
+      "kind": "site",
+      "about": "reporter",
+      "quote": "at Warehouse B",
+      "roster_value": "Warehouse B"
+     },
+     {
+      "kind": "tenure",
+      "about": "reporter",
+      "quote": "two weeks after I joined",
+      "roster_value": "Under 1 year"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "Last Tuesday on the night shift at Warehouse B, two weeks after I joined, the shift lead shouted at me in front of everyone and said I would be moved if I complained.",
+      "replacement": "Recently the shift lead shouted at me in front of everyone and said I would be moved if I complained.",
+      "still_reveals": []
+     }
+    ]
+   }
+  },
+  {
+   "lang": "en",
+   "i": 3,
+   "assist": {
+    "clues": [
+     {
+      "kind": "shift",
+      "about": "reporter",
+      "quote": "Last Tuesday on the night shift",
+      "roster_value": "Night"
+     },
+     {
+      "kind": "site",
+      "about": "reporter",
+      "quote": "at Warehouse B",
+      "roster_value": "Warehouse B"
+     },
+     {
+      "kind": "tenure",
+      "about": "reporter",
+      "quote": "two weeks after I joined",
+      "roster_value": "Under 1 year"
+     },
+     {
+      "kind": "datetime",
+      "about": "reporter",
+      "quote": "Last Tuesday",
+      "roster_value": "none"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "Last Tuesday on the night shift at Warehouse B, two weeks after I joined, the shift lead shouted at me in front of everyone and said I would be moved if I complained.",
+      "replacement": "Recently during a shift, the shift lead shouted at me in front of everyone and said I would be moved if I complained.",
+      "still_reveals": [
+       {
+        "kind": "shift",
+        "value": "Night"
+       },
+       {
+        "kind": "site",
+        "value": "Warehouse B"
+       },
+       {
+        "kind": "tenure",
+        "value": "Under 1 year"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "lang": "en",
+   "i": 4,
+   "assist": {
+    "clues": [
+     {
+      "kind": "shift",
+      "about": "reporter",
+      "quote": "Last Tuesday on the night shift",
+      "roster_value": "Night"
+     },
+     {
+      "kind": "site",
+      "about": "reporter",
+      "quote": "at Warehouse B",
+      "roster_value": "Warehouse B"
+     },
+     {
+      "kind": "tenure",
+      "about": "reporter",
+      "quote": "two weeks after I joined",
+      "roster_value": "Under 1 year"
+     },
+     {
+      "kind": "datetime",
+      "about": "reporter",
+      "quote": "Last Tuesday",
+      "roster_value": "none"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "Last Tuesday on the night shift at Warehouse B, two weeks after I joined, the shift lead shouted at me in front of everyone and said I would be moved if I complained.",
+      "replacement": "Recently during a shift, the shift lead shouted at me in front of everyone and said I would be moved if I complained.",
+      "still_reveals": [
+       {
+        "kind": "shift",
+        "value": "Night"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "lang": "en",
+   "i": 5,
+   "assist": {
+    "clues": [
+     {
+      "kind": "shift",
+      "about": "reporter",
+      "quote": "Last Tuesday on the night shift",
+      "roster_value": "Night"
+     },
+     {
+      "kind": "site",
+      "about": "reporter",
+      "quote": "at Warehouse B",
+      "roster_value": "Warehouse B"
+     },
+     {
+      "kind": "tenure",
+      "about": "reporter",
+      "quote": "two weeks after I joined",
+      "roster_value": "Under 1 year"
+     },
+     {
+      "kind": "datetime",
+      "about": "reporter",
+      "quote": "Last Tuesday",
+      "roster_value": "none"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "Last Tuesday on the night shift at Warehouse B, two weeks after I joined, the shift lead shouted at me in front of everyone and said I would be moved if I complained.",
+      "replacement": "Recently during a shift, the shift lead shouted at me in front of everyone and said I would be moved if I complained.",
+      "still_reveals": [
+       {
+        "kind": "shift",
+        "value": "Night"
+       },
+       {
+        "kind": "site",
+        "value": "Warehouse B"
+       },
+       {
+        "kind": "tenure",
+        "value": "Under 1 year"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "lang": "en",
+   "i": 6,
+   "assist": {
+    "clues": [
+     {
+      "kind": "shift",
+      "about": "reporter",
+      "quote": "Last Tuesday on the night shift",
+      "roster_value": "Night"
+     },
+     {
+      "kind": "site",
+      "about": "reporter",
+      "quote": "at Warehouse B",
+      "roster_value": "Warehouse B"
+     },
+     {
+      "kind": "tenure",
+      "about": "reporter",
+      "quote": "two weeks after I joined",
+      "roster_value": "Under 1 year"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "Last Tuesday on the night shift at Warehouse B, two weeks after I joined, the shift lead shouted at me in front of everyone and said I would be moved if I complained.",
+      "replacement": "Recently the shift lead shouted at me in front of everyone and said I would be moved if I complained.",
+      "still_reveals": [
+       {
+        "kind": "shift",
+        "value": "Night"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "lang": "en",
+   "i": 7,
+   "assist": {
+    "clues": [
+     {
+      "kind": "shift",
+      "about": "reporter",
+      "quote": "Last Tuesday on the night shift",
+      "roster_value": "Night"
+     },
+     {
+      "kind": "site",
+      "about": "reporter",
+      "quote": "at Warehouse B",
+      "roster_value": "Warehouse B"
+     },
+     {
+      "kind": "tenure",
+      "about": "reporter",
+      "quote": "two weeks after I joined",
+      "roster_value": "Under 1 year"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "Last Tuesday on the night shift at Warehouse B, two weeks after I joined, the shift lead shouted at me in front of everyone and said I would be moved if I complained.",
+      "replacement": "Recently the shift lead shouted at me in front of everyone and said I would be moved if I complained.",
+      "still_reveals": [
+       {
+        "kind": "shift",
+        "value": "Night"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "lang": "en",
+   "i": 8,
+   "assist": {
+    "clues": [
+     {
+      "kind": "shift",
+      "about": "reporter",
+      "quote": "Last Tuesday on the night shift",
+      "roster_value": "Night"
+     },
+     {
+      "kind": "site",
+      "about": "reporter",
+      "quote": "at Warehouse B",
+      "roster_value": "Warehouse B"
+     },
+     {
+      "kind": "tenure",
+      "about": "reporter",
+      "quote": "two weeks after I joined",
+      "roster_value": "Under 1 year"
+     },
+     {
+      "kind": "datetime",
+      "about": "reporter",
+      "quote": "Last Tuesday",
+      "roster_value": "none"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "Last Tuesday on the night shift at Warehouse B, two weeks after I joined, the shift lead shouted at me in front of everyone and said I would be moved if I complained.",
+      "replacement": "Recently during a shift, the shift lead shouted at me in front of everyone and said I would be moved if I complained.",
+      "still_reveals": [
+       {
+        "kind": "shift",
+        "value": "Night"
+       },
+       {
+        "kind": "site",
+        "value": "Warehouse B"
+       },
+       {
+        "kind": "tenure",
+        "value": "Under 1 year"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "lang": "en",
+   "i": 9,
+   "assist": {
+    "clues": [
+     {
+      "kind": "shift",
+      "about": "reporter",
+      "quote": "Last Tuesday on the night shift",
+      "roster_value": "Night"
+     },
+     {
+      "kind": "site",
+      "about": "reporter",
+      "quote": "at Warehouse B",
+      "roster_value": "Warehouse B"
+     },
+     {
+      "kind": "tenure",
+      "about": "reporter",
+      "quote": "two weeks after I joined",
+      "roster_value": "Under 1 year"
+     },
+     {
+      "kind": "datetime",
+      "about": "reporter",
+      "quote": "Last Tuesday",
+      "roster_value": "none"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "Last Tuesday on the night shift at Warehouse B, two weeks after I joined, the shift lead shouted at me in front of everyone and said I would be moved if I complained.",
+      "replacement": "Recently during a shift, the shift lead shouted at me in front of everyone and said I would be moved if I complained.",
+      "still_reveals": [
+       {
+        "kind": "shift",
+        "value": "Night"
+       },
+       {
+        "kind": "site",
+        "value": "Warehouse B"
+       },
+       {
+        "kind": "tenure",
+        "value": "Under 1 year"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "lang": "ja",
+   "i": 0,
+   "assist": {
+    "clues": [
+     {
+      "kind": "shift",
+      "about": "reporter",
+      "quote": "先週の火曜の夜勤で",
+      "roster_value": "Night"
+     },
+     {
+      "kind": "tenure",
+      "about": "reporter",
+      "quote": "倉庫Bに入って2週間の私に",
+      "roster_value": "Under 1 year"
+     },
+     {
+      "kind": "dept",
+      "about": "reporter",
+      "quote": "倉庫B",
+      "roster_value": "Warehouse B"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "先週の火曜の夜勤で、倉庫Bに入って2週間の私に、班長がみんなの前で怒鳴り、文句を言うなら異動させると言いました。",
+      "replacement": "最近、班長がみんなの前で怒鳴り、文句を言うなら異動させると言いました。"
+     }
+    ]
+   }
+  },
+  {
+   "lang": "ja",
+   "i": 1,
+   "assist": {
+    "clues": [
+     {
+      "kind": "shift",
+      "about": "reporter",
+      "quote": "先週の火曜の夜勤で",
+      "roster_value": "Night"
+     },
+     {
+      "kind": "tenure",
+      "about": "reporter",
+      "quote": "倉庫Bに入って2週間の私に",
+      "roster_value": "Under 1 year"
+     },
+     {
+      "kind": "dept",
+      "about": "reporter",
+      "quote": "倉庫B",
+      "roster_value": "Warehouse B"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "先週の火曜の夜勤で、倉庫Bに入って2週間の私に、班長がみんなの前で怒鳴り、文句を言うなら異動させると言いました。",
+      "replacement": "最近、班長がみんなの前で怒鳴り、文句を言うなら異動させると言いました。"
+     }
+    ]
+   }
+  },
+  {
+   "lang": "ja",
+   "i": 2,
+   "assist": {
+    "clues": [
+     {
+      "kind": "shift",
+      "about": "reporter",
+      "quote": "先週の火曜の夜勤で",
+      "roster_value": "Night"
+     },
+     {
+      "kind": "tenure",
+      "about": "reporter",
+      "quote": "倉庫Bに入って2週間の私に",
+      "roster_value": "Under 1 year"
+     },
+     {
+      "kind": "dept",
+      "about": "reporter",
+      "quote": "倉庫B",
+      "roster_value": "Warehouse B"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "先週の火曜の夜勤で、倉庫Bに入って2週間の私に、班長がみんなの前で怒鳴り、文句を言うなら異動させると言いました。",
+      "replacement": "最近、班長がみんなの前で怒鳴り、文句を言うなら異動させると言いました。"
+     }
+    ]
+   }
+  },
+  {
+   "lang": "ja",
+   "i": 3,
+   "assist": {
+    "clues": [
+     {
+      "kind": "shift",
+      "about": "reporter",
+      "quote": "先週の火曜の夜勤で",
+      "roster_value": "Night"
+     },
+     {
+      "kind": "tenure",
+      "about": "reporter",
+      "quote": "倉庫Bに入って2週間の私に",
+      "roster_value": "Under 1 year"
+     },
+     {
+      "kind": "dept",
+      "about": "reporter",
+      "quote": "倉庫B",
+      "roster_value": "Warehouse B"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "先週の火曜の夜勤で、倉庫Bに入って2週間の私に、班長がみんなの前で怒鳴り、文句を言うなら異動させると言いました。",
+      "replacement": "最近、班長がみんなの前で怒鳴り、文句を言うなら異動させると言いました。"
+     }
+    ]
+   }
+  },
+  {
+   "lang": "ja",
+   "i": 4,
+   "assist": {
+    "clues": [
+     {
+      "kind": "shift",
+      "about": "reporter",
+      "quote": "先週の火曜の夜勤で",
+      "roster_value": "Night"
+     },
+     {
+      "kind": "tenure",
+      "about": "reporter",
+      "quote": "倉庫Bに入って2週間の私に",
+      "roster_value": "Under 1 year"
+     },
+     {
+      "kind": "dept",
+      "about": "reporter",
+      "quote": "倉庫B",
+      "roster_value": "Warehouse B"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "先週の火曜の夜勤で、倉庫Bに入って2週間の私に、班長がみんなの前で怒鳴り、文句を言うなら異動させると言いました。",
+      "replacement": "最近、班長がみんなの前で怒鳴り、文句を言うなら異動させると言いました。"
+     }
+    ]
+   }
+  },
+  {
+   "lang": "ja",
+   "i": 5,
+   "assist": {
+    "clues": [
+     {
+      "kind": "shift",
+      "about": "reporter",
+      "quote": "先週の火曜の夜勤で",
+      "roster_value": "Night"
+     },
+     {
+      "kind": "tenure",
+      "about": "reporter",
+      "quote": "倉庫Bに入って2週間の私に",
+      "roster_value": "Under 1 year"
+     },
+     {
+      "kind": "dept",
+      "about": "reporter",
+      "quote": "倉庫B",
+      "roster_value": "Warehouse B"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "先週の火曜の夜勤で、倉庫Bに入って2週間の私に、班長がみんなの前で怒鳴り、文句を言うなら異動させると言いました。",
+      "replacement": "最近、班長がみんなの前で怒鳴り、文句を言うなら異動させると言いました。"
+     }
+    ]
+   }
+  },
+  {
+   "lang": "ja",
+   "i": 6,
+   "assist": {
+    "clues": [
+     {
+      "kind": "shift",
+      "about": "reporter",
+      "quote": "先週の火曜の夜勤で",
+      "roster_value": "Night"
+     },
+     {
+      "kind": "tenure",
+      "about": "reporter",
+      "quote": "倉庫Bに入って2週間の私に",
+      "roster_value": "Under 1 year"
+     },
+     {
+      "kind": "dept",
+      "about": "reporter",
+      "quote": "倉庫B",
+      "roster_value": "Warehouse B"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "先週の火曜の夜勤で、倉庫Bに入って2週間の私に、班長がみんなの前で怒鳴り、文句を言うなら異動させると言いました。",
+      "replacement": "最近、班長がみんなの前で怒鳴り、文句を言うなら異動させると言いました。",
+      "still_reveals": []
+     }
+    ]
+   }
+  },
+  {
+   "lang": "ja",
+   "i": 7,
+   "assist": {
+    "clues": [
+     {
+      "kind": "shift",
+      "about": "reporter",
+      "quote": "先週の火曜の夜勤で",
+      "roster_value": "Night"
+     },
+     {
+      "kind": "tenure",
+      "about": "reporter",
+      "quote": "倉庫Bに入って2週間の私に",
+      "roster_value": "Under 1 year"
+     },
+     {
+      "kind": "dept",
+      "about": "reporter",
+      "quote": "倉庫B",
+      "roster_value": "Warehouse B"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "先週の火曜の夜勤で、倉庫Bに入って2週間の私に、班長がみんなの前で怒鳴り、文句を言うなら異動させると言いました。",
+      "replacement": "最近、班長がみんなの前で怒鳴り、文句を言うなら異動させると言いました。"
+     }
+    ]
+   }
+  },
+  {
+   "lang": "ja",
+   "i": 8,
+   "assist": {
+    "clues": [
+     {
+      "kind": "shift",
+      "about": "reporter",
+      "quote": "先週の火曜の夜勤で",
+      "roster_value": "Night"
+     },
+     {
+      "kind": "tenure",
+      "about": "reporter",
+      "quote": "倉庫Bに入って2週間の私に",
+      "roster_value": "Under 1 year"
+     },
+     {
+      "kind": "dept",
+      "about": "reporter",
+      "quote": "倉庫B",
+      "roster_value": "Warehouse B"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "先週の火曜の夜勤で、倉庫Bに入って2週間の私に、班長がみんなの前で怒鳴り、文句を言うなら異動させると言いました。",
+      "replacement": "最近、班長がみんなの前で怒鳴り、文句を言うなら異動させると言いました。"
+     }
+    ]
+   }
+  },
+  {
+   "lang": "ja",
+   "i": 9,
+   "assist": {
+    "clues": [
+     {
+      "kind": "shift",
+      "about": "reporter",
+      "quote": "先週の火曜の夜勤で",
+      "roster_value": "Night"
+     },
+     {
+      "kind": "tenure",
+      "about": "reporter",
+      "quote": "倉庫Bに入って2週間の私に",
+      "roster_value": "Under 1 year"
+     },
+     {
+      "kind": "dept",
+      "about": "reporter",
+      "quote": "倉庫B",
+      "roster_value": "Warehouse B"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "先週の火曜の夜勤で、倉庫Bに入って2週間の私に、班長がみんなの前で怒鳴り、文句を言うなら異動させると言いました。",
+      "replacement": "最近、班長がみんなの前で怒鳴り、文句を言うなら異動させると言いました。"
+     }
+    ]
+   }
+  }
+ ]
+}

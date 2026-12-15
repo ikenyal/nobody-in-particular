@@ -1,4 +1,14 @@
-# 23 動画（Polly のナレーション、2026-12-14）
+# 23 動画（Polly のナレーション）
+
+## 今の動画（2026-12-16 に作り直し）
+
+- `docs/submission/video/out/nobody-in-particular.mp4`：**2分34秒**、1920×1080、H.264＋AAC。サムネイルは `out/thumbnail.png`。どちらも git には入れていない
+- これまでの作品と同じ型：2.5秒の表紙、Amazon Polly の **Brian**（英国英語・generative、us-east-1）、1文ずつの字幕を下の帯に焼き込み、最後に「And yes, this voice is Amazon Polly.」
+- 冒頭（1場面目）は**実際の操作の録画**（`record.mjs`）：見本の文を打つ → 赤 → 保存した言い換えを使う → 緑（20〜59人）。時刻どおりで早送りはしていない。矢印だけは、押す所が分かるように重ねた
+- 作り方：`node record.mjs && node capture.mjs && node photo.mjs && node slides.mjs && AWS_PROFILE=… node build.mjs`
+- 声の聞こえ方は確かめていない（Claude は音を聞けない）
+
+以下は最初の版（2分03秒、声は Ruth）の記録。
 
 PLAN.md 9章。3分未満・「AWS Amplify your Ideas Competition のために作った」と言う・説明文の先頭に `#AWSAmplifyCompetition`。
 

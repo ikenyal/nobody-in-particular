@@ -5,11 +5,87 @@ import * as cc from '@nip/case-crypto'
 import type { Kind } from './cases'
 import type { CaseDeadlines } from './deadlines'
 import type { ExecOverview } from './exec'
+import type { Assist } from './meter'
 
 export const SAMPLE = {
   en: 'Last Tuesday on the night shift at Warehouse B, two weeks after I joined, the shift lead shouted at me in front of everyone and said I would be moved if I complained. (fictional)',
   ja: '先週の火曜の夜勤で、倉庫Bに入って2週間の私に、班長がみんなの前で怒鳴り、文句を言うなら異動させると言いました。（架空）',
 } as const
+
+/**
+ * 見本の文に対して AI（Amazon Nova 2 Lite）が実際に返した答え（2026-12-16、1回目の応答をそのまま保存）。
+ * 入口の数字を誰が見ても同じにするために使う。生の AI は答えが揺れる（英語の見本で10回：5人未満4回・24人5回・120人1回。results/README.md）
+ */
+export const SAMPLE_ASSIST: Record<'en' | 'ja', Assist> = {
+  "en": {
+    "clues": [
+      {
+        "kind": "shift",
+        "about": "reporter",
+        "quote": "Last Tuesday on the night shift",
+        "roster_value": "Night"
+      },
+      {
+        "kind": "site",
+        "about": "reporter",
+        "quote": "at Warehouse B",
+        "roster_value": "Warehouse B"
+      },
+      {
+        "kind": "tenure",
+        "about": "reporter",
+        "quote": "two weeks after I joined",
+        "roster_value": "Under 1 year"
+      },
+      {
+        "kind": "datetime",
+        "about": "reporter",
+        "quote": "Last Tuesday",
+        "roster_value": "none"
+      }
+    ],
+    "rewrites": [
+      {
+        "quote": "Last Tuesday on the night shift at Warehouse B, two weeks after I joined, the shift lead shouted at me in front of everyone and said I would be moved if I complained.",
+        "replacement": "Recently during a shift, the shift lead shouted at me in front of everyone and said I would be moved if I complained.",
+        "still_reveals": [
+          {
+            "kind": "shift",
+            "value": "Night"
+          }
+        ]
+      }
+    ]
+  },
+  "ja": {
+    "clues": [
+      {
+        "kind": "shift",
+        "about": "reporter",
+        "quote": "先週の火曜の夜勤で",
+        "roster_value": "Night"
+      },
+      {
+        "kind": "tenure",
+        "about": "reporter",
+        "quote": "倉庫Bに入って2週間の私に",
+        "roster_value": "Under 1 year"
+      },
+      {
+        "kind": "dept",
+        "about": "reporter",
+        "quote": "倉庫B",
+        "roster_value": "Warehouse B"
+      }
+    ],
+    "rewrites": [
+      {
+        "quote": "先週の火曜の夜勤で、倉庫Bに入って2週間の私に、班長がみんなの前で怒鳴り、文句を言うなら異動させると言いました。",
+        "replacement": "最近、班長がみんなの前で怒鳴り、文句を言うなら異動させると言いました。"
+      }
+    ]
+  }
+}
 
 export interface PracticeCase {
   id: string

@@ -1,6 +1,6 @@
 # 24 定期アクセス（2026-12-16）
 
-無料プランでは、どのブランチも7日使われないとバックエンド全体が止まり、`backend resume` まで戻らない（Amplify スキル `backend-environments.md`）。審査中に止まらないよう、1日1回 DB を読む。
+無料プランでは、どのブランチも7日使われないとバックエンド全体が止まり、`backend resume` まで戻らない（Amplify スキル `backend-environments.md`）。審査中に止まらないよう、1日2回 DB を読む。
 
 - `.github/workflows/keepalive.yml`：毎日 06:23（日本時間）と手動。GitHub Actions なので AWS のリソースは増えない。権限は `contents: read` だけ、checkout はコミットの SHA で固定
 - `app/scripts/keepalive.mjs`：公開画面の JS から接続先と公開用の鍵を読み、`meter_table`（架空の組織図の人数表）を1回呼び、人数が120かを確かめる。だめなら間を空けて計4回試し、失敗で終わる

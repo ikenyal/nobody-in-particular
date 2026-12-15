@@ -1,4 +1,4 @@
-// アプリの画面を撮る：node capture.mjs（preview の /try。架空の見本文だけ。AI の確認を1回押す）
+// アプリの画面を撮る：node capture.mjs（preview の /try。架空の見本文だけ。言い換えは保存した AI の答え。AI は呼ばない）
 import { openBrowser } from './cdp.mjs'
 const URL = 'https://preview-isdf--nobody-in-particular.amplify.app/try?tour=1'
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
@@ -10,7 +10,7 @@ await p.scrollTo('What happened', 40)
 await p.shot('shots/01a-red.png')
 log('01a', await p.eval(`document.querySelector('.meter-k')?.innerText`))
 
-await p.click('Check with AI for clues the rules missed', 500)
+await p.click('Show a safer wording', 500)
 for (let i = 0; i < 30; i++) {
   if (await p.eval(`!![...document.querySelectorAll('button')].find((b) => b.innerText.startsWith('Use all of these wordings') || b.innerText.startsWith('Use this wording'))`)) break
   await sleep(500)

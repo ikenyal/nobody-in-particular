@@ -5,9 +5,10 @@ import { applyAll, askAssist, carryClues, checkedRewrites, clueId, cluesOf, load
 /**
  * 通報文の下に出す、特定しやすさのメーター。
  * 規則の判定はこのブラウザの中だけ。AI の補いは、本人がボタンを押したときだけ本文を送る。
+ * saved：見本の文のときだけ、保存した AI の答えを使うボタンも出す（何も送らない）。
  * 言い換えは自動では当てはめない。本人が「この言い方にする」を押したときだけ onRewrite で本文を変える。
  */
-export default function Meter({ text, onRewrite, forSummary = false }: { text: string; onRewrite: (next: string) => void; forSummary?: boolean }) {
+export default function Meter({ text, onRewrite, forSummary = false, saved }: { text: string; onRewrite: (next: string) => void; forSummary?: boolean; saved?: Assist }) {
   const { t, errorMessage } = useI18n()
   const [notMe, setNotMe] = useState<ReadonlySet<string>>(new Set())
   const [table, setTable] = useState<MeterTable | null>(null)
@@ -47,6 +48,13 @@ export default function Meter({ text, onRewrite, forSummary = false }: { text: s
     })
   }
 
+  function onSaved() {
+    if (!saved) return
+    setAssist(saved)
+    setAssistText(text)
+    setCarried([])
+  }
+
   async function onAsk() {
     setAiBusy(true)
     setAiError(null)
@@ -66,7 +74,16 @@ export default function Meter({ text, onRewrite, forSummary = false }: { text: s
   // 規則はそれを拾えないので、AI の確認の後に本文が変わったら、もう一度 AI で確かめるよう促す（自動では送らない）
   const stale = assist !== null && assistText !== null && assistText !== text
 
-  const people = (k: number | null, total: number) => (k === null ? t('meter.lt5', { total: String(total) }) : t('meter.k', { k: String(k), total: String(total) }))
+  // サーバーの表の人数は幅の下の端（migrations/20261216090000）。名前があるときの1人だけは、そのままの数
+  const people = (k: number | null, total: number) => {
+    const p = { k: String(k), total: String(total) }
+    if (k === null) return t('meter.lt5', p)
+    if (k === total) return t('meter.all', p)
+    const i = table?.bands?.indexOf(k) ?? -1
+    if (i < 0) return t('meter.k', p)
+    const next = table?.bands?.[i + 1]
+    return next === undefined ? t('meter.bandTop', p) : t('meter.band', { ...p, to: String(next - 1) })
+  }
 
   return (
     <section className={`meter${now ? ` meter-${now.level}` : ''}`} aria-live="polite">
@@ -124,6 +141,12 @@ export default function Meter({ text, onRewrite, forSummary = false }: { text: s
         </div>
       )}
       {assist && !stale && rewrites.length === 0 && <p className="note">{t('meter.ai.done')}</p>}
+      {saved && !assist && (
+        <div className="ai-ask">
+          <button type="button" className="primary" onClick={onSaved}>{t('meter.saved.button')}</button>
+          <p className="note">{t('meter.saved.note')}</p>
+        </div>
+      )}
       <div className="ai-ask">
         <button type="button" className={stale ? 'primary' : 'secondary'} onClick={onAsk} disabled={aiBusy}>
           {aiBusy ? t('meter.ai.busy') : stale ? t('meter.ai.recheck') : assist ? t('meter.ai.again') : t('meter.ai.button')}

@@ -26,6 +26,8 @@ export function toRosterQueries(clues: Clue[]): RosterQuery[];
 export function level(k: number | null, clues: Clue[]): 'red' | 'yellow' | 'green';
 export interface MeterTable {
   total: number;
+  /** 人数の幅の下の端（例 [5, 20, 60]）。cells の k はこのどれか、または全体の人数 */
+  bands?: number[];
   cells: { dept: string | null; site: string | null; shift: string | null; tenure: string | null; k: number | null }[];
 }
 /** いちばん小さい人数。null は5人未満 */

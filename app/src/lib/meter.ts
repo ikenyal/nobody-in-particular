@@ -14,7 +14,7 @@ export function loadMeterTable(): Promise<MeterTable> {
     const { data, error } = await backend.rpc('meter_table')
     if (error) throw backendError(error)
     const t = data as MeterTable
-    return { total: Number(t.total), cells: t.cells.map((c) => ({ ...c, k: c.k === null ? null : Number(c.k) })) }
+    return { total: Number(t.total), bands: t.bands, cells: t.cells.map((c) => ({ ...c, k: c.k === null ? null : Number(c.k) })) }
   })().catch((e) => {
     tablePromise = null
     throw e
