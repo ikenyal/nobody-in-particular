@@ -1,5 +1,5 @@
 {
-  "note": "測定用の架空の通報文30件・2セット目（英語15・日本語15）。人物・会社・出来事はすべて架空。1セット目（cases.json）は規則と言い換えの調整に使ったので、記事の数字はこちらを使う。規則を足した後（05654d1）、測る前にコミットした。規則を作る人と文を書く人が同じ（Claude）なので、規則が拾える書き方に寄る偏りは避けきれない。言い回しは1セット目とわざと変えた。正解の付け方は cases.json と同じ（本文から読み取れる、書いた人の属性）。",
+  "note": "測定用の架空の通報文30件・2セット目（英語15・日本語15）。人物・会社・出来事はすべて架空。1セット目（cases.json）は規則と言い換えの調整に使ったので、記事の数字はこちらを使う。規則を足した後（7d09c2e）、測る前にコミットした。規則を作る人と文を書く人が同じ（Claude）なので、規則が拾える書き方に寄る偏りは避けきれない。言い回しは1セット目とわざと変えた。正解の付け方は cases.json と同じ（本文から読み取れる、書いた人の属性）。",
   "cases": [
     { "id": "n01", "lang": "en", "text": "During my first month on the graveyard shift at Warehouse A, a coworker kept grabbing my arm. (fictional)",
       "reporter": [{"kind": "tenure", "value": "Under 1 year"}, {"kind": "shift", "value": "Night"}, {"kind": "site", "value": "Warehouse A"}], "other": [] },
