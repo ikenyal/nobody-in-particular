@@ -1,0 +1,18 @@
+# 無料プランのバックエンドが7日無アクセスで止まるのを防ぐ（中身は app/scripts/keepalive.mjs）。
+# 審査が終わったら消す。production に出したら、その URL も足す。
+name: keepalive
+on:
+  schedule:
+    - cron: '23 21 * * *' # 毎日 06:23（日本時間）
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - run: node app/scripts/keepalive.mjs
