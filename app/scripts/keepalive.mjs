@@ -1,9 +1,9 @@
-// 無料プランのバックエンドは7日使われないと止まる。1日1回、DB を1回だけ読んで止まらないようにする。
+// 無料プランのバックエンドは7日使われないと止まる。1日2回、DB を1回だけ読んで止まらないようにする。
 //   node scripts/keepalive.mjs [画面の URL]
 // - 接続先と公開用の鍵は、公開している画面の JS から毎回読む（リポジトリに置かない。デプロイで鍵が変わっても動く）
 // - 読むのは meter_table（架空の組織図の人数表。だれでも読める）だけ。通報・操作履歴・AI には触れない
 // - 画面を開くだけでは CDN が答えて DB に届かないので、返った人数まで確かめる。だめなら 1 で終わり、GitHub が失敗を知らせる
-const site = new URL(process.argv[2] ?? 'https://preview-isdf--nobody-in-particular.amplify.app')
+const site = new URL(process.argv[2] ?? 'https://nobody-in-particular.amplify.app')
 const TRIES = 4
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 

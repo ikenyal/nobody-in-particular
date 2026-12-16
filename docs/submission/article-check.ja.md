@@ -6,7 +6,7 @@
 
 - ~~ライセンス~~ → **Apache-2.0**（2026-12-16 Kento が決定。`LICENSE` と README の最後）。
 - ~~Git の履歴の書き換え~~ → 済み（2026-12-16、`docs/evidence/25-review.md`）。
-- **提出に使う URL**（preview のままか、production か）。
+- ~~提出に使う URL~~ → **production**（https://nobody-in-particular.amplify.app、2026-12-16 Kento が決定、`docs/evidence/26-production.md`）。
 - **1・2セット目の③の判定**（`app/eval/judged.json`・`judged-set2.json`）。記事では「仮の判定」と書いています。間に合わなければ、見出しを3〜6セット目（120件）に切り替えます（19%→5% は同じ）。
 - **一人称の文が合っているか**：「What I would do differently: start from reports written by people」は Claude の案です。本人の考えと違えば直します。
 

@@ -1,5 +1,7 @@
 # 24 定期アクセス（2026-12-16）
 
+> 2026-12-16：読む先を production に変えた。7日で止まるかはアプリのバックエンド全体で数えるので、1か所を読めば preview も止まらない。
+
 無料プランでは、どのブランチも7日使われないとバックエンド全体が止まり、`backend resume` まで戻らない（Amplify スキル `backend-environments.md`）。審査中に止まらないよう、1日2回 DB を読む。
 
 - `.github/workflows/keepalive.yml`：毎日 06:23（日本時間）と手動。GitHub Actions なので AWS のリソースは増えない。権限は `contents: read` だけ、checkout はコミットの SHA で固定

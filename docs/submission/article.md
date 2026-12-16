@@ -90,7 +90,7 @@ The whole app is one Amplify Gen 3 app: a React and Vite front end, a small Node
 A few choices that may help others:
 
 1. **Row level security on every table, private tables behind functions.** Tables that hold keys, logs or photos are in a private schema with no grants at all. They can only be reached through `security definer` functions that check membership first. The access log can only be added to.
-2. **A permission test that logs in as every role.** [`scripts/rls-check.mjs`](../../app/scripts/rls-check.mjs) creates a reporter and several staff accounts, for example intake staff A, summary-only member B, outsider C and executive D. It calls the real Data API on the preview backend and checks what each one can and cannot do. Every feature added checks to it, and it is now at 205, all passing. It found real bugs: an executive count that could single out one case, a log that recorded what was submitted instead of what was stored, and a draft that the database accepted too long after sending.
+2. **A permission test that logs in as every role.** [`scripts/rls-check.mjs`](../../app/scripts/rls-check.mjs) creates a reporter and several staff accounts, for example intake staff A, summary-only member B, outsider C and executive D. It calls the real Data API on the preview backend and checks what each one can and cannot do. Every feature added checks to it, and it is now at 205, all passing. It creates test users and cases, so we never run it on production. Before we relied on production, [a second script](../../app/scripts/permission-diff.mjs) compared every grant, policy, function and constraint in the two databases, and found no difference. The permission test found real bugs: an executive count that could single out one case, a log that recorded what was submitted instead of what was stored, and a draft that the database accepted too long after sending.
 3. **Bedrock through an Amplify integration.** The `/api` server gets its model and region from the integration, so there is no key in the code. It passes text through once and stores or logs nothing. The cost cap is in the database: a function that only the server can call, which refuses after 30 calls a minute, 300 an hour or 1,500 a day for the whole app. It does not record who called, because an IP address next to a report's time would be a clue.
 4. **Ciphertext bound to its place.** Every encrypted field carries its case, field name, key generation and row as authenticated data. If the server swaps two messages, or puts one case's text into another case, decryption fails instead of showing the wrong thing.
 5. **Hosting a single-page app and an API together.** With an API, opening `/report` directly returned 404 until we added a rewrite per page. After a deploy, a page that was already open kept calling the old `/api` until it was reloaded.
@@ -128,7 +128,7 @@ Workplace efficiency (#workplace-efficiency).
 
 ## Links
 
-- Live app: https://preview-isdf--nobody-in-particular.amplify.app (60-second tour: `/try?tour=1`)
+- Live app: https://nobody-in-particular.amplify.app (60-second tour: `/try?tour=1`)
 - Repository (Apache-2.0): _to be added when public_
 - Video: _to be added_
 

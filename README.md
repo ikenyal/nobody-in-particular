@@ -5,8 +5,8 @@
 Built for the **AWS Amplify your Ideas** competition, on AWS Amplify Gen 3.
 Category: #workplace-efficiency
 
-- Live app (preview): https://preview-isdf--nobody-in-particular.amplify.app
-- Try it in 60 seconds, with no sign-in (nothing is stored; text leaves the page only if you press the AI check): https://preview-isdf--nobody-in-particular.amplify.app/try?tour=1
+- Live app: https://nobody-in-particular.amplify.app
+- Try it in 60 seconds, with no sign-in (nothing is stored; text leaves the page only if you press the AI check): https://nobody-in-particular.amplify.app/try?tour=1
 - Demo video: _to be added_
 
 > Everything in this repository is fictional: the company, the 120-person org chart, the staff accounts and every report.
@@ -92,7 +92,7 @@ Browser (React + Vite)
 - **Guessing a reporter's password does not work in practice.** The app makes it: 100 random bits. Wrong guesses are also stopped after 10 in 15 minutes per receipt number, without locking out the real reporter.
 - **Ciphertext is bound to its place.** Each field is bound to its case, field name, key generation and row. A server that swaps ciphertexts between cases or fields makes decryption fail.
 - **Removing a member rotates the keys.** Remaining members get new keys. The removed member can still read what they could read before. We say so instead of hiding it.
-- **Tests.** The permission test logs in as each role and calls the real Data API on the preview backend, with 205 checks that all pass. Other test suites:
+- **Tests.** The permission test logs in as each role and calls the real Data API on the preview backend, with 205 checks that all pass. It creates test users and cases, so it never runs on production. Instead, [`permission-diff.mjs`](app/scripts/permission-diff.mjs) compares every table, grant, policy, function and constraint in the two databases. They are identical. Other test suites:
   - case-crypto: 22
   - meter: 28
   - image-clean: 7

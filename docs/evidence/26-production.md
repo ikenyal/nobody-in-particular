@@ -1,0 +1,14 @@
+# 26 production へのデプロイ（2026-12-16、Kento の指示）
+
+- URL：https://nobody-in-particular.amplify.app （提出に使う）。デプロイ `qo14leru9n`、マイグレーション25件
+- AI：既存の Bedrock の連携 `nip_meter_nova` を production にもつないだ。回数の上限は preview と別に数える（1日1,500回、費用は最大で1日約1ドル）
+- 回数の制限に使う秘密の値は production 用に新しく作った。DB にはハッシュだけを入れた（デプロイの後に `private.server_tokens` を更新。マイグレーションの値は preview 用）
+- `app/scripts/permission-diff.mjs preview production`：表18・列81・方針8・関数39・制約72・スキーマ2で違い 0
+- 未ログインで実際に呼んだ：通報・メッセージ・担当者・鍵などの表は読めず、書けない。`llm_take`（違う値）・`meter_k`・`exec_overview` も呼べない
+- ブラウザで `/try?tour=1` を通した：赤 → 言い換え → 20〜59人 → 練習の送信 → 担当者 → 役員。AI の確認も 200（1.0〜1.8秒）
+- 権限テスト `rls-check.mjs` は production では流さない（試験用の利用者と案件を作るため）
+- 無料プランのまま。計算の枠（月100 BCU 時間）は preview と production で共有する
+
+## 残り
+
+- 担当者がいないので、`/report` は「今は送信できません」と出る。Kento が担当者の利用者と鍵を作る（パスワードは Claude が扱わない）
