@@ -12,6 +12,8 @@
 - [ ] production の `/try?tour=1` を、英語と日本語で最後まで試した
 - [ ] 記事を Kento が読んだ。1・2セット目の判定を確かめたか、見出しを3〜6セット目に切り替えた
 - [ ] 全履歴に秘密と個人の情報が無い（gitleaks と、伏せた語の検索）
+- [ ] **コンペに参加登録（Join）済み**：コンペのページに「あなたのプロジェクト」のタブが出る。記事を書いただけでは提出にならない
+- [ ] Builder Center のプロフィール（氏名、国、写真、自己紹介）と LinkedIn の表記がそろっている。入賞の確認で、居住国・年齢・勤務先を突き合わせることがある（規約）
 - [ ] 参加の条件（18歳以上、Builder Center のプロフィール、対象外の国と Amazon の社員・家族でない、1人1作品）
 
 ## 1. リポジトリを公開する ★
@@ -26,17 +28,21 @@
 - [ ] YouTube に「公開」で上げる（限定公開は不可）：`docs/submission/video/out/nobody-in-particular.mp4`（2分36秒。3分未満）
 - [ ] 説明文は `docs/submission/video-script.md` のもの。**先頭が `#AWSAmplifyCompetition`**
 - [ ] 字幕 `out/captions.srt`（英語）と、サムネイル `out/thumbnail.png` を付ける
+- [ ] 公開の画面の設定：「子ども向けではない」を選ぶ。合成コンテンツの申告は Kento が決める（声は Amazon Polly の合成音声。過去の作品と同じ扱いにそろえる）
 - [ ] 動画の中でコンペの名前を声で言っている（済み：0:25）
-- [ ] README と記事の「to be added」を動画の URL に替えて push する
+- [ ] README と記事の「to be added」を動画の URL に替えて push する（残っているのはこの2か所だけ。アプリとリポジトリの URL は記入済み）
+- [ ] 記事の Links の3つ（アプリ＝production、リポジトリ、動画）が正しい
 
 ## 3. 記事（プロジェクト）を公開する ★
 
 - 題：`Nobody in Particular: removing your name isn't anonymity`
-- 説明：`A whistleblowing desk that counts how many coworkers your report points to, suggests safer wording, and encrypts each case so the people who run it can't read it.`
+- 説明：`A whistleblowing desk that counts how many coworkers your report points to, suggests safer wording, and encrypts it so the people who run the app can't read it.`
 
 - [ ] `docs/submission/article.md` の本文を貼る。先頭の `#` の題は、題の欄と重なるので外す
 - [ ] 画像2枚は、記事の `![…]` の行を消して「Insert image」で入れる（代替テキストも写す）：`docs/submission/images/architecture.png`、`agent-toolkit-proof.png`
-- [ ] カテゴリのタグ `#workplace-efficiency` を付ける
+- [ ] 題は60字、説明は160字を超えると警告が出る（今は題56字、説明160字）
+- [ ] カテゴリのタグ `#workplace-efficiency` を付ける。タグは最大5件
+- [ ] 「エンドポイントまたはライブデモ」の欄：**その日のコンペのページの指定に合わせる**。指定が無ければアプリの URL（`https://nobody-in-particular.amplify.app/try?tour=1`）。過去に、動画の URL を入れる指定の回があった
 - [ ] 記事がコンペのプロジェクトとして登録されている（記事を公開しただけで終わっていない）
 
 規約で記事に要るもの（どれが欠けても失格になりうる）：
@@ -55,12 +61,15 @@
 
 ## 4. ログインしていないブラウザで確かめる
 
+- 公開の直後1〜2分は「ページが見つかりません」になることがある。少し待ってから見る
 - [ ] 記事の本文、表、画像2枚が見える。リンクを全部開いた（切れているものが無い）
 - [ ] 動画が再生できる
 - [ ] アプリが開き、`/try?tour=1` が動く
 
 ## 5. 提出した後
 
+- [ ] 提出した時点のコミットにタグを付けて push する（例：`submission-2027-01-13`）
+- **審査の間は、main とアプリを変えない。** 直したいことはブランチに置く。変えるのは、決勝の手直しの期間か、アプリが止まったときだけ。定期アクセスはコミットしないので、そのままでよい
 - 審査は 2027-01-16〜02-12。決勝に残ると講評が届き、**1週間で手直しできる**。その間もアプリは動いている必要がある
 - [ ] 週に1回、定期アクセスの成功と、`aws amplifygen3 app get` の状態が READY で BCU 時間に余裕があることを見る
 - [ ] 発表まで、アプリ・データベース・AWS のアカウントを止めない。プランやアカウントの設定も変えない

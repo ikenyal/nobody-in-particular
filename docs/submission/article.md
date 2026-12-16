@@ -22,7 +22,7 @@ The law is moving the same way in more than one place. Japan's amended Whistlebl
 
 **For the person reporting**, three things happen before anything is sent.
 
-1. **An identifiability meter counts the people who match what you wrote.** It reads clues such as department, site, shift, time at the company, dates and "I was the only one there". It checks each clue against the org chart and shows the result as a number with a colour: "fewer than 5 of 120" in red, "between 20 and 59 of 120" in green.
+1. **An identifiability meter counts the people who match what you wrote.** It reads clues such as department, site, shift, time at the company, dates and "I was the only one there". It checks each clue against the org chart and shows the result as a number with a colour: "fewer than 5 of 120" in red, "between 20 and 59 of 120" in green. Between 5 and 19 is amber. A date or time moves the colour one step towards red, because it can narrow the group further.
    - The counting uses rules that run in your browser.
    - Only if you press a button, an AI (Amazon Nova 2 Lite on Amazon Bedrock) reads the text once to add clues the rules missed, and to suggest a safer wording for each sentence.
 2. **A suggested rewrite is counted again before you see it.** If the new sentence does not make you harder to identify, it is not shown. The AI can add clues, but it can never remove one. Whatever the AI answers, the warning never gets weaker.
