@@ -93,7 +93,8 @@ export default function Meter({ text, onRewrite, forSummary = false, saved }: { 
       {table && now && (
         <>
           <p className="meter-k">{people(now.k, table.total)}</p>
-          <p>{t(`meter.level.${now.level}`)}</p>
+          {/* 黄色は2通り：人数が20人未満か、人数は多いが日時がある（packages/meter の level）。理由に合う文を出す */}
+          <p>{t(now.level === 'yellow' && (now.k ?? 0) >= 20 ? 'meter.level.yellowDate' : `meter.level.${now.level}`)}</p>
           {clues.some((c) => c.kind === 'name' && c.counted) && <p className="meter-stale">{t('meter.name')}</p>}
           {stale && <p className="meter-stale">{t('meter.ai.stale')}</p>}
         </>

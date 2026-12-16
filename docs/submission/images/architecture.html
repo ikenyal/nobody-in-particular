@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8"><style>
+*{box-sizing:border-box}body{margin:0;width:1280px;height:720px;background:#f8f7f4;color:#1d2433;font-family:-apple-system,"Helvetica Neue",sans-serif;position:relative;overflow:hidden}
+h1{position:absolute;left:44px;top:24px;font-size:30px;margin:0}
+.b{position:absolute;background:#fff;border:2px solid #c9cfda;border-radius:12px;padding:16px 20px}.b h2{font-size:22px;margin:0 0 8px}.b p,.b li{font-size:17px;line-height:1.42;margin:0}.b ul{margin:0;padding-left:20px}
+.br{border-color:#245c2a}.br h2{color:#245c2a}.aw{position:absolute;left:640px;top:86px;width:596px;height:540px;border:2px dashed #8a93a8;border-radius:16px}.aw>span{position:absolute;left:18px;top:-13px;background:#f8f7f4;padding:0 8px;font-size:18px;font-weight:600;color:#4a5570}
+svg{position:absolute;inset:0}.t{font:600 16px -apple-system,"Helvetica Neue",sans-serif;fill:#1d2433}.s{font-weight:400;fill:#4a5570}
+.f{position:absolute;left:44px;bottom:22px;right:44px;font-size:17px;color:#4a5570}</style>
+<h1>Reports are encrypted before they leave the browser</h1>
+<div class="aw"><span>One AWS account: an Amplify Gen 3 app and Amazon Bedrock</span></div>
+<div class="b br" style="left:44px;top:100px;width:372px;height:512px"><h2>Browser (React + Vite)</h2>
+<p style="margin-bottom:6px"><b>Reporter</b></p><ul><li>Meter: rules find clues and count matching people</li><li>Photos redrawn, hidden data removed</li><li>Report encrypted with three keys: report, summary, name</li></ul>
+<p style="margin:18px 0 6px"><b>Intake staff</b></p><ul><li>Private key unlocked with a password, in the browser</li><li>Each person opens only what their keys allow</li></ul>
+<p style="margin:18px 0 6px"><b>Executives</b></p><ul><li>Counts only, up to the end of last month</li></ul></div>
+<div class="b" style="left:666px;top:112px;width:544px;height:286px"><h2>Backend: managed Postgres, sign-in, Data API</h2><ul><li>Report text, messages and photos only as ciphertext</li><li>Row level security on every table</li><li>Private tables only through functions that check membership</li><li>Append-only access log, visible to every case member</li><li>Public headcount table in bands; groups under 5 left out</li><li>Caps on AI calls, counted in SQL</li></ul></div>
+<div class="b" style="left:666px;top:446px;width:258px;height:158px"><h2>/api (Node)</h2><p>Passes text to the AI once. Never stores or logs it. No keys in code.</p></div>
+<div class="b" style="left:1000px;top:446px;width:210px;height:166px;border-color:#8a5a00"><h2 style="color:#8a5a00;font-size:20px;white-space:nowrap">Amazon Bedrock</h2><p>Nova 2 Lite finds missed clues, suggests wording</p></div>
+<svg viewBox="0 0 1280 720" fill="none"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1d2433"/></marker></defs>
+<g stroke="#1d2433" stroke-width="2.5"><path d="M418 240H664" marker-end="url(#a)" marker-start="url(#a)"/><path d="M418 520H664" stroke-dasharray="7 6" marker-end="url(#a)" marker-start="url(#a)"/><path d="M926 520H998" marker-end="url(#a)" marker-start="url(#a)"/><path d="M795 444V400" marker-end="url(#a)"/></g>
+<text class="t" x="436" y="226">Ciphertext, wrapped keys</text><text class="t" x="436" y="486">Plain text, only if the</text><text class="t" x="436" y="506">reporter presses a button</text><text class="t s" x="808" y="428">checks the cap first</text></svg>
+<div class="f">A scheduled GitHub Actions job reads the fictional headcount table twice a day, so the free-plan backend is not paused.</div>

@@ -5,7 +5,7 @@
 Built for the **AWS Amplify your Ideas** competition, on AWS Amplify Gen 3.
 Category: #workplace-efficiency
 
-- Live app: https://nobody-in-particular.amplify.app
+- Live app: <https://nobody-in-particular.amplify.app>
 - Try it in 60 seconds, with no sign-in (nothing is stored; text leaves the page only if you press the AI check): https://nobody-in-particular.amplify.app/try?tour=1
 - Demo video: _to be added_
 
@@ -67,6 +67,8 @@ In the EU, [Directive 2019/1937](https://eur-lex.europa.eu/eli/dir/2019/1937/oj/
 
 ## How it is built
 
+![Architecture: the browser encrypts each report, the Amplify backend stores only its ciphertext, and text reaches Amazon Bedrock only if the reporter presses a button](docs/submission/images/architecture.png)
+
 ```text
 Browser (React + Vite)
   ├─ @nip/case-crypto  WebCrypto: AES-GCM per field, RSA-OAEP per member, PBKDF2 for passwords
@@ -92,7 +94,7 @@ Browser (React + Vite)
 - **Guessing a reporter's password does not work in practice.** The app makes it: 100 random bits. Wrong guesses are also stopped after 10 in 15 minutes per receipt number, without locking out the real reporter.
 - **Ciphertext is bound to its place.** Each field is bound to its case, field name, key generation and row. A server that swaps ciphertexts between cases or fields makes decryption fail.
 - **Removing a member rotates the keys.** Remaining members get new keys. The removed member can still read what they could read before. We say so instead of hiding it.
-- **Tests.** The permission test logs in as each role and calls the real Data API on the preview backend, with 205 checks that all pass. It creates test users and cases, so it never runs on production. Instead, [`permission-diff.mjs`](app/scripts/permission-diff.mjs) compares every table, grant, policy, function and constraint in the two databases. They are identical. Other test suites:
+- **Tests.** The permission test logs in as each role and calls the real Data API on the preview backend, with 205 checks that all pass (last run on 16 December 2026). It creates test users and cases, so it never runs on production. Instead, [`permission-diff.mjs`](app/scripts/permission-diff.mjs) compares every table, grant, policy, function and constraint in the two databases. They are identical. Other test suites:
   - case-crypto: 22
   - meter: 28
   - image-clean: 7
@@ -109,6 +111,15 @@ Browser (React + Vite)
   - It knows only the org chart. It does not know shift rotas, badge logs or who your friends are.
   - Faces, name tags and windows in a photo can still identify you.
 - **The AI triage draft is attached by the reporter's browser.** The server cannot prove that the AI made it unchanged. The staff screen says so.
+
+## Parts you can reuse
+
+Each has a short README with an example and the traps we hit.
+
+- [`case-crypto`](app/packages/case-crypto/README.md): per-case encryption with separate keys for separate readers
+- [`meter`](app/packages/meter/README.md): find identifying clues in a report and count who matches
+- [`image-clean`](app/packages/image-clean/README.md): remove hidden data from photos, and check that it is gone
+- [`scripts`](app/scripts/README.md): permission tests for every role, a permission diff between environments, and an attack on small-count tables
 
 ## Running it
 
@@ -131,9 +142,11 @@ node scripts/rls-check.mjs preview   # permission tests against the deployed bac
 
 - **Hosting and backend.** The Amplify free plan. On the free plan, a backend that has not been used for 7 days is paused, so a [GitHub Actions job](.github/workflows/keepalive.yml) reads the fictional headcount table twice a day.
 - **AI.** One meter check sends about 1,650 input tokens and receives about 170 output tokens. At the Tokyo on-demand price for Nova 2 Lite ($0.000396 per 1K input, $0.003311 per 1K output tokens, AWS Price List, December 2026), that is about **$0.0012 per check**. We have not confirmed that the `jp.` cross-region profile is billed at the same rate.
-- **Cost cap.** Calls are capped in the database for the whole app (30 per minute, 300 per hour, 1,500 per day).
+- **Cost cap.** Calls are capped in the database for the whole app (30 per minute, 300 per hour, 500 per day). Builds and server code share 5 vCPU-hours a month on the free plan, so the daily cap also protects that allowance.
 
 ## Evidence
+
+The proof that the Amplify skill from the AWS Agent Toolkit was installed and used is in [`27-agent-toolkit-proof.md`](docs/evidence/27-agent-toolkit-proof.md).
 
 Every step was recorded as it was built, in Japanese, in [`docs/evidence/`](docs/evidence/). It covers the commands that were run, the test results, the review findings and how each was fixed. [`docs/HANDOFF.md`](docs/HANDOFF.md) is the running log.
 

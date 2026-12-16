@@ -1,7 +1,3 @@
-<!-- 提出用の記事の下書き（英語）。主張と出どころの確認表（日本語）は article-check.ja.md。公開は Kento の OK の後
-題（55字）：Nobody in Particular: removing your name isn't anonymity
-説明：A whistleblowing desk that counts how many coworkers your report points to, suggests safer wording, and encrypts each case so the people who run it can't read it. -->
-
 # Nobody in Particular: removing your name isn't anonymity
 
 *Built for the AWS Amplify your Ideas competition, on AWS Amplify Gen 3 · #workplace-efficiency*
@@ -39,9 +35,9 @@ You also choose who may see your name: nobody, the intake staff only, or also th
 **For the staff**, a case is a small encrypted room.
 
 - **Who sees what depends on the keys each person holds.** A case has three keys: one for the report and messages, one for a summary, and one for the reporter's name. When a member adds someone, they choose how much that person sees: everything, the report without the name, or a summary only. The new person receives only those keys. A bug in the screen cannot show a summary-only member the report, because their browser never has the key to it.
-- **Every member sees the access log.** Every time someone opens a case, a photo or the messages, it is written to a log that cannot be changed and that every member can read.
+- **Every member sees the access log.** Each time someone opens a case, a photo or the messages, it goes into a log that nobody can edit in the app.
 - **The deadline clock tracks Japanese legal deadlines**, such as the 20 days to tell the reporter whether the case will be investigated and the reports due after a personal data leak. Each one shows its legal basis.
-- **An optional AI triage draft suggests the kind of report, the teams to involve and urgent signs.** The reporter has to ask for it. It is made before encryption and then encrypted together with the report. The staff decide.
+- **An optional AI triage draft suggests the kind of report, the teams to involve and urgent signs.** The reporter has to ask for it. The staff decide.
 
 **For executives**, there are only numbers. Cases by kind and month are counted only up to the end of last month, so a case that arrived yesterday cannot be picked out.
 
@@ -81,19 +77,29 @@ The meter is not perfect.
 - After rewriting, it was more optimistic than the grader 3 times. One of those was "no colleagues were there that time", which the rules did not read as "alone". Checking the rewritten text with the AI again brought that set to zero.
 - 3 rewrites changed the meaning of the report. Rewrites with grammar problems were more common. The reporter always sees the rewrite and decides whether to use it.
 
-These are fictional reports and a fictional org chart, so the numbers do not prove the effect at a real company. AI wrote and graded all of them, which is the biggest limit of this measurement. Every number, its source and the command to run it again are in [`results/README.md`](../../results/README.md).
+These are fictional reports and a fictional org chart, so the numbers do not prove the effect at a real company. AI wrote and graded all of them, which is the biggest limit of this measurement. Every number, its source and the command to run it again are in [`results/README.md`](https://github.com/ikenyal/nobody-in-particular/blob/main/results/README.md).
 
 ## How it is built on Amplify Gen 3
 
-The whole app is one Amplify Gen 3 app: a React and Vite front end, a small Node `/api` served by the same hosting, and the Amplify Gen 3 backend (managed Postgres, sign-in and a Data API). I built it with Claude Code and the Amplify skill from the AWS Agent Toolkit. Production deploys always stop for a human to say yes.
+The whole app is one Amplify Gen 3 app: a React and Vite front end, a small Node `/api` served by the same hosting, and the Amplify Gen 3 backend (managed Postgres, sign-in and a Data API).
+
+![Architecture: the browser encrypts each report; the Amplify backend stores only ciphertext of it; text reaches Amazon Bedrock only if the reporter presses a button](https://raw.githubusercontent.com/ikenyal/nobody-in-particular/main/docs/submission/images/architecture.png)
 
 A few choices that may help others:
 
 1. **Row level security on every table, private tables behind functions.** Tables that hold keys, logs or photos are in a private schema with no grants at all. They can only be reached through `security definer` functions that check membership first. The access log can only be added to.
-2. **A permission test that logs in as every role.** [`scripts/rls-check.mjs`](../../app/scripts/rls-check.mjs) creates a reporter and several staff accounts, for example intake staff A, summary-only member B, outsider C and executive D. It calls the real Data API on the preview backend and checks what each one can and cannot do. Every feature added checks to it, and it is now at 205, all passing. It creates test users and cases, so we never run it on production. Before we relied on production, [a second script](../../app/scripts/permission-diff.mjs) compared every grant, policy, function and constraint in the two databases, and found no difference. The permission test found real bugs: an executive count that could single out one case, a log that recorded what was submitted instead of what was stored, and a draft that the database accepted too long after sending.
-3. **Bedrock through an Amplify integration.** The `/api` server gets its model and region from the integration, so there is no key in the code. It passes text through once and stores or logs nothing. The cost cap is in the database: a function that only the server can call, which refuses after 30 calls a minute, 300 an hour or 1,500 a day for the whole app. It does not record who called, because an IP address next to a report's time would be a clue.
+2. **A permission test that logs in as every role.** [`scripts/rls-check.mjs`](https://github.com/ikenyal/nobody-in-particular/blob/main/app/scripts/rls-check.mjs) creates a reporter and several staff accounts, for example intake staff A, summary-only member B, outsider C and executive D. It calls the real Data API on the preview backend and checks what each one can and cannot do. Every feature added checks to it, and it is now at 205, all passing (last run on 16 December 2026). It creates test users and cases, so we never run it on production. Before we relied on production, [a second script](https://github.com/ikenyal/nobody-in-particular/blob/main/app/scripts/permission-diff.mjs) compared every grant, policy, function and constraint in the two databases, and found no difference. The permission test found real bugs: an executive count that could single out one case, a log that recorded what was submitted instead of what was stored, and a draft that the database accepted too long after sending.
+3. **Bedrock through an Amplify integration.** The `/api` server gets its model and region from the integration, so there is no key in the code. It passes text through once and stores or logs nothing. The cost cap is in the database: a function that only the server can call, which refuses after 30 calls a minute, 300 an hour or 500 a day for the whole app. It does not record who called, because an IP address next to a report's time would be a clue.
 4. **Ciphertext bound to its place.** Every encrypted field carries its case, field name, key generation and row as authenticated data. If the server swaps two messages, or puts one case's text into another case, decryption fails instead of showing the wrong thing.
-5. **Hosting a single-page app and an API together.** With an API, opening `/report` directly returned 404 until we added a rewrite per page. After a deploy, a page that was already open kept calling the old `/api` until it was reloaded.
+5. **Hosting a single-page app and an API together.** With an API in the same app, opening `/report` directly returned 404 until we added a rewrite for each page.
+
+## Agent Toolkit proof
+
+I built this app with Claude Code and the Amplify skill from the AWS Agent Toolkit. The agent used the skill to create the app and to deploy the front end, the database migrations and the Bedrock integration. Production deploys always stop for a human to say yes.
+
+![Session output: the Amplify skill is installed with aws agent-toolkit add-skill, loaded by Claude Code, and used to create and deploy the app to preview and production](https://raw.githubusercontent.com/ikenyal/nobody-in-particular/main/docs/submission/images/agent-toolkit-proof.png)
+
+Longer excerpts from the session are in [the proof file](https://github.com/ikenyal/nobody-in-particular/blob/main/docs/evidence/27-agent-toolkit-proof.md).
 
 ## A tip for other builders: hiding small numbers is not enough
 
@@ -101,7 +107,7 @@ The meter needs a public table of group sizes. We hid every group under five, an
 
 Then a review asked what the table itself gives away. So we attacked it. If Sales has 30 people and all but one of its groups are published, the hidden group is a subtraction away. **All 74 hidden groups could be worked out exactly.**
 
-The fix has two parts. Sizes are now published as bands, so there is nothing exact to subtract from. Groups under five are left out completely, because even a "hidden" row says that someone is there. After that, the same attack pins down none of the 74, and no warning or rewrite changed across our 180 reports. This holds for our fictional org chart. Another company's chart needs the same check, so [the attack is a script](../../app/scripts/table-attack.py).
+The fix has two parts. Sizes are now published as bands, so there is nothing exact to subtract from. Groups under five are left out completely, because even a "hidden" row says that someone is there. After that, the same attack pins down none of the 74, and no warning or rewrite changed across our 180 reports. This holds for our fictional org chart. Another company's chart needs the same check, so [the attack is a script](https://github.com/ikenyal/nobody-in-particular/blob/main/app/scripts/table-attack.py).
 
 If your app shows counts of people, try to subtract your way back before someone else does.
 
@@ -119,7 +125,7 @@ If your app shows counts of people, try to subtract your way back before someone
 
 ## What it costs to run
 
-- **Hosting and backend.** The app runs on the Amplify free plan, with no monthly fee. On the free plan, a backend that has not been used for 7 days is paused, so a small scheduled job reads the database every day to keep it awake during judging.
+- **Hosting and backend.** The app runs on the Amplify free plan, with no monthly fee. On the free plan, a backend that has not been used for 7 days is paused, so a small scheduled job reads the database twice a day to keep it awake during judging. Builds and server code also share 5 vCPU-hours a month. An AI check has used about half a second of CPU, so the cap of 500 a day keeps even a busy month well under that.
 - **AI.** About **$0.0012 per check**, so 1,000 checks cost about a dollar. That is 1,650 input and 170 output tokens on Nova 2 Lite at the Tokyo on-demand list price. We have not confirmed that the `jp.` cross-region profile is billed at the same rate. The triage draft is a single call of a similar size.
 
 ## Category
@@ -128,8 +134,8 @@ Workplace efficiency (#workplace-efficiency).
 
 ## Links
 
-- Live app: https://nobody-in-particular.amplify.app (60-second tour: `/try?tour=1`)
-- Repository (Apache-2.0): _to be added when public_
+- Live app: [nobody-in-particular.amplify.app](https://nobody-in-particular.amplify.app), or start with the [60-second tour](https://nobody-in-particular.amplify.app/try?tour=1)
+- Repository (Apache-2.0): [github.com/ikenyal/nobody-in-particular](https://github.com/ikenyal/nobody-in-particular)
 - Video: _to be added_
 
 *Everything in the app and in this article is fictional: the company, the people and the reports. Nothing here is legal advice. The law was checked in the current text from Japan's e-Gov law API.*
