@@ -1,8 +1,9 @@
 // いつもの型の動画を作る：AWS_PROFILE=… node build.mjs
-// - 表紙（無音 2.5 秒）→ 場面。声は Amazon Polly の Brian（英国英語・generative、us-east-1）
+// - 表紙（題名を読む。約2.5秒）→ 場面。声は Amazon Polly の Brian（英国英語・generative、us-east-1）
 // - 1文ずつ読ませ、前後の無音を削って 0.75 秒の間でつなぐ。字幕と画面の切り替えは、その文の音声の実際の長さに合わせる
 // - 字幕は下の帯（200px）に焼き込む。この Mac の ffmpeg に文字を描く機能が無いので、帯ごと Chrome で画像にする
-// - 音声は文ごとに audio/ に取っておく（generative は毎回少し変わるので、同じ文は作り直さない）
+// - 文の頭と終わりは滑らかに消し、全体に -66dB ほどの環境音を敷く（完全な無音だと、再生機器によって声の出だしが「プツッ」と鳴る）
+// - 音声は文ごとに audio/ に取っておく（generative は毎回少し変わるので、同じ文は作り直さない。作り直すときは scenes.json の take を変える。take があるものは圧縮の少ない ogg）
 // 入力：scenes.json、shots/*.png（capture.mjs・photo.mjs・slides.mjs）と shots/rec-*.mp4（record.mjs。冒頭の録画） 出力：out/nobody-in-particular.mp4、out/captions.srt
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
@@ -27,14 +28,15 @@ const esc = (s) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>':
 mkdirSync('audio', { recursive: true })
 mkdirSync('out/seg', { recursive: true })
 
-function speak(text) {
-  const base = `audio/${VOICE}-${createHash('sha1').update(`${VOICE}|${text}`).digest('hex').slice(0, 16)}`
-  if (!existsSync(`${base}.mp3`)) {
+function speak(text, take) {
+  const ext = take ? 'ogg' : 'mp3'
+  const base = `audio/${VOICE}-${createHash('sha1').update(`${VOICE}|${text}${take ? `|${take}` : ''}`).digest('hex').slice(0, 16)}`
+  if (!existsSync(`${base}.${ext}`)) {
     run('aws', ['polly', 'synthesize-speech', '--region', 'us-east-1', '--engine', 'generative', '--voice-id', VOICE,
-      '--output-format', 'mp3', '--sample-rate', '24000', '--text', text, `${base}.mp3`])
+      '--output-format', take ? 'ogg_vorbis' : 'mp3', '--sample-rate', '24000', '--text', text, `${base}.${ext}`])
   }
   const cut = `silenceremove=start_periods=1:start_threshold=-45dB:start_silence=${EDGE}`
-  ff('-i', `${base}.mp3`, '-af', `${cut},areverse,${cut},areverse`, '-ar', '48000', '-ac', '1', `${base}.wav`)
+  ff('-i', `${base}.${ext}`, '-af', `${cut},afade=t=in:d=0.01,areverse,${cut},afade=t=in:d=0.03,areverse`, '-ar', '48000', '-ac', '1', `${base}.wav`)
   return `${base}.wav`
 }
 
@@ -65,17 +67,14 @@ for (const s of JSON.parse(readFileSync('scenes.json', 'utf8'))) {
   const frames = [] // [画像, 秒, 画面の名前]
   const audio = [] // ffmpeg の入力と間
   let total
-  if (s.silent) {
-    frames.push([await frame(s.id, s.visual, null), s.silent, s.visual])
-    total = s.silent
-  } else {
+  {
     let t = LEAD
     for (const [i, l] of s.lines.entries()) {
-      const wav = speak(l.say ?? l.t)
+      const wav = speak(l.say ?? l.t, l.take)
       const d = dur(wav)
       const last = i === s.lines.length - 1
       const secs = d + (i === 0 ? LEAD : 0) + (last ? TAIL : GAP)
-      frames.push([await frame(`${s.id}-${i}`, l.v, l.t), secs, l.v])
+      frames.push([await frame(`${s.id}-${i}`, l.v, l.bare ? null : l.t), secs, l.v])
       audio.push([wav, t])
       srt.push(`${srt.length + 1}\n${stamp(t0 + t)} --> ${stamp(t0 + t + d)}\n${l.t}\n`)
       t += d + GAP
@@ -112,6 +111,7 @@ writeFileSync('out/captions.srt', srt.join('\n'))
 writeFileSync('out/seg/all.txt', segs.map((f) => `file '${f}'`).join('\n') + '\n')
 // 最後に全体を1回で書き出す（場面ごとの形式の違いで再生が止まるのを防ぐ）
 ff('-f', 'concat', '-safe', '0', '-i', 'out/seg/all.txt',
-  '-vf', `fade=t=in:st=0:d=0.3,fade=t=out:st=${(t0 - 0.6).toFixed(2)}:d=0.6,format=yuv420p`, '-af', `afade=t=out:st=${(t0 - 0.4).toFixed(2)}:d=0.4`,
+  '-f', 'lavfi', '-i', `anoisesrc=r=48000:color=brown:seed=7:duration=${t0.toFixed(2)}`,
+  '-filter_complex', `[0:v]fade=t=in:st=0:d=0.3,fade=t=out:st=${(t0 - 0.6).toFixed(2)}:d=0.6,format=yuv420p[v];[1:a]highpass=f=60,lowpass=f=1500,volume=-50.4dB[n];[0:a][n]amix=inputs=2:duration=first:normalize=0,afade=t=in:d=0.3,afade=t=out:st=${(t0 - 0.4).toFixed(2)}:d=0.4[a]`, '-map', '[v]', '-map', '[a]',
   '-r', '30', '-c:v', 'libx264', '-crf', '18', '-c:a', 'aac', '-b:a', '160k', '-map_metadata', '-1', '-movflags', '+faststart', 'out/nobody-in-particular.mp4')
 console.log('length', dur('out/nobody-in-particular.mp4').toFixed(1), 's')

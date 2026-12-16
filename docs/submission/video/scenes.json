@@ -1,5 +1,6 @@
 [
-  {"id": "00-cover", "silent": 2.5, "visual": "s-cover"},
+  {"id": "00-cover", "lines": [
+    {"v": "s-cover", "t": "Nobody in Particular.", "bare": true}]},
   {"id": "01-meter", "lines": [
     {"v": "rec-type", "t": "This report has no name in it."},
     {"v": "rec-type", "t": "But \"last Tuesday, the night shift at Warehouse B, two weeks after I joined\" points to fewer than five people in a company of a hundred and twenty.", "say": "But last Tuesday, the night shift at Warehouse B, two weeks after I joined... points to fewer than five people in a company of a hundred and twenty."},
@@ -28,11 +29,11 @@
   {"id": "07-tests", "lines": [
     {"v": "s-tests", "t": "It runs on Amplify Gen 3: managed Postgres with row level security on every table, and Amazon Bedrock through an Amplify integration, with no keys in the code."},
     {"v": "s-tests", "t": "A permission test logs in as every role and calls the real API."},
-    {"v": "s-tests", "t": "Two hundred and five checks, all passing."}]},
+    {"v": "s-tests", "t": "Two hundred and five checks, all passing.", "take": 2}]},
   {"id": "08-close", "lines": [
-    {"v": "s-cost", "t": "It runs on the free plan, and an AI check costs about a tenth of a cent."},
-    {"v": "s-cost", "t": "And it says plainly what it cannot protect."},
-    {"v": "s-close", "t": "Nobody in Particular."},
-    {"v": "s-close", "t": "Report what happened, not who you are."},
-    {"v": "s-close", "t": "And yes, this voice is Amazon Polly."}]}
+    {"v": "s-cost", "t": "It runs on the free plan, and an AI check costs about a tenth of a cent.", "take": 2},
+    {"v": "s-cost", "t": "And it says plainly what it cannot protect.", "take": 2},
+    {"v": "s-close", "t": "Nobody in Particular.", "take": 2},
+    {"v": "s-close", "t": "Report what happened, not who you are.", "take": 2},
+    {"v": "s-close", "t": "And yes, this voice is Amazon Polly.", "take": 2}]}
 ]

@@ -17,7 +17,7 @@ Nobody in Particular: a whistleblowing desk that helps reporters stay anonymous,
 
 | 場面 | 画面 | 字幕・Narration |
 |---|---|---|
-| 00-cover | 表紙（無音 2.5 秒） | — |
+| 00-cover | 表紙（約2.5秒） | Nobody in Particular. |
 | 01-meter | `rec-type` | This report has no name in it. |
 | 01-meter | `rec-type` | But "last Tuesday, the night shift at Warehouse B, two weeks after I joined" points to fewer than five people in a company of a hundred and twenty. |
 | 01-meter | `rec-accept` | Accept a safer wording, and the meter counts again. |

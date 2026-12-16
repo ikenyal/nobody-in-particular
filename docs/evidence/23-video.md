@@ -3,7 +3,7 @@
 ## 今の動画（2026-12-16 に作り直し）
 
 - `docs/submission/video/out/nobody-in-particular.mp4`：**2分34秒**、1920×1080、H.264＋AAC。サムネイルは `out/thumbnail.png`。どちらも git には入れていない
-- これまでの作品と同じ型：2.5秒の表紙、Amazon Polly の **Brian**（英国英語・generative、us-east-1）、1文ずつの字幕を下の帯に焼き込み、最後に「And yes, this voice is Amazon Polly.」
+- これまでの作品と同じ型：2.5秒の表紙（この作品では題名を読む）、Amazon Polly の **Brian**（英国英語・generative、us-east-1）、1文ずつの字幕を下の帯に焼き込み、最後に「And yes, this voice is Amazon Polly.」
 - 冒頭（1場面目）は**実際の操作の録画**（`record.mjs`）：見本の文を打つ → 赤 → 保存した言い換えを使う → 緑（20〜59人）。時刻どおりで早送りはしていない。矢印だけは、押す所が分かるように重ねた
 - 作り方：`node record.mjs && node capture.mjs && node photo.mjs && node slides.mjs && AWS_PROFILE=… node build.mjs`
 - 声の聞こえ方は確かめていない（Claude は音を聞けない）
@@ -55,3 +55,10 @@ node capture.mjs && node photo.mjs && node slides.mjs && node build.mjs
 - Kento さんが見て確かめる（声、速さ、画面の見やすさ、言っていることが正しいか）
 - 公開（YouTube など）は Kento さんの OK の後。説明文は `video-script.md` にある
 - 権限テストのスライドの行は日本語のまま（「Test names are in Japanese」と注記）
+
+## 音の直し（2026-12-16、Kento の指摘：表紙の無音が気になる、2:16・2:19・末尾にノイズ？）
+
+- 測った結果：つなぎ目の段差は -60〜-90dB で、聞こえる大きさではない。別の音の混入も見つからない。**原因は特定できていない**（生成音声のざらつきか、完全な無音からの立ち上がりで再生機器が鳴る音と見ている）
+- 表紙で題名を読む。2:12 から末尾の6文は ogg（mp3 より圧縮が少ない）で作り直した（`scenes.json` の `take`）
+- 文の頭 10ms・終わり 30ms を滑らかに。文の間は完全な無音（-140dB）をやめ、約 -66dB の環境音を敷いた
+- 長さ 154.0 秒、音量 -23.1 LUFS（前と同じ）、最後まで再生できる。耳での確認は Kento
