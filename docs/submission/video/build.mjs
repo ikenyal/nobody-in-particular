@@ -3,6 +3,7 @@
 // - 1文ずつ読ませ、前後の無音を削って 0.75 秒の間でつなぐ。字幕と画面の切り替えは、その文の音声の実際の長さに合わせる
 // - 字幕は下の帯（200px）に焼き込む。この Mac の ffmpeg に文字を描く機能が無いので、帯ごと Chrome で画像にする
 // - 文の頭と終わりは滑らかに消し、全体に -66dB ほどの環境音を敷く（完全な無音だと、再生機器によって声の出だしが「プツッ」と鳴る）
+// - say に <speak>…</speak> を書くと、間（break）を指定できる。引用の前に間を置いて、声だけでも引用と分かるようにするのに使う
 // - 音声は文ごとに audio/ に取っておく（generative は毎回少し変わるので、同じ文は作り直さない。作り直すときは scenes.json の take を変える。take があるものは圧縮の少ない ogg）
 // 入力：scenes.json、shots/*.png（capture.mjs・photo.mjs・slides.mjs）と shots/rec-*.mp4（record.mjs。冒頭の録画） 出力：out/nobody-in-particular.mp4、out/captions.srt
 import { execFileSync } from 'node:child_process'
@@ -33,7 +34,7 @@ function speak(text, take) {
   const base = `audio/${VOICE}-${createHash('sha1').update(`${VOICE}|${text}${take ? `|${take}` : ''}`).digest('hex').slice(0, 16)}`
   if (!existsSync(`${base}.${ext}`)) {
     run('aws', ['polly', 'synthesize-speech', '--region', 'us-east-1', '--engine', 'generative', '--voice-id', VOICE,
-      '--output-format', take ? 'ogg_vorbis' : 'mp3', '--sample-rate', '24000', '--text', text, `${base}.${ext}`])
+      '--output-format', take ? 'ogg_vorbis' : 'mp3', '--sample-rate', '24000', '--text-type', text.startsWith('<speak>') ? 'ssml' : 'text', '--text', text, `${base}.${ext}`])
   }
   const cut = `silenceremove=start_periods=1:start_threshold=-45dB:start_silence=${EDGE}`
   ff('-i', `${base}.${ext}`, '-af', `${cut},afade=t=in:d=0.01,areverse,${cut},afade=t=in:d=0.03,areverse`, '-ar', '48000', '-ac', '1', `${base}.wav`)

@@ -3,7 +3,8 @@
     {"v": "s-cover", "t": "Nobody in Particular.", "bare": true}]},
   {"id": "01-meter", "lines": [
     {"v": "rec-type", "t": "This report has no name in it."},
-    {"v": "rec-type", "t": "But \"last Tuesday, the night shift at Warehouse B, two weeks after I joined\" points to fewer than five people in a company of a hundred and twenty.", "say": "But last Tuesday, the night shift at Warehouse B, two weeks after I joined... points to fewer than five people in a company of a hundred and twenty."},
+    {"v": "rec-type", "t": "But it does say: \"Last Tuesday, the night shift at Warehouse B, two weeks after I joined.\"", "say": "<speak>But it does say: <break time=\"600ms\"/> Last Tuesday. The night shift at Warehouse B. Two weeks after I joined.</speak>", "take": 1},
+    {"v": "rec-type", "t": "Those clues point to fewer than five people in a company of a hundred and twenty.", "take": 1},
     {"v": "rec-accept", "t": "Accept a safer wording, and the meter counts again."},
     {"v": "rec-accept", "t": "Now at least twenty people match."}]},
   {"id": "02-title", "lines": [
