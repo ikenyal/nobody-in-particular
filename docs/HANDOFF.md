@@ -95,7 +95,7 @@
 
 ## 2回目のレビューへの対応（2026-12-16）
 
-- 済み：R2（`evidence/27-agent-toolkit-proof.md` と画像）、R3（記事の絶対 URL、日本語のコメントを外した）、R4（文言と動画の冒頭）、R5（日付）、R6（`submission/checklist.md`）、S2（部品の README）、S3（`results/README.md`。指示は変えていない）、S5、S6（`submission/images/`）
-- 一部：R1（届いた先と使用量は確かめた。定時の自動実行と、コンソールの使用量の画面はまだ）、S4（1日の上限 500 回は preview だけ）
+- 済み：R2（`evidence/27-agent-toolkit-proof.md` と画像）、R3（記事の絶対 URL、日本語のコメントを外した）、R4（文言と動画の冒頭）、R5（日付）、R6（`submission/checklist.md`）、S2（部品の README）、S3（`results/README.md`。指示は変えていない）、S4（1日の上限 500 回）、S5、S6（`submission/images/`）
+- 一部：R1（届いた先と使用量は確かめた。定時の自動実行と、コンソールの使用量の画面はまだ）
 - まだ：S1（人が書いた事例。利用規約の確認から）
-- production へのデプロイは Kento の OK 待ち：メーターの文言と、マイグレーション `20261216120000`
+- production に反映済み（`evidence/26-production.md`）：メーターの文言と、マイグレーション `20261216120000`

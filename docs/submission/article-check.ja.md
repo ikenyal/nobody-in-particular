@@ -34,7 +34,7 @@
 | メーターが判定より甘かった 2/180、言い換えの後に甘かった 3/180、意味が変わった 3/180 | `report*.md` の合計 | 済 |
 | 書き手と判定者（1・2は Claude、3〜6は Nova Pro と独立のエージェント） | `15-meter-30.md` の3回目・5回目・6回目 | 済 |
 | 権限テスト 205 件すべて合格 | `scripts/rls-check.mjs preview`、2026-12-16 | 済 |
-| LLM の上限（1分30・1時間300・1日500）、呼んだ人を記録しない | `14-meter-ai.md`、`migrations/20261216120000_llm_daily_cap_500.sql` | 済。**production には未反映（1日1500のまま）** |
+| LLM の上限（1分30・1時間300・1日500）、呼んだ人を記録しない | `14-meter-ai.md`、`migrations/20261216120000_llm_daily_cap_500.sql` | 済（production にも反映、2026-12-16） |
 | 計算の枠は月 5 vCPU 時間で、使った CPU 時間をビルドとサーバーで共用。AI の確認1回は約0.5秒 | AWS の料金の文書、CloudWatch の `ComputeCpuTime`（21.7秒／42回）。`24-keepalive.md` | 済 |
 | スキルを入れて使った証拠 | `27-agent-toolkit-proof.md`（このセッションの出力） | 済 |
 | Nova 2 Lite の東京のオンデマンド価格（入力 $0.000396／1K、出力 $0.003311／1K） | AWS Price List API（`AmazonBedrock`、`APN1-Nova2.0Lite-input-tokens`／`-output-tokens`）、2026-12-14 取得 | 済。**`jp.` の推論プロファイルがこの単価で課金されるかは未確認** |
