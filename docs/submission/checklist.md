@@ -6,7 +6,7 @@
 
 ## 0. 公開の前に
 
-- [ ] 定期アクセスの自動実行（event が `schedule`）が成功している：`gh run list -R ikenyal/nobody-in-particular`
+- [x] 定期アクセスの自動実行（event が `schedule`）が成功している：`gh run list -R ikenyal/nobody-in-particular`（12-16〜18 に4回成功。予定より3〜10時間遅れて動く）
 - [ ] Amplify のコンソールの使用量の画面で、計算の枠（月 5 vCPU 時間）の残りを見た
 - [ ] production が最新：画面の文言、AI の1日の上限 500 回。`node scripts/permission-diff.mjs preview production` の違いが 0
 - [ ] production の `/try?tour=1` を、英語と日本語で最後まで試した
