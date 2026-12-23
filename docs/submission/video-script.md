@@ -1,6 +1,6 @@
 # 動画の台本（3分未満、ナレーションは Amazon Polly）
 
-- 決まり（PLAN.md 9章）：3分未満。動画の中で「AWS Amplify your Ideas Competition のために作った」と言う。説明文の先頭に `#AWSAmplifyCompetition`
+- 決まり（PLAN.md 9章）：3分未満。動画の中で「AWS Amplify Your Ideas Competition のために作った」と言う。説明文の先頭に `#AWSAmplifyCompetition`
 - ナレーションは英語（下の **Narration**）。できあがりは2分36秒。正本は `video/scenes.json`
 - 画面はすべて架空のデータ。preview の `/try?tour=1`（ログイン不要）と、通報の画面（送信はしない）
   - 担当者・役員の画面は、`/try` の担当者・役員のタブで見せる（本物の担当者のパスワードを使わない）
@@ -23,7 +23,7 @@ Nobody in Particular: a whistleblowing desk that helps reporters stay anonymous,
 | 01-meter | `rec-type` | Those clues point to fewer than five people in a company of a hundred and twenty. |
 | 01-meter | `rec-accept` | Accept a safer wording, and the meter counts again. |
 | 01-meter | `rec-accept` | Now at least twenty people match. |
-| 02-title | `s-title` | This is Nobody in Particular, built for the AWS Amplify your Ideas Competition. |
+| 02-title | `s-title` | This is Nobody in Particular, built for the AWS Amplify Your Ideas Competition. |
 | 02-title | `s-title` | It is a whistleblowing desk that helps people report without giving themselves away, even to the people who run it. |
 | 03-problem | `s-problem` | On a hundred and eighty fictional reports, removing the name still left nineteen percent narrowed to fewer than five people. |
 | 03-problem | `s-problem` | With the meter's rewrites, two percent. |

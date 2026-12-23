@@ -8,6 +8,7 @@
 - 作り方：`node record.mjs && node capture.mjs && node photo.mjs && node slides.mjs && AWS_PROFILE=… node build.mjs`
 - 2026-12-23：測り直しに合わせ、「five percent」を「two percent」に、数字のスライド・費用のスライド・サムネイルを作り直した。ほかの声は保存した音声のまま
 - 2026-12-23：5.47・12.47・21.63秒で、録画の部分が1コマだけ暗くなっていた（Kento が見つけた）。録画を途中から読むと最初のコマの時刻が0より後になるため。`build.mjs` で `setpts=PTS-STARTPTS` を足して直した。`blackdetect`（d=0.01、pic_th=0.90、pix_th=0.12）で出るのは最初と最後のフェードだけ。音声・字幕・コマ数（4685）は前と同じ
+- 2026-12-23：コンペ名の表記を、ページの題に合わせて「Amplify Your Ideas」に（表紙・題名のスライド・字幕・サムネイル）。`scenes.json` のその行は、`say` に前の文を残して同じ音声を使う。音声とコマ数は前の動画と同じ
 - 声の聞こえ方は確かめていない（Claude は音を聞けない）
 
 以下は最初の版（2分03秒、声は Ruth）の記録。

@@ -8,7 +8,7 @@
     {"v": "rec-accept", "t": "Accept a safer wording, and the meter counts again."},
     {"v": "rec-accept", "t": "Now at least twenty people match."}]},
   {"id": "02-title", "lines": [
-    {"v": "s-title", "t": "This is Nobody in Particular, built for the AWS Amplify your Ideas Competition."},
+    {"v": "s-title", "t": "This is Nobody in Particular, built for the AWS Amplify Your Ideas Competition.", "say": "This is Nobody in Particular, built for the AWS Amplify your Ideas Competition."},
     {"v": "s-title", "t": "It is a whistleblowing desk that helps people report without giving themselves away, even to the people who run it."}]},
   {"id": "03-problem", "lines": [
     {"v": "s-problem", "t": "On a hundred and eighty fictional reports, removing the name still left nineteen percent narrowed to fewer than five people."},

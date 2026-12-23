@@ -1,7 +1,7 @@
 # Where every number comes from
 
 Every number in the [article](../docs/submission/article.md), the [README](../README.md) and the video, with its source and the command that reproduces it.
-All reports, people and org charts are fictional. Commands run from `app/`.
+The company, its people and the reports in sets 1–7 are fictional. The NASA reports in [Reports written by people](#reports-written-by-people) are real, and their text is not in this repository. Commands run from `app/`.
 
 ## Headline: how many reports point to fewer than 5 of 120 people
 

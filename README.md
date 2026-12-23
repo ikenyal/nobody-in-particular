@@ -2,14 +2,14 @@
 
 **A whistleblowing desk that helps reporters stay anonymous, even from the people who run it.**
 
-Built for the **AWS Amplify your Ideas** competition, on AWS Amplify Gen 3.
+Built for the **AWS Amplify Your Ideas** competition, on AWS Amplify Gen 3.
 Category: #workplace-efficiency
 
 - Live app: <https://nobody-in-particular.amplify.app>
 - Try it in 60 seconds, with no sign-in (nothing is stored; text leaves the page only if you press the AI check): https://nobody-in-particular.amplify.app/try?tour=1
 - Demo video: _to be added_
 
-> Everything in this repository is fictional: the company, the 120-person org chart, the staff accounts and every report.
+> The company, the 120-person org chart, the staff accounts, the sample reports and the 180 + 30 test reports are fictional. The survey and the NASA safety reports we cite are real; the text of the NASA reports is not in this repository.
 > Nothing here is legal advice.
 
 ---
