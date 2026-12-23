@@ -35,7 +35,7 @@
 | 警告しすぎ 41/180（23%）。緑が正解の69件のうち、緑にならなかった28 | `node eval/overwarn.mjs --round 2` | 済 |
 | 初めて見る30件で 6 → 0 | `app/eval/report-r2-set7.md` | 済 |
 | 人が書いた報告で、名前の拾いすぎ 36/60 → 新しい60件で 4/60 | `docs/evidence/29-human-reports.md`、`results/README.md` | 済 |
-| 「数字は今のアプリのメーター」 | 測ったのは c1b8dd6。**production に出すまでは事実にならない** | production の反映待ち |
+| 「数字は今のアプリのメーター」 | 測ったのは c1b8dd6。production に同じコードを反映した（2026-12-23、`docs/evidence/26-production.md` の3回目） | 済 |
 | 消費者庁の調査：重大な違反を最初に勤務先へ通報する人の 63% が匿名を選ぶ。匿名を選ぶ人の 44% が、窓口を信頼できても他の関係者から漏れることを心配 | `docs/evidence/28-survey-source.md` | 済 |
 | 書き手と判定者（60件は規則を書いた Claude、120件は Nova Pro と独立のエージェント。言い換えの判定は全部独立のエージェント） | `15-meter-30.md`、`29-human-reports.md` | 済 |
 | 権限テスト 205 件すべて合格 | `scripts/rls-check.mjs preview`、2026-12-16 | 済 |
