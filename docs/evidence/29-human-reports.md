@@ -1,0 +1,36 @@
+# 人が書いた報告での測定（S1、2026-12-23）
+
+180件の通報文は全部 AI が書いた。人が書いた文で、手がかりの拾い漏れと拾いすぎがどのくらい出るかを測る。
+
+## 第1段：使ってよいかの確認
+
+本文を集める前に、利用条件のページだけを読んで決めた。
+
+| 候補 | 判断 | 根拠（原文） |
+|---|---|---|
+| **NASA ASRS**（航空の安全報告制度）の報告集 | **使う** | 下の表 |
+| 厚生労働省「個別労働紛争解決制度の施行状況」の助言・指導とあっせんの事例 | 条件は満たすが使わない | [利用規約](https://www.mhlw.go.jp/chosakuken/index.html)：「公共データ利用規約（第1.0版）」に準拠。[PDL1.0](https://www.digital.go.jp/resources/open_data/public_data_license_v1.0)：「複製、公衆送信、翻訳・変形等の翻案等、自由に利用できます」。ただし、役所が「申出人（正社員）は」と第三者の立場でまとめた文で、年に8件。勤務時間帯・入社時期・日時がほとんど書かれておらず、測定にならない |
+| 厚生労働省「あかるい職場応援団」 | 使わない | [ご意見・ご感想のページ](https://www.no-harassment.mhlw.go.jp/comment/)：「動画等はダウンロードや加工はせずにストリーミングでご利用ください」。複製と加工を認める文が見つからない |
+| 法務省の人権侵犯事件の具体的事例 | 使わない | 利用規約のページがプログラムからの読み取りを断った（403）。条件を確かめられず、内容も実在の被害なので、これ以上は追わない |
+| 英国議会の、匿名にした通報者の証言 | 使わない | [議会の著作権のページ](https://www.parliament.uk/site-information/copyright-parliament/)は Open Parliament Licence。[その条文](https://spdx.org/licenses/OPL-UK-3.0.html)は "personal data in the information" と "third party rights the Licensor is not authorised to license" を除く。証言を書いた人の権利がどちらになるかがはっきりしない |
+
+ASRS が条件を満たす根拠：
+
+| 条件 | 根拠（原文） |
+|---|---|
+| 公的機関が、個人の分からない形にして公開している | [Confidentiality](https://asrs.arc.nasa.gov/overview/confidentiality.html)："All personal and organizational names are removed. Dates, times, and related information, which could be used to infer an identity, are either generalized or eliminated." |
+| 複製と研究での利用 | [Database Online](https://asrs.arc.nasa.gov/search/database.html)："These narratives provide an exceptionally rich source of information for policy development, human factors research, education, training, and more."、"you can export your search results"。[Report Sets](https://asrs.arc.nasa.gov/search/reportsets.html) は PDF のダウンロード用に公開。[NASA の利用の指針](https://www.nasa.gov/nasa-brand-center/images-and-media/)："NASA content used in a factual manner that does not imply endorsement may be used without needing explicit permission." |
+| プログラムでの処理 | 同じ Database Online のページが、CSV を取得して "apply automated scripts for data processing" する利用者に意見を求めている |
+| AI への入力 | NASA の利用の指針の AI の項："NASA is committed to transparency, open science, and making data available to everyone. While a wealth of public information is available for use in … applications"。条件は、AI の出力を NASA の発言としないこと、NASA が認めたように書かないこと、ロゴを使わないこと |
+| 取得を断っていない・負担をかけない | `robots.txt` は無い（404）。取得したのは PDF 2つだけ、間を空けて1回ずつ |
+
+## 第2段：測り方（正解を付ける前に決めた）
+
+- 使う文：報告集の [Maintenance Reports](https://asrs.arc.nasa.gov/docs/rpsts/mechanic.pdf)（整備士）と [Cabin Attendant Reports](https://asrs.arc.nasa.gov/docs/rpsts/flt_attendant.pdf)（客室乗務員）の、それぞれ先頭30件の Narrative 1。交代勤務の職場で働く人が、起きたことを自分の言葉で書いた報告なので選んだ。**本文を読む前に、報告集と件数を決めた**
+- 測るもの：拾い漏れと拾いすぎだけ。勤務時間帯（shift）・在籍期間（tenure）・日時（datetime）・その場に一人（alone）の4種類
+  - 部署と拠点は、架空の会社の値しか拾わないので、拾い漏れは数えない。拾いすぎは数える
+  - 航空会社と架空の120人の会社は形が違うので、「5人未満に絞れる割合」は出さない。180件の数字とも混ぜない
+- 正解：メーターの規則も指示も見ていない別の Claude のエージェントが、文だけを見て付ける。書き手本人のこと（writer）と、本人のことか決められないもの（unclear）に分ける。unclear は、拾い漏れにも拾いすぎにも数えない
+- 正解をコミットしてから、規則だけと、規則＋AI の2通りを1回ずつ測る。**測った後に、規則・指示・しきい値は変えない**
+- 公開するのは件数だけ。原文も、原文が分かる言い換えもリポジトリに入れない。`app/eval/asrs-gold.json` には、番号・文のハッシュ・種類だけを入れる
+
