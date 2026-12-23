@@ -3,10 +3,10 @@
     {"v": "s-cover", "t": "Nobody in Particular.", "bare": true}]},
   {"id": "01-meter", "lines": [
     {"v": "rec-type", "t": "This report has no name in it."},
-    {"v": "rec-type", "t": "But it does say: \"Last Tuesday, the night shift at Warehouse B, two weeks after I joined.\"", "say": "<speak>But it does say: <break time=\"600ms\"/> Last Tuesday. The night shift at Warehouse B. Two weeks after I joined.</speak>", "take": 1},
-    {"v": "rec-type", "t": "Those clues point to fewer than five people in a company of a hundred and twenty.", "take": 1},
+    {"v": "rec-type", "t": "But it does say: \"Last Tuesday, on the night shift at Warehouse A.\"", "say": "<speak>But it does say: <break time=\"600ms\"/> Last Tuesday, on the night shift at Warehouse A.</speak>", "take": 1},
+    {"v": "rec-type", "t": "At most five to nineteen of a hundred and twenty people match, and fewer were there that night.", "take": 1},
     {"v": "rec-accept", "t": "Accept a safer wording, and the meter counts again."},
-    {"v": "rec-accept", "t": "Now at least twenty people match."}]},
+    {"v": "rec-accept", "t": "Now all hundred and twenty match."}]},
   {"id": "02-title", "lines": [
     {"v": "s-title", "t": "This is Nobody in Particular, built for the AWS Amplify Your Ideas Competition.", "say": "This is Nobody in Particular, built for the AWS Amplify your Ideas Competition."},
     {"v": "s-title", "t": "It is a whistleblowing desk that helps people report without giving themselves away, even to the people who run it."}]},
@@ -14,7 +14,7 @@
     {"v": "s-problem", "t": "On a hundred and eighty fictional reports, removing the name still left nineteen percent narrowed to fewer than five people."},
     {"v": "s-problem", "t": "With the meter's rewrites, two percent."},
     {"v": "s-law", "t": "And since December 2026, Japanese law forbids employers from trying to identify a whistleblower, and fines report handlers who leak who it was."},
-    {"v": "s-law", "t": "Yet the people who run a company's tools can often read almost everything."}]},
+    {"v": "s-law", "t": "And in many tools, an administrator account can open everything, even if it is rarely used."}]},
   {"id": "04-encrypt", "lines": [
     {"v": "04-db", "t": "So the report is encrypted in the reporter's browser."},
     {"v": "04-db", "t": "The server stores only ciphertext."},

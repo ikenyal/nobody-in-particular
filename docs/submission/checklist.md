@@ -25,7 +25,7 @@
 
 ## 2. 動画を公開する ★
 
-- [ ] YouTube に「公開」で上げる（限定公開は不可）：`docs/submission/video/out/nobody-in-particular.mp4`（2分36秒。3分未満）
+- [ ] YouTube に「公開」で上げる（限定公開は不可）：`docs/submission/video/out/nobody-in-particular.mp4`（2分37秒。3分未満）
 - [ ] 説明文は `docs/submission/video-script.md` のもの。**先頭が `#AWSAmplifyCompetition`**
 - [ ] 字幕 `out/captions.srt`（英語）と、サムネイル `out/thumbnail.png` を付ける
 - [ ] 公開の画面の設定：「子ども向けではない」を選ぶ。合成コンテンツの申告は Kento が決める（声は Amazon Polly の合成音声。過去の作品と同じ扱いにそろえる）

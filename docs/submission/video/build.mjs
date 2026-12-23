@@ -20,7 +20,7 @@ const EDGE = 0.05
 // アプリの画面の見せる所 [x, y, 幅]（1920×1080 の元の画像の中。高さは幅×880/1920）。# の後は、同じ画像の別の場所
 const CROP = {
   'rec-type': [210, 94, 1500], 'rec-accept': [210, 94, 1500], '01b-rewrites': [240, 0, 1440],
-  '04-db': [110, 0, 1700], '04b-photo': [240, 50, 1440], '05b-deadline-log#clock': [800, 60, 900], '05b-deadline-log#log': [800, 620, 900], '06-exec': [240, 180, 1440],
+  '04-db': [130, 0, 1660], '04b-photo': [240, 50, 1440], '05b-deadline-log#clock': [800, 60, 900], '05b-deadline-log#log': [800, 620, 900], '06-exec': [240, 180, 1440],
 }
 const run = (cmd, args, env) => execFileSync(cmd, args, { env: { ...process.env, ...env }, maxBuffer: 1 << 26 }).toString()
 const ff = (...a) => run('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', ...a])
