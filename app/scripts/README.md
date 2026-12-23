@@ -33,4 +33,5 @@ Attacks a public headcount table with linear programming. `pinned` is the number
 ## Others
 
 - `keepalive.mjs`: reads the fictional headcount table once, so that a free-plan backend is not paused.
+- [`eval/overwarn.mjs`](../eval/overwarn.mjs): counts how often the meter was too optimistic and too strict, from the saved results.
 - `bands-vs-exact.mjs`: checks that publishing bands did not change any warning or rewrite.

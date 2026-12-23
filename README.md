@@ -30,8 +30,11 @@ We tested this on 180 fictional reports, written in English and Japanese and che
 The numbers are from fictional data, not from a real company. Every number, its source and the command to run it again are in [`results/README.md`](results/README.md).
 The reports were written by AI models. For sets 3 to 6, the writer never saw the rules, and separate AI graders marked the answers and judged each rewrite. For sets 1 and 2, the judgement of each rewrite is still provisional and waits for a human check.
 
+The meter leans towards warning. Before rewriting, it was more optimistic than the grader in 2 of the 180 reports, and stricter in 42.
+
 The second problem is the people who run the desk.
 The people who run a company's tools can often read almost everything in them.
+Workers worry about this. In a [2023 survey of 10,000 workers by Japan's Consumer Affairs Agency](https://www.caa.go.jp/policies/policy/consumer_partnerships/whisleblower_protection_system/research/assets/consumer_partnerships_cms205_240723_03.pdf), 63% of those who would report a serious violation to their own workplace first said they would do it anonymously.
 Japan's amended Whistleblower Protection Act (in force from 1 December 2026) prohibits employers from trying to identify a whistleblower without a legitimate reason (Article 11-3).
 It also fines the people who handle reports if they leak information that identifies the whistleblower (Articles 12 and 22).
 We checked these articles in the current text published by the government's e-Gov law API.

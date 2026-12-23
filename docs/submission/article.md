@@ -2,6 +2,8 @@
 
 *Built for the AWS Amplify your Ideas competition, on AWS Amplify Gen 3 · #workplace-efficiency*
 
+**[Try it in 60 seconds](https://nobody-in-particular.amplify.app/try?tour=1)** (no sign-in, nothing is stored) · **Video:** _to be added_
+
 Read this sentence:
 
 > "Last Tuesday, on the night shift at Warehouse A, my manager shouted at me. I had only joined two weeks before, and I was the only one there."
@@ -14,6 +16,8 @@ We tested 180 fictional reports against that company's org chart. Removing the n
 
 That is half of the problem. The other half is the people who run the desk. Anyone who has run IT for a company knows the uncomfortable part: the people who run the tools can often read almost everything. A report about a manager can be read by that manager's friend in IT. Even if nobody reads it, the reporter cannot know that, and may decide not to report at all.
 
+This worry is common outside our fictional company too. In November 2023, Japan's Consumer Affairs Agency surveyed 10,000 workers. Of those who would take a serious violation to their own workplace first, [63% would do it anonymously](https://www.caa.go.jp/policies/policy/consumer_partnerships/whisleblower_protection_system/research/assets/consumer_partnerships_cms205_240723_03.pdf). Of that group, [44% feared that word would reach their boss or coworkers through someone else, even if the desk itself could be trusted](https://www.caa.go.jp/policies/policy/consumer_partnerships/whisleblower_protection_system/research/assets/research_240229_0002.pdf).
+
 The law is moving the same way in more than one place. Japan's amended Whistleblower Protection Act, in force since 1 December 2026, says that an employer must not, without a legitimate reason, do things meant to identify a whistleblower (Article 11-3). People who handle reports and leak identifying information can be fined up to ¥300,000 (Articles 12 and 22). In the EU, [Directive 2019/1937](https://eur-lex.europa.eu/eli/dir/2019/1937/oj/eng) protects not only the reporter's name but any information from which they could be identified, directly or indirectly (Article 16). That second part is exactly what a night shift and a joining date are.
 
 **Nobody in Particular** makes the software keep the same promise. It helps reporters not to give themselves away, and it keeps each case readable only by the people on it. It is meant for a company of about 50 to 300 people, where one person handles reports on top of another job.
@@ -22,7 +26,7 @@ The law is moving the same way in more than one place. Japan's amended Whistlebl
 
 **For the person reporting**, three things happen before anything is sent.
 
-1. **An identifiability meter counts the people who match what you wrote.** It reads clues such as department, site, shift, time at the company, dates and "I was the only one there". It checks each clue against the org chart and shows the result as a number with a colour: "fewer than 5 of 120" in red, "between 20 and 59 of 120" in green. Between 5 and 19 is amber. A date or time moves the colour one step towards red, because it can narrow the group further.
+1. **An identifiability meter counts the people who match what you wrote.** It reads clues such as department, site, shift, time at the company, dates and "I was the only one there". It checks each clue against the org chart and shows the result as a number with a colour: "fewer than 5 of 120" in red, "between 20 and 59 of 120" in green. Between 5 and 19 is amber. A date or time moves the colour one step towards red, because it can narrow the group further. So 5 to 19 people plus "last Tuesday" is red. "I was the only one there" is always red.
    - The counting uses rules that run in your browser.
    - Only if you press a button, an AI (Amazon Nova 2 Lite on Amazon Bedrock) reads the text once to add clues the rules missed, and to suggest a safer wording for each sentence.
 2. **A suggested rewrite is counted again before you see it.** If the new sentence does not make you harder to identify, it is not shown. The AI can add clues, but it can never remove one. Whatever the AI answers, the warning never gets weaker.
@@ -73,7 +77,8 @@ The 120 reports from sets 3 to 6 alone show the same thing, 19% down to 5%.
 Whatever finds you is usually not your name. It is the *shift*, the *site*, *how new you are* and *when it happened*. One of those alone rarely narrows things much. Together they do.
 
 The meter is not perfect.
-- Across the 180 reports, it was more optimistic than the grader twice.
+- **It rarely misses a risk.** Across the 180 reports, it was more optimistic than the grader twice.
+- **It often warns too much.** It was stricter than the grader 42 times (23%). By the grader's marks, 69 reports deserved a green. The meter showed 41 of them in green, 17 in amber and 11 in red. Part of this is by design: when it is unclear whether a clue is about the writer, the meter counts it until the writer says otherwise.
 - After rewriting, it was more optimistic than the grader 3 times. One of those was "no colleagues were there that time", which the rules did not read as "alone". Checking the rewritten text with the AI again brought that set to zero.
 - 3 rewrites changed the meaning of the report. Rewrites with grammar problems were more common. The reporter always sees the rewrite and decides whether to use it.
 
@@ -116,6 +121,7 @@ If your app shows counts of people, try to subtract your way back before someone
 - **Write down what it cannot protect.** The reporter is anonymous and has no verified key, so a malicious server could hand out a key of its own at the moment a case is created. Staff can compare key fingerprints, but the first key cannot be signed. Removing a member rotates the keys, but they can still read what they read before. A member who holds a key can still repeat what they read. The meter knows only the org chart, not shift rotas or who your friends are. If you press the AI button, your text passes through our server and Amazon Bedrock in plain form, once, before it is encrypted. I put all of this in the README instead of the fine print.
 - **Count again after every AI step, and carry what you know.** Rewrites are counted again before they are shown. But in one version, after a rewrite was applied, the live meter said "about 120 people" while the check had counted 24. A clue that the AI had found was dropped when the sentence changed. Now the clues the check still finds are carried into the new text, and the live meter agrees with the check.
 - **Check that each permission actually shows something.** The keys were split correctly for summary-only members, but nothing could write the summary. Every permission test passed, because the test created the case with a summary. The test only checked that the rule was right, not what the person could actually see.
+- **Count the false alarms too.** At first I reported only the risks the meter missed. A meter that is always red would score perfectly on that. Too many warnings also have a cost: people may stop believing them, or remove details that the staff need. I have not changed the thresholds after seeing this number, so every figure here describes the same meter.
 - **What I would do differently: start from reports written by people.** All 180 reports here were written by AI. That is still the gap in the evidence.
 - **Next:**
   - signed key re-sharing between staff

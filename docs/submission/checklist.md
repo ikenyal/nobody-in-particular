@@ -30,8 +30,8 @@
 - [ ] 字幕 `out/captions.srt`（英語）と、サムネイル `out/thumbnail.png` を付ける
 - [ ] 公開の画面の設定：「子ども向けではない」を選ぶ。合成コンテンツの申告は Kento が決める（声は Amazon Polly の合成音声。過去の作品と同じ扱いにそろえる）
 - [ ] 動画の中でコンペの名前を声で言っている（済み：0:25）
-- [ ] README と記事の「to be added」を動画の URL に替えて push する（残っているのはこの2か所だけ。アプリとリポジトリの URL は記入済み）
-- [ ] 記事の Links の3つ（アプリ＝production、リポジトリ、動画）が正しい
+- [ ] 「to be added」を動画の URL に替えて push する。**3か所**：記事の冒頭（題のすぐ下の行）、記事の末尾（Links）、README の冒頭（README はリンクの一覧が冒頭だけにある）。確認：`grep -n "to be added" README.md docs/submission/article.md` が0件。アプリとリポジトリの URL は記入済み
+- [ ] 記事の冒頭の2つ（60秒のツアー、動画）と、末尾の Links の3つ（アプリ＝production、リポジトリ、動画）が正しい
 
 ## 3. 記事（プロジェクト）を公開する ★
 
@@ -49,14 +49,14 @@
 
 | 要るもの | 記事の場所 |
 |---|---|
-| 500語以上 | 約2,700語 |
+| 500語以上 | 約3,000語 |
 | (a) 概要、なぜ大事か、何を解くか | 冒頭、Why it matters、What it does |
 | (b) aha | The aha moment |
 | (c) ほかの人へのヒント | A tip for other builders |
 | (d) 学んだこと、次はどうするか | What I learned and would do differently |
 | (e) 動かす費用 | What it costs to run |
 | (f) カテゴリ | Category、タグ |
-| (g) アプリ・リポジトリ・動画へのリンク | Links |
+| (g) アプリ・リポジトリ・動画へのリンク | 冒頭（ツアー、動画）と Links |
 | Agent Toolkit のスキルの証拠（コンペのページの提出物の一覧） | Agent Toolkit proof |
 
 ## 4. ログインしていないブラウザで確かめる

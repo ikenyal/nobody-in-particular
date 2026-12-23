@@ -26,6 +26,7 @@ All reports, people and org charts are fictional. Commands run from `app/`.
 |---|---|---|---|
 | 12/67, 11/67, 1/67 | Clues missed in set 1: rules only, AI only, rules + AI | [report-v1.md](../app/eval/report-v1.md), table A | `node eval/run.mjs` |
 | 2 of 180 | Meter more optimistic than the marked answer, before rewriting | `report*.md`, below table B | same |
+| 42 of 180 | Meter stricter than the marked answer, before rewriting ([details](#how-often-the-meter-warns-too-much)) | section C of `report*.md` | `node eval/overwarn.mjs` |
 | 3 of 180 | Meter more optimistic than the grader, after rewriting | same | same |
 | 3 of 180 | Rewrites that changed the meaning (using the second measurement of set 1; with the first it is 4) | same | same |
 | 205 | Permission checks, all passing on the preview backend (16 December 2026) | [rls-check.mjs](../app/scripts/rls-check.mjs) | `node scripts/rls-check.mjs preview` |
@@ -33,9 +34,36 @@ All reports, people and org charts are fictional. Commands run from `app/`.
 | 22, 28, 7, 2 | Unit tests: case-crypto, meter, image-clean, triage | `app/packages/*/test`, `app/server` | `npm test` |
 | 74 → 0 | Hidden group sizes an outsider could work out from the public headcount table, before and after the fix | [table-attack.py](../app/scripts/table-attack.py), [evidence 25](../docs/evidence/25-review.md) | `python3 scripts/table-attack.py` (needs scipy) |
 | 0 of 360 | Cases where that fix changed a warning or a rewrite (180 reports, 2 AI runs each) | [bands-vs-exact.mjs](../app/scripts/bands-vs-exact.mjs) | `node scripts/bands-vs-exact.mjs` |
+| 63%, 44% | Workers who would report to their workplace first and would do it anonymously (62.6% of 3,799, question 6). Of the 2,380 who chose "anonymously", those who feared a leak through someone other than the desk (question 7, several answers allowed) | Consumer Affairs Agency of Japan, survey of 10,000 workers, November 2023: [English summary, Fig. 13](https://www.caa.go.jp/policies/policy/consumer_partnerships/whisleblower_protection_system/research/assets/consumer_partnerships_cms205_240723_03.pdf), [full results in Japanese, slides 17 and 20](https://www.caa.go.jp/policies/policy/consumer_partnerships/whisleblower_protection_system/research/assets/research_240229_0002.pdf) | — |
 | $0.0012 | One AI check: about 1,650 input and 170 output tokens at the Tokyo on-demand list price for Nova 2 Lite | AWS Price List API, 14 December 2026 | — |
 
 The price assumes that the `jp.` inference profile is billed at the Tokyo on-demand rate. We have not confirmed that on a bill.
+
+## How often the meter warns too much
+
+Two mistakes are possible, and both are counted with the name removed and before any rewrite:
+
+- **Too optimistic**: the meter's colour is better than the marked answer. This is the dangerous one.
+- **Too strict**: the meter's colour is worse than the marked answer.
+
+The marked answer is the colour that follows from the clues the grader marked as being about the writer. The meter's colour is the one from rules plus the first AI run, as measured on the day. Colours: fewer than 5 is red, 5 to 19 amber, 20 or more green. A date or time moves it one step towards red. "I was the only one there" is always red.
+
+| Set | Too optimistic | Too strict | Should be green | of those, shown amber | of those, shown red |
+|---|---|---|---|---|---|
+| 1 | 0 | 6 | 10 | 1 | 0 |
+| 2 | 1 | 3 | 14 | 2 | 0 |
+| 3 | 1 | 6 | 9 | 1 | 2 |
+| 4 | 0 | 7 | 11 | 3 | 2 |
+| 5 | 0 | 11 | 13 | 7 | 2 |
+| 6 | 0 | 9 | 12 | 3 | 5 |
+| **All 180** | **2 (1%)** | **42 (23%)** | **69** | **17** | **11** |
+| Sets 3–6 only (120) | 1 | 33 (28%) | 45 | 14 | 11 |
+
+- The other 14 too-strict results were amber by the marks and red on the meter.
+- In 22 of the 42, the grader had also marked at least one clue as ambiguous: it could be about the writer or about someone else. The meter counts such clues until the writer says otherwise. We did not check, one by one, whether that clue caused the warning.
+- Counting only people gives a different number. In 95 reports, 20 or more people match, and the meter showed 54 of them in amber or red. For 26 of those 95, a warning is correct, because the report also gives a date or says the writer was alone.
+- The thresholds were not changed after this count.
+- Reproduce: `node eval/overwarn.mjs` (add `--list` to see each report). It reads the saved result tables and makes no AI calls.
 
 ## The sample in the 60-second tour
 
