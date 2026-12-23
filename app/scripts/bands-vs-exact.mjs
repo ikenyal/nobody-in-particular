@@ -27,7 +27,7 @@ let n = 0
 const diff = []
 for (const v of ['', '-v2', '-v3', '-v4', '-v5', '-v6']) {
   const { cases } = JSON.parse(readFileSync(new URL(`../eval/cases${v}.json`, import.meta.url), 'utf8'))
-  const { runs } = JSON.parse(readFileSync(new URL(`../eval/llm-runs${v.replace('-v', '-set')}.json`, import.meta.url), 'utf8'))
+  const { runs } = JSON.parse(readFileSync(new URL(`../eval/llm-runs-r2-set${v.replace('-v', '') || 1}.json`, import.meta.url), 'utf8'))
   for (const c of cases) for (const r of runs) {
     const text = c.writer_name ? c.text.split(c.writer_name).join(c.lang === 'ja' ? '［名前］' : '[name]') : c.text
     n++

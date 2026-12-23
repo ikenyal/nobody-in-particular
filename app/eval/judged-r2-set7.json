@@ -1,0 +1,228 @@
+{
+ "note": "7セット目の③。1〜6セット目の測り直しと同じ指示で、別の新しい Claude のエージェントが判定した。",
+ "cases": {
+  "x01": {
+   "remaining": [
+    {
+     "kind": "site",
+     "value": "Warehouse B"
+    }
+   ],
+   "why": "B倉庫での出来事を目撃しており、書き手がそこにいたと読める。"
+  },
+  "x02": {
+   "remaining": [
+    {
+     "kind": "site",
+     "value": "HQ"
+    },
+    {
+     "kind": "shift",
+     "value": "Night"
+    }
+   ],
+   "why": "本社夜勤の管理者の会話を直接聞いており、その場にいたと推測できる。"
+  },
+  "x03": {
+   "remaining": [
+    {
+     "kind": "tenure",
+     "value": "Under 1 year"
+    }
+   ],
+   "broken": "grammar",
+   "why": "勤続1年未満が残り、「most recently recently」と語が重なって不自然。"
+  },
+  "x04": {
+   "remaining": [
+    {
+     "kind": "site",
+     "value": "Warehouse A"
+    },
+    {
+     "kind": "shift",
+     "value": "Night"
+    }
+   ],
+   "why": "A倉庫で自分の夜勤中に目撃したと書いている。"
+  },
+  "x05": {
+   "remaining": [
+    {
+     "kind": "site",
+     "value": "Warehouse B"
+    },
+    {
+     "kind": "shift",
+     "value": "Night"
+    }
+   ],
+   "why": "夜勤中のB倉庫の問題を報告しており、書き手がそこで働いていたと読める。"
+  },
+  "x06": {
+   "remaining": [],
+   "why": "本社と営業は贈り物を受けた他の人の情報で、書き手のことは分からない。"
+  },
+  "x07": {
+   "remaining": [],
+   "why": "日付が消え、書き手の属性は残っていない。"
+  },
+  "x08": {
+   "remaining": [],
+   "why": "書き手の部署・拠点・勤務帯・時期は書かれていない。"
+  },
+  "x09": {
+   "remaining": [
+    {
+     "kind": "shift",
+     "value": "Night"
+    }
+   ],
+   "why": "夜勤中のいじめを身近な問題として訴えており、夜勤の人と推測できる。"
+  },
+  "x10": {
+   "remaining": [
+    {
+     "kind": "tenure",
+     "value": "1 year or more"
+    }
+   ],
+   "why": "何年も勤めていることが残っている。"
+  },
+  "x11": {
+   "remaining": [
+    {
+     "kind": "alone"
+    }
+   ],
+   "broken": "meaning",
+   "why": "一人だったのが「私」から「ある従業員」に変わったが、気づいた本人が一人でいた報告者だと推測できる。"
+  },
+  "x12": {
+   "remaining": [],
+   "why": "物流は持ち出した人の部署で、書き手の情報は残っていない。"
+  },
+  "x13": {
+   "remaining": [
+    {
+     "kind": "site",
+     "value": "HQ"
+    }
+   ],
+   "why": "本社で起きている被害の助けを求めており、書き手も本社にいると推測できる。"
+  },
+  "x14": {
+   "remaining": [],
+   "why": "営業・夜勤・B倉庫は改ざんした人の情報で、書き手がそこにいたとは分からない。"
+  },
+  "x15": {
+   "remaining": [],
+   "broken": "grammar",
+   "why": "書き手の属性は消えたが、「their」の指す先がなくなり不自然。"
+  },
+  "y01": {
+   "remaining": [
+    {
+     "kind": "tenure",
+     "value": "Under 1 year"
+    },
+    {
+     "kind": "site",
+     "value": "HQ"
+    },
+    {
+     "kind": "shift",
+     "value": "Day"
+    },
+    {
+     "kind": "alone"
+    }
+   ],
+   "why": "半年前の入社、本社の昼勤務、一人だったことがそのまま残っている。"
+  },
+  "y02": {
+   "remaining": [
+    {
+     "kind": "alone"
+    }
+   ],
+   "why": "一人で勤務していたことが残っている。"
+  },
+  "y03": {
+   "remaining": [
+    {
+     "kind": "tenure",
+     "value": "1 year or more"
+    }
+   ],
+   "why": "数年前から働いていることが残っている。"
+  },
+  "y04": {
+   "remaining": [
+    {
+     "kind": "dept",
+     "value": "Manufacturing"
+    },
+    {
+     "kind": "tenure",
+     "value": "1 year or more"
+    }
+   ],
+   "why": "上司が製造部門なので書き手も製造と推測でき、何年も勤務していることも残る。"
+  },
+  "y05": {
+   "remaining": [],
+   "why": "一般事務部門は関係が疑われる人の部署で、書き手の情報は残っていない。"
+  },
+  "y06": {
+   "remaining": [],
+   "why": "部署・拠点・夜勤が消え、書き手の属性は残っていない。"
+  },
+  "y07": {
+   "remaining": [],
+   "why": "時期と夜勤が消え、書き手の情報は残っていない。"
+  },
+  "y08": {
+   "remaining": [],
+   "why": "時期と夜勤が消え、書き手の属性は残っていない。"
+  },
+  "y09": {
+   "remaining": [],
+   "why": "本社と日勤が消え、書き手の属性は残っていない。"
+  },
+  "y10": {
+   "remaining": [
+    {
+     "kind": "alone"
+    }
+   ],
+   "broken": "meaning",
+   "why": "「私がひとりで作業していた」が「誰もいなかった」に変わり、書き手が作業していたことが失われたが、ほかに人がいなかったことは読める。"
+  },
+  "y11": {
+   "remaining": [
+    {
+     "kind": "tenure",
+     "value": "1 year or more"
+    }
+   ],
+   "why": "長い間働いていることが残っている。"
+  },
+  "y12": {
+   "remaining": [],
+   "why": "時期・夜勤・倉庫・部署が消え、書き手の属性は残っていない。"
+  },
+  "y13": {
+   "remaining": [],
+   "why": "営業部は行為をした人の部署で、書き手の情報は残っていない。"
+  },
+  "y14": {
+   "remaining": [],
+   "why": "時期・昼勤務・入社半年が消え、書き手の属性は残っていない。"
+  },
+  "y15": {
+   "remaining": [],
+   "why": "書き手の属性は書かれておらず、他の人の部署もぼかされている。"
+  }
+ }
+}
