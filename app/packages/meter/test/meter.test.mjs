@@ -308,7 +308,7 @@ test('AI の名前を捨てても、規則が見つけた名前とほかの手�
 
 test('AI が答えた名前：「名前を出さないで」という頼みは名前ではない', () => {
   for (const q of ['please keep my name out of this', 'I am afraid of payback, so please keep my name out of this.', 'do not share my name', "Please don't mention my name to HR.", "I'm scared, so please don't tell my supervisor that I wrote this.", 'I want to stay anonymous', 'I want to stay anonymous because I am afraid of retaliation.', 'Keep me out of it',
-    '私の名前は出さないでください', '仕返しが怖いので、私の名前は出さないでください。', '名前は伏せてください', '私が書いたことは言わないでください', '誰が書いたかは言わないでください', '匿名でお願いします', '匿名希望です', '心配です。名前は出さないでください', '上司の名前は出さないでください', '報復が怖いので名前は伏せてください']) assert.equal(plausibleName(q), false, q);
+    '私の名前は出さないでください', '仕返しが怖いので、私の名前は出さないでください。', '名前は伏せてください', '私が書いたことは言わないでください', '誰が書いたかは言わないでください', '匿名でお願いします', '匿名希望です', '心配です。名前は出さないでください', '上司の名前は出さないでください', '報復が怖いので名前は伏せてください', '私は匿名希望です', '今回は匿名でお願いします', 'できれば、名前は出さないでください。', '個人名は出さないでください']) assert.equal(plausibleName(q), false, q);
 });
 
 test('AI が答えた名前：頼みの文に本物の名前が入っていれば残す', () => {
@@ -322,4 +322,14 @@ test('頼みの文を AI が名前と答えても、人数は1人にならない
   assert.equal(measure(table, cluesOf('My lead yells at me. Please keep my name out of this.', name('Please keep my name out of this.'))).k, 120);
   assert.equal(measure(table, cluesOf('怒鳴られました。私の名前は出さないでください。', name('私の名前は出さないでください。'))).k, 120);
   assert.equal(measure(table, cluesOf('夜勤の山口です。名前は出さないでください。', name('名前は出さないでください。'))).k, 1);
+});
+
+test('頼みの文の名前：ほかの意味もある名前、小文字の名前、漢字とかなの名前も残す', () => {
+  for (const q of ['Please keep my name out of this. Thanks, Will', 'call me Hope, but keep my name private', 'This is An Do. Please keep me anonymous.', 'riley, anonymous please', 'riley chen (anonymous)', 'hello, morgan here. do not share my name', 'drew from the warehouse. leave my name out of it',
+    '清水は匿名希望です', '清水は匿名希望', '匿名希望の高橋ケン', '山田 はなの名前は出さないでください']) assert.equal(plausibleName(q), true, q);
+  // 名前 × 頼み方 × 名乗り方の組み合わせ
+  for (const n of ['Riley', 'riley', 'riley chen', 'Will', 'May', 'Hope', 'An Do', 'Grace Day', "O'Neil"]) for (const r of ['please keep my name out of this', 'do not share my name', 'please keep this anonymous', 'I want to stay anonymous'])
+    for (const q of [`My name is ${n}, but ${r}.`, `${r}. Thanks, ${n}`, `This is ${n}. ${r}.`, `I'm ${n}, ${r}`, `call me ${n}, but ${r}`, `${n} here, ${r}`, `${n}: ${r}`]) assert.equal(plausibleName(q), true, q);
+  for (const n of ['清水', '阿部', '渡部', '佐藤 花子', '山田 はな', '高橋ケン', 'さくら', 'ジョン・スミス']) for (const r of ['名前は出さないでください', '匿名でお願いします', '匿名希望です'])
+    for (const q of [`${n}です。${r}`, `${n}と申します。${r}`, `${r}。${n}`, `夜勤の${n}です、${r}`, `${n}ですが、${r}`, `${n}は匿名希望です`]) assert.equal(plausibleName(q), true, q);
 });
