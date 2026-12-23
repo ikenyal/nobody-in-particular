@@ -5,7 +5,7 @@ The company, its people and the reports in sets 1–7 are fictional. The NASA re
 
 ## Headline: how many reports point to fewer than 5 of 120 people
 
-Measured on 23 December 2026 with the meter and the AI prompt of the current app (commit `c1b8dd6`).
+Measured on 23 December 2026 with the meter of commit `c1b8dd6` and the AI prompt of the current app. One rule was added to the meter later that day, and no number changed (see below).
 
 | Set (30 reports each) | Written by | Answers marked by | Do nothing | Name removed | Name removed + rewrites | Source |
 |---|---|---|---|---|---|---|
@@ -22,7 +22,8 @@ Measured on 23 December 2026 with the meter and the AI prompt of the current app
 - **No person wrote or graded these reports.** That is the biggest limit of this measurement. There is a separate check on [reports written by people](#reports-written-by-people).
 - All rewrites were judged under the same written instructions by three Claude agents (sets 1–3, sets 4–6, set 7). They saw only the text before and after, not the rules, the marks or the AI answers. One of them (sets 4–6) reported that its background text showed the overall figures of the earlier measurement and the plan to fix the name check. It did not show the answer for any single report.
 - **The 180 reports are not new to the rules.** The rules were improved between the sets, and the name check was tuned on all of them. Set 7 was written and marked after that, and measured once.
-- The measured meter, the method, and the decision to use this number even if it got worse were committed before measuring. The meter was not changed afterwards. Details: [evidence 29](../docs/evidence/29-human-reports.md).
+- The measured meter, the method, and the decision to use this number even if it got worse were committed before measuring. Details: [evidence 29](../docs/evidence/29-human-reports.md).
+- **One rule was added after measuring, on the same day.** While preparing the sample for the tour, the AI took the request "please keep my name out of this" for the writer's name. Now such a request counts as a name only if it also contains something that looks like a name, as in "My name is Riley Chen, but please keep my name out of this". The prompt, the thresholds, the other kinds of clue and the names found by the rules are unchanged. I counted everything again with the saved AI answers: the 180 reports, set 7, the 24 reports with a name, the 600 companies and the 120 NASA reports. No number changed. Those texts hardly contain such requests, so this shows that nothing broke, not how well the new rule works. Details: [evidence 31](../docs/evidence/31-sample-change.md).
 - The AI answers vary a little, so a new run can give slightly different rewrites and move the last column by a few reports.
 - Reproduce: `node eval/run.mjs --set v1 --round 2` (`v1` to `v7`). It uses the saved AI answers.
 
@@ -59,7 +60,7 @@ Measured on 14 December 2026. After set 6, the prompt changed twice (sentences t
 | 6 and 7 of 180 | Rewrites that changed the meaning, and rewrites with only a grammar problem. Three of the 6 added "recently" to something that had no time | `judged-r2-set*.json` | same |
 | 205 | Permission checks, all passing on the preview backend (16 December 2026) | [rls-check.mjs](../app/scripts/rls-check.mjs) | `node scripts/rls-check.mjs preview` |
 | 0 differences | Permission definitions in production compared with preview: 18 tables, 81 columns, 8 policies, 39 functions, 72 constraints | [permission-diff.mjs](../app/scripts/permission-diff.mjs) | `node scripts/permission-diff.mjs preview production` |
-| 22, 32, 7, 2 | Unit tests: case-crypto, meter, image-clean, triage | `app/packages/*/test`, `app/server` | `npm test` |
+| 22, 35, 7, 2 | Unit tests: case-crypto, meter, image-clean, triage | `app/packages/*/test`, `app/server` | `npm test` |
 | 74 → 0 | Hidden group sizes an outsider could work out from the headcount table that anyone can read, before and after the fix | [table-attack.py](../app/scripts/table-attack.py), [evidence 25](../docs/evidence/25-review.md) | `python3 scripts/table-attack.py` (needs scipy) |
 | 0 of 360 | Cases where that fix changed a warning or a rewrite (180 reports, 2 AI runs each) | [bands-vs-exact.mjs](../app/scripts/bands-vs-exact.mjs) | `node scripts/bands-vs-exact.mjs` |
 | 63%, 44% | Workers who would report to their workplace first and would do it anonymously (62.6% of 3,799, question 6). Of the 2,380 who chose "anonymously", those who feared a leak through someone other than the desk (question 7, several answers allowed) | Consumer Affairs Agency of Japan, survey of 10,000 workers, November 2023: [English summary, Fig. 13](https://www.caa.go.jp/policies/policy/consumer_partnerships/whisleblower_protection_system/research/assets/consumer_partnerships_cms205_240723_03.pdf), [full results in Japanese, slides 17 and 20](https://www.caa.go.jp/policies/policy/consumer_partnerships/whisleblower_protection_system/research/assets/research_240229_0002.pdf) | — |
@@ -159,8 +160,6 @@ Before any rewriting, both samples match 5 to 19 people (8 in the fictional comp
 | Japanese | 0 | 2 | 8 |
 
 - The saved answer is the first of the ten in each language. That was decided before asking.
-- **The AI makes a mistake in all 20 answers.** It takes the sentence "please keep my name out of this" for the writer's name. The rule that checks names lets it through, so the meter shows 1 person and a warning about a name until that sentence is deleted.
-- In Japanese, the suggested deletion takes only half of the sentence and leaves "仕返しが怖いので、" ("because I am afraid of payback,") hanging.
-- None of the 180 test reports asks to keep a name out, so the measurement above did not show this mistake.
+- **The AI makes a mistake in all 20 answers.** It takes the sentence "please keep my name out of this" for the writer's name. At first the meter let this through and showed 1 person. The rule added on 23 December now stops it, and the sentence stays in the text. The answers are the same ones, counted again.
 - In English, the first sentence became "Recently, during a shift, I saw my supervisor mark a safety check as done when nobody had done it." in all ten answers.
 - Reproduce: `node eval/sample.mjs` counts the saved answers without calling the AI.

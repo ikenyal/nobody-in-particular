@@ -147,13 +147,13 @@ In all 600 companies, rewording cut the number at least in half. The smaller the
 
 Second, does it hold for reports the rules were not tuned on? I built the rules in rounds: write 30 reports, measure, fix the weak points, then write 30 new ones. Six rounds make 180 reports, so the rules in the app were fixed after seeing all of them.
 
-So I also looked at the results from before the fixes. Each round was measured before the rules were changed, and adding up the six rounds gives a "before" result for the same 180 reports. After the rules were final, I made and measured 30 new reports as well.
+So I also looked at the results from before the fixes. Each round was measured before the rules were changed, and adding up the six rounds gives a "before" result for the same 180 reports. After the last of those fixes, I made and measured 30 new reports as well. Later I added one small rule about names. I counted everything again with the saved AI answers, and no number changed.
 
 | Reports measured | Name removed: reports pointing to fewer than 5 people | Reworded: reports pointing to fewer than 5 people |
 |---|---|---|
 | 180 reports, after the rules were fixed on them | 34 (19%) | 4 (2%) |
 | The same 180, before the rules were fixed on them | 34 (19%) | 9 (5%) |
-| 30 new reports, made after the rules were final | 6 (20%) | 0 (0%) |
+| 30 new reports, made after those fixes | 6 (20%) | 0 (0%) |
 
 Even before the fixes, 34 became 9. For the 30 new reports, 6 became 0.
 
@@ -199,7 +199,7 @@ Permission settings can look right and still not work.
 
 So I wrote [a test](https://github.com/ikenyal/nobody-in-particular/blob/main/app/scripts/rls-check.mjs) that creates a reporter, intake staff, a summary-only member, an outsider and an executive, and calls the real API as each of them to check what they can and cannot do. I added checks with every feature, and there are now 205. It creates test cases, so it runs only on the preview environment. For production, [a second script](https://github.com/ikenyal/nobody-in-particular/blob/main/app/scripts/permission-diff.mjs) compares every permission setting and confirms that they are the same.
 
-The test did not catch everything. Automated security reviews of my changes found real bugs that it had missed. For example, the counts shown to executives could single out one case. I fixed each one and added a check for it. In an app that separates permissions, trying to break them matters as much as writing them.
+I do not rely on the test alone. I also use an automated security review that checks my commits. One review showed, for example, that the counts shown to executives could single out one case. I fixed that and added a check for it to the test.
 
 ### Leave no trace of the text sent to the AI
 

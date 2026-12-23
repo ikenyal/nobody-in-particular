@@ -305,3 +305,21 @@ test('AI の名前を捨てても、規則が見つけた名前とほかの手�
   assert.deepEqual(measure(table, cluesOf('夜勤の山口です。先輩から怒鳴られます。', name('夜勤の山口です。'))), { k: 1, level: 'red' });
   assert.deepEqual(cluesOf('This is Drew Palmer. I saw it.', name('I')).filter((c) => c.kind === 'name').map((c) => c.quote), ['Drew Palmer']);
 });
+
+test('AI が答えた名前：「名前を出さないで」という頼みは名前ではない', () => {
+  for (const q of ['please keep my name out of this', 'I am afraid of payback, so please keep my name out of this.', 'do not share my name', "Please don't mention my name to HR.", "I'm scared, so please don't tell my supervisor that I wrote this.", 'I want to stay anonymous', 'I want to stay anonymous because I am afraid of retaliation.', 'Keep me out of it',
+    '私の名前は出さないでください', '仕返しが怖いので、私の名前は出さないでください。', '名前は伏せてください', '私が書いたことは言わないでください', '誰が書いたかは言わないでください', '匿名でお願いします', '匿名希望です', '心配です。名前は出さないでください', '上司の名前は出さないでください', '報復が怖いので名前は伏せてください']) assert.equal(plausibleName(q), false, q);
+});
+
+test('AI が答えた名前：頼みの文に本物の名前が入っていれば残す', () => {
+  for (const q of ['My name is Riley Chen, but please keep my name out of this.', "Please don't tell anyone that Riley Chen wrote this.", 'please keep me, riley, out of it', "i'm riley, please keep my name out of this", 'please keep my name (riley chen) out of this', 'please keep my name out of this, thanks, riley', "Don't say this came from Riley.", 'do not mention riley', 'signed, riley (please keep my name private)', 'my name is May, please do not use it', 'Riley Chen would like to stay anonymous',
+    '清水です。名前は出さないでください', '清水の名前は出さないでください', '清水さんの名前は出さないでください', '清水ですが、名前は出さないでください', '私の名前は清水ですが、名前は出さないでください', '清水が書いたことは言わないでください', '夜勤の山口の名前は伏せてください', '阿部の名前は伏せてください', 'さくらの名前は出さないで', 'ジョン・スミスの名前は出さないでください', '名前は出さないでください。清水', '物流の佐藤ですが匿名で', '名前は田中です。秘密にしてください', '山口（夜勤）の名前は出さないで']) assert.equal(plausibleName(q), true, q);
+});
+
+test('頼みの文を AI が名前と答えても、人数は1人にならない。規則が見つけた名前は残る', () => {
+  const table = { total: 120, cells: [{ dept: null, site: null, shift: null, tenure: null, k: 120 }] };
+  const name = (quote) => ({ clues: [{ kind: 'name', about: 'reporter', quote }], rewrites: [] });
+  assert.equal(measure(table, cluesOf('My lead yells at me. Please keep my name out of this.', name('Please keep my name out of this.'))).k, 120);
+  assert.equal(measure(table, cluesOf('怒鳴られました。私の名前は出さないでください。', name('私の名前は出さないでください。'))).k, 120);
+  assert.equal(measure(table, cluesOf('夜勤の山口です。名前は出さないでください。', name('名前は出さないでください。'))).k, 1);
+});

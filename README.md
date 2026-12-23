@@ -99,7 +99,7 @@ Browser (React + Vite)
 - **Removing a member rotates the keys.** Remaining members get new keys. The removed member can still read what they could read before. The app says so instead of hiding it.
 - **Tests.** The permission test logs in as each role and calls the real Data API on the preview backend, with 205 checks that all pass (last run on 16 December 2026). It creates test users and cases, so it never runs on production. Instead, [`permission-diff.mjs`](app/scripts/permission-diff.mjs) compares every table, grant, policy, function and constraint in the two databases. They are identical. Other test suites:
   - case-crypto: 22
-  - meter: 32
+  - meter: 35
   - image-clean: 7
   - triage clean-up: 2
 

@@ -109,11 +109,52 @@ const EN_INTRO = /^(?:(?:hi|hello|hey|dear \w+)\b[\s,!.]*)?(?:my name is|my name
 const JA_PLAIN = /^(?:私|わたし|わたくし|僕|ぼく|俺|おれ|自分|うち|当方|本人|我々|私たち|わたしたち|名前|氏名|匿名|者|人|方|誰か|皆|みんな|彼|彼女|同僚|先輩|後輩|上司|部下|新人|新入り|若手|中堅|ベテラン|古株)$/;
 const JA_ROLE = /^(?:.*(?:社員|職員|従業員|作業員|事務員|販売員|警備員|検査員|担当|担当者|責任者|管理者|経験者|勤務者|スタッフ|メンバー|リーダー|マネージャー|チーフ|アルバイト|パート|パートタイマー|派遣|インターン|オペレーター|ドライバー)|(?:部|課|係|室|所|工場|副|支社)?長|主任|社長|役員|受付|事務|経理|人事|検品|梱包|管理職|(?:総務|営業|製造|物流|販売|経理|人事|管理|事務|開発|企画|品質管理)(?:部|課|係|部門|チーム|担当)?|本社|支社|工場|倉庫[AＡBＢ]?|[AＡBＢ]倉庫|(?:夜|日|昼|遅|早|夕)(?:勤|番)(?:者|務|帯|担当|シフト)?|夜間|日中|昼間|(?:夜|昼|日中)?(?:の)?シフト)$/;
 
+// ---- 「名前を出さないで」という頼み ----
+// 人が書きそうな文なのに、AI が「please keep my name out of this」「私の名前は出さないでください」を名前と答えた（docs/evidence/31-sample-change.md）。
+// 頼みの文では、本人の名前らしい語が入っているときだけ名前として残す。知らない語は残す（迷ったら警告する）。
+const EN_REQUEST = /\b(?:anonymous(?:ly)?|anonymity|confidential(?:ly|ity)?)\b|\b(?:keep|leave|withhold|hide|remove|omit|protect|conceal)\b[^.!?]{0,40}\b(?:name|identity|me|out of)\b|(?:\b(?:not|never|without|dont)|n['’]t)\b[^.!?]{0,20}\b(?:tell|telling|share|sharing|shared|use|using|used|mention|mentioning|mentioned|include|including|included|reveal|revealing|revealed|disclose|disclosing|disclosed|give|giving|identify|name|say|let|put)\b/i;
+const EN_REQUEST_PLAIN = words(`keep keeping kept leave leaving withhold hide remove omit protect conceal don't dont didn't doesn't won't can't without share sharing shared use using used mention mentioning mentioned include including included reveal revealing revealed disclose disclosing disclosed giving identify identified telling let put
+  names identity anonymously anonymity confidential confidentially confidentiality private secret out off away remain remaining stay staying want wants wish prefer like need needs hope appreciate ask because since until any may might must will shall never anything everything details information
+  afraid scared worried nervous fear fearful concerned anxious payback retaliation retaliate revenge trouble fired job safe i'm i'd i've i'll it's that's`);
+const JA_REQUEST = /(?:名前|氏名|実名|名[はを]|身元|素性|こと|誰|だれ|私|自分|本人|[がだと])[^。、!?\n]{0,12}?(?:(?:出|明か|知ら|漏ら|洩ら|話)さ(?:な|ず)|(?:書か|言わ|使わ|伝え|知らせ|教え|載せ|見せ|分から|わから)(?:な|ず)|伏せ|隠し)|匿名|内緒|秘密|内密/;
+const JA_REQUEST_PLAIN = /^(?:誰|だれ|会社|職場|通報者|報告者|投稿者|相談者|書いた人|送った人|これ|それ|この件|報復|仕返し|心配|不安|迷惑|大変|困難|必要|無理|危険|結構|内緒|秘密|内密|匿名|匿名希望|希望|実名|身元)$/;
+const JA_NAME_SHAPE = /^(?:[\u4e00-\u9fff々]{1,4}(?:[ ・]?[\u4e00-\u9fff々]{1,4})?|[\u30a0-\u30ff]{2,16}|[\u3040-\u309f]{2,5})$/;
+
+/** 「名前を出さないで」と頼む文の中に、本人の名前らしい語があるか。頼みの文でなければ null */
+function nameInRequest(q) {
+  if (/[\u3040-\u30ff\u3400-\u9fff]/.test(q)) {
+    if (!JA_REQUEST.test(q)) return null;
+    const ok = (x) => {
+      const n = x.replace(/\([^)]*\)?/g, '').replace(/^.*(?:に|へ)(?=[^にへ]+$)/, '').replace(/^(?:私|わたし|わたくし|僕|俺)が?(?=.)/, '').split('の').pop().replace(/(?:さん|様|氏)$/, '').trim();
+      return JA_NAME_SHAPE.test(n) && !/(?:しい|たい|ます|せん|ない)$/.test(n) && !JA_REQUEST_PLAIN.test(n) && !JA_PLAIN.test(n) && !JA_ROLE.test(n);
+    };
+    return q.split(/[。、!?\n]+/).map((x) => x.trim()).filter(Boolean).some((x) => {
+      // 「清水の名前は…」「清水が書いた…」「清水だと…」「名前は清水です」「清水と申します」、文の終わりの署名
+      const m = x.match(/^(.+?)の(?:名前|氏名|実名|名(?=[はを])|こと|身元)/) ?? (JA_REQUEST.test(x) ? x.match(/^(.+?)(?:(?:が|から)(?=の?(?:書|送|出|言|話|聞|伝|通報|報告|相談|投稿))|だと|だって|という|と(?=言|書|伝))/) : null)
+        ?? x.match(/^(?:.*?は)?(.+?)(?:(?:と申します|といいます|と言います|です)(?:が|けど|けれど|ので|$)|(?:だ|より)$)/);
+      return ok(m ? m[1] : x) 
+        || ok((x.match(/名前は(.+?)(?:です|と申|とい|と言)/) ?? ['', ''])[1]);
+    });
+  }
+  if (!EN_REQUEST.test(q)) return null;
+  const plain = (w) => { const l = w.toLowerCase().replace(/’/g, "'").replace(/'s$/, ''); return l.length < 2 || [l, l.replace(/s$/, '')].some((x) => EN_PLAIN.has(x) || EN_ROLE.has(x) || EN_REQUEST_PLAIN.has(x)); };
+  const unknown = (w) => w !== undefined && !plain(w);
+  // 大文字で始まる知らない語（曜日・月などは除く）
+  if ((q.match(/[\p{L}'’-]+/gu) ?? []).some((w) => /^\p{Lu}/u.test(w) && unknown(w) && !NOT_NAME_EN.test(w))) return true;
+  if (/\bname(?: is|['’]s) \p{Lu}/u.test(q)) return true; // 「My name is May」のように、ほかの意味もある名前
+  // 小文字の名前は、名前が来る場所だけを見る：名乗り、「me, riley,」「my name (riley)」、「that riley wrote」「from riley」「mention riley」、終わりの署名
+  const W = "([\\p{L}'’-]+)";
+  return [`\\b(?:name is|name's|this is|it's|it is|call me|(?:signed|regards|sincerely|thanks|best),)\\s+${W}`, `\\b(?:i'm|i am)\\s+${W}(?=\\s*(?:[,.;]|$|from\\b|and\\b|but\\b|in\\b))`, `\\b(?:me|name|i)\\s*[,(:-]\\s*${W}`, `\\bthat\\s+${W}\\s+(?:wrote|sent|said|reported|told|is|was)\\b`,
+    `\\b(?:from|by|mention|name|identify)\\s+${W}`, `^${W}(?:\\s+\\p{L}+)?\\s+here\\b`, `[.!?,-]\\s*${W}(?:\\s+\\p{L}+)?[.\\s]*$`].some((re) => [...q.matchAll(new RegExp(re, 'giu'))].some((m) => unknown(m[1])));
+}
+
 /** AI が名前と答えた語を、名前として数えてよいか */
 export function plausibleName(quote) {
   // 伏せた印（[name]・［名前］・[Person 1]）は名前ではない
   let q = String(quote ?? '').normalize('NFKC').replace(/\[[^\]]*\]/g, ' ').trim();
   if (/^["“「『].?["”」』]/.test(q)) return false; // "B" のような記号だけの呼び名
+  const inRequest = nameInRequest(q);
+  if (inRequest !== null) return inRequest;
   if (/[\u3040-\u30ff\u3400-\u9fff]/.test(q)) {
     q = q.replace(/\([^)]*\)/g, ' ').replace(/^[\s、。「『]+|[\s、。!?:」』]+$/g, '');
     const intro = /^(?:私|わたし|僕|俺)?(?:の名前)?は|(?:と申します|といいます|と言います|です|でございます|だ|より)$/;
