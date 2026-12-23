@@ -150,7 +150,7 @@ De-identified reports from NASA's Aviation Safety Reporting System (ASRS), in wh
 
 ## The sample in the 60-second tour
 
-The tour uses one saved AI answer, so that everyone sees the same result. I asked the live AI ten times about each sample on 23 December 2026 ([raw answers](sample-10-runs.json)). The suggested wording was the same in all ten answers for each language. Only the clues it listed differed, in two of the Japanese answers. The sample text changed that day, so these answers replace the ones from 16 December.
+The tour uses one saved AI answer, so that everyone sees the same result. I asked the live AI ten times about each sample on 23 December 2026 ([raw answers](sample-10-runs.json)). The suggested wording was the same in all ten answers for each language. In two of the Japanese answers, the AI added that the new wording still points to the night shift, so the meter counts fewer people there. The sample text changed that day, so these answers replace the ones from 16 December.
 
 Before any rewriting, both samples match 5 to 19 people (8 in the fictional company), and the meter is red because of "last Tuesday". After accepting every suggested wording:
 
