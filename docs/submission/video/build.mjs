@@ -83,6 +83,7 @@ for (const s of JSON.parse(readFileSync('scenes.json', 'utf8'))) {
     total = frames.reduce((n, f) => n + f[1], 0)
   }
   // 1文ごとに映像を作ってつなぐ。録画は続けて使うとき前の文の続きから流し、足りない分は最後の絵で止める
+  // 途中から読むと最初のコマの時刻が0より後になり、1コマだけ背景が見えるので、setpts で0に戻す
   let used = 0
   const parts = frames.map(([f, d, v], i) => {
     const out = `out/seg/${s.id}-v${i}.mkv`
@@ -92,7 +93,7 @@ for (const s of JSON.parse(readFileSync('scenes.json', 'utf8'))) {
       used = frames[i - 1]?.[2] === v ? used + frames[i - 1][1] : 0
       const [x, y, w] = CROP[v]
       ff('-ss', used.toFixed(3), '-i', `shots/${v}.mp4`, '-loop', '1', '-framerate', '30', '-i', `out/seg/${f}`, '-filter_complex',
-        `[0:v]tpad=stop_mode=clone:stop_duration=60,crop=${w}:${Math.round(w * 880 / 1920 / 2) * 2}:${x}:${y},scale=1920:880:flags=lanczos[r];[1:v][r]overlay=0:0`, ...enc)
+        `[0:v]setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration=60,crop=${w}:${Math.round(w * 880 / 1920 / 2) * 2}:${x}:${y},scale=1920:880:flags=lanczos[r];[1:v][r]overlay=0:0`, ...enc)
     }
     return `file '${s.id}-v${i}.mkv'`
   })
