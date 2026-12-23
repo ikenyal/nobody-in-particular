@@ -82,7 +82,7 @@ The meter is not perfect.
 - After rewriting, it was more optimistic than the grader 3 times. One of those was "no colleagues were there that time", which the rules did not read as "alone". Checking the rewritten text with the AI again brought that set to zero.
 - 3 rewrites changed the meaning of the report. Rewrites with grammar problems were more common. The reporter always sees the rewrite and decides whether to use it.
 
-These are fictional reports and a fictional org chart, so the numbers do not prove the effect at a real company. AI wrote and graded all of them, which is the biggest limit of this measurement. Every number, its source and the command to run it again are in [`results/README.md`](https://github.com/ikenyal/nobody-in-particular/blob/main/results/README.md).
+These are fictional reports and a fictional org chart, so the numbers do not prove the effect at a real company. AI wrote and graded all of them, which is the biggest limit of this measurement. A small check on text written by people is at the end of this article. Every number, its source and the command to run it again are in [`results/README.md`](https://github.com/ikenyal/nobody-in-particular/blob/main/results/README.md).
 
 ## How it is built on Amplify Gen 3
 
@@ -122,7 +122,7 @@ If your app shows counts of people, try to subtract your way back before someone
 - **Count again after every AI step, and carry what you know.** Rewrites are counted again before they are shown. But in one version, after a rewrite was applied, the live meter said "about 120 people" while the check had counted 24. A clue that the AI had found was dropped when the sentence changed. Now the clues the check still finds are carried into the new text, and the live meter agrees with the check.
 - **Check that each permission actually shows something.** The keys were split correctly for summary-only members, but nothing could write the summary. Every permission test passed, because the test created the case with a summary. The test only checked that the rule was right, not what the person could actually see.
 - **Count the false alarms too.** My first draft reported only the risks the meter missed. A meter that is always red would score perfectly on that. It is the same problem as alert fatigue in monitoring: when there are too many alerts, people stop looking at them. Here, people may also remove details that the staff need. I have not changed the thresholds after seeing this number, so every figure here describes the same meter.
-- **What I would do differently: start from reports written by people.** All 180 reports here were written by AI. That is still the gap in the evidence.
+- **What I would do differently: start from reports written by people.** All 180 reports here were written by AI. Late in the project, I ran the meter on 60 aviation safety reports, written by mechanics and flight attendants and published by NASA with identifying details removed. Few clues are left in them: 8 in all, and the meter with AI missed 3. It also took words such as "I" for the writer's name, which alone would turn 34 of the 60 red. In the fictional reports that never had a name, that happened in 1 of 156. I have not changed the meter since. Real reports to a workplace desk are still the gap in the evidence.
 - **Next:**
   - signed key re-sharing between staff
   - passkeys (WebAuthn PRF) instead of passwords for staff keys

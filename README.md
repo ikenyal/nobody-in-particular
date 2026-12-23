@@ -30,7 +30,7 @@ We tested this on 180 fictional reports, written in English and Japanese and che
 The numbers are from fictional data, not from a real company. Every number, its source and the command to run it again are in [`results/README.md`](results/README.md).
 The reports were written by AI models. For sets 3 to 6, the writer never saw the rules, and separate AI graders marked the answers and judged each rewrite. For sets 1 and 2, the judgement of each rewrite is still provisional and waits for a human check.
 
-The meter leans towards warning. Before rewriting, it was more optimistic than the grader in 2 of the 180 reports, and stricter in 42 (33 of them in the 120 reports of sets 3 to 6).
+The meter leans towards warning. Before rewriting, it was more optimistic than the grader in 2 of the 180 reports, and stricter in 42 (33 of them in the 120 reports of sets 3 to 6). In [a small check on 60 safety reports written by people](results/README.md#a-small-check-on-reports-written-by-people), the AI often took words such as "I" for the writer's name, which turns the meter red. This is not fixed yet.
 
 The second problem is the people who run the desk.
 The people who run a company's tools can often read almost everything in them.

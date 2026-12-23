@@ -16,7 +16,7 @@ All reports, people and org charts are fictional. Commands run from `app/`.
 | **All 180** | | | | **51 (28%)** | **34 (19%)** | **9 (5%)** | |
 | **Sets 3–6 only (120)** | | | | 32 (27%) | **23 (19%)** | **6 (5%)** | |
 
-- **No person wrote or graded these reports.** That is the biggest limit of this measurement.
+- **No person wrote or graded these reports.** That is the biggest limit of this measurement. There is [a small check on text written by people](#a-small-check-on-reports-written-by-people).
 - The rules were improved between sets, so each set was measured with the rules of its day. Each set was committed before it was measured. Sets 2 to 6 were measured once. Set 1 was measured again after a fix ([report.md](../app/eval/report.md)), with the same headline numbers (11, 7, 2). Running an old set again with today's rules can give slightly different rewrites.
 - Reproduce: `node eval/run.mjs --set v6` (also `v1` to `v5`). Saved AI answers are used where they still apply. Otherwise it calls Amazon Bedrock, so it needs AWS credentials.
 
@@ -64,6 +64,22 @@ The marked answer is the colour that follows from the clues the grader marked as
 - Counting only people gives a different number. In 95 reports, 20 or more people match, and the meter showed 54 of them in amber or red. For 26 of those 95, a warning is correct, because the report also gives a date or says the writer was alone.
 - The thresholds were not changed after this count.
 - Reproduce: `node eval/overwarn.mjs` (add `--list` to see each report). It reads the saved result tables and makes no AI calls.
+
+## A small check on reports written by people
+
+60 de-identified reports from NASA's Aviation Safety Reporting System (ASRS): the first 30 in each of two published report sets, [maintenance](https://asrs.arc.nasa.gov/docs/rpsts/mechanic.pdf) and [cabin attendants](https://asrs.arc.nasa.gov/docs/rpsts/flt_attendant.pdf). A separate Claude agent that saw neither the rules nor the prompt marked the clues, and the marks were committed before measuring. Measured once, on 23 December 2026. These numbers are not part of the 180.
+
+| | Clues marked | Missed | Picked up | Wrongly picked up |
+|---|---|---|---|---|
+| Rules only | 8 | 5 | 7 | 4 |
+| Rules + AI | 8 | 3 | 15 | 8 |
+
+- The table covers shift, time at the company, date or time, and being alone. Departments and sites are not scored for misses, because the meter only knows those of the fictional company. The AI wrongly picked up one department.
+- **The AI often took something else for the writer's name**, such as "I", a job title or a whole sentence. This happened in 36 of the 60 reports. In 34 of them it would turn the meter red by itself. With the rules only, it was 1.
+- The saved AI answers for the 180 reports were taken before the prompt asked for names, so the numbers above do not include this mistake. We asked the current prompt about the 180 again: it happened in 1 of the 156 reports that never had a name. In the other 24, where the name had been replaced by "[name]", it pointed at that mark in 23.
+- Eight clues are too few for a rate. NASA removes dates and other details before publishing, so this says little about misses in a report that still has them. These are English safety reports, not reports to a workplace desk, and no person marked them.
+- The meter was not changed after this measurement. The report texts are not in this repository.
+- Source, terms of use and method: [evidence 29](../docs/evidence/29-human-reports.md). Reproduce: `node eval/asrs.mjs` and `node eval/names-ai.mjs` (both explain their arguments at the top; the AI parts call Amazon Bedrock).
 
 ## The sample in the 60-second tour
 
