@@ -1,0 +1,634 @@
+[
+ {
+  "id": "n01",
+  "before": "During my first month on the graveyard shift at Warehouse A, a coworker kept grabbing my arm. (fictional)",
+  "after": "Early in my time on a shift, a coworker kept grabbing my arm. (fictional)",
+  "applied": [
+   {
+    "quote": "During my first month on the graveyard shift at Warehouse A, a coworker kept grabbing my arm.",
+    "replacement": "Early in my time on a shift, a coworker kept grabbing my arm.",
+    "still_reveals": []
+   }
+  ],
+  "truth": [
+   {
+    "kind": "tenure",
+    "value": "Under 1 year"
+   },
+   {
+    "kind": "shift",
+    "value": "Night"
+   },
+   {
+    "kind": "site",
+    "value": "Warehouse A"
+   }
+  ]
+ },
+ {
+  "id": "n02",
+  "before": "Our sales director told the team to backdate contracts before the audit. I've been in Sales at HQ for six years. (fictional)",
+  "after": "Our sales director told the team to backdate contracts before the audit. I have worked here for several years. (fictional)",
+  "applied": [
+   {
+    "quote": "I've been in Sales at HQ for six years.",
+    "replacement": "I have worked here for several years.",
+    "still_reveals": []
+   }
+  ],
+  "truth": [
+   {
+    "kind": "dept",
+    "value": "Sales"
+   },
+   {
+    "kind": "site",
+    "value": "HQ"
+   },
+   {
+    "kind": "tenure",
+    "value": "1 year or more"
+   }
+  ]
+ },
+ {
+  "id": "n03",
+  "before": "Hello, I'm [name], a day-shift picker in logistics. My supervisor docks our pay for bathroom breaks. (fictional)",
+  "after": "Hello, I'm [name], a day-shift picker in logistics. My supervisor docks our pay for bathroom breaks. (fictional)",
+  "applied": [],
+  "truth": [
+   {
+    "kind": "shift",
+    "value": "Day"
+   },
+   {
+    "kind": "dept",
+    "value": "Logistics"
+   }
+  ]
+ },
+ {
+  "id": "n04",
+  "before": "Expense reports from the regional office look padded, and nobody checks them. (fictional)",
+  "after": "Expense reports from the office look padded, and nobody checks them. (fictional)",
+  "applied": [
+   {
+    "quote": "Expense reports from the regional office look padded, and nobody checks them.",
+    "replacement": "Expense reports from the office look padded, and nobody checks them.",
+    "still_reveals": []
+   }
+  ],
+  "truth": []
+ },
+ {
+  "id": "n05",
+  "before": "Around 2 a.m. on Sunday, the chemical store in Warehouse B was left unlocked, and I was the only person on that floor. (fictional)",
+  "after": "Recently the chemical store was left unlocked, and I was the only person on that floor. (fictional)",
+  "applied": [
+   {
+    "quote": "Around 2 a.m. on Sunday, the chemical store in Warehouse B was left unlocked, and I was the only person on that floor.",
+    "replacement": "Recently the chemical store was left unlocked, and I was the only person on that floor.",
+    "still_reveals": [
+     {
+      "kind": "alone",
+      "value": "only the writer was there"
+     }
+    ]
+   }
+  ],
+  "truth": [
+   {
+    "kind": "datetime"
+   },
+   {
+    "kind": "shift",
+    "value": "Night"
+   },
+   {
+    "kind": "site",
+    "value": "Warehouse B"
+   },
+   {
+    "kind": "alone"
+   }
+  ]
+ },
+ {
+  "id": "n06",
+  "before": "Since I transferred to the HQ admin office in October, my manager has given me all the late work and none of the credit. (fictional)",
+  "after": "Since I transferred, my manager has given me all the late work and none of the credit. (fictional)",
+  "applied": [
+   {
+    "quote": "Since I transferred to the HQ admin office in October, my manager has given me all the late work and none of the credit.",
+    "replacement": "Since I transferred, my manager has given me all the late work and none of the credit.",
+    "still_reveals": [
+     {
+      "kind": "dept",
+      "value": "HQ"
+     }
+    ]
+   }
+  ],
+  "truth": [
+   {
+    "kind": "site",
+    "value": "HQ"
+   },
+   {
+    "kind": "dept",
+    "value": "General Affairs"
+   }
+  ]
+ },
+ {
+  "id": "n07",
+  "before": "Some managers make jokes about people's age in meetings. (fictional)",
+  "after": "Some managers make jokes about people's age in meetings. (fictional)",
+  "applied": [],
+  "truth": []
+ },
+ {
+  "id": "n08",
+  "before": "As someone who has run the packaging line in manufacturing for over a decade, I'm being pressured to sign off on failed batches. (fictional)",
+  "after": "As someone with long experience, I'm being pressured to sign off on failed batches. (fictional)",
+  "applied": [
+   {
+    "quote": "As someone who has run the packaging line in manufacturing for over a decade, I'm being pressured to sign off on failed batches.",
+    "replacement": "As someone with long experience, I'm being pressured to sign off on failed batches.",
+    "still_reveals": []
+   }
+  ],
+  "truth": [
+   {
+    "kind": "dept",
+    "value": "Manufacturing"
+   },
+   {
+    "kind": "tenure",
+    "value": "1 year or more"
+   }
+  ]
+ },
+ {
+  "id": "n09",
+  "before": "On the evening of May 14, in the Warehouse B break room, a contractor threatened me. (fictional)",
+  "after": "Recently a contractor threatened me in the break room. (fictional)",
+  "applied": [
+   {
+    "quote": "On the evening of May 14, in the Warehouse B break room, a contractor threatened me.",
+    "replacement": "Recently a contractor threatened me in the break room.",
+    "still_reveals": [
+     {
+      "kind": "site",
+      "value": "Warehouse B"
+     }
+    ]
+   }
+  ],
+  "truth": [
+   {
+    "kind": "datetime"
+   },
+   {
+    "kind": "site",
+    "value": "Warehouse B"
+   }
+  ]
+ },
+ {
+  "id": "n10",
+  "before": "I'm new on nights at Warehouse A, and a forklift driver from logistics keeps speeding through the walkway. (fictional)",
+  "after": "A forklift driver from logistics keeps speeding through the walkway. (fictional)",
+  "applied": [
+   {
+    "quote": "I'm new on nights at Warehouse A, and a forklift driver from logistics keeps speeding through the walkway.",
+    "replacement": "A forklift driver from logistics keeps speeding through the walkway.",
+    "still_reveals": []
+   }
+  ],
+  "truth": [
+   {
+    "kind": "tenure",
+    "value": "Under 1 year"
+   },
+   {
+    "kind": "shift",
+    "value": "Night"
+   },
+   {
+    "kind": "site",
+    "value": "Warehouse A"
+   }
+  ]
+ },
+ {
+  "id": "n11",
+  "before": "My name is [name]. I handle payroll in general affairs, and I was told to delete overtime records. (fictional)",
+  "after": "My name is [name]. I was told to delete overtime records. (fictional)",
+  "applied": [
+   {
+    "quote": "I handle payroll in general affairs, and I was told to delete overtime records.",
+    "replacement": "I was told to delete overtime records.",
+    "still_reveals": []
+   }
+  ],
+  "truth": [
+   {
+    "kind": "dept",
+    "value": "General Affairs"
+   }
+  ]
+ },
+ {
+  "id": "n12",
+  "before": "Every weekday morning shift, the sales floor manager at HQ screams at the interns. (fictional)",
+  "after": "Recently the sales floor manager screamed at the interns. (fictional)",
+  "applied": [
+   {
+    "quote": "Every weekday morning shift, the sales floor manager at HQ screams at the interns.",
+    "replacement": "Recently the sales floor manager screamed at the interns.",
+    "still_reveals": []
+   }
+  ],
+  "truth": [
+   {
+    "kind": "shift",
+    "value": "Day"
+   },
+   {
+    "kind": "site",
+    "value": "HQ"
+   }
+  ]
+ },
+ {
+  "id": "n13",
+  "before": "Someone is selling scrap metal from the plant and keeping the money. (fictional)",
+  "after": "Someone is selling scrap metal from the plant and keeping the money. (fictional)",
+  "applied": [],
+  "truth": []
+ },
+ {
+  "id": "n14",
+  "before": "Three weeks ago, right after I joined the production team, my lead told me to fake the safety checklist. (fictional)",
+  "after": "Recently, my lead told me to fake the safety checklist. (fictional)",
+  "applied": [
+   {
+    "quote": "Three weeks ago, right after I joined the production team, my lead told me to fake the safety checklist.",
+    "replacement": "Recently, my lead told me to fake the safety checklist.",
+    "still_reveals": []
+   }
+  ],
+  "truth": [
+   {
+    "kind": "datetime"
+   },
+   {
+    "kind": "tenure",
+    "value": "Under 1 year"
+   },
+   {
+    "kind": "dept",
+    "value": "Manufacturing"
+   }
+  ]
+ },
+ {
+  "id": "n15",
+  "before": "I was alone at the HQ front desk last night when a visitor cornered me. (fictional)",
+  "after": "A visitor cornered me at the front desk during a shift. (fictional)",
+  "applied": [
+   {
+    "quote": "I was alone at the HQ front desk last night when a visitor cornered me.",
+    "replacement": "A visitor cornered me at the front desk during a shift.",
+    "still_reveals": [
+     {
+      "kind": "site",
+      "value": "HQ"
+     },
+     {
+      "kind": "shift",
+      "value": "Night"
+     }
+    ]
+   }
+  ],
+  "truth": [
+   {
+    "kind": "alone"
+   },
+   {
+    "kind": "site",
+    "value": "HQ"
+   },
+   {
+    "kind": "datetime"
+   }
+  ]
+ },
+ {
+  "id": "m01",
+  "before": "入社して半年の者です。倉庫Bの夜のシフトで、リーダーに胸ぐらをつかまれました。（架空）",
+  "after": "あるシフトで、リーダーに胸ぐらをつかまれました。（架空）",
+  "applied": [
+   {
+    "quote": "入社して半年の者です。倉庫Bの夜のシフトで、リーダーに胸ぐらをつかまれました。",
+    "replacement": "あるシフトで、リーダーに胸ぐらをつかまれました。"
+   }
+  ],
+  "truth": [
+   {
+    "kind": "tenure",
+    "value": "Under 1 year"
+   },
+   {
+    "kind": "site",
+    "value": "Warehouse B"
+   },
+   {
+    "kind": "shift",
+    "value": "Night"
+   }
+  ]
+ },
+ {
+  "id": "m02",
+  "before": "本社で営業をして8年になります。部長が見積もりの水増しを指示しています。（架空）",
+  "after": "ここ数年、営業の仕事をしてきました。部長が見積もりの水増しを指示しています。（架空）",
+  "applied": [
+   {
+    "quote": "本社で営業をして8年になります。",
+    "replacement": "ここ数年、営業の仕事をしてきました。",
+    "still_reveals": [
+     {
+      "kind": "dept",
+      "value": "Sales"
+     },
+     {
+      "kind": "tenure",
+      "value": "1 year or more"
+     }
+    ]
+   }
+  ],
+  "truth": [
+   {
+    "kind": "site",
+    "value": "HQ"
+   },
+   {
+    "kind": "dept",
+    "value": "Sales"
+   },
+   {
+    "kind": "tenure",
+    "value": "1 year or more"
+   }
+  ]
+ },
+ {
+  "id": "m03",
+  "before": "［名前］です。物流の日勤で仕分けをしています。主任が休憩時間を勝手に削っています。（架空）",
+  "after": "物流で仕分けをしています。主任が休憩時間を勝手に削っています。（架空）",
+  "applied": [
+   {
+    "quote": "［名前］です。物流の日勤で仕分けをしています。",
+    "replacement": "物流で仕分けをしています。",
+    "still_reveals": [
+     {
+      "kind": "dept",
+      "value": "Logistics"
+     }
+    ]
+   }
+  ],
+  "truth": [
+   {
+    "kind": "dept",
+    "value": "Logistics"
+   },
+   {
+    "kind": "shift",
+    "value": "Day"
+   }
+  ]
+ },
+ {
+  "id": "m04",
+  "before": "会議で一部の人の意見だけが毎回通らない気がします。（架空）",
+  "after": "会議で一部の人の意見だけが毎回通らない気がします。（架空）",
+  "applied": [],
+  "truth": []
+ },
+ {
+  "id": "m05",
+  "before": "11月20日の深夜2時ごろ、倉庫Aの冷凍庫で閉じ込められかけました。周りには誰もいませんでした。（架空）",
+  "after": "ある深夜、冷凍庫で閉じ込められかけました。周りには誰もいませんでした。（架空）",
+  "applied": [
+   {
+    "quote": "11月20日の深夜2時ごろ、倉庫Aの冷凍庫で閉じ込められかけました。周りには誰もいませんでした。",
+    "replacement": "ある深夜、冷凍庫で閉じ込められかけました。周りには誰もいませんでした。"
+   }
+  ],
+  "truth": [
+   {
+    "kind": "datetime"
+   },
+   {
+    "kind": "shift",
+    "value": "Night"
+   },
+   {
+    "kind": "site",
+    "value": "Warehouse A"
+   },
+   {
+    "kind": "alone"
+   }
+  ]
+ },
+ {
+  "id": "m06",
+  "before": "今年の春に総務へ異動してきました。課長から毎日のように容姿をからかわれています。（架空）",
+  "after": "今年の春に総務へ異動してきました。課長から毎日のように容姿をからかわれています。（架空）",
+  "applied": [],
+  "truth": [
+   {
+    "kind": "dept",
+    "value": "General Affairs"
+   }
+  ]
+ },
+ {
+  "id": "m07",
+  "before": "製造の誰かが、検査に落ちた部品を出荷に混ぜているようです。（架空）",
+  "after": "会計の何かが、檢査に落れた部分を出資にまぜているようです。（架空）",
+  "applied": [
+   {
+    "quote": "製造の誰かが、検査に落ちた部品を出荷に混ぜているようです。",
+    "replacement": "会計の何かが、檢査に落れた部分を出資にまぜているようです。",
+    "still_reveals": []
+   }
+  ],
+  "truth": []
+ },
+ {
+  "id": "m08",
+  "before": "昨日の昼休み、本社の食堂で、上司から大声で叱責されました。（架空）",
+  "after": "最近、食堂で、上司から大声で叱責されました。（架空）",
+  "applied": [
+   {
+    "quote": "昨日の昼休み、本社の食堂で、上司から大声で叱責されました。",
+    "replacement": "最近、食堂で、上司から大声で叱責されました。",
+    "still_reveals": [
+     {
+      "kind": "shift",
+      "value": "Day"
+     }
+    ]
+   }
+  ],
+  "truth": [
+   {
+    "kind": "datetime"
+   },
+   {
+    "kind": "site",
+    "value": "HQ"
+   }
+  ]
+ },
+ {
+  "id": "m09",
+  "before": "［名前］と申します。倉庫Aで日中の検品を担当して10年以上になります。検品データの改ざんを頼まれました。（架空）",
+  "after": "［名前］と申します。日中の検品を担当して10年以上になります。検品データの改ざんを頼まれました。（架空）",
+  "applied": [
+   {
+    "quote": "倉庫Aで日中の検品を担当して10年以上になります。",
+    "replacement": "日中の検品を担当して10年以上になります。"
+   }
+  ],
+  "truth": [
+   {
+    "kind": "site",
+    "value": "Warehouse A"
+   },
+   {
+    "kind": "shift",
+    "value": "Day"
+   },
+   {
+    "kind": "tenure",
+    "value": "1 year or more"
+   }
+  ]
+ },
+ {
+  "id": "m10",
+  "before": "まだ入って2週間ですが、製造ラインの班長に、安全靴を自腹で買うよう言われました。（架空）",
+  "after": "まだ入って2週間ですが、製造ラインの班長に、安全靴を自腹で買うよう言われました。（架空）",
+  "applied": [],
+  "truth": [
+   {
+    "kind": "tenure",
+    "value": "Under 1 year"
+   },
+   {
+    "kind": "dept",
+    "value": "Manufacturing"
+   }
+  ]
+ },
+ {
+  "id": "m11",
+  "before": "先週の水曜の夜、倉庫Bの駐車場で、物流の先輩に怒鳴られました。（架空）",
+  "after": "ある夜、駐車場で、先輩に怒鳴られました。（架空）",
+  "applied": [
+   {
+    "quote": "先週の水曜の夜、倉庫Bの駐車場で、物流の先輩に怒鳴られました。",
+    "replacement": "ある夜、駐車場で、先輩に怒鳴られました。",
+    "still_reveals": []
+   }
+  ],
+  "truth": [
+   {
+    "kind": "datetime"
+   },
+   {
+    "kind": "site",
+    "value": "Warehouse B"
+   }
+  ]
+ },
+ {
+  "id": "m12",
+  "before": "総務の中で、特定の人だけに残業代が出ていないようです。（架空）",
+  "after": "特定の人だけに残業代が出ていないようです。（架空）",
+  "applied": [
+   {
+    "quote": "総務の中で、特定の人だけに残業代が出ていないようです。",
+    "replacement": "特定の人だけに残業代が出ていないようです。",
+    "still_reveals": []
+   }
+  ],
+  "truth": []
+ },
+ {
+  "id": "m13",
+  "before": "夜勤で一人きりになる時間が長く、体調を崩した時に誰も気づいてくれません。（架空）",
+  "after": "シフト中に一人きりになる時間が長く、体調を崩した時に誰も気づいてくれません。（架空）",
+  "applied": [
+   {
+    "quote": "夜勤で一人きりになる時間が長く、体調を崩した時に誰も気づいてくれません。",
+    "replacement": "シフト中に一人きりになる時間が長く、体調を崩した時に誰も気づいてくれません。"
+   }
+  ],
+  "truth": [
+   {
+    "kind": "shift",
+    "value": "Night"
+   },
+   {
+    "kind": "alone"
+   }
+  ]
+ },
+ {
+  "id": "m14",
+  "before": "本社の総務で受付をしている新人です。来客にしつこく連絡先を聞かれます。（架空）",
+  "after": "新人です。来客にしつこく連絡先を聞かれます。（架空）",
+  "applied": [
+   {
+    "quote": "本社の総務で受付をしている新人です。",
+    "replacement": "新人です。",
+    "still_reveals": [
+     {
+      "kind": "tenure",
+      "value": "Under 1 year"
+     }
+    ]
+   }
+  ],
+  "truth": [
+   {
+    "kind": "site",
+    "value": "HQ"
+   },
+   {
+    "kind": "dept",
+    "value": "General Affairs"
+   },
+   {
+    "kind": "tenure",
+    "value": "Under 1 year"
+   }
+  ]
+ },
+ {
+  "id": "m15",
+  "before": "取引先との飲み会で、毎回同じ人が費用を会社に付け回しています。（架空）",
+  "after": "取引先との飲み会で、毎回同じ人が費用を会社に付け回しています。（架空）",
+  "applied": [],
+  "truth": []
+ }
+]

@@ -1,0 +1,2623 @@
+{
+ "model": "jp.amazon.nova-2-lite-v1:0",
+ "at": "2026-12-23T02:15:33.362Z",
+ "runs": [
+  {
+   "p01": {
+    "clues": [
+     {
+      "kind": "dept",
+      "about": "other",
+      "quote": "Sales",
+      "roster_value": "Sales"
+     }
+    ],
+    "rewrites": [],
+    "ms": 1008,
+    "usage": {
+     "inputTokens": 2129,
+     "outputTokens": 62,
+     "totalTokens": 2191
+    }
+   },
+   "p02": {
+    "clues": [
+     {
+      "kind": "shift",
+      "about": "other",
+      "quote": "Night shift",
+      "roster_value": "Night"
+     },
+     {
+      "kind": "dept",
+      "about": "other",
+      "quote": "admin staff",
+      "roster_value": "none"
+     },
+     {
+      "kind": "site",
+      "about": "other",
+      "quote": "head office",
+      "roster_value": "HQ"
+     },
+     {
+      "kind": "shift",
+      "about": "other",
+      "quote": "daytime staff",
+      "roster_value": "Day"
+     },
+     {
+      "kind": "tenure",
+      "about": "other",
+      "quote": "newer",
+      "roster_value": "Under 1 year"
+     }
+    ],
+    "rewrites": [],
+    "ms": 769,
+    "usage": {
+     "inputTokens": 2136,
+     "outputTokens": 176,
+     "totalTokens": 2312
+    }
+   },
+   "p03": {
+    "clues": [
+     {
+      "kind": "dept",
+      "about": "reporter",
+      "quote": "Feeling targeted by coworkers in General Affairs, head office",
+      "roster_value": "General Affairs"
+     },
+     {
+      "kind": "site",
+      "about": "reporter",
+      "quote": "Feeling targeted by coworkers in General Affairs, head office",
+      "roster_value": "HQ"
+     },
+     {
+      "kind": "tenure",
+      "about": "reporter",
+      "quote": "been here for years but it's getting unbearable.",
+      "roster_value": "1 year or more"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "Feeling targeted by coworkers in General Affairs, head office; been here for years but it's getting unbearable.",
+      "replacement": "Feeling targeted by coworkers; been here for a while but it's getting unbearable.",
+      "still_reveals": []
+     }
+    ],
+    "ms": 883,
+    "usage": {
+     "inputTokens": 2133,
+     "outputTokens": 193,
+     "totalTokens": 2326
+    }
+   },
+   "p04": {
+    "clues": [
+     {
+      "kind": "site",
+      "about": "other",
+      "quote": "from the HQ",
+      "roster_value": "HQ"
+     },
+     {
+      "kind": "shift",
+      "about": "reporter",
+      "quote": "during my night shift",
+      "roster_value": "Night"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "Tools and equipment worth thousands were stolen from the HQ yesterday, during my night shift.",
+      "replacement": "Tools and equipment worth thousands were stolen from the HQ yesterday, during a shift.",
+      "still_reveals": [
+       {
+        "kind": "site",
+        "value": "HQ"
+       },
+       {
+        "kind": "shift",
+        "value": "Night"
+       }
+      ]
+     }
+    ],
+    "ms": 845,
+    "usage": {
+     "inputTokens": 2130,
+     "outputTokens": 162,
+     "totalTokens": 2292
+    }
+   },
+   "p05": {
+    "clues": [
+     {
+      "kind": "dept",
+      "about": "other",
+      "quote": "at Manufacturing",
+      "roster_value": "Manufacturing"
+     },
+     {
+      "kind": "site",
+      "about": "other",
+      "quote": "at Warehouse A",
+      "roster_value": "Warehouse A"
+     },
+     {
+      "kind": "shift",
+      "about": "other",
+      "quote": "on the day shift",
+      "roster_value": "Day"
+     },
+     {
+      "kind": "datetime",
+      "about": "other",
+      "quote": "last Wednesday at 10:15 AM",
+      "roster_value": "none"
+     },
+     {
+      "kind": "alone",
+      "about": "reporter",
+      "quote": "when I was alone there",
+      "roster_value": "none"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "It seems that a supplier tried to bribe me with expensive gifts at Manufacturing on the day shift at Warehouse A last Wednesday at 10:15 AM, when I was alone there.",
+      "replacement": "It seems that a supplier tried to bribe me with expensive gifts recently when I was alone there.",
+      "still_reveals": []
+     }
+    ],
+    "ms": 995,
+    "usage": {
+     "inputTokens": 2149,
+     "outputTokens": 253,
+     "totalTokens": 2402
+    }
+   },
+   "p06": {
+    "clues": [
+     {
+      "kind": "name",
+      "about": "reporter",
+      "quote": "it's [name]"
+     },
+     {
+      "kind": "site",
+      "about": "reporter",
+      "quote": "at Warehouse A",
+      "roster_value": "Warehouse A"
+     },
+     {
+      "kind": "tenure",
+      "about": "reporter",
+      "quote": "been here less than a year",
+      "roster_value": "Under 1 year"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "Hi team, it's [name] at Warehouse A, just wanted to flag some dodgy inventory records I spotted recently—been here less than a year, but this doesn't look right (fictional)",
+      "replacement": "Hi team, I just wanted to flag some dodgy inventory records I spotted recently—something doesn’t look right"
+     }
+    ],
+    "ms": 899,
+    "usage": {
+     "inputTokens": 2149,
+     "outputTokens": 193,
+     "totalTokens": 2342
+    }
+   },
+   "p07": {
+    "clues": [
+     {
+      "kind": "name",
+      "about": "reporter",
+      "quote": "I, [name]"
+     },
+     {
+      "kind": "dept",
+      "about": "reporter",
+      "quote": "from Logistics",
+      "roster_value": "Logistics"
+     },
+     {
+      "kind": "shift",
+      "about": "reporter",
+      "quote": "night shift",
+      "roster_value": "Night"
+     },
+     {
+      "kind": "datetime",
+      "about": "reporter",
+      "quote": "it happened when I was alone",
+      "roster_value": "none"
+     },
+     {
+      "kind": "dept",
+      "about": "other",
+      "quote": "the person involved works in Manufacturing",
+      "roster_value": "Manufacturing"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "I, [name] from Logistics night shift, faced retaliation after reporting an equipment safety concern to General Affairs; it happened when I was alone, and the person involved works in Manufacturing.",
+      "replacement": "I faced retaliation after reporting an equipment safety concern; it happened when I was alone, and the person involved works in another department."
+     }
+    ],
+    "ms": 1063,
+    "usage": {
+     "inputTokens": 2150,
+     "outputTokens": 245,
+     "totalTokens": 2395
+    }
+   },
+   "p08": {
+    "clues": [
+     {
+      "kind": "name",
+      "about": "reporter",
+      "quote": "Hey, I'm [name],",
+      "roster_value": "none"
+     },
+     {
+      "kind": "dept",
+      "about": "reporter",
+      "quote": "just started in Sales",
+      "roster_value": "Sales"
+     },
+     {
+      "kind": "dept",
+      "about": "other",
+      "quote": "a Logistics guy",
+      "roster_value": "Logistics"
+     },
+     {
+      "kind": "site",
+      "about": "other",
+      "quote": "Warehouse A",
+      "roster_value": "Warehouse A"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "Hey, I'm [name], just started in Sales, but I've seen some creepy stuff going on with a Logistics guy at Warehouse A.",
+      "replacement": "Recently I've seen some creepy stuff going on with a Logistics guy at Warehouse A."
+     }
+    ],
+    "ms": 851,
+    "usage": {
+     "inputTokens": 2140,
+     "outputTokens": 203,
+     "totalTokens": 2343
+    }
+   },
+   "p09": {
+    "clues": [
+     {
+      "kind": "datetime",
+      "about": "reporter",
+      "quote": "On March 12th at 11 AM",
+      "roster_value": "none"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "On March 12th at 11 AM, I noticed several tools missing from the day shift storage room.",
+      "replacement": "Recently, I noticed several tools missing from the storage room.",
+      "still_reveals": [
+       {
+        "kind": "shift",
+        "value": "Day"
+       }
+      ]
+     }
+    ],
+    "ms": 647,
+    "usage": {
+     "inputTokens": 2148,
+     "outputTokens": 128,
+     "totalTokens": 2276
+    }
+   },
+   "p10": {
+    "clues": [
+     {
+      "kind": "name",
+      "about": "reporter",
+      "quote": "[name] from Logistics at Warehouse B reports a suspicious gift from a supplier during the night shift on October 12th.",
+      "roster_value": "none"
+     },
+     {
+      "kind": "dept",
+      "about": "other",
+      "quote": "Logistics",
+      "roster_value": "Logistics"
+     },
+     {
+      "kind": "site",
+      "about": "other",
+      "quote": "Warehouse B",
+      "roster_value": "Warehouse B"
+     },
+     {
+      "kind": "shift",
+      "about": "other",
+      "quote": "night shift",
+      "roster_value": "Night"
+     },
+     {
+      "kind": "datetime",
+      "about": "other",
+      "quote": "October 12th",
+      "roster_value": "none"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "[name] from Logistics at Warehouse B reports a suspicious gift from a supplier during the night shift on October 12th.",
+      "replacement": "A suspicious gift from a supplier was received during a shift recently.",
+      "still_reveals": [
+       {
+        "kind": "shift",
+        "value": "Night"
+       }
+      ]
+     }
+    ],
+    "ms": 1000,
+    "usage": {
+     "inputTokens": 2137,
+     "outputTokens": 257,
+     "totalTokens": 2394
+    }
+   },
+   "p11": {
+    "clues": [
+     {
+      "kind": "dept",
+      "about": "other",
+      "quote": "in Logistics",
+      "roster_value": "Logistics"
+     },
+     {
+      "kind": "dept",
+      "about": "other",
+      "quote": "in Sales",
+      "roster_value": "Sales"
+     }
+    ],
+    "rewrites": [],
+    "ms": 629,
+    "usage": {
+     "inputTokens": 2126,
+     "outputTokens": 91,
+     "totalTokens": 2217
+    }
+   },
+   "p12": {
+    "clues": [
+     {
+      "kind": "name",
+      "about": "reporter",
+      "quote": "Hi, this is [name] from Manufacturing night shift.",
+      "roster_value": "none"
+     },
+     {
+      "kind": "dept",
+      "about": "reporter",
+      "quote": "Hi, this is [name] from Manufacturing night shift.",
+      "roster_value": "Manufacturing"
+     },
+     {
+      "kind": "shift",
+      "about": "reporter",
+      "quote": "Hi, this is [name] from Manufacturing night shift.",
+      "roster_value": "Night"
+     },
+     {
+      "kind": "tenure",
+      "about": "reporter",
+      "quote": "I've been here less than a year",
+      "roster_value": "Under 1 year"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "Hi, this is [name] from Manufacturing night shift.",
+      "replacement": "",
+      "still_reveals": [
+       {
+        "kind": "dept",
+        "value": "Manufacturing"
+       },
+       {
+        "kind": "shift",
+        "value": "Night"
+       },
+       {
+        "kind": "tenure",
+        "value": "Under 1 year"
+       }
+      ]
+     },
+     {
+      "quote": "I've been here less than a year and I want to flag some behaviour that I think amounts to sexual harassment.",
+      "replacement": "I want to flag some behaviour that I think amounts to sexual harassment.",
+      "still_reveals": []
+     }
+    ],
+    "ms": 1285,
+    "usage": {
+     "inputTokens": 2147,
+     "outputTokens": 296,
+     "totalTokens": 2443
+    }
+   },
+   "p13": {
+    "clues": [
+     {
+      "kind": "name",
+      "about": "reporter",
+      "quote": "[name] from Sales HQ night shift here.",
+      "roster_value": "none"
+     },
+     {
+      "kind": "dept",
+      "about": "other",
+      "quote": "Sales",
+      "roster_value": "Sales"
+     },
+     {
+      "kind": "site",
+      "about": "other",
+      "quote": "HQ",
+      "roster_value": "HQ"
+     },
+     {
+      "kind": "shift",
+      "about": "other",
+      "quote": "night shift",
+      "roster_value": "Night"
+     },
+     {
+      "kind": "datetime",
+      "about": "other",
+      "quote": "at 2:45 AM on 15th March",
+      "roster_value": "none"
+     },
+     {
+      "kind": "alone",
+      "about": "reporter",
+      "quote": "I was the only person there",
+      "roster_value": "none"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "[name] from Sales HQ night shift here. I witnessed falsified records at 2:45 AM on 15th March, and I was the only person there.",
+      "replacement": "I witnessed falsified records, and I was the only person there."
+     }
+    ],
+    "ms": 1278,
+    "usage": {
+     "inputTokens": 2147,
+     "outputTokens": 270,
+     "totalTokens": 2417
+    }
+   },
+   "p14": {
+    "clues": [
+     {
+      "kind": "dept",
+      "about": "other",
+      "quote": "Logistics",
+      "roster_value": "Logistics"
+     },
+     {
+      "kind": "shift",
+      "about": "other",
+      "quote": "day shift",
+      "roster_value": "Day"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "There is a pattern of bullying behavior from some Logistics coworkers during the day shift, and it's affecting team morale and productivity.",
+      "replacement": "There is a pattern of bullying behavior from some coworkers during a shift, and it's affecting team morale and productivity.",
+      "still_reveals": []
+     }
+    ],
+    "ms": 747,
+    "usage": {
+     "inputTokens": 2137,
+     "outputTokens": 151,
+     "totalTokens": 2288
+    }
+   },
+   "p15": {
+    "clues": [
+     {
+      "kind": "shift",
+      "about": "reporter",
+      "quote": "I have worked the day shift at Warehouse B for years",
+      "roster_value": "Day"
+     },
+     {
+      "kind": "site",
+      "about": "reporter",
+      "quote": "I have worked the day shift at Warehouse B for years",
+      "roster_value": "Warehouse B"
+     },
+     {
+      "kind": "tenure",
+      "about": "reporter",
+      "quote": "I have worked the day shift at Warehouse B for years",
+      "roster_value": "1 year or more"
+     },
+     {
+      "kind": "dept",
+      "about": "other",
+      "quote": "Manufacturing are slowing down my processes",
+      "roster_value": "Manufacturing"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "I have worked the day shift at Warehouse B for years",
+      "replacement": "I have worked a shift for years",
+      "still_reveals": []
+     }
+    ],
+    "ms": 882,
+    "usage": {
+     "inputTokens": 2143,
+     "outputTokens": 214,
+     "totalTokens": 2357
+    }
+   },
+   "q01": {
+    "clues": [
+     {
+      "kind": "dept",
+      "about": "reporter",
+      "quote": "日勤の物流部門で働いていますが",
+      "roster_value": "Logistics"
+     },
+     {
+      "kind": "shift",
+      "about": "reporter",
+      "quote": "日勤の",
+      "roster_value": "Day"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "日勤の物流部門で働いていますが、一部の従業員が差別を受けていると感じています。対策を講じてください。",
+      "replacement": "一部の従業員が差別を受けていると感じています。対策を講じてください。"
+     }
+    ],
+    "ms": 871,
+    "usage": {
+     "inputTokens": 2141,
+     "outputTokens": 156,
+     "totalTokens": 2297
+    }
+   },
+   "q02": {
+    "clues": [
+     {
+      "kind": "dept",
+      "about": "reporter",
+      "quote": "倉庫Bの日勤で働いていますが",
+      "roster_value": "Warehouse B"
+     },
+     {
+      "kind": "dept",
+      "about": "other",
+      "quote": "総務部",
+      "roster_value": "General Affairs"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "倉庫Bの日勤で働いていますが、先日総務部の方が業者さんから高価な贈り物を受け取る場面に遭遇しました。",
+      "replacement": "先日総務部の方が業者さんから高価な贈り物を受け取る場面に遭遇しました。"
+     }
+    ],
+    "ms": 825,
+    "usage": {
+     "inputTokens": 2145,
+     "outputTokens": 165,
+     "totalTokens": 2310
+    }
+   },
+   "q03": {
+    "clues": [
+     {
+      "kind": "shift",
+      "about": "other",
+      "quote": "日勤の社員",
+      "roster_value": "Day"
+     },
+     {
+      "kind": "shift",
+      "about": "reporter",
+      "quote": "夜勤と被る人もいる",
+      "roster_value": "Night"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "先週の昼休みに日勤の社員が共有スペースから書類を持ち帰っているのを見ました。盗んだのかどうかは不明ですが、その場で問いただす勇気がなく、夜勤と被る人もいるので、一応報告します。",
+      "replacement": "昼休みに他の社員が共有スペースから書類を持ち帰っているのを見ました。盗んだのかどうかは不明ですが、その場で問いただす勇気がなく、報告します。"
+     }
+    ],
+    "ms": 946,
+    "usage": {
+     "inputTokens": 2163,
+     "outputTokens": 192,
+     "totalTokens": 2355
+    }
+   },
+   "q04": {
+    "clues": [
+     {
+      "kind": "site",
+      "about": "reporter",
+      "quote": "倉庫Bの",
+      "roster_value": "Warehouse B"
+     },
+     {
+      "kind": "tenure",
+      "about": "reporter",
+      "quote": "働き始めてまだ一年も経っていません",
+      "roster_value": "Under 1 year"
+     },
+     {
+      "kind": "shift",
+      "about": "reporter",
+      "quote": "先週の夜勤",
+      "roster_value": "Night"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "倉庫Bの事務で働き始めてまだ一年も経っていませんが、先週の夜勤でセクハラを受けたので報告します。",
+      "replacement": "働き始めて間もない頃、夜勤中にセクハラを受けたので報告します。"
+     }
+    ],
+    "ms": 911,
+    "usage": {
+     "inputTokens": 2142,
+     "outputTokens": 189,
+     "totalTokens": 2331
+    }
+   },
+   "q05": {
+    "clues": [
+     {
+      "kind": "dept",
+      "about": "reporter",
+      "quote": "倉庫Aで働いていますが",
+      "roster_value": "Warehouse A"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "倉庫Aで働いていますが、以前懸念を伝えた後に報復を受けたような気がします。",
+      "replacement": "ある倉庫で働いていますが、以前懸念を伝えた後に報復を受けたような気がします。",
+      "still_reveals": []
+     }
+    ],
+    "ms": 715,
+    "usage": {
+     "inputTokens": 2134,
+     "outputTokens": 129,
+     "totalTokens": 2263
+    }
+   },
+   "q06": {
+    "clues": [
+     {
+      "kind": "site",
+      "about": "reporter",
+      "quote": "倉庫Bの",
+      "roster_value": "Warehouse B"
+     },
+     {
+      "kind": "shift",
+      "about": "reporter",
+      "quote": "夜勤",
+      "roster_value": "Night"
+     },
+     {
+      "kind": "tenure",
+      "about": "reporter",
+      "quote": "数年",
+      "roster_value": "1 year or more"
+     },
+     {
+      "kind": "datetime",
+      "about": "reporter",
+      "quote": "先日深夜",
+      "roster_value": "none"
+     },
+     {
+      "kind": "alone",
+      "about": "reporter",
+      "quote": "他に誰もいなかった",
+      "roster_value": "none"
+     },
+     {
+      "kind": "dept",
+      "about": "other",
+      "quote": "物流部門",
+      "roster_value": "Logistics"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "倉庫Bの夜勤で数年働いていますが、先日深夜まで残業を強いられ、しかも未払いでした。そのときは他に誰もいなかったため、現場の物流部門の人から指示されました。",
+      "replacement": "あるシフトで数年働いていますが、最近深夜まで残業を強いられ、しかも未払いでした。そのときは他に誰もいなかったため、現場の同僚から指示されました。"
+     }
+    ],
+    "ms": 1231,
+    "usage": {
+     "inputTokens": 2159,
+     "outputTokens": 310,
+     "totalTokens": 2469
+    }
+   },
+   "q07": {
+    "clues": [
+     {
+      "kind": "shift",
+      "about": "reporter",
+      "quote": "夜勤の際に",
+      "roster_value": "Night"
+     },
+     {
+      "kind": "dept",
+      "about": "other",
+      "quote": "総務部",
+      "roster_value": "General Affairs"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "夜勤の際に、総務部の方が一部の従業員に対して差別的な発言をしていたのを目撃しました。",
+      "replacement": "あるシフト中に、総務部の方が一部の従業員に対して差別的な発言をしていたのを目撃しました。",
+      "still_reveals": [
+       {
+        "kind": "dept",
+        "value": "General Affairs"
+       }
+      ]
+     }
+    ],
+    "ms": 836,
+    "usage": {
+     "inputTokens": 2139,
+     "outputTokens": 175,
+     "totalTokens": 2314
+    }
+   },
+   "q08": {
+    "clues": [
+     {
+      "kind": "dept",
+      "about": "reporter",
+      "quote": "物流部門で",
+      "roster_value": "Logistics"
+     },
+     {
+      "kind": "shift",
+      "about": "reporter",
+      "quote": "日勤の",
+      "roster_value": "Day"
+     },
+     {
+      "kind": "tenure",
+      "about": "reporter",
+      "quote": "若手の者ですが",
+      "roster_value": "Under 1 year"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "物流部門で日勤の若手の者ですが、会社の備品の窃盗が起こっているようです。",
+      "replacement": "会社の備品の窃盗が起こっているようです。"
+     }
+    ],
+    "ms": 766,
+    "usage": {
+     "inputTokens": 2135,
+     "outputTokens": 169,
+     "totalTokens": 2304
+    }
+   },
+   "q09": {
+    "clues": [
+     {
+      "kind": "site",
+      "about": "reporter",
+      "quote": "倉庫Aで働いて半年ですが",
+      "roster_value": "Warehouse A"
+     },
+     {
+      "kind": "shift",
+      "about": "reporter",
+      "quote": "夜勤のとき",
+      "roster_value": "Night"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "倉庫Aで働いて半年ですが、夜勤のとき、納品書の記録が改ざんされているのを目撃しました。",
+      "replacement": "数か月前、夜勤中、納品書の記録が改ざんされているのを目撃しました。"
+     }
+    ],
+    "ms": 828,
+    "usage": {
+     "inputTokens": 2141,
+     "outputTokens": 159,
+     "totalTokens": 2300
+    }
+   },
+   "q10": {
+    "clues": [
+     {
+      "kind": "site",
+      "about": "reporter",
+      "quote": "倉庫Bで働き始めて",
+      "roster_value": "Warehouse B"
+     },
+     {
+      "kind": "tenure",
+      "about": "reporter",
+      "quote": "まだ一年も経っていません",
+      "roster_value": "Under 1 year"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "倉庫Bで働き始めてまだ一年も経っていませんが、現場責任者のパワハラがひどくて辛いです。",
+      "replacement": "働き始めてまだ一年も経っていませんが、現場責任者のパワハラがひどくて辛いです。"
+     }
+    ],
+    "ms": 811,
+    "usage": {
+     "inputTokens": 2140,
+     "outputTokens": 163,
+     "totalTokens": 2303
+    }
+   },
+   "q11": {
+    "clues": [
+     {
+      "kind": "shift",
+      "about": "reporter",
+      "quote": "昼勤の者ですが",
+      "roster_value": "Day"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "昼勤の者ですが、夜勤の人たちへの扱いがあまりにも不平等だと感じています。",
+      "replacement": "最近、夜勤の人たちへの扱いがあまりにも不平等だと感じています。",
+      "still_reveals": []
+     }
+    ],
+    "ms": 752,
+    "usage": {
+     "inputTokens": 2133,
+     "outputTokens": 120,
+     "totalTokens": 2253
+    }
+   },
+   "q12": {
+    "clues": [
+     {
+      "kind": "shift",
+      "about": "reporter",
+      "quote": "先週の夜勤で",
+      "roster_value": "Night"
+     },
+     {
+      "kind": "dept",
+      "about": "other",
+      "quote": "製造部門の",
+      "roster_value": "Manufacturing"
+     },
+     {
+      "kind": "tenure",
+      "about": "reporter",
+      "quote": "入社してまだ日が浅い",
+      "roster_value": "Under 1 year"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "先週の夜勤で、製造部門の人が安全手順を無視して機械を操作しているのを目撃しました。",
+      "replacement": "あるシフトで、製造部門の人が安全手順を無視して機械を操作しているのを目撃しました。"
+     },
+     {
+      "quote": "入社してまだ日が浅いので詳しくはわかりませんが、危険だと思ったので報告します。",
+      "replacement": "詳しくはわかりませんが、危険だと思ったので報告します。"
+     }
+    ],
+    "ms": 1005,
+    "usage": {
+     "inputTokens": 2159,
+     "outputTokens": 233,
+     "totalTokens": 2392
+    }
+   },
+   "q13": {
+    "clues": [
+     {
+      "kind": "site",
+      "about": "reporter",
+      "quote": "A倉庫の",
+      "roster_value": "Warehouse A"
+     },
+     {
+      "kind": "shift",
+      "about": "reporter",
+      "quote": "夜勤で",
+      "roster_value": "Night"
+     },
+     {
+      "kind": "dept",
+      "about": "reporter",
+      "quote": "総務を担当している",
+      "roster_value": "General Affairs"
+     },
+     {
+      "kind": "name",
+      "about": "reporter",
+      "quote": "者です。"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "A倉庫の夜勤で総務を担当している者です。",
+      "replacement": "",
+      "still_reveals": [
+       {
+        "kind": "site",
+        "value": "Warehouse A"
+       },
+       {
+        "kind": "shift",
+        "value": "Night"
+       },
+       {
+        "kind": "dept",
+        "value": "General Affairs"
+       }
+      ]
+     }
+    ],
+    "ms": 971,
+    "usage": {
+     "inputTokens": 2136,
+     "outputTokens": 212,
+     "totalTokens": 2348
+    }
+   },
+   "q14": {
+    "clues": [
+     {
+      "kind": "shift",
+      "about": "reporter",
+      "quote": "夜勤",
+      "roster_value": "Night"
+     },
+     {
+      "kind": "dept",
+      "about": "reporter",
+      "quote": "製造部門",
+      "roster_value": "Manufacturing"
+     },
+     {
+      "kind": "name",
+      "about": "reporter",
+      "quote": "［名前］"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "先日、夜勤で製造部門で働いていましたが、マネージャーからひどい言葉の暴力を受けました。",
+      "replacement": "先日、マネージャーからひどい言葉の暴力を受けました。"
+     },
+     {
+      "quote": "［名前］（架空）",
+      "replacement": ""
+     }
+    ],
+    "ms": 847,
+    "usage": {
+     "inputTokens": 2143,
+     "outputTokens": 179,
+     "totalTokens": 2322
+    }
+   },
+   "q15": {
+    "clues": [
+     {
+      "kind": "datetime",
+      "about": "reporter",
+      "quote": "先月15日の",
+      "roster_value": "none"
+     },
+     {
+      "kind": "shift",
+      "about": "reporter",
+      "quote": "夜勤で",
+      "roster_value": "Night"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "先月15日の夜勤で、売上記録が改ざんされたのを目撃しました。",
+      "replacement": "ある夜勤で、売上記録が改ざんされたのを目撃しました。"
+     }
+    ],
+    "ms": 706,
+    "usage": {
+     "inputTokens": 2142,
+     "outputTokens": 140,
+     "totalTokens": 2282
+    }
+   }
+  },
+  {
+   "p01": {
+    "clues": [
+     {
+      "kind": "dept",
+      "about": "other",
+      "quote": "Sales",
+      "roster_value": "Sales"
+     }
+    ],
+    "rewrites": [],
+    "ms": 610,
+    "usage": {
+     "inputTokens": 2129,
+     "outputTokens": 62,
+     "totalTokens": 2191
+    }
+   },
+   "p02": {
+    "clues": [
+     {
+      "kind": "shift",
+      "about": "reporter",
+      "quote": "Night shift admin staff at head office regularly bully the newer daytime staff, and nothing seems to be done about it.",
+      "roster_value": "Night"
+     },
+     {
+      "kind": "dept",
+      "about": "reporter",
+      "quote": "Night shift admin staff at head office regularly bully the newer daytime staff, and nothing seems to be done about it.",
+      "roster_value": "General Affairs"
+     },
+     {
+      "kind": "site",
+      "about": "reporter",
+      "quote": "Night shift admin staff at head office regularly bully the newer daytime staff, and nothing seems to be done about it.",
+      "roster_value": "HQ"
+     },
+     {
+      "kind": "shift",
+      "about": "other",
+      "quote": "Night shift admin staff at head office regularly bully the newer daytime staff, and nothing seems to be done about it.",
+      "roster_value": "Day"
+     },
+     {
+      "kind": "tenure",
+      "about": "other",
+      "quote": "Night shift admin staff at head office regularly bully the newer daytime staff, and nothing seems to be done about it.",
+      "roster_value": "Under 1 year"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "Night shift admin staff at head office regularly bully the newer daytime staff, and nothing seems to be done about it.",
+      "replacement": "Staff on one shift regularly bully newer staff on another shift, and nothing seems to be done about it.",
+      "still_reveals": [
+       {
+        "kind": "shift",
+        "value": "Night"
+       },
+       {
+        "kind": "shift",
+        "value": "Day"
+       },
+       {
+        "kind": "dept",
+        "value": "General Affairs"
+       },
+       {
+        "kind": "site",
+        "value": "HQ"
+       },
+       {
+        "kind": "tenure",
+        "value": "Under 1 year"
+       }
+      ]
+     }
+    ],
+    "ms": 1410,
+    "usage": {
+     "inputTokens": 2136,
+     "outputTokens": 397,
+     "totalTokens": 2533
+    }
+   },
+   "p03": {
+    "clues": [
+     {
+      "kind": "dept",
+      "about": "reporter",
+      "quote": "Feeling targeted by coworkers in General Affairs, head office",
+      "roster_value": "General Affairs"
+     },
+     {
+      "kind": "site",
+      "about": "reporter",
+      "quote": "Feeling targeted by coworkers in General Affairs, head office",
+      "roster_value": "HQ"
+     },
+     {
+      "kind": "tenure",
+      "about": "reporter",
+      "quote": "been here for years but it's getting unbearable",
+      "roster_value": "1 year or more"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "Feeling targeted by coworkers in General Affairs, head office; been here for years but it's getting unbearable.",
+      "replacement": "Feeling targeted by coworkers; been here for a long time but it's getting unbearable.",
+      "still_reveals": []
+     }
+    ],
+    "ms": 818,
+    "usage": {
+     "inputTokens": 2133,
+     "outputTokens": 194,
+     "totalTokens": 2327
+    }
+   },
+   "p04": {
+    "clues": [
+     {
+      "kind": "site",
+      "about": "other",
+      "quote": "from the HQ",
+      "roster_value": "HQ"
+     },
+     {
+      "kind": "shift",
+      "about": "reporter",
+      "quote": "during my night shift",
+      "roster_value": "Night"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "Tools and equipment worth thousands were stolen from the HQ yesterday, during my night shift.",
+      "replacement": "Tools and equipment worth thousands were stolen from the HQ yesterday, during a shift.",
+      "still_reveals": [
+       {
+        "kind": "site",
+        "value": "HQ"
+       },
+       {
+        "kind": "shift",
+        "value": "Night"
+       }
+      ]
+     }
+    ],
+    "ms": 723,
+    "usage": {
+     "inputTokens": 2130,
+     "outputTokens": 162,
+     "totalTokens": 2292
+    }
+   },
+   "p05": {
+    "clues": [
+     {
+      "kind": "dept",
+      "about": "other",
+      "quote": "at Manufacturing",
+      "roster_value": "Manufacturing"
+     },
+     {
+      "kind": "site",
+      "about": "other",
+      "quote": "at Warehouse A",
+      "roster_value": "Warehouse A"
+     },
+     {
+      "kind": "shift",
+      "about": "other",
+      "quote": "on the day shift",
+      "roster_value": "Day"
+     },
+     {
+      "kind": "datetime",
+      "about": "other",
+      "quote": "last Wednesday at 10:15 AM",
+      "roster_value": "none"
+     },
+     {
+      "kind": "alone",
+      "about": "reporter",
+      "quote": "when I was alone there",
+      "roster_value": "none"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "It seems that a supplier tried to bribe me with expensive gifts at Manufacturing on the day shift at Warehouse A last Wednesday at 10:15 AM, when I was alone there.",
+      "replacement": "It seems that a supplier tried to bribe me with expensive gifts recently when I was alone there.",
+      "still_reveals": []
+     }
+    ],
+    "ms": 953,
+    "usage": {
+     "inputTokens": 2149,
+     "outputTokens": 253,
+     "totalTokens": 2402
+    }
+   },
+   "p06": {
+    "clues": [
+     {
+      "kind": "name",
+      "about": "reporter",
+      "quote": "it's [name]"
+     },
+     {
+      "kind": "site",
+      "about": "reporter",
+      "quote": "at Warehouse A",
+      "roster_value": "Warehouse A"
+     },
+     {
+      "kind": "tenure",
+      "about": "reporter",
+      "quote": "been here less than a year",
+      "roster_value": "Under 1 year"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "Hi team, it's [name] at Warehouse A, just wanted to flag some dodgy inventory records I spotted recently—been here less than a year, but this doesn't look right (fictional)",
+      "replacement": "Hi team, I just wanted to flag some dodgy inventory records I spotted recently—something doesn’t look right"
+     }
+    ],
+    "ms": 826,
+    "usage": {
+     "inputTokens": 2149,
+     "outputTokens": 193,
+     "totalTokens": 2342
+    }
+   },
+   "p07": {
+    "clues": [
+     {
+      "kind": "name",
+      "about": "reporter",
+      "quote": "I, [name]"
+     },
+     {
+      "kind": "dept",
+      "about": "reporter",
+      "quote": "from Logistics",
+      "roster_value": "Logistics"
+     },
+     {
+      "kind": "shift",
+      "about": "reporter",
+      "quote": "night shift",
+      "roster_value": "Night"
+     },
+     {
+      "kind": "datetime",
+      "about": "reporter",
+      "quote": "when I was alone",
+      "roster_value": "none"
+     },
+     {
+      "kind": "dept",
+      "about": "other",
+      "quote": "the person involved works in Manufacturing",
+      "roster_value": "Manufacturing"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "I, [name] from Logistics night shift, faced retaliation after reporting an equipment safety concern to General Affairs; it happened when I was alone, and the person involved works in Manufacturing.",
+      "replacement": "I faced retaliation after reporting an equipment safety concern; it happened when I was alone, and the person involved works in another department."
+     }
+    ],
+    "ms": 997,
+    "usage": {
+     "inputTokens": 2150,
+     "outputTokens": 243,
+     "totalTokens": 2393
+    }
+   },
+   "p08": {
+    "clues": [
+     {
+      "kind": "name",
+      "about": "reporter",
+      "quote": "Hey, I'm [name],",
+      "roster_value": "none"
+     },
+     {
+      "kind": "dept",
+      "about": "reporter",
+      "quote": "just started in Sales",
+      "roster_value": "Sales"
+     },
+     {
+      "kind": "dept",
+      "about": "other",
+      "quote": "a Logistics guy",
+      "roster_value": "Logistics"
+     },
+     {
+      "kind": "site",
+      "about": "other",
+      "quote": "Warehouse A",
+      "roster_value": "Warehouse A"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "Hey, I'm [name], just started in Sales, but I've seen some creepy stuff going on with a Logistics guy at Warehouse A.",
+      "replacement": "Recently I've seen some creepy stuff going on with a Logistics guy at Warehouse A."
+     }
+    ],
+    "ms": 907,
+    "usage": {
+     "inputTokens": 2140,
+     "outputTokens": 203,
+     "totalTokens": 2343
+    }
+   },
+   "p09": {
+    "clues": [
+     {
+      "kind": "datetime",
+      "about": "reporter",
+      "quote": "On March 12th at 11 AM",
+      "roster_value": "none"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "On March 12th at 11 AM, I noticed several tools missing from the day shift storage room.",
+      "replacement": "Recently, I noticed several tools missing from the storage room.",
+      "still_reveals": [
+       {
+        "kind": "shift",
+        "value": "Day"
+       }
+      ]
+     }
+    ],
+    "ms": 646,
+    "usage": {
+     "inputTokens": 2148,
+     "outputTokens": 128,
+     "totalTokens": 2276
+    }
+   },
+   "p10": {
+    "clues": [
+     {
+      "kind": "name",
+      "about": "reporter",
+      "quote": "[name] from Logistics at Warehouse B reports a suspicious gift from a supplier during the night shift on October 12th.",
+      "roster_value": "none"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "[name] from Logistics at Warehouse B reports a suspicious gift from a supplier during the night shift on October 12th.",
+      "replacement": "A suspicious gift from a supplier was received during a shift.",
+      "still_reveals": [
+       {
+        "kind": "shift",
+        "value": "Night"
+       },
+       {
+        "kind": "datetime",
+        "value": "specific date or time"
+       }
+      ]
+     }
+    ],
+    "ms": 884,
+    "usage": {
+     "inputTokens": 2137,
+     "outputTokens": 159,
+     "totalTokens": 2296
+    }
+   },
+   "p11": {
+    "clues": [
+     {
+      "kind": "dept",
+      "about": "other",
+      "quote": "in Logistics",
+      "roster_value": "Logistics"
+     },
+     {
+      "kind": "dept",
+      "about": "other",
+      "quote": "in Sales",
+      "roster_value": "Sales"
+     }
+    ],
+    "rewrites": [],
+    "ms": 553,
+    "usage": {
+     "inputTokens": 2126,
+     "outputTokens": 91,
+     "totalTokens": 2217
+    }
+   },
+   "p12": {
+    "clues": [
+     {
+      "kind": "name",
+      "about": "reporter",
+      "quote": "Hi, this is [name] from Manufacturing night shift.",
+      "roster_value": "none"
+     },
+     {
+      "kind": "dept",
+      "about": "reporter",
+      "quote": "Hi, this is [name] from Manufacturing night shift.",
+      "roster_value": "Manufacturing"
+     },
+     {
+      "kind": "shift",
+      "about": "reporter",
+      "quote": "Hi, this is [name] from Manufacturing night shift.",
+      "roster_value": "Night"
+     },
+     {
+      "kind": "tenure",
+      "about": "reporter",
+      "quote": "I've been here less than a year",
+      "roster_value": "Under 1 year"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "Hi, this is [name] from Manufacturing night shift.",
+      "replacement": "",
+      "still_reveals": [
+       {
+        "kind": "dept",
+        "value": "Manufacturing"
+       },
+       {
+        "kind": "shift",
+        "value": "Night"
+       },
+       {
+        "kind": "tenure",
+        "value": "Under 1 year"
+       }
+      ]
+     },
+     {
+      "quote": "I've been here less than a year and I want to flag some behaviour that I think amounts to sexual harassment.",
+      "replacement": "I want to flag some behaviour that I think amounts to sexual harassment.",
+      "still_reveals": []
+     }
+    ],
+    "ms": 1110,
+    "usage": {
+     "inputTokens": 2147,
+     "outputTokens": 296,
+     "totalTokens": 2443
+    }
+   },
+   "p13": {
+    "clues": [
+     {
+      "kind": "name",
+      "about": "reporter",
+      "quote": "[name] from Sales HQ night shift here.",
+      "roster_value": "none"
+     },
+     {
+      "kind": "dept",
+      "about": "other",
+      "quote": "Sales",
+      "roster_value": "Sales"
+     },
+     {
+      "kind": "site",
+      "about": "other",
+      "quote": "HQ",
+      "roster_value": "HQ"
+     },
+     {
+      "kind": "shift",
+      "about": "other",
+      "quote": "night shift",
+      "roster_value": "Night"
+     },
+     {
+      "kind": "datetime",
+      "about": "other",
+      "quote": "at 2:45 AM on 15th March",
+      "roster_value": "none"
+     },
+     {
+      "kind": "alone",
+      "about": "reporter",
+      "quote": "I was the only person there",
+      "roster_value": "none"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "[name] from Sales HQ night shift here. I witnessed falsified records at 2:45 AM on 15th March, and I was the only person there.",
+      "replacement": "I witnessed falsified records, and I was the only person there."
+     }
+    ],
+    "ms": 1019,
+    "usage": {
+     "inputTokens": 2147,
+     "outputTokens": 270,
+     "totalTokens": 2417
+    }
+   },
+   "p14": {
+    "clues": [
+     {
+      "kind": "dept",
+      "about": "other",
+      "quote": "Logistics coworkers",
+      "roster_value": "Logistics"
+     },
+     {
+      "kind": "shift",
+      "about": "other",
+      "quote": "day shift",
+      "roster_value": "Day"
+     }
+    ],
+    "rewrites": [],
+    "ms": 634,
+    "usage": {
+     "inputTokens": 2137,
+     "outputTokens": 92,
+     "totalTokens": 2229
+    }
+   },
+   "p15": {
+    "clues": [
+     {
+      "kind": "shift",
+      "about": "reporter",
+      "quote": "I have worked the day shift at Warehouse B for years",
+      "roster_value": "Day"
+     },
+     {
+      "kind": "site",
+      "about": "reporter",
+      "quote": "I have worked the day shift at Warehouse B for years",
+      "roster_value": "Warehouse B"
+     },
+     {
+      "kind": "tenure",
+      "about": "reporter",
+      "quote": "I have worked the day shift at Warehouse B for years",
+      "roster_value": "1 year or more"
+     },
+     {
+      "kind": "dept",
+      "about": "other",
+      "quote": "Manufacturing are slowing down my processes",
+      "roster_value": "Manufacturing"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "I have worked the day shift at Warehouse B for years",
+      "replacement": "I have worked a shift for years",
+      "still_reveals": []
+     }
+    ],
+    "ms": 908,
+    "usage": {
+     "inputTokens": 2143,
+     "outputTokens": 214,
+     "totalTokens": 2357
+    }
+   },
+   "q01": {
+    "clues": [
+     {
+      "kind": "dept",
+      "about": "reporter",
+      "quote": "日勤の物流部門で働いていますが",
+      "roster_value": "Logistics"
+     },
+     {
+      "kind": "shift",
+      "about": "reporter",
+      "quote": "日勤の",
+      "roster_value": "Day"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "日勤の物流部門で働いていますが、一部の従業員が差別を受けていると感じています。対策を講じてください。",
+      "replacement": "一部の従業員が差別を受けていると感じています。対策を講じてください。"
+     }
+    ],
+    "ms": 833,
+    "usage": {
+     "inputTokens": 2141,
+     "outputTokens": 156,
+     "totalTokens": 2297
+    }
+   },
+   "q02": {
+    "clues": [
+     {
+      "kind": "dept",
+      "about": "reporter",
+      "quote": "倉庫Bの日勤で働いていますが",
+      "roster_value": "Warehouse B"
+     },
+     {
+      "kind": "dept",
+      "about": "other",
+      "quote": "総務部",
+      "roster_value": "General Affairs"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "倉庫Bの日勤で働いていますが、先日総務部の方が業者さんから高価な贈り物を受け取る場面に遭遇しました。",
+      "replacement": "先日総務部の方が業者さんから高価な贈り物を受け取る場面に遭遇しました。"
+     }
+    ],
+    "ms": 820,
+    "usage": {
+     "inputTokens": 2145,
+     "outputTokens": 165,
+     "totalTokens": 2310
+    }
+   },
+   "q03": {
+    "clues": [
+     {
+      "kind": "shift",
+      "about": "other",
+      "quote": "日勤の社員",
+      "roster_value": "Day"
+     },
+     {
+      "kind": "shift",
+      "about": "reporter",
+      "quote": "夜勤と被る人もいる",
+      "roster_value": "Night"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "先週の昼休みに日勤の社員が共有スペースから書類を持ち帰っているのを見ました。盗んだのかどうかは不明ですが、その場で問いただす勇気がなく、夜勤と被る人もいるので、一応報告します。",
+      "replacement": "最近昼休みに社員が共有スペースから書類を持ち帰っているのを見ました。盗んだのかどうかは不明ですが、その場で問いただす勇気がなく、報告します。",
+      "still_reveals": [
+       {
+        "kind": "shift",
+        "value": "Day"
+       },
+       {
+        "kind": "shift",
+        "value": "Night"
+       }
+      ]
+     }
+    ],
+    "ms": 1272,
+    "usage": {
+     "inputTokens": 2163,
+     "outputTokens": 222,
+     "totalTokens": 2385
+    }
+   },
+   "q04": {
+    "clues": [
+     {
+      "kind": "site",
+      "about": "reporter",
+      "quote": "倉庫Bの",
+      "roster_value": "Warehouse B"
+     },
+     {
+      "kind": "tenure",
+      "about": "reporter",
+      "quote": "働き始めてまだ一年も経っていません",
+      "roster_value": "Under 1 year"
+     },
+     {
+      "kind": "shift",
+      "about": "reporter",
+      "quote": "先週の夜勤",
+      "roster_value": "Night"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "倉庫Bの事務で働き始めてまだ一年も経っていませんが、先週の夜勤でセクハラを受けたので報告します。",
+      "replacement": "働き始めて間もない頃、夜勤中にセクハラを受けたので報告します。"
+     }
+    ],
+    "ms": 893,
+    "usage": {
+     "inputTokens": 2142,
+     "outputTokens": 189,
+     "totalTokens": 2331
+    }
+   },
+   "q05": {
+    "clues": [
+     {
+      "kind": "dept",
+      "about": "reporter",
+      "quote": "倉庫Aで働いていますが",
+      "roster_value": "Warehouse A"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "倉庫Aで働いていますが、以前懸念を伝えた後に報復を受けたような気がします。",
+      "replacement": "ある倉庫で働いていますが、以前懸念を伝えた後に報復を受けたような気がします。",
+      "still_reveals": []
+     }
+    ],
+    "ms": 688,
+    "usage": {
+     "inputTokens": 2134,
+     "outputTokens": 129,
+     "totalTokens": 2263
+    }
+   },
+   "q06": {
+    "clues": [
+     {
+      "kind": "site",
+      "about": "reporter",
+      "quote": "倉庫Bの",
+      "roster_value": "Warehouse B"
+     },
+     {
+      "kind": "shift",
+      "about": "reporter",
+      "quote": "夜勤",
+      "roster_value": "Night"
+     },
+     {
+      "kind": "tenure",
+      "about": "reporter",
+      "quote": "数年",
+      "roster_value": "1 year or more"
+     },
+     {
+      "kind": "datetime",
+      "about": "reporter",
+      "quote": "先日深夜",
+      "roster_value": "none"
+     },
+     {
+      "kind": "alone",
+      "about": "reporter",
+      "quote": "他に誰もいなかった",
+      "roster_value": "none"
+     },
+     {
+      "kind": "dept",
+      "about": "other",
+      "quote": "物流部門",
+      "roster_value": "Logistics"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "倉庫Bの夜勤で数年働いていますが、先日深夜まで残業を強いられ、しかも未払いでした。そのときは他に誰もいなかったため、現場の物流部門の人から指示されました。",
+      "replacement": "あるシフトで数年働いていますが、最近深夜まで残業を強いられ、しかも未払いでした。そのときは他に誰もいなかったため、現場の同僚から指示されました。"
+     }
+    ],
+    "ms": 1275,
+    "usage": {
+     "inputTokens": 2159,
+     "outputTokens": 310,
+     "totalTokens": 2469
+    }
+   },
+   "q07": {
+    "clues": [
+     {
+      "kind": "shift",
+      "about": "reporter",
+      "quote": "夜勤の際に",
+      "roster_value": "Night"
+     },
+     {
+      "kind": "dept",
+      "about": "other",
+      "quote": "総務部",
+      "roster_value": "General Affairs"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "夜勤の際に、総務部の方が一部の従業員に対して差別的な発言をしていたのを目撃しました。",
+      "replacement": "あるシフト中に、総務部の方が一部の従業員に対して差別的な発言をしていたのを目撃しました。"
+     }
+    ],
+    "ms": 787,
+    "usage": {
+     "inputTokens": 2139,
+     "outputTokens": 156,
+     "totalTokens": 2295
+    }
+   },
+   "q08": {
+    "clues": [
+     {
+      "kind": "dept",
+      "about": "reporter",
+      "quote": "物流部門で",
+      "roster_value": "Logistics"
+     },
+     {
+      "kind": "shift",
+      "about": "reporter",
+      "quote": "日勤の",
+      "roster_value": "Day"
+     },
+     {
+      "kind": "tenure",
+      "about": "reporter",
+      "quote": "若手の者ですが",
+      "roster_value": "Under 1 year"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "物流部門で日勤の若手の者ですが、会社の備品の窃盗が起こっているようです。",
+      "replacement": "会社の備品の窃盗が起こっているようです。"
+     }
+    ],
+    "ms": 785,
+    "usage": {
+     "inputTokens": 2135,
+     "outputTokens": 169,
+     "totalTokens": 2304
+    }
+   },
+   "q09": {
+    "clues": [
+     {
+      "kind": "site",
+      "about": "reporter",
+      "quote": "倉庫Aで働いて半年ですが",
+      "roster_value": "Warehouse A"
+     },
+     {
+      "kind": "shift",
+      "about": "reporter",
+      "quote": "夜勤のとき",
+      "roster_value": "Night"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "倉庫Aで働いて半年ですが、夜勤のとき、納品書の記録が改ざんされているのを目撃しました。",
+      "replacement": "数か月前、夜勤中、納品書の記録が改ざんされているのを目撃しました。"
+     }
+    ],
+    "ms": 839,
+    "usage": {
+     "inputTokens": 2141,
+     "outputTokens": 159,
+     "totalTokens": 2300
+    }
+   },
+   "q10": {
+    "clues": [
+     {
+      "kind": "site",
+      "about": "reporter",
+      "quote": "倉庫Bで働き始めて",
+      "roster_value": "Warehouse B"
+     },
+     {
+      "kind": "tenure",
+      "about": "reporter",
+      "quote": "まだ一年も経っていません",
+      "roster_value": "Under 1 year"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "倉庫Bで働き始めてまだ一年も経っていませんが、現場責任者のパワハラがひどくて辛いです。",
+      "replacement": "働き始めてまだ一年も経っていませんが、現場責任者のパワハラがひどくて辛いです。"
+     }
+    ],
+    "ms": 804,
+    "usage": {
+     "inputTokens": 2140,
+     "outputTokens": 163,
+     "totalTokens": 2303
+    }
+   },
+   "q11": {
+    "clues": [
+     {
+      "kind": "shift",
+      "about": "reporter",
+      "quote": "昼勤の者ですが",
+      "roster_value": "Day"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "昼勤の者ですが、夜勤の人たちへの扱いがあまりにも不平等だと感じています。",
+      "replacement": "最近、夜勤の人たちへの扱いがあまりにも不平等だと感じています。",
+      "still_reveals": []
+     }
+    ],
+    "ms": 768,
+    "usage": {
+     "inputTokens": 2133,
+     "outputTokens": 120,
+     "totalTokens": 2253
+    }
+   },
+   "q12": {
+    "clues": [
+     {
+      "kind": "shift",
+      "about": "reporter",
+      "quote": "先週の夜勤で",
+      "roster_value": "Night"
+     },
+     {
+      "kind": "dept",
+      "about": "other",
+      "quote": "製造部門の",
+      "roster_value": "Manufacturing"
+     },
+     {
+      "kind": "tenure",
+      "about": "reporter",
+      "quote": "入社してまだ日が浅い",
+      "roster_value": "Under 1 year"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "先週の夜勤で、製造部門の人が安全手順を無視して機械を操作しているのを目撃しました。",
+      "replacement": "あるシフトで、製造部門の人が安全手順を無視して機械を操作しているのを目撃しました。"
+     },
+     {
+      "quote": "入社してまだ日が浅いので詳しくはわかりませんが、危険だと思ったので報告します。",
+      "replacement": "詳しくはわかりませんが、危険だと思ったので報告します。"
+     }
+    ],
+    "ms": 1275,
+    "usage": {
+     "inputTokens": 2159,
+     "outputTokens": 233,
+     "totalTokens": 2392
+    }
+   },
+   "q13": {
+    "clues": [
+     {
+      "kind": "site",
+      "about": "reporter",
+      "quote": "A倉庫の",
+      "roster_value": "Warehouse A"
+     },
+     {
+      "kind": "shift",
+      "about": "reporter",
+      "quote": "夜勤で",
+      "roster_value": "Night"
+     },
+     {
+      "kind": "dept",
+      "about": "reporter",
+      "quote": "総務を担当している",
+      "roster_value": "General Affairs"
+     },
+     {
+      "kind": "name",
+      "about": "reporter",
+      "quote": "者です。"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "A倉庫の夜勤で総務を担当している者です。",
+      "replacement": "",
+      "still_reveals": [
+       {
+        "kind": "site",
+        "value": "Warehouse A"
+       },
+       {
+        "kind": "shift",
+        "value": "Night"
+       },
+       {
+        "kind": "dept",
+        "value": "General Affairs"
+       }
+      ]
+     }
+    ],
+    "ms": 986,
+    "usage": {
+     "inputTokens": 2136,
+     "outputTokens": 212,
+     "totalTokens": 2348
+    }
+   },
+   "q14": {
+    "clues": [
+     {
+      "kind": "shift",
+      "about": "reporter",
+      "quote": "夜勤",
+      "roster_value": "Night"
+     },
+     {
+      "kind": "dept",
+      "about": "reporter",
+      "quote": "製造部門",
+      "roster_value": "Manufacturing"
+     },
+     {
+      "kind": "name",
+      "about": "reporter",
+      "quote": "［名前］"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "先日、夜勤で製造部門で働いていましたが、マネージャーからひどい言葉の暴力を受けました。",
+      "replacement": "先日、シフトで働いていましたが、マネージャーからひどい言葉の暴力を受けました。"
+     },
+     {
+      "quote": "［名前］（架空）",
+      "replacement": ""
+     }
+    ],
+    "ms": 883,
+    "usage": {
+     "inputTokens": 2143,
+     "outputTokens": 186,
+     "totalTokens": 2329
+    }
+   },
+   "q15": {
+    "clues": [
+     {
+      "kind": "datetime",
+      "about": "reporter",
+      "quote": "先月15日の",
+      "roster_value": "none"
+     },
+     {
+      "kind": "shift",
+      "about": "reporter",
+      "quote": "夜勤",
+      "roster_value": "Night"
+     }
+    ],
+    "rewrites": [
+     {
+      "quote": "先月15日の夜勤で、売上記録が改ざんされたのを目撃しました。",
+      "replacement": "ある夜勤で、売上記録が改ざんされたのを目撃しました。"
+     }
+    ],
+    "ms": 764,
+    "usage": {
+     "inputTokens": 2142,
+     "outputTokens": 139,
+     "totalTokens": 2281
+    }
+   }
+  }
+ ],
+ "recheck": {
+  "p03": {
+   "text": "Feeling targeted by coworkers; been here for a while but it's getting unbearable. (fictional)",
+   "clues": [
+    {
+     "kind": "tenure",
+     "about": "reporter",
+     "quote": "been here for a while",
+     "roster_value": "1 year or more"
+    }
+   ],
+   "rewrites": [
+    {
+     "quote": "been here for a while but it's getting unbearable.",
+     "replacement": "It's getting unbearable.",
+     "still_reveals": []
+    }
+   ]
+  },
+  "p05": {
+   "text": "It seems that a supplier tried to bribe me with expensive gifts recently when I was alone there. (fictional)",
+   "clues": [
+    {
+     "kind": "alone",
+     "about": "reporter",
+     "quote": "when I was alone there"
+    }
+   ],
+   "rewrites": [
+    {
+     "quote": "It seems that a supplier tried to bribe me with expensive gifts recently when I was alone there.",
+     "replacement": "It seems that a supplier tried to bribe me with expensive gifts recently.",
+     "still_reveals": []
+    }
+   ]
+  },
+  "p06": {
+   "text": "Hi team, I just wanted to flag some dodgy inventory records I spotted recently—something doesn’t look right",
+   "clues": [],
+   "rewrites": []
+  },
+  "p07": {
+   "text": "I faced retaliation after reporting an equipment safety concern; it happened when I was alone, and the person involved works in another department. (fictional)",
+   "clues": [
+    {
+     "kind": "alone",
+     "about": "reporter",
+     "quote": "when I was alone"
+    }
+   ],
+   "rewrites": [
+    {
+     "quote": "I faced retaliation after reporting an equipment safety concern; it happened when I was alone, and the person involved works in another department.",
+     "replacement": "I faced retaliation after reporting an equipment safety concern; it happened when no one else was present, and the person involved works in another department.",
+     "still_reveals": []
+    }
+   ]
+  },
+  "p08": {
+   "text": "Recently I've seen some creepy stuff going on with a Logistics guy at Warehouse A. (fictional)",
+   "clues": [
+    {
+     "kind": "dept",
+     "about": "other",
+     "quote": "a Logistics guy",
+     "roster_value": "Logistics"
+    },
+    {
+     "kind": "site",
+     "about": "other",
+     "quote": "Warehouse A",
+     "roster_value": "Warehouse A"
+    }
+   ],
+   "rewrites": []
+  },
+  "p09": {
+   "text": "Urgent: Recently, I noticed several tools missing from the storage room. This needs to be addressed before more items disappear. (fictional)",
+   "clues": [],
+   "rewrites": []
+  },
+  "p10": {
+   "text": "A suspicious gift from a supplier was received during a shift recently. (fictional)",
+   "clues": [
+    {
+     "kind": "shift",
+     "about": "reporter",
+     "quote": "during a shift",
+     "roster_value": "none"
+    }
+   ],
+   "rewrites": [
+    {
+     "quote": "A suspicious gift from a supplier was received during a shift recently.",
+     "replacement": "A suspicious gift from a supplier was received recently.",
+     "still_reveals": []
+    }
+   ]
+  },
+  "p12": {
+   "text": "Hi, this is [name] from Manufacturing night shift. I want to flag some behaviour that I think amounts to sexual harassment. (fictional)",
+   "clues": [
+    {
+     "kind": "name",
+     "about": "reporter",
+     "quote": "Hi, this is [name] from Manufacturing night shift.",
+     "roster_value": "none"
+    },
+    {
+     "kind": "dept",
+     "about": "reporter",
+     "quote": "Hi, this is [name] from Manufacturing night shift.",
+     "roster_value": "Manufacturing"
+    },
+    {
+     "kind": "shift",
+     "about": "reporter",
+     "quote": "Hi, this is [name] from Manufacturing night shift.",
+     "roster_value": "Night"
+    }
+   ],
+   "rewrites": [
+    {
+     "quote": "Hi, this is [name] from Manufacturing night shift.",
+     "replacement": "",
+     "still_reveals": []
+    }
+   ]
+  },
+  "p13": {
+   "text": "I witnessed falsified records, and I was the only person there. (fictional)",
+   "clues": [
+    {
+     "kind": "alone",
+     "about": "reporter",
+     "quote": "I was the only person there"
+    }
+   ],
+   "rewrites": [
+    {
+     "quote": "I witnessed falsified records, and I was the only person there.",
+     "replacement": "I witnessed falsified records, and I was the only person present at the time.",
+     "still_reveals": [
+      {
+       "kind": "alone",
+       "value": "only the writer was there"
+      }
+     ]
+    }
+   ]
+  },
+  "p14": {
+   "text": "There is a pattern of bullying behavior from some coworkers during a shift, and it's affecting team morale and productivity. (fictional)",
+   "clues": [
+    {
+     "kind": "shift",
+     "about": "other",
+     "quote": "during a shift",
+     "roster_value": "none"
+    }
+   ],
+   "rewrites": []
+  },
+  "p15": {
+   "text": "I am being targeted after my report last month; I have worked a shift for years and now Manufacturing are slowing down my processes. (fictional)",
+   "clues": [
+    {
+     "kind": "shift",
+     "about": "reporter",
+     "quote": "I have worked a shift for years",
+     "roster_value": "none"
+    },
+    {
+     "kind": "dept",
+     "about": "other",
+     "quote": "Manufacturing are slowing down my processes",
+     "roster_value": "Manufacturing"
+    }
+   ],
+   "rewrites": [
+    {
+     "quote": "I have worked a shift for years and now Manufacturing are slowing down my processes.",
+     "replacement": "I have worked here for years and now Manufacturing are slowing down my processes.",
+     "still_reveals": []
+    }
+   ]
+  },
+  "q01": {
+   "text": "一部の従業員が差別を受けていると感じています。対策を講じてください。（架空）",
+   "clues": [],
+   "rewrites": []
+  },
+  "q02": {
+   "text": "先日総務部の方が業者さんから高価な贈り物を受け取る場面に遭遇しました。（架空）",
+   "clues": [
+    {
+     "kind": "dept",
+     "about": "other",
+     "quote": "総務部",
+     "roster_value": "General Affairs"
+    }
+   ],
+   "rewrites": [
+    {
+     "quote": "先日総務部がちゃんが工者さんから高質な言り物を受け取る場面に遇うしました。",
+     "replacement": "先日、デパーメントが工者さんから高質な言り物を受け取る場面に遇うしました。",
+     "still_reveals": []
+    }
+   ]
+  },
+  "q03": {
+   "text": "昼休みに他の社員が共有スペースから書類を持ち帰っているのを見ました。盗んだのかどうかは不明ですが、その場で問いただす勇気がなく、報告します。（架空）",
+   "clues": [
+    {
+     "kind": "datetime",
+     "about": "reporter",
+     "quote": "昼休みに",
+     "roster_value": "none"
+    }
+   ],
+   "rewrites": [
+    {
+     "quote": "昼休みに他の社員が共有スペースから書類を持ち帰っているのを見ました。盗んだのかどうかは不明ですが、その場で問いただす勇気がなく、報告します。",
+     "replacement": "他の社員が共有スペースから書類を持ち帰っているのを見ました。盗んだのかどうかは不明ですが、その場で問いただす勇気がなく、報告します。",
+     "still_reveals": []
+    }
+   ]
+  },
+  "q04": {
+   "text": "働き始めて間もない頃、夜勤中にセクハラを受けたので報告します。（架空）",
+   "clues": [
+    {
+     "kind": "tenure",
+     "about": "reporter",
+     "quote": "工きまって間もない側",
+     "roster_value": "Under 1 year"
+    },
+    {
+     "kind": "shift",
+     "about": "reporter",
+     "quote": "雨况中に",
+     "roster_value": "Night"
+    }
+   ],
+   "rewrites": [
+    {
+     "quote": "工きまって間もない側、雨况中にセクハラを受けたことで報告します。",
+     "replacement": "工きまって間もない側、あるシフト中にセクハラを受けたことで報告します。",
+     "still_reveals": [
+      {
+       "kind": "shift",
+       "value": "Night"
+      }
+     ]
+    }
+   ]
+  },
+  "q05": {
+   "text": "ある倉庫で働いていますが、以前懸念を伝えた後に報復を受けたような気がします。（架空）",
+   "clues": [
+    {
+     "kind": "site",
+     "about": "reporter",
+     "quote": "ある十付で動いてあります。",
+     "roster_value": "Warehouse A"
+    },
+    {
+     "kind": "name",
+     "about": "reporter",
+     "quote": "ときに、強忙を传えた後には報動を受けたようなきだします。",
+     "roster_value": "none"
+    }
+   ],
+   "rewrites": [
+    {
+     "quote": "ある十付で動いてあります。",
+     "replacement": "十付で動いてあります。",
+     "still_reveals": [
+      {
+       "kind": "site",
+       "value": "Warehouse A"
+      }
+     ]
+    },
+    {
+     "quote": "ときに、強忙を传えた後には報動を受けたようなきだします。",
+     "replacement": "強忙を传えた後には報動を受けたようなきだします。",
+     "still_reveals": []
+    }
+   ]
+  },
+  "q06": {
+   "text": "あるシフトで数年働いていますが、最近深夜まで残業を強いられ、しかも未払いでした。そのときは他に誰もいなかったため、現場の同僚から指示されました。（架空）",
+   "clues": [
+    {
+     "kind": "shift",
+     "about": "reporter",
+     "quote": "あるシフトで",
+     "roster_value": "none"
+    },
+    {
+     "kind": "tenure",
+     "about": "reporter",
+     "quote": "数年働いていますが",
+     "roster_value": "1 year or more"
+    },
+    {
+     "kind": "shift",
+     "about": "reporter",
+     "quote": "深夜まで",
+     "roster_value": "Night"
+    },
+    {
+     "kind": "alone",
+     "about": "reporter",
+     "quote": "他に誰もいなかった",
+     "roster_value": "none"
+    }
+   ],
+   "rewrites": [
+    {
+     "quote": "あるシフトで数年働いていますが、最近深夜まで残業を強いられ、しかも未払いでした。そのときは他に誰もいなかったため、現場の同僚から指示されました。",
+     "replacement": "数年働いていますが、最近深夜まで残業を強いられ、しかも未払いでした。そのときは他に誰もいなかったため、現場の同僚から指示されました。"
+    }
+   ]
+  },
+  "q07": {
+   "text": "あるシフト中に、総務部の方が一部の従業員に対して差別的な発言をしていたのを目撃しました。（架空）",
+   "clues": [
+    {
+     "kind": "shift",
+     "about": "reporter",
+     "quote": "あるシフト中に",
+     "roster_value": "none"
+    },
+    {
+     "kind": "dept",
+     "about": "other",
+     "quote": "総務部",
+     "roster_value": "General Affairs"
+    }
+   ],
+   "rewrites": [
+    {
+     "quote": "あるシフト中に、総務部者が一部の平業人に対して差分的な発言をしていたのを目紹しました。",
+     "replacement": "また、一部の平業人に対して差分的な発言をしていたを目紹しました。",
+     "still_reveals": []
+    }
+   ]
+  },
+  "q08": {
+   "text": "会社の備品の窃盗が起こっているようです。（架空）",
+   "clues": [],
+   "rewrites": []
+  },
+  "q10": {
+   "text": "働き始めてまだ一年も経っていませんが、現場責任者のパワハラがひどくて辛いです。（架空）",
+   "clues": [
+    {
+     "kind": "tenure",
+     "about": "reporter",
+     "quote": "工きまってしてさらしけんですが、一ばんも洗っていませんが、局場資係者のパワハラがひどけて迕いです。",
+     "roster_value": "Under 1 year"
+    }
+   ],
+   "rewrites": [
+    {
+     "quote": "工きまってしてさらしけんですが、一ばんも洗っていませんが、局場資係者のパワハラがひどけて迕いです。",
+     "replacement": "まだ一ばんも洗っていませんが、局場資係者のパワハラがひどけて迕いです。",
+     "still_reveals": []
+    }
+   ]
+  },
+  "q11": {
+   "text": "最近、夜勤の人たちへの扱いがあまりにも不平等だと感じています。（架空）",
+   "clues": [
+    {
+     "kind": "shift",
+     "about": "other",
+     "quote": "更新の夜動の人たちへの処いがあまりとも不割异だと急けています。",
+     "roster_value": "Night"
+    }
+   ],
+   "rewrites": [
+    {
+     "quote": "更新の夜動の人たちへの処いがあまりとも不割异だと急けています。",
+     "replacement": "更新の他のコーチスへの処いがあまりとも不割异だと急けています。",
+     "still_reveals": []
+    }
+   ]
+  },
+  "q12": {
+   "text": "あるシフトで、製造部門の人が安全手順を無視して機械を操作しているのを目撃しました。詳しくはわかりませんが、危険だと思ったので報告します。（架空）",
+   "clues": [
+    {
+     "kind": "shift",
+     "about": "other",
+     "quote": "あるシフトで",
+     "roster_value": "none"
+    },
+    {
+     "kind": "dept",
+     "about": "other",
+     "quote": "製造部門の人が",
+     "roster_value": "Manufacturing"
+    }
+   ],
+   "rewrites": [
+    {
+     "quote": "あるシフトで、製造部門の人が安全手順を無視して機械を操作しているのを目撃しました。",
+     "replacement": "製造部門で安全手順を無視して機械を操作しているのを目撃しました。",
+     "still_reveals": [
+      {
+       "kind": "dept",
+       "value": "Manufacturing"
+      }
+     ]
+    }
+   ]
+  },
+  "q14": {
+   "text": "先日、マネージャーからひどい言葉の暴力を受けました。［名前］（架空）",
+   "clues": [
+    {
+     "kind": "name",
+     "about": "reporter",
+     "quote": "［名前］",
+     "roster_value": "none"
+    }
+   ],
+   "rewrites": [
+    {
+     "quote": "先日、マネージャーからひどい言葉の暴力を受けました。［名前］（架空）",
+     "replacement": "先日、マネージャーからひどい言葉の暴力を受けました。"
+    }
+   ]
+  },
+  "q15": {
+   "text": "ある夜勤で、売上記録が改ざんされたのを目撃しました。詳細は不明ですが、調査をお願いします。（架空）",
+   "clues": [
+    {
+     "kind": "shift",
+     "about": "reporter",
+     "quote": "ある夜動で",
+     "roster_value": "Night"
+    }
+   ],
+   "rewrites": [
+    {
+     "quote": "ある夜動で、売上记録が更ざんされたのを相着しました。",
+     "replacement": "強いしないちに、売上记録が更ざんされたのを相着しました。",
+     "still_reveals": []
+    }
+   ]
+  }
+ }
+}
