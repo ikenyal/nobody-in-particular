@@ -25,12 +25,12 @@ We tested this on 180 fictional reports, written in English and Japanese and che
 | What the desk does | Reports narrowed to **fewer than 5 people** |
 |---|---|
 | Removes the name only | **34 / 180 (19%)** |
-| Removes the name and offers this app's rewrites | **9 / 180 (5%)** |
+| Removes the name and offers this app's rewrites | **4 / 180 (2%)** |
 
 The numbers are from fictional data, not from a real company. Every number, its source and the command to run it again are in [`results/README.md`](results/README.md).
-The reports were written by AI models. For sets 3 to 6, the writer never saw the rules, and separate AI graders marked the answers and judged each rewrite. For sets 1 and 2, the judgement of each rewrite is still provisional and waits for a human check.
+The reports were written by AI models. For 120 of them, the writer never saw the rules, and a separate AI grader marked the answers. Independent AI judges decided what each rewrite still revealed. No person graded them.
 
-The meter leans towards warning. Before rewriting, it was more optimistic than the grader in 2 of the 180 reports, and stricter in 42 (33 of them in the 120 reports of sets 3 to 6). In [a small check on 60 safety reports written by people](results/README.md#a-small-check-on-reports-written-by-people), the AI often took words such as "I" for the writer's name, which turns the meter red. This is not fixed yet.
+The meter leans towards warning. Before rewriting, it was more optimistic than the grader in 1 of the 180 reports, and stricter in 41. We also tried it on [reports written by people](results/README.md#reports-written-by-people), which showed a mistake that the AI-written reports had not.
 
 The second problem is the people who run the desk.
 The people who run a company's tools can often read almost everything in them.
@@ -144,7 +144,7 @@ node scripts/rls-check.mjs preview   # permission tests against the deployed bac
 ## Cost
 
 - **Hosting and backend.** The Amplify free plan. On the free plan, a backend that has not been used for 7 days is paused, so a [GitHub Actions job](.github/workflows/keepalive.yml) reads the fictional headcount table twice a day.
-- **AI.** One meter check sends about 1,650 input tokens and receives about 170 output tokens. At the Tokyo on-demand price for Nova 2 Lite ($0.000396 per 1K input, $0.003311 per 1K output tokens, AWS Price List, December 2026), that is about **$0.0012 per check**. We have not confirmed that the `jp.` cross-region profile is billed at the same rate.
+- **AI.** One meter check sends about 2,140 input tokens and receives about 180 output tokens. At the Tokyo on-demand price for Nova 2 Lite ($0.000396 per 1K input, $0.003311 per 1K output tokens, AWS Price List, December 2026), that is about **$0.0014 per check**. We have not confirmed that the `jp.` cross-region profile is billed at the same rate.
 - **Cost cap.** Calls are capped in the database for the whole app (30 per minute, 300 per hour, 500 per day). Builds and server code share 5 vCPU-hours a month on the free plan, so the daily cap also protects that allowance.
 
 ## Evidence

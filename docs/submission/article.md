@@ -10,7 +10,7 @@ Read this sentence:
 
 There is no name in it. Many reporting desks would treat it as anonymous. In a fictional 120-person company, it still points to **fewer than five people**.
 
-We tested 180 fictional reports against that company's org chart. Removing the name still left **19%** of them pointing to fewer than five people. With this app's suggested rewrites, it was **5%**.
+We tested 180 fictional reports against that company's org chart. Removing the name still left **19%** of them pointing to fewer than five people. With this app's suggested rewrites, it was **2%**.
 
 ## Why it matters
 
@@ -29,7 +29,7 @@ The law is moving the same way in more than one place. Japan's amended Whistlebl
 1. **An identifiability meter counts the people who match what you wrote.** It reads clues such as department, site, shift, time at the company, dates and "I was the only one there". It checks each clue against the org chart and shows the result as a number with a colour: "fewer than 5 of 120" in red, "between 20 and 59 of 120" in green. Between 5 and 19 is amber. A date or time moves the colour one step towards red, because it can narrow the group further. So 5 to 19 people plus "last Tuesday" is red. "I was the only one there" is always red.
    - The counting uses rules that run in your browser.
    - Only if you press a button, an AI (Amazon Nova 2 Lite on Amazon Bedrock) reads the text once to add clues the rules missed, and to suggest a safer wording for each sentence.
-2. **A suggested rewrite is counted again before you see it.** If the new sentence does not make you harder to identify, it is not shown. The AI can add clues, but it can never remove one. Whatever the AI answers, the warning never gets weaker.
+2. **A suggested rewrite is counted again before you see it.** If the new sentence does not make you harder to identify, it is not shown. The AI can add clues, but it can never remove one the rules found. Whatever the AI answers, the warning never gets weaker. When the AI says it found your name, rules check that it really looks like a name.
 3. **The report is encrypted in your browser.** You receive a receipt number and a password. With them you can read replies, answer questions and add photos. Photos are redrawn as new images in the browser, so the location, phone model and time that phones store inside them are left behind. The app then checks the bytes and refuses to send a photo if anything is left.
 
 You also choose who may see your name: nobody, the intake staff only, or also the people they bring in later.
@@ -47,42 +47,36 @@ You also choose who may see your name: nobody, the intake staff only, or also th
 
 ## The aha moment: rules and AI miss different things
 
-In the first set (30 reports, 67 clues about the writer), we compared three ways of finding the clues:
+Across the 180 fictional reports described below, there were 370 clues about the writer. We compared three ways of finding them:
 
 | How the clues were found | Clues about the writer that were missed |
 |---|---|
-| Rules only | 12 / 67 |
-| AI only (the AI also decides who each clue is about) | 11 / 67 |
-| Rules, then AI adds what is missing | **1 / 67** |
+| Rules only | 35 / 370 |
+| AI only (the AI also decides who each clue is about) | 93 / 370 |
+| Rules, then AI adds what is missing | **4 / 370** |
 
-Rules and AI were about equally bad on their own, but **they missed different things**. The rules missed new wording such as "only been here two months". The AI read "in the meeting room at head office" as a fact about the meeting, not about the writer. But the place where something happened is where the writer was. That is why the AI is used only to add clues. If it says a clue is "about someone else", the clue gets a flag that the writer can answer, and it still counts until the writer does.
+Neither was good enough alone, but **they missed different things**. The rules missed new wording. The AI read "in the meeting room at head office" as a fact about the meeting, not about the writer. But the place where something happened is where the writer was. That is why the AI is used only to add clues. If it says a clue is "about someone else", the clue gets a flag that the writer can answer, and it still counts until the writer does.
 
 ## What we measured
 
-We measured this on 180 fictional reports, in English and Japanese, in six sets of 30, against a fictional 120-person org chart. To keep ourselves honest about who wrote and who graded them:
-
-- **Sets 1 and 2** were written by the same AI assistant that wrote the rules, so they may lean towards wording the rules can catch.
-- **Sets 3 to 6** were written by a different model (Amazon Nova Pro), which never saw the rules. A separate AI grader, which saw neither the rules nor the seeds, marked what each report says about its writer.
-- **After a rewrite**, a third, independent grader judged what each report still revealed. For sets 1 and 2 this judgement is still a provisional one, waiting for a human check.
-- **Each set was committed before it was measured.** When a set showed a weakness, we fixed the rules only before the *next* set. Set 1 was the exception: we measured it again after a fix, and its result in the table below was the same both times.
+We measured this on 180 fictional reports, in English and Japanese, against a fictional 120-person org chart. An AI assistant that also wrote the rules wrote 60 of them. A different model (Amazon Nova Pro), which never saw the rules, wrote the other 120, and a separate AI grader marked what each of those says about its writer. After the rewrites, independent AI judges who saw neither the rules nor the marks decided what each report still revealed.
 
 | Method | Reports narrowed to fewer than 5 people |
 |---|---|
 | Do nothing (the name may still be in the text) | 51 / 180 (28%) |
 | Remove the name only | **34 / 180 (19%)** |
-| Remove the name, then accept the meter's rewrites | **9 / 180 (5%)** |
+| Remove the name, then accept the meter's rewrites | **4 / 180 (2%)** |
 
-The 120 reports from sets 3 to 6 alone show the same thing, 19% down to 5%.
+These numbers are from the meter in the live app. We had improved the rules while looking at these reports, so we also ran 30 new ones: 6 with the name removed, 0 after the rewrites.
 
 Whatever finds you is usually not your name. It is the *shift*, the *site*, *how new you are* and *when it happened*. One of those alone rarely narrows things much. Together they do.
 
 The meter is not perfect.
-- **It rarely misses a risk.** Across the 180 reports, it was more optimistic than the grader twice.
-- **It often warns too much.** It was stricter than the grader 42 times (23%), and 33 of those were in the 120 reports of sets 3 to 6 (28%). By the grader's marks, 69 reports deserved a green. The meter showed 41 of them in green, 17 in amber and 11 in red. All 11 were in sets 3 to 6. In 22 of the 42, it was unclear whether a clue was about the writer. The meter counts such clues until the writer says otherwise. We did not check whether that alone caused each warning.
-- After rewriting, it was more optimistic than the grader 3 times. One of those was "no colleagues were there that time", which the rules did not read as "alone". Checking the rewritten text with the AI again brought that set to zero.
-- 3 rewrites changed the meaning of the report. Rewrites with grammar problems were more common. The reporter always sees the rewrite and decides whether to use it.
+- **It rarely misses a risk.** Across the 180 reports, it was more optimistic than the grader once, and twice after rewriting.
+- **It often warns too much.** It was stricter than the grader 41 times (23%). Of the 69 reports that deserved a green, 28 did not get one. The meter counts a doubtful clue until the writer says it is not about them.
+- 6 rewrites changed the meaning of the report. The reporter always sees the rewrite and decides whether to use it.
 
-These are fictional reports and a fictional org chart, so the numbers do not prove the effect at a real company. AI wrote and graded all of them, which is the biggest limit of this measurement. A small check on text written by people is at the end of this article. Every number, its source and the command to run it again are in [`results/README.md`](https://github.com/ikenyal/nobody-in-particular/blob/main/results/README.md).
+These are fictional reports and a fictional org chart, so the numbers do not prove the effect at a real company. AI wrote and graded all of them, which is the biggest limit of this measurement. Every number, its source and the command to run it again are in [`results/README.md`](https://github.com/ikenyal/nobody-in-particular/blob/main/results/README.md).
 
 ## How it is built on Amplify Gen 3
 
@@ -122,7 +116,7 @@ If your app shows counts of people, try to subtract your way back before someone
 - **Count again after every AI step, and carry what you know.** Rewrites are counted again before they are shown. But in one version, after a rewrite was applied, the live meter said "about 120 people" while the check had counted 24. A clue that the AI had found was dropped when the sentence changed. Now the clues the check still finds are carried into the new text, and the live meter agrees with the check.
 - **Check that each permission actually shows something.** The keys were split correctly for summary-only members, but nothing could write the summary. Every permission test passed, because the test created the case with a summary. The test only checked that the rule was right, not what the person could actually see.
 - **Count the false alarms too.** My first draft reported only the risks the meter missed. A meter that is always red would score perfectly on that. It is the same problem as alert fatigue in monitoring: when there are too many alerts, people stop looking at them. Here, people may also remove details that the staff need. I have not changed the thresholds after seeing this number.
-- **What I would do differently: start from reports written by people.** All 180 reports here were written by AI. Late in the project, I ran the meter on 60 aviation safety reports, written by mechanics and flight attendants and published by NASA with identifying details removed. Few clues are left in them: 8 in all, and the meter with AI missed 3. It also took words such as "I" for the writer's name, which alone would turn 34 of the 60 red. In the fictional reports that never had a name, that happened in 1 of 156. I have not changed the meter since. Real reports to a workplace desk are still the gap in the evidence.
+- **What I would do differently: start with text written by people.** I tried the meter on 60 aviation safety reports, written by people and published by NASA without identifying details. In 36, the AI took something like "I" for the writer's name. The 180 AI-written reports had not shown this. I fixed it and ran 60 new ones: 4. Real reports to a workplace desk are still the gap.
 - **Next:**
   - signed key re-sharing between staff
   - passkeys (WebAuthn PRF) instead of passwords for staff keys
@@ -132,7 +126,7 @@ If your app shows counts of people, try to subtract your way back before someone
 ## What it costs to run
 
 - **Hosting and backend.** The app runs on the Amplify free plan, with no monthly fee. On the free plan, a backend that has not been used for 7 days is paused, so a small scheduled job reads the database twice a day to keep it awake during judging. Builds and server code also share 5 vCPU-hours a month. An AI check has used about half a second of CPU, so the cap of 500 a day keeps even a busy month well under that.
-- **AI.** About **$0.0012 per check**, so 1,000 checks cost about a dollar. That is 1,650 input and 170 output tokens on Nova 2 Lite at the Tokyo on-demand list price. We have not confirmed that the `jp.` cross-region profile is billed at the same rate. The triage draft is a single call of a similar size.
+- **AI.** About **$0.0014 per check** at list price, so 1,000 checks cost about $1.40. The triage draft is a single call of a similar size.
 
 ## Category
 

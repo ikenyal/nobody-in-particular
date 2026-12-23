@@ -6,6 +6,7 @@
 - これまでの作品と同じ型：2.5秒の表紙（この作品では題名を読む）、Amazon Polly の **Brian**（英国英語・generative、us-east-1）、1文ずつの字幕を下の帯に焼き込み、最後に「And yes, this voice is Amazon Polly.」
 - 冒頭（1場面目）は**実際の操作の録画**（`record.mjs`）：見本の文を打つ → 赤 → 保存した言い換えを使う → 緑（20〜59人）。時刻どおりで早送りはしていない。矢印だけは、押す所が分かるように重ねた
 - 作り方：`node record.mjs && node capture.mjs && node photo.mjs && node slides.mjs && AWS_PROFILE=… node build.mjs`
+- 2026-12-23：測り直しに合わせ、「five percent」を「two percent」に、数字のスライド・費用のスライド・サムネイルを作り直した。ほかの声は保存した音声のまま
 - 声の聞こえ方は確かめていない（Claude は音を聞けない）
 
 以下は最初の版（2分03秒、声は Ruth）の記録。

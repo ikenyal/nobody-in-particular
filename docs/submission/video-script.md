@@ -26,7 +26,7 @@ Nobody in Particular: a whistleblowing desk that helps reporters stay anonymous,
 | 02-title | `s-title` | This is Nobody in Particular, built for the AWS Amplify your Ideas Competition. |
 | 02-title | `s-title` | It is a whistleblowing desk that helps people report without giving themselves away, even to the people who run it. |
 | 03-problem | `s-problem` | On a hundred and eighty fictional reports, removing the name still left nineteen percent narrowed to fewer than five people. |
-| 03-problem | `s-problem` | With the meter's rewrites, five percent. |
+| 03-problem | `s-problem` | With the meter's rewrites, two percent. |
 | 03-problem | `s-law` | And since December 2026, Japanese law forbids employers from trying to identify a whistleblower, and fines report handlers who leak who it was. |
 | 03-problem | `s-law` | Yet the people who run a company's tools can often read almost everything. |
 | 04-encrypt | `04-db` | So the report is encrypted in the reporter's browser. |
