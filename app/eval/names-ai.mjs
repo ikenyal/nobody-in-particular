@@ -2,16 +2,17 @@
 // The answers saved for the first measurement (llm-runs*.json) were taken before the prompt asked for names, so they cannot show this.
 //   - reports without a name (name never there, or replaced by [name]): is something called a "name"?
 //   - the 24 reports with the writer's name left in: is the name found?
+//   node eval/names-ai.mjs --new      the same for set 7, which was written after the name check was fixed (names-ai-runs-new.json)
 //   node eval/names-ai.mjs [answers.json]    default: names-ai-runs.json. Asks Amazon Bedrock only for what is not in the file yet
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { BedrockRuntimeClient } from '@aws-sdk/client-bedrock-runtime'
 import { cluesOf } from '@nip/meter'
 import { runAssist } from '../server/assist.mjs'
 
-const file = process.argv.slice(2).find((a) => !a.startsWith('--')) ?? new URL('names-ai-runs.json', import.meta.url)
-const sets = ['cases.json', 'cases-v2.json', 'cases-v3.json', 'cases-v4.json', 'cases-v5.json', 'cases-v6.json']
+const file = process.argv.slice(2).find((a) => !a.startsWith('--')) ?? new URL(process.argv.includes('--new') ? 'names-ai-runs-new.json' : 'names-ai-runs.json', import.meta.url)
+const sets = process.argv.includes('--new') ? ['cases-v7.json'] : ['cases.json', 'cases-v2.json', 'cases-v3.json', 'cases-v4.json', 'cases-v5.json', 'cases-v6.json']
 const all = sets.flatMap((f, i) => JSON.parse(readFileSync(new URL(f, import.meta.url), 'utf8')).cases.flatMap((c) => {
-  const key = `${i + 1}:${c.id}`
+  const key = `${sets.length === 1 ? 7 : i + 1}:${c.id}`
   if (!c.writer_name) return [{ key, group: 'never had a name', text: c.text }]
   return [
     { key, group: 'name replaced by the mark [name]', text: c.text.split(c.writer_name).join(c.lang === 'ja' ? '［名前］' : '[name]') },
