@@ -41,7 +41,7 @@ const redact = (c) => (c.writer_name ? c.text.split(c.writer_name).join(c.lang =
 const runsFile = here(`llm-runs${sfx}.json`)
 let runs = existsSync(runsFile) && !process.argv.includes('--fresh') ? JSON.parse(readFileSync(runsFile, 'utf8')) : null
 if (!runs) {
-  const client = new BedrockRuntimeClient({ region: 'ap-northeast-1', maxAttempts: 6 })
+  const client = new BedrockRuntimeClient({ region: 'ap-northeast-1', maxAttempts: 10 })
   runs = { model: MODEL, at: new Date().toISOString(), runs: [] }
   for (let r = 0; r < RUNS; r++) {
     const out = {}
@@ -126,7 +126,7 @@ for (const r of rows) {
   if (!r.chosen.length) { r.re = r.all; continue }
   let a2 = runs.recheck[r.c.id]
   if (!a2 || a2.text !== r.all.text) {
-    recheckClient ??= new BedrockRuntimeClient({ region: 'ap-northeast-1' })
+    recheckClient ??= new BedrockRuntimeClient({ region: 'ap-northeast-1', maxAttempts: 10 })
     const { tool } = await runAssist(recheckClient, MODEL, r.all.text)
     a2 = runs.recheck[r.c.id] = { text: r.all.text, clues: tool.clues ?? [], rewrites: tool.rewrites ?? [] }
     process.stderr.write('r')

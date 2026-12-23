@@ -285,7 +285,7 @@ test('書いた人の名前（名乗り）は1人に決まる。他の人の名�
 
 test('AI が答えた名前：代名詞・印・役職・文は捨てる（英語）', () => {
   for (const q of ['I', 'me', 'we', 'I [Person 1]', '[name]', 'My name is [name]', "Hello, I'm [name], a day-shift picker in logistics.", 'Hi, this is [name] from Manufacturing night shift.', '[name] from Sales HQ night shift here.', '[name] here', '[name]:',
-    'the Captain', 'Flight Attendants', 'Maintenance Technician', 'ramp agent', 'mechanics', 'night shift', 'Warehouse B', 'FA 2', 'FA4', '#4', '"B"', 'I had slowed down', 'I closed the valve and went back to the office.', 'I was the night supervisor.', 'My manager']) assert.equal(plausibleName(q), false, q);
+    'the Captain', 'Flight Attendants', 'Maintenance Technician', 'ramp agent', 'mechanics', 'night shift', 'Warehouse B', 'FA 2', 'FA4', '#4', '"B"', 'I had slowed down', 'I closed the valve and went back to the office.', 'I was the night supervisor.', 'My manager', 'This is Sales', 'My Supervisor', 'He said', 'I saw it and did not say anything', 'call me when you can', 'Thanks, all']) assert.equal(plausibleName(q), false, q);
 });
 
 test('AI が答えた名前：代名詞・印・役職・文は捨てる（日本語）', () => {
@@ -293,8 +293,8 @@ test('AI が答えた名前：代名詞・印・役職・文は捨てる（日�
 });
 
 test('AI が答えた名前：迷うものは残す（小文字の署名、1語、姓が「部」で終わる、役職と名前）', () => {
-  for (const q of ['riley', '- riley', 'Riley Chen', 'my name is riley chen', 'my name is riley and my lead yells at me', 'Thanks, morgan', 'Hi, this is Drew Palmer from Manufacturing.', 'Captain Smith', "I'm Casey", 'J. Park', 'He Zhang', 'Cook', "O'Neil", 'José',
-    '山口', '阿部', '服部です。', '総務部の渡部です。', '山口 太郎', '山本（総務、本社勤務）', 'さくら', '私は佐藤です。', '田中部長', 'ジョン・スミス', '長谷川']) assert.equal(plausibleName(q), true, q);
+  for (const q of ['riley', '- riley', 'Riley Chen', 'my name is riley chen', 'my name is riley and my lead yells at me', 'Thanks, morgan', 'Hi, this is Drew Palmer from Manufacturing.', 'Captain Smith', "I'm Casey", 'J. Park', 'He Zhang', 'Cook', 'Thanks, Said', 'This is Do', 'Amy Day', 'my name is Her', 'you can call me riley if you need more details', 'It was me, Riley', 'I was there all night. Thanks, morgan', "O'Neil", 'José',
+    '山口', '阿部', '服部です。', '総務部の渡部です。', '山口 太郎', '山本（総務、本社勤務）', 'さくら', 'あやの', 'しのです。', 'もりした', '私は佐藤です。', '田中部長', 'ジョン・スミス', '長谷川']) assert.equal(plausibleName(q), true, q);
 });
 
 test('AI の名前を捨てても、規則が見つけた名前とほかの手がかりは残る', () => {

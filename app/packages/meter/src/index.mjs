@@ -103,6 +103,8 @@ const EN_ROLE = words(`employee worker staff member team crew colleague coworker
   flight cabin maintenance ramp gate ground security customer service passenger reporter writer author person people individual man woman guy witness victim whistleblower fa fo ca first second third senior junior head deputy
   sales manufacturing logistics general affairs admin administration hr it finance legal office hq headquarters warehouse factory plant site department dept division section branch company floor line production shift night day morning evening overnight graveyard weekend part-time full-time`);
 const EN_PRONOUN = words('i me myself we us our ourselves they them their it');
+// 上の語のうち、人の名前でもある語。名乗り・署名の形か2語の組で、頭が大文字なら名前として残す
+const EN_ALSO_NAME = words('an do so said say see saw my he her she you day branch plant ground guard lead major long');
 const EN_INTRO = /^(?:(?:hi|hello|hey|dear \w+)\b[\s,!.]*)?(?:my name is|my name's|the name is|name:|this is|it's|it is|i'm|i am|i,|signed,?|regards,|sincerely,|thanks,|best,)\s*/i;
 const JA_PLAIN = /^(?:私|わたし|わたくし|僕|ぼく|俺|おれ|自分|うち|当方|本人|我々|私たち|わたしたち|名前|氏名|匿名|者|人|方|誰か|皆|みんな|彼|彼女|同僚|先輩|後輩|上司|部下|新人|新入り|若手|中堅|ベテラン|古株)$/;
 const JA_ROLE = /^(?:.*(?:社員|職員|従業員|作業員|事務員|販売員|警備員|検査員|担当|担当者|責任者|管理者|経験者|勤務者|スタッフ|メンバー|リーダー|マネージャー|チーフ|アルバイト|パート|パートタイマー|派遣|インターン|オペレーター|ドライバー)|(?:部|課|係|室|所|工場|副|支社)?長|主任|社長|役員|受付|事務|経理|人事|検品|梱包|管理職|(?:総務|営業|製造|物流|販売|経理|人事|管理|事務|開発|企画|品質管理)(?:部|課|係|部門|チーム|担当)?|本社|支社|工場|倉庫[AＡBＢ]?|[AＡBＢ]倉庫|(?:夜|日|昼|遅|早|夕)(?:勤|番)(?:者|務|帯|担当|シフト)?|夜間|日中|昼間|(?:夜|昼|日中)?(?:の)?シフト)$/;
@@ -117,20 +119,27 @@ export function plausibleName(quote) {
     const intro = /^(?:私|わたし|僕|俺)?(?:の名前)?は|(?:と申します|といいます|と言います|です|でございます|だ|より)$/;
     const introduced = intro.test(q);
     q = q.replace(intro, '').replace(/(?:と申します|といいます|と言います|です|でございます|だ|より)$/, '');
-    q = (introduced || q.length <= 16 ? q.split('の').pop() : q).trim();
+    // 「夜勤の山口」は「の」の後ろを見る。「あやの」のように後ろが無ければ、そのまま見る
+    if (introduced || q.length <= 16) q = q.split('の').pop() || q;
+    q = q.trim();
     if (!q || /[。、!?]/.test(q) || q.replace(/\s/g, '').length > 10) return false;
-    if (/(?:ました|ます|ません|でした|った|ている|ていた|された|れた|した|ない)$/.test(q)) return false;
+    if (/(?:ました|ます|ません|でした|ている|ていた|された)$/.test(q) || (q.length > 5 && /(?:った|れた|した|ない)$/.test(q))) return false; // 「もりした」は残す
     return !q.split(/\s+/).every((w) => JA_PLAIN.test(w) || JA_ROLE.test(w));
   }
+  // 長い句の中の名乗り（「… call me riley if …」「It was me, Riley」）は、そこだけを見る
+  const inside = q.match(/\b(?:my name is|my name's|name is|call me|i go by|it was me,|signed,?|regards,|sincerely,|thanks,)\s+([\p{L}'’.-]+(?:\s+\p{Lu}[\p{L}'’.-]+)?)/iu);
+  if (inside && (inside.index > 0 || /^(?:call me|i go by|it was me)/i.test(q)) && plausibleName(`my name is ${inside[1]}`)) return true;
   const introduced = EN_INTRO.test(q);
   q = q.replace(EN_INTRO, '').replace(/\([^)]*\)/g, ' ').trim();
   // 名乗りの後ろ（「… from Sales」「…, a picker」「… and my lead …」）は名前ではない
   if (introduced || /^\S+(?:\s+\S+)?\s+(?:from|here|in|at)\b/i.test(q)) q = q.split(/\s*[,.;:!?]\s|\s+(?:from|in|at|on|here|and|but|who|with|writing|reporting)\b/i)[0];
   const tokens = q.split(/\s+/).map((w) => w.replace(/^[^\p{L}]+|[^\p{L}]+$/gu, '').replace(/['’]s$/, '')).filter(Boolean);
   if (tokens.length === 0 || tokens.length > 4) return false;
-  const known = (w) => { const l = w.toLowerCase(); return EN_PLAIN.has(l) || EN_ROLE.has(l) || EN_ROLE.has(l.replace(/s$/, '')); };
+  const isWord = (w) => { const l = w.toLowerCase(); return EN_PLAIN.has(l) || EN_ROLE.has(l) || EN_ROLE.has(l.replace(/s$/, '')); };
+  const asName = (w, i) => (introduced || i > 0) && /^\p{Lu}/u.test(w) && EN_ALSO_NAME.has(w.toLowerCase()) && tokens.length <= 2 && !tokens.some((t) => t !== w && EN_ROLE.has(t.toLowerCase()));
+  const known = (w, i) => isWord(w) && !asName(w, i);
   // 「Warehouse B」の B のような1文字は、知っている語と並ぶときだけ無視する
-  if (tokens.some(known) && tokens.every((w) => known(w) || w.length === 1)) return false;
+  if (tokens.some(known) && tokens.every((w, i) => known(w, i) || w.length === 1)) return false;
   return !tokens.some((w) => EN_PRONOUN.has(w.toLowerCase()));
 }
 

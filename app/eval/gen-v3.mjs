@@ -30,11 +30,11 @@ for (let i = 0; i < 30; i++) {
   if (rnd() < 0.35) facts.push('it happened at a specific date or time, which the writer mentions')
   if (rnd() < 0.2) facts.push('the writer was the only person there when it happened')
   const other = rnd() < 0.3 ? `the other person involved works in ${pick(['Sales', 'Logistics', 'Manufacturing', 'General Affairs'])}` : null
-  const name = rnd() < 0.15 ? pick(NAMES[lang]) : null
+  const name = rnd() < (SET === 'v7' ? 0.35 : 0.15) ? pick(NAMES[lang]) : null
   seeds.push({ id: `${lang === 'en' ? CONF.en : CONF.ja}${String(i % 15 + 1).padStart(2, '0')}`, lang, scene: pick(SCENES), facts, other, name })
 }
 
-const client = new BedrockRuntimeClient({ region: 'ap-northeast-1' })
+const client = new BedrockRuntimeClient({ region: 'ap-northeast-1', maxAttempts: 10 })
 const out = []
 for (const s of seeds) {
   const prompt = [
