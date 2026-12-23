@@ -87,6 +87,53 @@ function isName(n, lang) {
   return n.split(' ').every((w) => !NOT_NAME_EN.test(w));
 }
 
+// ---- AI が「書いた人の名前」と答えたものの確かめ ----
+// 人が書いた長めの報告で、AI が「I」・役職・文全体を名前と答えた（docs/evidence/29-human-reports.md）。
+// 名前ではないとはっきり分かるものだけを捨てる。迷うものは残す（小文字の署名、1語の名前、役職と名前の組）。
+// 規則が見つけた名前には使わない。NOT_NAME_JA は「部」で終わる語を外すので、「阿部」「服部」を落とさないよう別の一覧にする。
+const words = (x) => new Set(x.trim().split(/\s+/));
+// 名前にはならない語（代名詞、つなぎの語、よく使う動詞）
+const EN_PLAIN = words(`i me myself we us our ours ourselves you your yours they them their he him his she her it its this that these those who someone somebody anyone everyone nobody everybody
+  the a an my mine and or but if so as at in on of to from for with by about after before during when while then there here not no yes also just only still very all both each other another
+  am is are was were be been being have has had do does did can could would should tell told said say says ask asked see saw seen went go gone got get made make took take came come called call felt feel found find gave give put heard hear know knew think thought work worked working write writing report reporting reported notice noticed
+  hi hello hey dear thanks thank please sorry regards sincerely new old same own anonymous anon unknown name fictional`);
+// 役職・職種・立場、部署・拠点・勤務時間帯の語。Cook・Baker のように姓でもある語は入れない
+const EN_ROLE = words(`employee worker staff member team crew colleague coworker co-worker manager supervisor boss lead leader chief captain officer director president executive assistant associate intern trainee newcomer hire temp contractor
+  operator technician engineer mechanic inspector driver picker packer clerk receptionist accountant cashier nurse doctor teacher pilot attendant purser dispatcher agent guard cleaner janitor planner analyst developer designer
+  flight cabin maintenance ramp gate ground security customer service passenger reporter writer author person people individual man woman guy witness victim whistleblower fa fo ca first second third senior junior head deputy
+  sales manufacturing logistics general affairs admin administration hr it finance legal office hq headquarters warehouse factory plant site department dept division section branch company floor line production shift night day morning evening overnight graveyard weekend part-time full-time`);
+const EN_PRONOUN = words('i me myself we us our ourselves they them their it');
+const EN_INTRO = /^(?:(?:hi|hello|hey|dear \w+)\b[\s,!.]*)?(?:my name is|my name's|the name is|name:|this is|it's|it is|i'm|i am|i,|signed,?|regards,|sincerely,|thanks,|best,)\s*/i;
+const JA_PLAIN = /^(?:私|わたし|わたくし|僕|ぼく|俺|おれ|自分|うち|当方|本人|我々|私たち|わたしたち|名前|氏名|匿名|者|人|方|誰か|皆|みんな|彼|彼女|同僚|先輩|後輩|上司|部下|新人|新入り|若手|中堅|ベテラン|古株)$/;
+const JA_ROLE = /^(?:.*(?:社員|職員|従業員|作業員|事務員|販売員|警備員|検査員|担当|担当者|責任者|管理者|経験者|勤務者|スタッフ|メンバー|リーダー|マネージャー|チーフ|アルバイト|パート|パートタイマー|派遣|インターン|オペレーター|ドライバー)|(?:部|課|係|室|所|工場|副|支社)?長|主任|社長|役員|受付|事務|経理|人事|検品|梱包|管理職|(?:総務|営業|製造|物流|販売|経理|人事|管理|事務|開発|企画|品質管理)(?:部|課|係|部門|チーム|担当)?|本社|支社|工場|倉庫[AＡBＢ]?|[AＡBＢ]倉庫|(?:夜|日|昼|遅|早|夕)(?:勤|番)(?:者|務|帯|担当|シフト)?|夜間|日中|昼間|(?:夜|昼|日中)?(?:の)?シフト)$/;
+
+/** AI が名前と答えた語を、名前として数えてよいか */
+export function plausibleName(quote) {
+  // 伏せた印（[name]・［名前］・[Person 1]）は名前ではない
+  let q = String(quote ?? '').normalize('NFKC').replace(/\[[^\]]*\]/g, ' ').trim();
+  if (/^["“「『].?["”」』]/.test(q)) return false; // "B" のような記号だけの呼び名
+  if (/[\u3040-\u30ff\u3400-\u9fff]/.test(q)) {
+    q = q.replace(/\([^)]*\)/g, ' ').replace(/^[\s、。「『]+|[\s、。!?:」』]+$/g, '');
+    const intro = /^(?:私|わたし|僕|俺)?(?:の名前)?は|(?:と申します|といいます|と言います|です|でございます|だ|より)$/;
+    const introduced = intro.test(q);
+    q = q.replace(intro, '').replace(/(?:と申します|といいます|と言います|です|でございます|だ|より)$/, '');
+    q = (introduced || q.length <= 16 ? q.split('の').pop() : q).trim();
+    if (!q || /[。、!?]/.test(q) || q.replace(/\s/g, '').length > 10) return false;
+    if (/(?:ました|ます|ません|でした|った|ている|ていた|された|れた|した|ない)$/.test(q)) return false;
+    return !q.split(/\s+/).every((w) => JA_PLAIN.test(w) || JA_ROLE.test(w));
+  }
+  const introduced = EN_INTRO.test(q);
+  q = q.replace(EN_INTRO, '').replace(/\([^)]*\)/g, ' ').trim();
+  // 名乗りの後ろ（「… from Sales」「…, a picker」「… and my lead …」）は名前ではない
+  if (introduced || /^\S+(?:\s+\S+)?\s+(?:from|here|in|at)\b/i.test(q)) q = q.split(/\s*[,.;:!?]\s|\s+(?:from|in|at|on|here|and|but|who|with|writing|reporting)\b/i)[0];
+  const tokens = q.split(/\s+/).map((w) => w.replace(/^[^\p{L}]+|[^\p{L}]+$/gu, '').replace(/['’]s$/, '')).filter(Boolean);
+  if (tokens.length === 0 || tokens.length > 4) return false;
+  const known = (w) => { const l = w.toLowerCase(); return EN_PLAIN.has(l) || EN_ROLE.has(l) || EN_ROLE.has(l.replace(/s$/, '')); };
+  // 「Warehouse B」の B のような1文字は、知っている語と並ぶときだけ無視する
+  if (tokens.some(known) && tokens.every((w) => known(w) || w.length === 1)) return false;
+  return !tokens.some((w) => EN_PRONOUN.has(w.toLowerCase()));
+}
+
 /** 夜の時刻は夜勤の手がかりにもなる（「Around 2 a.m.」「深夜2時」） */
 const NIGHT_TIME_RULES = [
   /\b(?:1[01]|[1-4])(?::\d{2})? ?(?:a\.m\.|am\b)|\b(?:1[01])(?::\d{2})? ?(?:p\.m\.|pm\b)|\bmidnight\b|\bin the middle of the night\b/gi,
@@ -225,6 +272,11 @@ export function mergeLLM(text, ruleClues, llmClues) {
     if (same) {
       if (l.about === 'other') same.maybeOther = true; // 印は足せる。counted は変えない
       same.alsoLLM = true;
+      continue;
+    }
+    // AI の答えのうち、名前だけは規則で確かめる。規則が見つけた名前は、上で残っている
+    if (l.kind === 'name' && !plausibleName(l.quote)) {
+      rejected.push({ ...l, why: 'not a name' });
       continue;
     }
     out.push({ kind: l.kind, value, quote: l.quote, start, end, source: 'llm', maybeOther: l.about === 'other', counted: true });

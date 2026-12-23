@@ -2,7 +2,8 @@
 // de-identified NASA ASRS reports (30 from maintenance staff, 30 from flight attendants).
 // The report texts are NOT in this repository. See docs/evidence/29-human-reports.md for the source and how to fetch them.
 //   node eval/asrs.mjs extract <mechanic.txt> <flt_attendant.txt> <texts.json>   text of the two report-set PDFs -> 60 narratives
-//   node eval/asrs.mjs score <texts.json> [--ai <runs.json>] [--local <details.json>]
+//   node eval/asrs.mjs extract2 <mechanic.txt> <flt_attendant.txt> <com_fatigue.txt> <texts2.json>   second batch: reports 31-50 of both sets, and the first 20 of the flight crew fatigue set
+//   node eval/asrs.mjs score <texts.json> [--gold asrs-gold-2.json] [--ai <runs.json>] [--local <details.json>]
 //     --ai: also adds clues from Amazon Bedrock (Nova 2 Lite), as in the app. Answers are kept in runs.json, outside this repository
 //     --local: writes the matching words of each mistake to a local file. They are never printed
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
@@ -12,11 +13,12 @@ import { cluesOf } from '@nip/meter'
 const [cmd, ...args] = process.argv.slice(2)
 const opt = (n) => (args.includes(n) ? args[args.indexOf(n) + 1] : null)
 
-if (cmd === 'extract') {
+if (cmd === 'extract' || cmd === 'extract2') {
   const out = []
-  for (const [prefix, file] of [['m', args[0]], ['f', args[1]]]) {
+  const parts = cmd === 'extract' ? [['m', args[0], 1, 30], ['f', args[1], 1, 30]] : [['m', args[0], 31, 50], ['f', args[1], 31, 50], ['c', args[2], 1, 20]]
+  for (const [prefix, file, from, to] of parts) {
     const s = readFileSync(file, 'utf8').replace(/^#### p\d+$/gm, '').replace(/\uFFFC/g, '')
-    for (let i = 1; i <= 30; i++) {
+    for (let i = from; i <= to; i++) {
       const head = new RegExp(`ACN: (\\d+) \\(${i} of 50\\)`, 'g')
       const hits = [...s.matchAll(head)]
       if (hits.length !== 2) throw new Error(`${file} #${i}: ${hits.length} headings`)
@@ -28,14 +30,14 @@ if (cmd === 'extract') {
       out.push({ id: `${prefix}${String(i).padStart(2, '0')}`, acn: hits[1][1], sha: createHash('sha256').update(text).digest('hex').slice(0, 12), text })
     }
   }
-  writeFileSync(args[2], JSON.stringify(out, null, 1))
+  writeFileSync(args[parts.length], JSON.stringify(out, null, 1))
   const len = out.map((x) => x.text.split(' ').length).sort((a, b) => a - b)
   console.log(`${out.length} narratives, words: min ${len[0]}, median ${len[30]}, max ${len[59]}`)
 }
 
 if (cmd === 'score') {
   const texts = JSON.parse(readFileSync(args[0], 'utf8'))
-  const gold = JSON.parse(readFileSync(new URL('./asrs-gold.json', import.meta.url), 'utf8')).cases
+  const gold = JSON.parse(readFileSync(new URL(`./${opt('--gold') ?? 'asrs-gold.json'}`, import.meta.url), 'utf8')).cases
   for (const t of texts) if (gold[t.id]?.sha !== t.sha) throw new Error(`${t.id}: the text is not the one that was marked`)
   const methods = { 'rules only': (t) => cluesOf(t.text, null) }
   const runsFile = opt('--ai')

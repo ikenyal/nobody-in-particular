@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { extractByRules, toRosterQueries, level, kFromTable, mergeLLM, applyRewrite, ROSTER_VALUES, cluesAfterRewrite, rewriteProblem, measure, cluesOf, carryClues } from '../src/index.mjs';
+import { extractByRules, toRosterQueries, level, kFromTable, mergeLLM, applyRewrite, ROSTER_VALUES, cluesAfterRewrite, rewriteProblem, measure, plausibleName, cluesOf, carryClues } from '../src/index.mjs';
 
 const brief = (cs) => cs.map((c) => `${c.kind}=${c.value}${c.maybeOther ? '(other?)' : ''}`);
 const JA_VALUE = { 物流: 'Logistics', 営業: 'Sales', 総務: 'General Affairs', 製造: 'Manufacturing', 本社: 'HQ', 倉庫A: 'Warehouse A', 倉庫B: 'Warehouse B', 夜勤: 'Night', 日勤: 'Day', '1年未満': 'Under 1 year', '1年以上': '1 year or more' };
@@ -281,4 +281,27 @@ test('書いた人の名前（名乗り）は1人に決まる。他の人の名�
   for (const x of ['山田課長に怒鳴られました。', '夜勤です。', '製造部門です。', 'I was harassed by Tom Smith.', 'This is Sales at HQ.', '［名前］と申します。']) assert.deepEqual(names(x), [], x);
   const table = { total: 120, cells: [{ dept: null, site: null, shift: null, tenure: null, k: 120 }] };
   assert.deepEqual(measure(table, extractByRules('夜勤の山口です。')), { k: 1, level: 'red' });
+});
+
+test('AI が答えた名前：代名詞・印・役職・文は捨てる（英語）', () => {
+  for (const q of ['I', 'me', 'we', 'I [Person 1]', '[name]', 'My name is [name]', "Hello, I'm [name], a day-shift picker in logistics.", 'Hi, this is [name] from Manufacturing night shift.', '[name] from Sales HQ night shift here.', '[name] here', '[name]:',
+    'the Captain', 'Flight Attendants', 'Maintenance Technician', 'ramp agent', 'mechanics', 'night shift', 'Warehouse B', 'FA 2', 'FA4', '#4', '"B"', 'I had slowed down', 'I closed the valve and went back to the office.', 'I was the night supervisor.', 'My manager']) assert.equal(plausibleName(q), false, q);
+});
+
+test('AI が答えた名前：代名詞・印・役職・文は捨てる（日本語）', () => {
+  for (const q of ['私', '自分', '［名前］', '［名前］です。', '［名前］と申します。', '総務部の［名前］です。', '者です。', '夜勤の者です', '新人です', '製造部の担当者です。', '倉庫B', '夜勤', '派遣社員', '先輩から怒鳴られました。', '私は倉庫で荷物を運んでいました。']) assert.equal(plausibleName(q), false, q);
+});
+
+test('AI が答えた名前：迷うものは残す（小文字の署名、1語、姓が「部」で終わる、役職と名前）', () => {
+  for (const q of ['riley', '- riley', 'Riley Chen', 'my name is riley chen', 'my name is riley and my lead yells at me', 'Thanks, morgan', 'Hi, this is Drew Palmer from Manufacturing.', 'Captain Smith', "I'm Casey", 'J. Park', 'He Zhang', 'Cook', "O'Neil", 'José',
+    '山口', '阿部', '服部です。', '総務部の渡部です。', '山口 太郎', '山本（総務、本社勤務）', 'さくら', '私は佐藤です。', '田中部長', 'ジョン・スミス', '長谷川']) assert.equal(plausibleName(q), true, q);
+});
+
+test('AI の名前を捨てても、規則が見つけた名前とほかの手がかりは残る', () => {
+  const table = { total: 120, cells: [{ dept: null, site: null, shift: null, tenure: null, k: 120 }] };
+  const name = (quote) => ({ clues: [{ kind: 'name', about: 'reporter', quote }], rewrites: [] });
+  assert.deepEqual(measure(table, cluesOf('I closed the valve and told the lead.', name('I'))), { k: 120, level: 'green' });
+  assert.deepEqual(measure(table, cluesOf('My lead yells at me. thanks, riley', name('riley'))), { k: 1, level: 'red' });
+  assert.deepEqual(measure(table, cluesOf('夜勤の山口です。先輩から怒鳴られます。', name('夜勤の山口です。'))), { k: 1, level: 'red' });
+  assert.deepEqual(cluesOf('This is Drew Palmer. I saw it.', name('I')).filter((c) => c.kind === 'name').map((c) => c.quote), ['Drew Palmer']);
 });

@@ -62,6 +62,7 @@ export interface CheckedRewrite {
   kept: Clue[];
 }
 export function clueId(c: Clue): string;
+export function plausibleName(quote: string): boolean;
 export function cluesOf(text: string, assist: Assist | null, notMe?: ReadonlySet<string>): Clue[];
 export function measure(table: MeterTable, clues: Clue[]): { k: number | null; level: Level };
 export function checkedRewrites(text: string, assist: Assist, table: MeterTable, now: { k: number | null; level: Level }): CheckedRewrite[];

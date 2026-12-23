@@ -90,6 +90,6 @@ The tour uses one saved AI answer, so that everyone sees the same result. The li
 | English | 4 | 5 | 1 |
 | Japanese | 0 | 0 | 10 |
 
-In Japanese, all ten rewrites were the same sentence: "Recently, the shift lead shouted in front of everyone and said [I] would be moved if [I] complained." It drops every clue, which is why all 120 people match. What happened and who did it are still there, but the words "at me" are gone. The reporter sees the wording before choosing it and can add that back. The instructions to the AI are unchanged, because the 180 reports were measured with them.
+In Japanese, all ten rewrites were the same sentence: "Recently, the shift lead shouted in front of everyone and said [I] would be moved if [I] complained." It drops every clue, which is why all 120 people match. What happened and who did it are still there, but the words "at me" are gone. The reporter sees the wording before choosing it and can add that back. The instructions to the AI were not changed after this check.
 
 When the answer says that clues remain, the meter stays red instead of claiming the text is safe. The saved English answer is the first of the ten.

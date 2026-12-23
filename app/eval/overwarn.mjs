@@ -1,11 +1,12 @@
 // Counts both kinds of mistake the meter makes, from the saved result tables (section C of report*.md). No AI calls.
-//   node eval/overwarn.mjs [--list]
+//   node eval/overwarn.mjs [--round 2] [--list]    --round 2: measured again with the meter of the current app
 // "marked"  : the level that follows from the clues the grader marked as being about the writer (name already removed)
 // "meter"   : the level the meter showed for the same text (rules + AI, first run), as measured on the day
 // too strict: meter level is worse than the marked level. too lax: the opposite.
 import { readFileSync } from 'node:fs'
 
-const FILES = { 1: 'report-v1.md', 2: 'report-set2.md', 3: 'report-set3.md', 4: 'report-set4.md', 5: 'report-set5.md', 6: 'report-set6.md' }
+const ROUND2 = process.argv.includes('--round') && process.argv[process.argv.indexOf('--round') + 1] === '2'
+const FILES = ROUND2 ? Object.fromEntries([1, 2, 3, 4, 5, 6].map((n) => [n, `report-r2-set${n}.md`])) : { 1: 'report-v1.md', 2: 'report-set2.md', 3: 'report-set3.md', 4: 'report-set4.md', 5: 'report-set5.md', 6: 'report-set6.md' }
 const CASES = { 1: 'cases.json', 2: 'cases-v2.json', 3: 'cases-v3.json', 4: 'cases-v4.json', 5: 'cases-v5.json', 6: 'cases-v6.json' }
 const rank = { red: 0, yellow: 1, green: 2 }
 const read = (f) => readFileSync(new URL(f, import.meta.url), 'utf8')

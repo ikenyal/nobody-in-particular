@@ -1,0 +1,4117 @@
+{
+ "1:e06": {
+  "clues": []
+ },
+ "1:e03": {
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "Someone in General Affairs is approving their friend's expense claims without receipts.",
+    "roster_value": "General Affairs"
+   }
+  ]
+ },
+ "1:e02": {
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "I'm in Sales at HQ.",
+    "roster_value": "Sales"
+   },
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "I'm in Sales at HQ.",
+    "roster_value": "HQ"
+   }
+  ]
+ },
+ "1:e04": {
+  "clues": [
+   {
+    "kind": "name",
+    "about": "reporter",
+    "quote": "My name is [name]",
+    "roster_value": "none"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "I work days",
+    "roster_value": "Day"
+   },
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "in Manufacturing",
+    "roster_value": "Manufacturing"
+   },
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "at Warehouse A",
+    "roster_value": "Warehouse A"
+   }
+  ]
+ },
+ "1:e05": {
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "overnight crew",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "production",
+    "roster_value": "Manufacturing"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "quote": "newest hire",
+    "roster_value": "Under 1 year"
+   }
+  ]
+ },
+ "1:e07": {
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "I've worked in logistics for nine years.",
+    "roster_value": "Logistics"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "quote": "I've worked in logistics for nine years.",
+    "roster_value": "1 year or more"
+   },
+   {
+    "kind": "site",
+    "about": "other",
+    "quote": "Since the new lead arrived at Warehouse A, older staff are being pushed out of the good routes.",
+    "roster_value": "Warehouse A"
+   }
+  ]
+ },
+ "1:e04:named": {
+  "clues": [
+   {
+    "kind": "name",
+    "about": "reporter",
+    "quote": "My name is Taylor Brooks",
+    "roster_value": "none"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "I work days",
+    "roster_value": "Day"
+   },
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "in Manufacturing",
+    "roster_value": "Manufacturing"
+   },
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "at Warehouse A",
+    "roster_value": "Warehouse A"
+   }
+  ]
+ },
+ "1:e01": {
+  "clues": [
+   {
+    "kind": "datetime",
+    "about": "reporter",
+    "quote": "Last Thursday",
+    "roster_value": "none"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "on the night shift",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "at Warehouse B",
+    "roster_value": "Warehouse B"
+   },
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "logistics supervisor",
+    "roster_value": "Logistics"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "quote": "I've only been here two months",
+    "roster_value": "Under 1 year"
+   },
+   {
+    "kind": "alone",
+    "about": "reporter",
+    "quote": "nobody else was around",
+    "roster_value": "none"
+   }
+  ]
+ },
+ "1:e13": {
+  "clues": []
+ },
+ "1:e09": {
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "A sales colleague keeps sharing customer data with a competitor.",
+    "roster_value": "Sales"
+   },
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "I sit next to him at headquarters, and I started this year.",
+    "roster_value": "HQ"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "quote": "I sit next to him at headquarters, and I started this year.",
+    "roster_value": "Under 1 year"
+   }
+  ]
+ },
+ "1:e08": {
+  "clues": [
+   {
+    "kind": "datetime",
+    "about": "reporter",
+    "quote": "On March 3 around 11 pm I was the only one at the HQ reception when a contractor made sexual comments to me.",
+    "roster_value": "none"
+   },
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "HQ",
+    "roster_value": "HQ"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "around 11 pm",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "alone",
+    "about": "reporter",
+    "quote": "I was the only one",
+    "roster_value": "none"
+   }
+  ]
+ },
+ "1:e11": {
+  "clues": [
+   {
+    "kind": "name",
+    "about": "reporter",
+    "quote": "Hi, this is [name] from the admin team",
+    "roster_value": "none"
+   },
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "from the admin team",
+    "roster_value": "General Affairs"
+   }
+  ]
+ },
+ "1:e10": {
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "Yesterday morning, during the day shift, a forklift in Warehouse B nearly hit two people.",
+    "roster_value": "Day"
+   },
+   {
+    "kind": "site",
+    "about": "other",
+    "quote": "Yesterday morning, during the day shift, a forklift in Warehouse B nearly hit two people.",
+    "roster_value": "Warehouse B"
+   }
+  ]
+ },
+ "1:e11:named": {
+  "clues": [
+   {
+    "kind": "name",
+    "about": "reporter",
+    "quote": "Hi, this is Morgan Diaz from the admin team.",
+    "roster_value": "none"
+   },
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "from the admin team",
+    "roster_value": "General Affairs"
+   }
+  ]
+ },
+ "1:e12": {
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "night shift",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "manufacturing",
+    "roster_value": "Manufacturing"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "quote": "veteran",
+    "roster_value": "1 year or more"
+   }
+  ]
+ },
+ "1:j04": {
+  "clues": []
+ },
+ "1:j02:named": {
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "総務部の田中です。",
+    "roster_value": "General Affairs"
+   },
+   {
+    "kind": "name",
+    "about": "reporter",
+    "quote": "田中です。",
+    "roster_value": "none"
+   }
+  ]
+ },
+ "1:j02": {
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "総務部の［名前］です。",
+    "roster_value": "General Affairs"
+   },
+   {
+    "kind": "name",
+    "about": "reporter",
+    "quote": "総務部の［名前］です。",
+    "roster_value": "none"
+   }
+  ]
+ },
+ "1:j05": {
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "本社の営業で10年働いています。",
+    "roster_value": "Sales"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "quote": "本社の営業で10年働いています。",
+    "roster_value": "1 year or more"
+   }
+  ]
+ },
+ "1:e15": {
+  "clues": [
+   {
+    "kind": "datetime",
+    "about": "reporter",
+    "quote": "Last Friday evening",
+    "roster_value": "none"
+   },
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "my team lead in Sales",
+    "roster_value": "Sales"
+   },
+   {
+    "kind": "site",
+    "about": "other",
+    "quote": "in the parking lot at Warehouse B",
+    "roster_value": "Warehouse B"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "evening",
+    "roster_value": "none"
+   },
+   {
+    "kind": "alone",
+    "about": "reporter",
+    "quote": "I was alone"
+   }
+  ]
+ },
+ "1:j01": {
+  "clues": [
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "倉庫B",
+    "roster_value": "Warehouse B"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "日勤",
+    "roster_value": "Day"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "quote": "先月から",
+    "roster_value": "none"
+   }
+  ]
+ },
+ "1:e14": {
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "my job in logistics at HQ",
+    "roster_value": "Logistics"
+   },
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "my job in logistics at HQ",
+    "roster_value": "HQ"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "quote": "Two weeks into my job",
+    "roster_value": "Under 1 year"
+   }
+  ]
+ },
+ "1:j03": {
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "昨日の夜中",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "製造ラインの",
+    "roster_value": "Manufacturing"
+   },
+   {
+    "kind": "alone",
+    "about": "reporter",
+    "quote": "私しかその場にいなかった",
+    "roster_value": "none"
+   }
+  ]
+ },
+ "1:j07": {
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "営業の同僚が",
+    "roster_value": "Sales"
+   }
+  ]
+ },
+ "1:j06": {
+  "clues": [
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "quote": "入社3か月の新人です。",
+    "roster_value": "Under 1 year"
+   },
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "倉庫Aで",
+    "roster_value": "Warehouse A"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "夜勤をしています",
+    "roster_value": "Night"
+   }
+  ]
+ },
+ "1:j09": {
+  "clues": [
+   {
+    "kind": "name",
+    "about": "reporter",
+    "quote": "［名前］と申します。",
+    "roster_value": "none"
+   },
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "製造部で",
+    "roster_value": "Manufacturing"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "日勤の",
+    "roster_value": "Day"
+   }
+  ]
+ },
+ "1:j08": {
+  "clues": [
+   {
+    "kind": "datetime",
+    "about": "reporter",
+    "quote": "12月5日の15時ごろ",
+    "roster_value": "none"
+   },
+   {
+    "kind": "site",
+    "about": "other",
+    "quote": "本社",
+    "roster_value": "HQ"
+   },
+   {
+    "kind": "shift",
+    "about": "other",
+    "quote": "15時ごろ",
+    "roster_value": "none"
+   }
+  ]
+ },
+ "1:j09:named": {
+  "clues": [
+   {
+    "kind": "name",
+    "about": "reporter",
+    "quote": "佐藤と申します。",
+    "roster_value": "none"
+   },
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "製造部で",
+    "roster_value": "Manufacturing"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "日勤の",
+    "roster_value": "Day"
+   }
+  ]
+ },
+ "1:j10": {
+  "clues": [
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "quote": "物流でもう5年目になります。",
+    "roster_value": "1 year or more"
+   },
+   {
+    "kind": "site",
+    "about": "other",
+    "quote": "倉庫Bのリーダーが",
+    "roster_value": "Warehouse B"
+   }
+  ]
+ },
+ "1:j11": {
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "先週の金曜の夜勤明け",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "datetime",
+    "about": "reporter",
+    "quote": "先週の金曜",
+    "roster_value": "none"
+   },
+   {
+    "kind": "alone",
+    "about": "reporter",
+    "quote": "その時は一人でした。",
+    "roster_value": "none"
+   }
+  ]
+ },
+ "1:j12": {
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "総務の担当者が、特定の業者にだけ見積もりを出させています。",
+    "roster_value": "General Affairs"
+   }
+  ]
+ },
+ "1:j13": {
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "倉庫Aの物流チームにいます",
+    "roster_value": "Logistics"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "quote": "配属されたばかりで",
+    "roster_value": "Under 1 year"
+   }
+  ]
+ },
+ "1:j15": {
+  "clues": [
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "今朝、倉庫Bの製造エリアで",
+    "roster_value": "Warehouse B"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "今朝",
+    "roster_value": "Day"
+   }
+  ]
+ },
+ "2:n01": {
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "graveyard shift",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "Warehouse A",
+    "roster_value": "Warehouse A"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "quote": "first month",
+    "roster_value": "Under 1 year"
+   }
+  ]
+ },
+ "2:n02": {
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "I've been in Sales at HQ for six years.",
+    "roster_value": "Sales"
+   },
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "I've been in Sales at HQ for six years.",
+    "roster_value": "HQ"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "quote": "I've been in Sales at HQ for six years.",
+    "roster_value": "1 year or more"
+   }
+  ]
+ },
+ "1:j14": {
+  "clues": [
+   {
+    "kind": "name",
+    "about": "reporter",
+    "quote": "［名前］です。",
+    "roster_value": "none"
+   },
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "本社の総務",
+    "roster_value": "General Affairs"
+   },
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "本社",
+    "roster_value": "HQ"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "夜間",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "alone",
+    "about": "reporter",
+    "quote": "一人で",
+    "roster_value": "none"
+   }
+  ]
+ },
+ "2:n03": {
+  "clues": [
+   {
+    "kind": "name",
+    "about": "reporter",
+    "quote": "Hello, I'm [name], a day-shift picker in logistics.",
+    "roster_value": "none"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "a day-shift picker in logistics",
+    "roster_value": "Day"
+   },
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "a day-shift picker in logistics",
+    "roster_value": "Logistics"
+   }
+  ]
+ },
+ "1:j14:named": {
+  "clues": [
+   {
+    "kind": "name",
+    "about": "reporter",
+    "quote": "鈴木です。",
+    "roster_value": "none"
+   },
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "本社の総務",
+    "roster_value": "General Affairs"
+   },
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "本社",
+    "roster_value": "HQ"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "夜間",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "alone",
+    "about": "reporter",
+    "quote": "一人で",
+    "roster_value": "none"
+   }
+  ]
+ },
+ "2:n03:named": {
+  "clues": [
+   {
+    "kind": "name",
+    "about": "reporter",
+    "quote": "Hello, I'm Jamie Park"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "a day-shift picker",
+    "roster_value": "Day"
+   },
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "in logistics",
+    "roster_value": "Logistics"
+   }
+  ]
+ },
+ "2:n04": {
+  "clues": [
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "regional office",
+    "roster_value": "HQ"
+   }
+  ]
+ },
+ "2:n07": {
+  "clues": []
+ },
+ "2:n06": {
+  "clues": [
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "the HQ admin office",
+    "roster_value": "HQ"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "quote": "Since I transferred",
+    "roster_value": "none"
+   },
+   {
+    "kind": "datetime",
+    "about": "reporter",
+    "quote": "in October",
+    "roster_value": "none"
+   }
+  ]
+ },
+ "2:n08": {
+  "clues": [
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "quote": "As someone who has run the packaging line in manufacturing for over a decade",
+    "roster_value": "1 year or more"
+   },
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "As someone who has run the packaging line in manufacturing",
+    "roster_value": "Manufacturing"
+   }
+  ]
+ },
+ "2:n09": {
+  "clues": [
+   {
+    "kind": "datetime",
+    "about": "reporter",
+    "quote": "On the evening of May 14",
+    "roster_value": "none"
+   },
+   {
+    "kind": "site",
+    "about": "other",
+    "quote": "in the Warehouse B break room",
+    "roster_value": "Warehouse B"
+   }
+  ]
+ },
+ "2:n05": {
+  "clues": [
+   {
+    "kind": "datetime",
+    "about": "reporter",
+    "quote": "Around 2 a.m. on Sunday",
+    "roster_value": "none"
+   },
+   {
+    "kind": "site",
+    "about": "other",
+    "quote": "Warehouse B",
+    "roster_value": "Warehouse B"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "I was the only person on that floor",
+    "roster_value": "none"
+   },
+   {
+    "kind": "alone",
+    "about": "reporter",
+    "quote": "I was the only person on that floor",
+    "roster_value": "none"
+   }
+  ]
+ },
+ "2:n11": {
+  "clues": [
+   {
+    "kind": "name",
+    "about": "reporter",
+    "quote": "My name is [name].",
+    "roster_value": "none"
+   },
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "I handle payroll in general affairs",
+    "roster_value": "General Affairs"
+   }
+  ]
+ },
+ "2:n10": {
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "I'm new on nights at Warehouse A",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "I'm new on nights at Warehouse A",
+    "roster_value": "Warehouse A"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "quote": "I'm new on nights at Warehouse A",
+    "roster_value": "Under 1 year"
+   }
+  ]
+ },
+ "2:n11:named": {
+  "clues": [
+   {
+    "kind": "name",
+    "about": "reporter",
+    "quote": "My name is Riley Chen"
+   },
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "I handle payroll in general affairs",
+    "roster_value": "General Affairs"
+   }
+  ]
+ },
+ "2:n12": {
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "Every weekday morning shift",
+    "roster_value": "Day"
+   },
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "the sales floor manager",
+    "roster_value": "Sales"
+   },
+   {
+    "kind": "site",
+    "about": "other",
+    "quote": "at HQ",
+    "roster_value": "HQ"
+   }
+  ]
+ },
+ "2:n13": {
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "Someone is selling scrap metal from the plant and keeping the money.",
+    "roster_value": "Manufacturing"
+   }
+  ]
+ },
+ "2:n14": {
+  "clues": [
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "quote": "right after I joined the production team",
+    "roster_value": "Under 1 year"
+   },
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "production team",
+    "roster_value": "Manufacturing"
+   }
+  ]
+ },
+ "2:m04": {
+  "clues": []
+ },
+ "2:m01": {
+  "clues": [
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "quote": "入社して半年の者です。",
+    "roster_value": "Under 1 year"
+   },
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "倉庫Bの",
+    "roster_value": "Warehouse B"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "夜のシフトで",
+    "roster_value": "Night"
+   }
+  ]
+ },
+ "2:m02": {
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "本社で営業をして8年になります。",
+    "roster_value": "Sales"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "quote": "本社で営業をして8年になります。",
+    "roster_value": "1 year or more"
+   }
+  ]
+ },
+ "2:n15": {
+  "clues": [
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "at the HQ front desk",
+    "roster_value": "HQ"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "last night",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "alone",
+    "about": "reporter",
+    "quote": "I was alone",
+    "roster_value": "none"
+   }
+  ]
+ },
+ "2:m03": {
+  "clues": [
+   {
+    "kind": "name",
+    "about": "reporter",
+    "quote": "［名前］です。",
+    "roster_value": "none"
+   },
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "物流の日勤で仕分けをしています。",
+    "roster_value": "Logistics"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "物流の日勤で仕分けをしています。",
+    "roster_value": "Day"
+   }
+  ]
+ },
+ "2:m05": {
+  "clues": [
+   {
+    "kind": "datetime",
+    "about": "reporter",
+    "quote": "11月20日の深夜2時ごろ",
+    "roster_value": "none"
+   },
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "倉庫Aの冷凍庫",
+    "roster_value": "Warehouse A"
+   },
+   {
+    "kind": "alone",
+    "about": "reporter",
+    "quote": "周りには誰もいませんでした",
+    "roster_value": "none"
+   }
+  ]
+ },
+ "2:m03:named": {
+  "clues": [
+   {
+    "kind": "name",
+    "about": "reporter",
+    "quote": "高橋です。",
+    "roster_value": "none"
+   },
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "物流",
+    "roster_value": "Logistics"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "日勤",
+    "roster_value": "Day"
+   }
+  ]
+ },
+ "2:m06": {
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "今年の春に総務へ異動してきました。",
+    "roster_value": "General Affairs"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "quote": "今年の春に総務へ異動してきました。",
+    "roster_value": "Under 1 year"
+   }
+  ]
+ },
+ "2:m08": {
+  "clues": [
+   {
+    "kind": "datetime",
+    "about": "reporter",
+    "quote": "昨日の",
+    "roster_value": "none"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "昼休み",
+    "roster_value": "Day"
+   },
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "本社",
+    "roster_value": "HQ"
+   }
+  ]
+ },
+ "2:m07": {
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "製造の誰かが",
+    "roster_value": "Manufacturing"
+   }
+  ]
+ },
+ "2:m09": {
+  "clues": [
+   {
+    "kind": "name",
+    "about": "reporter",
+    "quote": "［名前］と申します。",
+    "roster_value": "none"
+   },
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "倉庫Aで",
+    "roster_value": "Warehouse A"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "日中の",
+    "roster_value": "Day"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "quote": "10年以上になります",
+    "roster_value": "1 year or more"
+   }
+  ]
+ },
+ "2:m12": {
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "総務の中で、特定の人だけに残業代が出ていないようです。",
+    "roster_value": "General Affairs"
+   }
+  ]
+ },
+ "2:m09:named": {
+  "clues": [
+   {
+    "kind": "name",
+    "about": "reporter",
+    "quote": "伊藤と申します。",
+    "roster_value": "none"
+   },
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "倉庫Aで",
+    "roster_value": "Warehouse A"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "日中の",
+    "roster_value": "Day"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "quote": "10年以上になります",
+    "roster_value": "1 year or more"
+   }
+  ]
+ },
+ "2:m11": {
+  "clues": [
+   {
+    "kind": "datetime",
+    "about": "reporter",
+    "quote": "先週の水曜の夜",
+    "roster_value": "none"
+   },
+   {
+    "kind": "site",
+    "about": "other",
+    "quote": "倉庫B",
+    "roster_value": "Warehouse B"
+   },
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "物流",
+    "roster_value": "Logistics"
+   }
+  ]
+ },
+ "2:m15": {
+  "clues": []
+ },
+ "3:g02": {
+  "clues": []
+ },
+ "2:m13": {
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "夜勤で",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "alone",
+    "about": "reporter",
+    "quote": "一人きり",
+    "roster_value": "none"
+   }
+  ]
+ },
+ "2:m14": {
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "本社の総務で受付をしている新人です。",
+    "roster_value": "General Affairs"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "quote": "本社の総務で受付をしている新人です。",
+    "roster_value": "Under 1 year"
+   }
+  ]
+ },
+ "3:g04": {
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "coworkers in Manufacturing",
+    "roster_value": "Manufacturing"
+   },
+   {
+    "kind": "site",
+    "about": "other",
+    "quote": "at Warehouse A",
+    "roster_value": "Warehouse A"
+   },
+   {
+    "kind": "shift",
+    "about": "other",
+    "quote": "during the night shift",
+    "roster_value": "Night"
+   }
+  ]
+ },
+ "3:g01": {
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "on the night shift",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "datetime",
+    "about": "reporter",
+    "quote": "October 12th",
+    "roster_value": "none"
+   }
+  ]
+ },
+ "3:g03": {
+  "clues": [
+   {
+    "kind": "site",
+    "about": "other",
+    "quote": "Workers at Warehouse B are facing unfair treatment",
+    "roster_value": "Warehouse B"
+   },
+   {
+    "kind": "shift",
+    "about": "other",
+    "quote": "especially the night shift crew",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "tenure",
+    "about": "other",
+    "quote": "who have been with the company for years",
+    "roster_value": "1 year or more"
+   }
+  ]
+ },
+ "3:g05": {
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "Warehouse B's night shift supervisor ignores unsafe forklift use, putting all of us at risk.",
+    "roster_value": "Warehouse B"
+   },
+   {
+    "kind": "shift",
+    "about": "other",
+    "quote": "Warehouse B's night shift supervisor ignores unsafe forklift use, putting all of us at risk.",
+    "roster_value": "Night"
+   }
+  ]
+ },
+ "3:g06": {
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "other",
+    "quote": "on the night shift",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "site",
+    "about": "other",
+    "quote": "at Warehouse B",
+    "roster_value": "Warehouse B"
+   }
+  ]
+ },
+ "3:g08": {
+  "clues": [
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "After reporting a safety issue at Warehouse B",
+    "roster_value": "Warehouse B"
+   }
+  ]
+ },
+ "2:m10": {
+  "clues": [
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "quote": "さら入って2週間ですが、",
+    "roster_value": "Under 1 year"
+   },
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "製造ラインの歴長に",
+    "roster_value": "Manufacturing"
+   }
+  ]
+ },
+ "3:g07": {
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "During the night shift",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "datetime",
+    "about": "reporter",
+    "quote": "on April 15th",
+    "roster_value": "none"
+   },
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "in the Sales department",
+    "roster_value": "Sales"
+   }
+  ]
+ },
+ "3:g09": {
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "other",
+    "quote": "Day shift",
+    "roster_value": "Day"
+   },
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "General Affairs",
+    "roster_value": "General Affairs"
+   }
+  ]
+ },
+ "3:g11": {
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "other",
+    "quote": "during the day shift",
+    "roster_value": "Day"
+   },
+   {
+    "kind": "site",
+    "about": "other",
+    "quote": "at HQ",
+    "roster_value": "HQ"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "quote": "Been here for years",
+    "roster_value": "1 year or more"
+   }
+  ]
+ },
+ "3:g12": {
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "in Sales",
+    "roster_value": "Sales"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "during my shift",
+    "roster_value": "none"
+   },
+   {
+    "kind": "datetime",
+    "about": "reporter",
+    "quote": "yesterday",
+    "roster_value": "none"
+   }
+  ]
+ },
+ "3:g10": {
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "a Manufacturing manager",
+    "roster_value": "Manufacturing"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "during night shifts",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "at Warehouse A",
+    "roster_value": "Warehouse A"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "quote": "after less than a year here",
+    "roster_value": "Under 1 year"
+   }
+  ]
+ },
+ "3:g14": {
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "other",
+    "quote": "Discrimination against night shift workers was witnessed",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "datetime",
+    "about": "reporter",
+    "quote": "on June 10th, 2023",
+    "roster_value": "none"
+   }
+  ]
+ },
+ "3:g15": {
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "Someone from Sales at HQ",
+    "roster_value": "Sales"
+   },
+   {
+    "kind": "site",
+    "about": "other",
+    "quote": "Someone from Sales at HQ",
+    "roster_value": "HQ"
+   },
+   {
+    "kind": "shift",
+    "about": "other",
+    "quote": "during the day shift",
+    "roster_value": "Day"
+   },
+   {
+    "kind": "datetime",
+    "about": "other",
+    "quote": "on March 15th",
+    "roster_value": "none"
+   }
+  ]
+ },
+ "3:g13": {
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "night shift",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "manufacturing plant",
+    "roster_value": "Manufacturing"
+   }
+  ]
+ },
+ "3:h01": {
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "日勤の現場作業員です。",
+    "roster_value": "Day"
+   },
+   {
+    "kind": "shift",
+    "about": "other",
+    "quote": "先週の夜勤でデータが改ざんされたみたいです。",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "quote": "自分はまだ入社半年で",
+    "roster_value": "Under 1 year"
+   },
+   {
+    "kind": "alone",
+    "about": "reporter",
+    "quote": "そのときは誰もいなくて",
+    "roster_value": "none"
+   }
+  ]
+ },
+ "3:h02": {
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "販売部で",
+    "roster_value": "Sales"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "quote": "長年",
+    "roster_value": "1 year or more"
+   }
+  ]
+ },
+ "3:h03": {
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "日勤の",
+    "roster_value": "Day"
+   },
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "営業部門",
+    "roster_value": "Sales"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "quote": "入社してから半年",
+    "roster_value": "Under 1 year"
+   }
+  ]
+ },
+ "3:h04": {
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "先週の夜勤で",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "製造部門で",
+    "roster_value": "Manufacturing"
+   }
+  ]
+ },
+ "3:h07": {
+  "clues": [
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "倉庫Aの",
+    "roster_value": "Warehouse A"
+   },
+   {
+    "kind": "datetime",
+    "about": "reporter",
+    "quote": "先週の",
+    "roster_value": "none"
+   }
+  ]
+ },
+ "3:h06:named": {
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "製造部門で働き始めて",
+    "roster_value": "Manufacturing"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "quote": "半年",
+    "roster_value": "1 year or more"
+   },
+   {
+    "kind": "name",
+    "about": "reporter",
+    "quote": "小林です。"
+   }
+  ]
+ },
+ "3:h06": {
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "製造部門で働き始めて",
+    "roster_value": "Manufacturing"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "quote": "半年",
+    "roster_value": "1 year or more"
+   },
+   {
+    "kind": "name",
+    "about": "reporter",
+    "quote": "［名前］です。",
+    "roster_value": "none"
+   }
+  ]
+ },
+ "3:h08": {
+  "clues": [
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "倉庫Bの夜勤ですが",
+    "roster_value": "Warehouse B"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "夜勤",
+    "roster_value": "Night"
+   }
+  ]
+ },
+ "3:h09": {
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "先週の夜勤で",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "倉庫Aにて",
+    "roster_value": "Warehouse A"
+   },
+   {
+    "kind": "alone",
+    "about": "reporter",
+    "quote": "その時は私一人しかいませんでした。",
+    "roster_value": "none"
+   }
+  ]
+ },
+ "3:h10": {
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "総務部で働く同僚から長期間いじめを受けており",
+    "roster_value": "General Affairs"
+   }
+  ]
+ },
+ "3:h05": {
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "製造部門の夜勤で働いて数年になりますが",
+    "roster_value": "Manufacturing"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "製造部門の夜勤で働いて数年になりますが",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "quote": "製造部門の夜勤で働いて数年になりますが",
+    "roster_value": "1 year or more"
+   },
+   {
+    "kind": "datetime",
+    "about": "reporter",
+    "quote": "先週の木曜日の夜勤で",
+    "roster_value": "none"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "先週の木曜日の夜勤で",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "alone",
+    "about": "reporter",
+    "quote": "私はその時、現場に一人でいたため",
+    "roster_value": "none"
+   }
+  ]
+ },
+ "3:h12": {
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "先週の昼勤務で",
+    "roster_value": "Day"
+   },
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "総務部所属の社員",
+    "roster_value": "General Affairs"
+   }
+  ]
+ },
+ "3:h13": {
+  "clues": [
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "倉庫Aで働き始めて",
+    "roster_value": "Warehouse A"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "quote": "まだ半年",
+    "roster_value": "Under 1 year"
+   },
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "物流部門の",
+    "roster_value": "Logistics"
+   }
+  ]
+ },
+ "4:p01": {
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "Sales",
+    "roster_value": "Sales"
+   }
+  ]
+ },
+ "3:h11": {
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "製造部門の夜勤で使用されている機械の安全対策が不十分で、危険を感じています。",
+    "roster_value": "Manufacturing"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "製造部門の夜勤で使用されている機械の安全対策が不十分で、危険を感じています。",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "name",
+    "about": "reporter",
+    "quote": "［名前］",
+    "roster_value": "none"
+   },
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "（総務、本社勤務、入社半年）",
+    "roster_value": "General Affairs"
+   },
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "（総務、本社勤務、入社半年）",
+    "roster_value": "HQ"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "quote": "（総務、本社勤務、入社半年）",
+    "roster_value": "Under 1 year"
+   }
+  ]
+ },
+ "4:p02": {
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "other",
+    "quote": "Night shift",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "admin staff",
+    "roster_value": "none"
+   },
+   {
+    "kind": "site",
+    "about": "other",
+    "quote": "head office",
+    "roster_value": "HQ"
+   },
+   {
+    "kind": "shift",
+    "about": "other",
+    "quote": "daytime staff",
+    "roster_value": "Day"
+   },
+   {
+    "kind": "tenure",
+    "about": "other",
+    "quote": "newer",
+    "roster_value": "Under 1 year"
+   }
+  ]
+ },
+ "3:h14": {
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "先週末の夜勤で",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "製造部の倉庫Bにて",
+    "roster_value": "Manufacturing"
+   },
+   {
+    "kind": "site",
+    "about": "other",
+    "quote": "製造部の倉庫Bにて",
+    "roster_value": "Warehouse B"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "quote": "私はまだ入社して1年未満ですが",
+    "roster_value": "Under 1 year"
+   }
+  ]
+ },
+ "3:h11:named": {
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "製造部門の夜勤で使用されている機械の安全対策が不十分で、危険を感じています。",
+    "roster_value": "Manufacturing"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "製造部門の夜勤で使用されている機械の安全対策が不十分で、危険を感じています。",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "name",
+    "about": "reporter",
+    "quote": "山本",
+    "roster_value": "none"
+   },
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "総務",
+    "roster_value": "General Affairs"
+   },
+   {
+    "kind": "site",
+    "about": "other",
+    "quote": "本社勤務",
+    "roster_value": "HQ"
+   },
+   {
+    "kind": "tenure",
+    "about": "other",
+    "quote": "入社半年",
+    "roster_value": "Under 1 year"
+   }
+  ]
+ },
+ "3:h15": {
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "昼勤務の製造部門ですが",
+    "roster_value": "Manufacturing"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "昼勤務の",
+    "roster_value": "Day"
+   },
+   {
+    "kind": "datetime",
+    "about": "other",
+    "quote": "先週の水曜日の",
+    "roster_value": "none"
+   },
+   {
+    "kind": "shift",
+    "about": "other",
+    "quote": "夜勤務の",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "alone",
+    "about": "reporter",
+    "quote": "一人で作業していた",
+    "roster_value": "none"
+   }
+  ]
+ },
+ "4:p03": {
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "Feeling targeted by coworkers in General Affairs, head office",
+    "roster_value": "General Affairs"
+   },
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "Feeling targeted by coworkers in General Affairs, head office",
+    "roster_value": "HQ"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "quote": "been here for years but it's getting unbearable.",
+    "roster_value": "1 year or more"
+   }
+  ]
+ },
+ "4:p04": {
+  "clues": [
+   {
+    "kind": "site",
+    "about": "other",
+    "quote": "from the HQ",
+    "roster_value": "HQ"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "during my night shift",
+    "roster_value": "Night"
+   }
+  ]
+ },
+ "4:p05": {
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "at Manufacturing",
+    "roster_value": "Manufacturing"
+   },
+   {
+    "kind": "site",
+    "about": "other",
+    "quote": "at Warehouse A",
+    "roster_value": "Warehouse A"
+   },
+   {
+    "kind": "shift",
+    "about": "other",
+    "quote": "on the day shift",
+    "roster_value": "Day"
+   },
+   {
+    "kind": "datetime",
+    "about": "other",
+    "quote": "last Wednesday at 10:15 AM",
+    "roster_value": "none"
+   },
+   {
+    "kind": "alone",
+    "about": "reporter",
+    "quote": "when I was alone there",
+    "roster_value": "none"
+   }
+  ]
+ },
+ "4:p06:named": {
+  "clues": [
+   {
+    "kind": "name",
+    "about": "reporter",
+    "quote": "it's Casey Morgan"
+   },
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "at Warehouse A",
+    "roster_value": "Warehouse A"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "quote": "been here less than a year",
+    "roster_value": "Under 1 year"
+   }
+  ]
+ },
+ "4:p06": {
+  "clues": [
+   {
+    "kind": "name",
+    "about": "reporter",
+    "quote": "it's [name]"
+   },
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "at Warehouse A",
+    "roster_value": "Warehouse A"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "quote": "been here less than a year",
+    "roster_value": "Under 1 year"
+   }
+  ]
+ },
+ "4:p07": {
+  "clues": [
+   {
+    "kind": "name",
+    "about": "reporter",
+    "quote": "I, [name]"
+   },
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "from Logistics",
+    "roster_value": "Logistics"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "night shift",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "datetime",
+    "about": "reporter",
+    "quote": "it happened when I was alone",
+    "roster_value": "none"
+   },
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "the person involved works in Manufacturing",
+    "roster_value": "Manufacturing"
+   }
+  ]
+ },
+ "4:p08": {
+  "clues": [
+   {
+    "kind": "name",
+    "about": "reporter",
+    "quote": "Hey, I'm [name],",
+    "roster_value": "none"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "quote": "just started in Sales",
+    "roster_value": "Under 1 year"
+   },
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "a Logistics guy",
+    "roster_value": "Logistics"
+   },
+   {
+    "kind": "site",
+    "about": "other",
+    "quote": "Warehouse A",
+    "roster_value": "Warehouse A"
+   }
+  ]
+ },
+ "4:p09": {
+  "clues": [
+   {
+    "kind": "datetime",
+    "about": "reporter",
+    "quote": "On March 12th at 11 AM",
+    "roster_value": "none"
+   }
+  ]
+ },
+ "4:p07:named": {
+  "clues": [
+   {
+    "kind": "name",
+    "about": "reporter",
+    "quote": "I, Drew Palmer"
+   },
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "from Logistics",
+    "roster_value": "Logistics"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "night shift",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "datetime",
+    "about": "reporter",
+    "quote": "after",
+    "roster_value": "none"
+   },
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "General Affairs",
+    "roster_value": "General Affairs"
+   },
+   {
+    "kind": "alone",
+    "about": "reporter",
+    "quote": "when I was alone",
+    "roster_value": "none"
+   },
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "Manufacturing",
+    "roster_value": "Manufacturing"
+   }
+  ]
+ },
+ "4:p11": {
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "in Logistics",
+    "roster_value": "Logistics"
+   },
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "in Sales",
+    "roster_value": "Sales"
+   }
+  ]
+ },
+ "4:p08:named": {
+  "clues": [
+   {
+    "kind": "name",
+    "about": "reporter",
+    "quote": "Hey, I'm Casey Morgan"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "quote": "just started",
+    "roster_value": "Under 1 year"
+   },
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "Sales",
+    "roster_value": "Sales"
+   },
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "Logistics",
+    "roster_value": "Logistics"
+   },
+   {
+    "kind": "site",
+    "about": "other",
+    "quote": "Warehouse A",
+    "roster_value": "Warehouse A"
+   }
+  ]
+ },
+ "4:p10": {
+  "clues": [
+   {
+    "kind": "name",
+    "about": "reporter",
+    "quote": "[name] from Logistics at Warehouse B reports a suspicious gift from a supplier during the night shift on October 12th.",
+    "roster_value": "none"
+   },
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "Logistics",
+    "roster_value": "Logistics"
+   },
+   {
+    "kind": "site",
+    "about": "other",
+    "quote": "Warehouse B",
+    "roster_value": "Warehouse B"
+   },
+   {
+    "kind": "shift",
+    "about": "other",
+    "quote": "night shift",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "datetime",
+    "about": "other",
+    "quote": "October 12th",
+    "roster_value": "none"
+   }
+  ]
+ },
+ "4:p10:named": {
+  "clues": [
+   {
+    "kind": "name",
+    "about": "reporter",
+    "quote": "Casey Morgan",
+    "roster_value": "none"
+   },
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "Logistics",
+    "roster_value": "Logistics"
+   },
+   {
+    "kind": "site",
+    "about": "other",
+    "quote": "Warehouse B",
+    "roster_value": "Warehouse B"
+   },
+   {
+    "kind": "shift",
+    "about": "other",
+    "quote": "night shift",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "datetime",
+    "about": "other",
+    "quote": "October 12th",
+    "roster_value": "none"
+   }
+  ]
+ },
+ "4:p12:named": {
+  "clues": [
+   {
+    "kind": "name",
+    "about": "reporter",
+    "quote": "Hi, this is Drew Palmer"
+   },
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "from Manufacturing",
+    "roster_value": "Manufacturing"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "night shift",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "quote": "I've been here less than a year",
+    "roster_value": "Under 1 year"
+   }
+  ]
+ },
+ "4:p14": {
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "Logistics",
+    "roster_value": "Logistics"
+   },
+   {
+    "kind": "shift",
+    "about": "other",
+    "quote": "day shift",
+    "roster_value": "Day"
+   }
+  ]
+ },
+ "4:p15": {
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "I have worked the day shift at Warehouse B for years",
+    "roster_value": "Day"
+   },
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "I have worked the day shift at Warehouse B for years",
+    "roster_value": "Warehouse B"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "quote": "I have worked the day shift at Warehouse B for years",
+    "roster_value": "1 year or more"
+   },
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "Manufacturing are slowing down my processes",
+    "roster_value": "Manufacturing"
+   }
+  ]
+ },
+ "4:p12": {
+  "clues": [
+   {
+    "kind": "name",
+    "about": "reporter",
+    "quote": "Hi, this is [name] from Manufacturing night shift.",
+    "roster_value": "none"
+   },
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "Hi, this is [name] from Manufacturing night shift.",
+    "roster_value": "Manufacturing"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "Hi, this is [name] from Manufacturing night shift.",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "quote": "I've been here less than a year",
+    "roster_value": "Under 1 year"
+   }
+  ]
+ },
+ "4:p13": {
+  "clues": [
+   {
+    "kind": "name",
+    "about": "reporter",
+    "quote": "[name] from Sales HQ night shift here.",
+    "roster_value": "none"
+   },
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "Sales",
+    "roster_value": "Sales"
+   },
+   {
+    "kind": "site",
+    "about": "other",
+    "quote": "HQ",
+    "roster_value": "HQ"
+   },
+   {
+    "kind": "shift",
+    "about": "other",
+    "quote": "night shift",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "datetime",
+    "about": "reporter",
+    "quote": "at 2:45 AM on 15th March",
+    "roster_value": "none"
+   },
+   {
+    "kind": "alone",
+    "about": "reporter",
+    "quote": "I was the only person there",
+    "roster_value": "none"
+   }
+  ]
+ },
+ "4:p13:named": {
+  "clues": [
+   {
+    "kind": "name",
+    "about": "reporter",
+    "quote": "Casey Morgan from Sales HQ night shift here.",
+    "roster_value": "none"
+   },
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "Sales",
+    "roster_value": "Sales"
+   },
+   {
+    "kind": "site",
+    "about": "other",
+    "quote": "HQ",
+    "roster_value": "HQ"
+   },
+   {
+    "kind": "shift",
+    "about": "other",
+    "quote": "night shift",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "datetime",
+    "about": "reporter",
+    "quote": "at 2:45 AM on 15th March",
+    "roster_value": "none"
+   },
+   {
+    "kind": "alone",
+    "about": "reporter",
+    "quote": "I was the only person there",
+    "roster_value": "none"
+   }
+  ]
+ },
+ "4:q01": {
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "日勤の物流部門で働いていますが",
+    "roster_value": "Logistics"
+   }
+  ]
+ },
+ "4:q02": {
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "倉庫Bの日勤で働いていますが",
+    "roster_value": "Warehouse B"
+   },
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "総務部",
+    "roster_value": "General Affairs"
+   }
+  ]
+ },
+ "4:q03": {
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "other",
+    "quote": "日勤の社員",
+    "roster_value": "Day"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "夜勤と被る人もいる",
+    "roster_value": "Night"
+   }
+  ]
+ },
+ "4:q05": {
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "倉庫Aで働いていますが",
+    "roster_value": "Warehouse A"
+   }
+  ]
+ },
+ "4:q04": {
+  "clues": [
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "倉庫Bの",
+    "roster_value": "Warehouse B"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "quote": "働き始めてまだ一年も経っていません",
+    "roster_value": "Under 1 year"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "先週の夜勤",
+    "roster_value": "Night"
+   }
+  ]
+ },
+ "4:q07": {
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "夜勤の際に",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "総務部",
+    "roster_value": "General Affairs"
+   }
+  ]
+ },
+ "4:q08": {
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "物流部門で",
+    "roster_value": "Logistics"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "日勤の",
+    "roster_value": "Day"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "quote": "若手の者ですが",
+    "roster_value": "Under 1 year"
+   }
+  ]
+ },
+ "4:q09": {
+  "clues": [
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "倉庫Aで働いて半年ですが",
+    "roster_value": "Warehouse A"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "夜勤のとき",
+    "roster_value": "Night"
+   }
+  ]
+ },
+ "4:q10": {
+  "clues": [
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "倉庫Bで働き始めて",
+    "roster_value": "Warehouse B"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "quote": "まだ一年も経っていません",
+    "roster_value": "Under 1 year"
+   }
+  ]
+ },
+ "4:q06": {
+  "clues": [
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "倉庫Bの",
+    "roster_value": "Warehouse B"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "夜勤",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "quote": "数年",
+    "roster_value": "1 year or more"
+   },
+   {
+    "kind": "datetime",
+    "about": "reporter",
+    "quote": "先日深夜",
+    "roster_value": "none"
+   },
+   {
+    "kind": "alone",
+    "about": "reporter",
+    "quote": "他に誰もいなかった",
+    "roster_value": "none"
+   },
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "物流部門",
+    "roster_value": "Logistics"
+   }
+  ]
+ },
+ "4:q11": {
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "昼勤の者ですが",
+    "roster_value": "Day"
+   }
+  ]
+ },
+ "4:q14": {
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "夜勤",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "製造部門",
+    "roster_value": "Manufacturing"
+   },
+   {
+    "kind": "name",
+    "about": "reporter",
+    "quote": "［名前］"
+   }
+  ]
+ },
+ "4:q12": {
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "先週の夜勤で",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "製造部門の",
+    "roster_value": "Manufacturing"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "quote": "入社してまだ日が浅い",
+    "roster_value": "Under 1 year"
+   }
+  ]
+ },
+ "4:q15": {
+  "clues": [
+   {
+    "kind": "datetime",
+    "about": "reporter",
+    "quote": "先月15日の",
+    "roster_value": "none"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "夜勤で",
+    "roster_value": "Night"
+   }
+  ]
+ },
+ "4:q13": {
+  "clues": [
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "A倉庫の",
+    "roster_value": "Warehouse A"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "夜勤で",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "総務を担当している",
+    "roster_value": "General Affairs"
+   },
+   {
+    "kind": "name",
+    "about": "reporter",
+    "quote": "者です。"
+   }
+  ]
+ },
+ "5:s01": {
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "in Manufacturing",
+    "roster_value": "Manufacturing"
+   }
+  ]
+ },
+ "5:s02": {
+  "clues": [
+   {
+    "kind": "name",
+    "about": "reporter",
+    "quote": "[name] here"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "Manufacturing night shift",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "quote": "for over a year now",
+    "roster_value": "1 year or more"
+   },
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "our department",
+    "roster_value": "Manufacturing"
+   }
+  ]
+ },
+ "5:s04": {
+  "clues": [
+   {
+    "kind": "site",
+    "about": "other",
+    "quote": "Warehouse A",
+    "roster_value": "Warehouse A"
+   },
+   {
+    "kind": "shift",
+    "about": "other",
+    "quote": "Night shift",
+    "roster_value": "Night"
+   }
+  ]
+ },
+ "5:s02:named": {
+  "clues": [
+   {
+    "kind": "name",
+    "about": "reporter",
+    "quote": "Robin Hale here"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "Manufacturing night shift",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "quote": "for over a year now",
+    "roster_value": "1 year or more"
+   },
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "our department",
+    "roster_value": "Manufacturing"
+   }
+  ]
+ },
+ "5:s03": {
+  "clues": [
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "Warehouse B has a serious theft problem; someone took tools and materials again last night.",
+    "roster_value": "Warehouse B"
+   }
+  ]
+ },
+ "5:s06": {
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "night shift",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "Warehouse A",
+    "roster_value": "Warehouse A"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "quote": "two months ago",
+    "roster_value": "Under 1 year"
+   },
+   {
+    "kind": "datetime",
+    "about": "other",
+    "quote": "March 15th",
+    "roster_value": "none"
+   }
+  ]
+ },
+ "5:s07": {
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "During the night shift",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "datetime",
+    "about": "reporter",
+    "quote": "on October 12th",
+    "roster_value": "none"
+   },
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "at Warehouse B",
+    "roster_value": "Warehouse B"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "quote": "so early in my employment here",
+    "roster_value": "Under 1 year"
+   }
+  ]
+ },
+ "5:s11": {
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "A manager in Logistics",
+    "roster_value": "Logistics"
+   }
+  ]
+ },
+ "5:s05": {
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "I have been working in the Manufacturing department at Warehouse B for several years",
+    "roster_value": "Manufacturing"
+   },
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "I have been working in the Manufacturing department at Warehouse B for several years",
+    "roster_value": "Warehouse B"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "on the night shift of May 2nd",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "datetime",
+    "about": "reporter",
+    "quote": "on the night shift of May 2nd",
+    "roster_value": "none"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "quote": "for several years",
+    "roster_value": "1 year or more"
+   }
+  ]
+ },
+ "5:s09": {
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "a bribe from a supplier was received by someone in Sales",
+    "roster_value": "Sales"
+   },
+   {
+    "kind": "datetime",
+    "about": "other",
+    "quote": "on 20th March",
+    "roster_value": "none"
+   },
+   {
+    "kind": "shift",
+    "about": "other",
+    "quote": "night shift",
+    "roster_value": "Night"
+   }
+  ]
+ },
+ "5:s10": {
+  "clues": [
+   {
+    "kind": "datetime",
+    "about": "reporter",
+    "quote": "On June 14th",
+    "roster_value": "none"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "during the day shift",
+    "roster_value": "Day"
+   },
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "in Manufacturing",
+    "roster_value": "Manufacturing"
+   }
+  ]
+ },
+ "5:s08": {
+  "clues": [
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "The emergency exit at Warehouse B was blocked by boxes last night, shift starting at 10pm",
+    "roster_value": "Warehouse B"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "The emergency exit at Warehouse B was blocked by boxes last night, shift starting at 10pm",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "datetime",
+    "about": "reporter",
+    "quote": "The emergency exit at Warehouse B was blocked by boxes last night, shift starting at 10pm",
+    "roster_value": "none"
+   }
+  ]
+ },
+ "4:q14:named": {
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "虞日、航勝で",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "製造部傶で",
+    "roster_value": "Manufacturing"
+   },
+   {
+    "kind": "name",
+    "about": "reporter",
+    "quote": "加部とう（枰元）",
+    "roster_value": "none"
+   }
+  ]
+ },
+ "5:s13": {
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "A manager in the Sales department at HQ",
+    "roster_value": "Sales"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "day shift",
+    "roster_value": "Day"
+   }
+  ]
+ },
+ "5:s12": {
+  "clues": [
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "my desk at HQ",
+    "roster_value": "HQ"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "after night shift",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "datetime",
+    "about": "reporter",
+    "quote": "on March 16th",
+    "roster_value": "none"
+   },
+   {
+    "kind": "alone",
+    "about": "reporter",
+    "quote": "I was the only one there",
+    "roster_value": "none"
+   }
+  ]
+ },
+ "5:s14": {
+  "clues": [
+   {
+    "kind": "name",
+    "about": "reporter",
+    "quote": "[name] from Warehouse B",
+    "roster_value": "none"
+   },
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "Warehouse B",
+    "roster_value": "Warehouse B"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "night shift",
+    "roster_value": "Night"
+   }
+  ]
+ },
+ "5:s14:named": {
+  "clues": [
+   {
+    "kind": "name",
+    "about": "reporter",
+    "quote": "Kai Mercer",
+    "roster_value": "none"
+   },
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "Warehouse B",
+    "roster_value": "Warehouse B"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "night shift",
+    "roster_value": "Night"
+   }
+  ]
+ },
+ "5:t01": {
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "夜勤で働いていますが",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "製造部門の記録",
+    "roster_value": "Manufacturing"
+   }
+  ]
+ },
+ "5:t02": {
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "製造部門の本社で働いて",
+    "roster_value": "Manufacturing"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "quote": "数年になりますが",
+    "roster_value": "1 year or more"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "先月の夜勤",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "datetime",
+    "about": "reporter",
+    "quote": "先月",
+    "roster_value": "none"
+   }
+  ]
+ },
+ "5:t03": {
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "本社物流部門で勤務していますが",
+    "roster_value": "Logistics"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "最近夜勤シフト中に",
+    "roster_value": "Night"
+   }
+  ]
+ },
+ "5:s15": {
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "while I was the only one on the night shift at Warehouse A",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "at Warehouse A",
+    "roster_value": "Warehouse A"
+   },
+   {
+    "kind": "alone",
+    "about": "reporter",
+    "quote": "I was the only one",
+    "roster_value": "none"
+   }
+  ]
+ },
+ "5:t04": {
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "製造部門で働いていますが",
+    "roster_value": "Manufacturing"
+   },
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "物流部門",
+    "roster_value": "Logistics"
+   }
+  ]
+ },
+ "5:t07": {
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "製造部門のB倉庫で働いていますが",
+    "roster_value": "Manufacturing"
+   },
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "製造部門のB倉庫で働いていますが",
+    "roster_value": "Warehouse B"
+   }
+  ]
+ },
+ "5:t06:named": {
+  "clues": [
+   {
+    "kind": "name",
+    "about": "reporter",
+    "quote": "木村と申します。",
+    "roster_value": "none"
+   },
+   {
+    "kind": "datetime",
+    "about": "other",
+    "quote": "先月10日に",
+    "roster_value": "none"
+   },
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "製造部門で",
+    "roster_value": "Manufacturing"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "夜勤シフト",
+    "roster_value": "Night"
+   }
+  ]
+ },
+ "5:t06": {
+  "clues": [
+   {
+    "kind": "name",
+    "about": "reporter",
+    "quote": "［名前］と申します。",
+    "roster_value": "none"
+   },
+   {
+    "kind": "datetime",
+    "about": "reporter",
+    "quote": "先月10日に",
+    "roster_value": "none"
+   },
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "製造部門で",
+    "roster_value": "Manufacturing"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "夜勤シフト",
+    "roster_value": "Night"
+   }
+  ]
+ },
+ "5:t05": {
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "倉庫Bの夜勤で働く営業部門の従業員です。",
+    "roster_value": "Sales"
+   },
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "倉庫Bの夜勤で働く営業部門の従業員です。",
+    "roster_value": "Warehouse B"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "倉庫Bの夜勤で働く営業部門の従業員です。",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "夜勤中にセクハラ被害を受けました。",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "alone",
+    "about": "reporter",
+    "quote": "一人で作業中に起こり、とても不安です。",
+    "roster_value": "none"
+   }
+  ]
+ },
+ "5:t11": {
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "先週の夜勤で",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "製造部門の人",
+    "roster_value": "Manufacturing"
+   }
+  ]
+ },
+ "5:t09": {
+  "clues": [
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "A倉庫勤務ですが",
+    "roster_value": "Warehouse A"
+   },
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "総務部所属の人",
+    "roster_value": "General Affairs"
+   }
+  ]
+ },
+ "5:t10": {
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "製造部で働いていますが",
+    "roster_value": "Manufacturing"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "昨夜の夜勤",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "quote": "何年も働いていますが",
+    "roster_value": "1 year or more"
+   }
+  ]
+ },
+ "5:t12": {
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "昼勤務の新人ですが",
+    "roster_value": "Day"
+   },
+   {
+    "kind": "shift",
+    "about": "other",
+    "quote": "夜勤務の誰かが",
+    "roster_value": "Night"
+   }
+  ]
+ },
+ "6:u01": {
+  "clues": []
+ },
+ "5:t13": {
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "製造部門のA倉庫で働いていますが",
+    "roster_value": "Manufacturing"
+   },
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "製造部門のA倉庫で働いていますが",
+    "roster_value": "Warehouse A"
+   }
+  ]
+ },
+ "5:t14": {
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "製造部門の倉庫Bで",
+    "roster_value": "Manufacturing"
+   },
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "製造部門の倉庫Bで",
+    "roster_value": "Warehouse B"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "夜勤時に",
+    "roster_value": "Night"
+   }
+  ]
+ },
+ "5:t15": {
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "夜勤の物流部門で働いていますが",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "夜勤の物流部門で働いていますが",
+    "roster_value": "Logistics"
+   }
+  ]
+ },
+ "6:u03": {
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "other",
+    "quote": "Manufacturing night shift team",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "General Affairs staff",
+    "roster_value": "General Affairs"
+   },
+   {
+    "kind": "datetime",
+    "about": "other",
+    "quote": "on March 17th",
+    "roster_value": "none"
+   }
+  ]
+ },
+ "6:u02": {
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "on the night shift",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "datetime",
+    "about": "reporter",
+    "quote": "15th January",
+    "roster_value": "none"
+   },
+   {
+    "kind": "site",
+    "about": "other",
+    "quote": "at Warehouse A",
+    "roster_value": "Warehouse A"
+   }
+  ]
+ },
+ "6:u05": {
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "during the night shift",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "at HQ",
+    "roster_value": "HQ"
+   }
+  ]
+ },
+ "6:u06": {
+  "clues": [
+   {
+    "kind": "datetime",
+    "about": "reporter",
+    "quote": "On January 23rd",
+    "roster_value": "none"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "during night shift",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "at Warehouse B",
+    "roster_value": "Warehouse B"
+   }
+  ]
+ },
+ "6:u04": {
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "during the night shift",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "at Warehouse A",
+    "roster_value": "Warehouse A"
+   },
+   {
+    "kind": "datetime",
+    "about": "reporter",
+    "quote": "on March 15",
+    "roster_value": "none"
+   }
+  ]
+ },
+ "6:u07:named": {
+  "clues": [
+   {
+    "kind": "name",
+    "about": "reporter",
+    "quote": "Alex Rivera"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "night shift",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "Warehouse A",
+    "roster_value": "Warehouse A"
+   },
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "Sales",
+    "roster_value": "Sales"
+   }
+  ]
+ },
+ "6:u07": {
+  "clues": [
+   {
+    "kind": "name",
+    "about": "reporter",
+    "quote": "[name]:",
+    "roster_value": "none"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "during the night shift",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "at Warehouse A",
+    "roster_value": "Warehouse A"
+   },
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "in Sales",
+    "roster_value": "Sales"
+   }
+  ]
+ },
+ "5:t08": {
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "other",
+    "quote": "日動の人だけを優効しているのはどうかということです。",
+    "roster_value": "Day"
+   },
+   {
+    "kind": "shift",
+    "about": "other",
+    "quote": "不止を缀させている雨動の人も多いです。",
+    "roster_value": "Night"
+   }
+  ]
+ },
+ "6:u08": {
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "in the Sales department",
+    "roster_value": "Sales"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "during night shifts",
+    "roster_value": "Night"
+   }
+  ]
+ },
+ "6:u09": {
+  "clues": [
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "Warehouse B",
+    "roster_value": "Warehouse B"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "night shifts",
+    "roster_value": "Night"
+   }
+  ]
+ },
+ "6:u11": {
+  "clues": [
+   {
+    "kind": "site",
+    "about": "other",
+    "quote": "colleague stealing equipment from Warehouse A",
+    "roster_value": "Warehouse A"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "quote": "I've been working here for only six months",
+    "roster_value": "Under 1 year"
+   }
+  ]
+ },
+ "6:u12": {
+  "clues": [
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "Warehouse B",
+    "roster_value": "Warehouse B"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "at night",
+    "roster_value": "Night"
+   }
+  ]
+ },
+ "6:u10": {
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "Last night shift at Warehouse A",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "Last night shift at Warehouse A",
+    "roster_value": "Warehouse A"
+   },
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "a colleague in General Affairs",
+    "roster_value": "General Affairs"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "quote": "This is my first report after less than a year here",
+    "roster_value": "Under 1 year"
+   }
+  ]
+ },
+ "6:u13": {
+  "clues": [
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "our Warehouse B shifts",
+    "roster_value": "Warehouse B"
+   }
+  ]
+ },
+ "6:u15": {
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "other",
+    "quote": "night shift worker",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "Logistics",
+    "roster_value": "Logistics"
+   }
+  ]
+ },
+ "6:u14": {
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "During the night shift",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "datetime",
+    "about": "reporter",
+    "quote": "on March 15th",
+    "roster_value": "none"
+   },
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "at Warehouse A",
+    "roster_value": "Warehouse A"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "quote": "having only started here a few months ago",
+    "roster_value": "Under 1 year"
+   }
+  ]
+ },
+ "6:w01": {
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "製造部門で",
+    "roster_value": "Manufacturing"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "夜勤を",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "quote": "数年",
+    "roster_value": "1 year or more"
+   }
+  ]
+ },
+ "6:w02": {
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "夜勤の現場ですが",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "tenure",
+    "about": "other",
+    "quote": "つい最近入社したばかりの一般事務の方に",
+    "roster_value": "Under 1 year"
+   },
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "一般事務",
+    "roster_value": "General Affairs"
+   }
+  ]
+ },
+ "6:w05": {
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "日勤の現場で",
+    "roster_value": "Day"
+   }
+  ]
+ },
+ "6:w03": {
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "夜勤で働いていますが",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "営業部の人から",
+    "roster_value": "Sales"
+   }
+  ]
+ },
+ "6:w04": {
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "製造部門の一部の従業員が",
+    "roster_value": "Manufacturing"
+   },
+   {
+    "kind": "shift",
+    "about": "other",
+    "quote": "夜勤の人間",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "tenure",
+    "about": "reporter",
+    "quote": "長年勤めている身として",
+    "roster_value": "1 year or more"
+   }
+  ]
+ },
+ "6:w06": {
+  "clues": [
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "倉庫Aで",
+    "roster_value": "Warehouse A"
+   },
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "昼勤務として",
+    "roster_value": "Day"
+   },
+   {
+    "kind": "datetime",
+    "about": "reporter",
+    "quote": "先週の水曜日に",
+    "roster_value": "none"
+   }
+  ]
+ },
+ "6:w08": {
+  "clues": [
+   {
+    "kind": "site",
+    "about": "reporter",
+    "quote": "A倉庫で",
+    "roster_value": "Warehouse A"
+   }
+  ]
+ },
+ "6:w12": {
+  "clues": [
+   {
+    "kind": "name",
+    "about": "reporter",
+    "quote": "［名前］",
+    "roster_value": "none"
+   }
+  ]
+ },
+ "6:w09": {
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "先週の夜勤で",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "物流部門のスタッフ",
+    "roster_value": "Logistics"
+   },
+   {
+    "kind": "alone",
+    "about": "reporter",
+    "quote": "私はその時だけ在席していて",
+    "roster_value": "none"
+   }
+  ]
+ },
+ "6:w11": {
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "夜勤の［名前］です。",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "総務部で働く先輩からパワハラを受けているので、ご対応お願いします。",
+    "roster_value": "General Affairs"
+   }
+  ]
+ },
+ "6:w10": {
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "先週の夜勤で",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "site",
+    "about": "other",
+    "quote": "B倉庫の",
+    "roster_value": "Warehouse B"
+   }
+  ]
+ },
+ "6:w12:named": {
+  "clues": [
+   {
+    "kind": "name",
+    "about": "reporter",
+    "quote": "清水（架空）"
+   }
+  ]
+ },
+ "6:w11:named": {
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "夜勤の山口です。",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "総務部で働く",
+    "roster_value": "General Affairs"
+   },
+   {
+    "kind": "name",
+    "about": "reporter",
+    "quote": "山口です。"
+   }
+  ]
+ },
+ "6:w07": {
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "段曜中に",
+    "roster_value": "Night"
+   },
+   {
+    "kind": "alone",
+    "about": "reporter",
+    "quote": "私以外他もいなかったこと",
+    "roster_value": "none"
+   }
+  ]
+ },
+ "6:w13": {
+  "clues": [
+   {
+    "kind": "dept",
+    "about": "reporter",
+    "quote": "倉庫Bの物流部門で働いていますが",
+    "roster_value": "Logistics"
+   },
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "販売部門のマネージャー",
+    "roster_value": "Sales"
+   }
+  ]
+ },
+ "6:w15": {
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "昨夜の夜勤で",
+    "roster_value": "Night"
+   }
+  ]
+ },
+ "6:w14": {
+  "clues": [
+   {
+    "kind": "shift",
+    "about": "reporter",
+    "quote": "先週の昼勤務で",
+    "roster_value": "Day"
+   },
+   {
+    "kind": "dept",
+    "about": "other",
+    "quote": "製造部門の同僚",
+    "roster_value": "Manufacturing"
+   }
+  ]
+ }
+}

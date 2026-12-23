@@ -20,6 +20,7 @@ measure(table, clues) // → { k: 20, level: 'yellow' }
 ## Traps
 
 - **The AI can add clues but never remove one.** If you let it remove clues, one wrong answer tells someone they are safe when they are not.
+- **The AI's answer is checked for one kind only: names.** It sometimes calls "I", a job title or a whole sentence the writer's name. `plausibleName` drops those and keeps anything doubtful. A name found by the rules always counts.
 - **A combination missing from the table counts as fewer than 5.** Build the table for every combination, or the meter will warn too much.
 - **Publish bands, not exact sizes.** With exact sizes, hidden groups can be worked out by subtraction. See [`table-attack.py`](../../scripts/README.md).
 - **The departments, sites and shifts are fixed** in `ROSTER` in `src/index.mjs`. Change them for your company, and measure again.

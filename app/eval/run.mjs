@@ -1,5 +1,6 @@
 // 架空の通報文30件の測定。node eval/run.mjs [--set v2] [--fresh]
 // --set v2：2セット目（cases-v2.json）。--set v3：3セット目（cases-v3.json。別のモデルが書き、規則を知らない採点者が正解を付けた）。結果のファイル名に -set2・-set3 が付く
+// --round 2：名前の直しの後に、アプリと同じメーターで測り直した記録（llm-runs-r2-set1.json など）。付けなければ最初の測定（当時のメーター）の記録
 // - AI は手元の AWS の認証で、サーバーと同じプロンプト・同じモデル（Nova 2 Lite）を直接呼ぶ。結果は eval/llm-runs.json に保存し、
 //   2回目以降はそれを使う（--fresh で取り直す）。同じ文を2回流して揺れも見る
 // - 正解は eval/cases.json。言い換えの後に本当に残ったものの判定（人）は eval/judged.json
@@ -12,8 +13,9 @@ const here = (f) => new URL(f, import.meta.url)
 const MODEL = 'jp.amazon.nova-2-lite-v1:0'
 const RUNS = 2
 const SET = process.argv.includes('--set') ? process.argv[process.argv.indexOf('--set') + 1] : 'v1'
-if (!['v1', 'v2', 'v3', 'v4', 'v5', 'v6'].includes(SET)) throw new Error('--set は v1〜v6')
-const sfx = SET === 'v1' ? '' : `-set${SET.slice(1)}`
+if (!['v1', 'v2', 'v3', 'v4', 'v5', 'v6', 'v7'].includes(SET)) throw new Error('--set は v1〜v7')
+const ROUND = process.argv.includes('--round') ? process.argv[process.argv.indexOf('--round') + 1] : '1'
+const sfx = ROUND === '1' ? (SET === 'v1' ? '' : `-set${SET.slice(1)}`) : `-r${ROUND}-set${SET.slice(1)}`
 const { cases } = JSON.parse(readFileSync(here(SET === 'v1' ? 'cases.json' : `cases-${SET}.json`), 'utf8'))
 
 // ---- 組織図の人数の表（migrations/20261214170000 と同じ規則、meter_table と同じ形）----
@@ -39,7 +41,7 @@ const redact = (c) => (c.writer_name ? c.text.split(c.writer_name).join(c.lang =
 const runsFile = here(`llm-runs${sfx}.json`)
 let runs = existsSync(runsFile) && !process.argv.includes('--fresh') ? JSON.parse(readFileSync(runsFile, 'utf8')) : null
 if (!runs) {
-  const client = new BedrockRuntimeClient({ region: 'ap-northeast-1' })
+  const client = new BedrockRuntimeClient({ region: 'ap-northeast-1', maxAttempts: 6 })
   runs = { model: MODEL, at: new Date().toISOString(), runs: [] }
   for (let r = 0; r < RUNS; r++) {
     const out = {}
