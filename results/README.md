@@ -60,12 +60,12 @@ Measured on 14 December 2026. After set 6, the prompt changed twice (sentences t
 | 205 | Permission checks, all passing on the preview backend (16 December 2026) | [rls-check.mjs](../app/scripts/rls-check.mjs) | `node scripts/rls-check.mjs preview` |
 | 0 differences | Permission definitions in production compared with preview: 18 tables, 81 columns, 8 policies, 39 functions, 72 constraints | [permission-diff.mjs](../app/scripts/permission-diff.mjs) | `node scripts/permission-diff.mjs preview production` |
 | 22, 32, 7, 2 | Unit tests: case-crypto, meter, image-clean, triage | `app/packages/*/test`, `app/server` | `npm test` |
-| 74 → 0 | Hidden group sizes an outsider could work out from the public headcount table, before and after the fix | [table-attack.py](../app/scripts/table-attack.py), [evidence 25](../docs/evidence/25-review.md) | `python3 scripts/table-attack.py` (needs scipy) |
+| 74 → 0 | Hidden group sizes an outsider could work out from the headcount table that anyone can read, before and after the fix | [table-attack.py](../app/scripts/table-attack.py), [evidence 25](../docs/evidence/25-review.md) | `python3 scripts/table-attack.py` (needs scipy) |
 | 0 of 360 | Cases where that fix changed a warning or a rewrite (180 reports, 2 AI runs each) | [bands-vs-exact.mjs](../app/scripts/bands-vs-exact.mjs) | `node scripts/bands-vs-exact.mjs` |
 | 63%, 44% | Workers who would report to their workplace first and would do it anonymously (62.6% of 3,799, question 6). Of the 2,380 who chose "anonymously", those who feared a leak through someone other than the desk (question 7, several answers allowed) | Consumer Affairs Agency of Japan, survey of 10,000 workers, November 2023: [English summary, Fig. 13](https://www.caa.go.jp/policies/policy/consumer_partnerships/whisleblower_protection_system/research/assets/consumer_partnerships_cms205_240723_03.pdf), [full results in Japanese, slides 17 and 20](https://www.caa.go.jp/policies/policy/consumer_partnerships/whisleblower_protection_system/research/assets/research_240229_0002.pdf) | — |
 | $0.0014 | One AI check: about 2,140 input and 180 output tokens at the Tokyo on-demand list price for Nova 2 Lite | AWS Price List API, 14 December 2026 | — |
 
-The price assumes that the `jp.` inference profile is billed at the Tokyo on-demand rate. We have not confirmed that on a bill.
+The price assumes that the `jp.` inference profile is billed at the Tokyo on-demand rate. I have not confirmed that on a bill.
 
 ## The same reports in companies of other shapes
 
@@ -120,7 +120,7 @@ The marked answer is the colour that follows from the clues the grader marked as
 | 7, new text (30) | 1 | 10 | 9 | 5 shown amber or red | |
 
 - The other 13 too-strict results were amber by the marks and red on the meter.
-- In 23 of the 41, the grader had also marked at least one clue as ambiguous: it could be about the writer or about someone else. The meter counts such clues until the writer says otherwise. We did not check, one by one, whether that clue caused the warning.
+- In 23 of the 41, the grader had also marked at least one clue as ambiguous: it could be about the writer or about someone else. The meter counts such clues until the writer says otherwise. I did not check, one by one, whether that clue caused the warning.
 - Counting only people gives a different number. In 95 reports, 20 or more people match, and the meter showed 54 of them in amber or red. For 26 of those 95, a warning is correct, because the report also gives a date or says the writer was alone.
 - The thresholds were not changed after this count.
 - Reproduce: `node eval/overwarn.mjs --round 2` (add `--list` to see each report). It reads the saved result tables and makes no AI calls. Without `--round 2` it gives the first measurement.
@@ -149,13 +149,18 @@ De-identified reports from NASA's Aviation Safety Reporting System (ASRS), in wh
 
 ## The sample in the 60-second tour
 
-The tour uses one saved AI answer, so that everyone sees the same result. The live AI varies. We asked it ten times about each sample on 16 December 2026 ([raw answers](sample-10-runs.json)):
+The tour uses one saved AI answer, so that everyone sees the same result. The live AI varies. I asked it ten times about each sample on 23 December 2026 ([raw answers](sample-10-runs.json)). The sample text changed that day, so these answers replace the ones from 16 December.
 
-| Sample | Still fewer than 5 | 24 people | All 120 |
+Before any rewriting, both samples match 5 to 19 people (8 in the fictional company), and the meter is red because of "last Tuesday". After accepting every suggested wording:
+
+| Sample | Still fewer than 5 | 20 to 59 people | All 120 |
 |---|---|---|---|
-| English | 4 | 5 | 1 |
-| Japanese | 0 | 0 | 10 |
+| English | 0 | 0 | 10 |
+| Japanese | 0 | 2 | 8 |
 
-In Japanese, all ten rewrites were the same sentence: "Recently, the shift lead shouted in front of everyone and said [I] would be moved if [I] complained." It drops every clue, which is why all 120 people match. What happened and who did it are still there, but the words "at me" are gone. The reporter sees the wording before choosing it and can add that back. The instructions to the AI were not changed after this check.
-
-When the answer says that clues remain, the meter stays red instead of claiming the text is safe. The saved English answer is the first of the ten.
+- The saved answer is the first of the ten in each language. That was decided before asking.
+- **The AI makes a mistake in all 20 answers.** It takes the sentence "please keep my name out of this" for the writer's name. The rule that checks names lets it through, so the meter shows 1 person and a warning about a name until that sentence is deleted.
+- In Japanese, the suggested deletion takes only half of the sentence and leaves "仕返しが怖いので、" ("because I am afraid of payback,") hanging.
+- None of the 180 test reports asks to keep a name out, so the measurement above did not show this mistake.
+- In English, the first sentence became "Recently, during a shift, I saw my supervisor mark a safety check as done when nobody had done it." in all ten answers.
+- Reproduce: `node eval/sample.mjs` counts the saved answers without calling the AI.

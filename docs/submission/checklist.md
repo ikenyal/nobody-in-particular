@@ -8,7 +8,7 @@
 
 - [x] 定期アクセスの自動実行（event が `schedule`）が成功している：`gh run list -R ikenyal/nobody-in-particular`（12-16〜18 に4回成功。予定より3〜10時間遅れて動く）
 - [ ] Amplify のコンソールの使用量の画面で、計算の枠（月 5 vCPU 時間）の残りを見た
-- [ ] production が最新：画面の文言、AI の1日の上限 500 回。`node scripts/permission-diff.mjs preview production` の違いが 0
+- [ ] production が最新：画面の文言、AI の1日の上限。`node scripts/permission-diff.mjs preview production` の違いが 0
 - [ ] production の `/try?tour=1` を、英語と日本語で最後まで試した
 - [ ] 記事を Kento が読んだ。1・2セット目の判定を確かめたか、見出しを3〜6セット目に切り替えた
 - [ ] 全履歴に秘密と個人の情報が無い（gitleaks と、伏せた語の検索）
@@ -39,7 +39,7 @@
 - 説明：`A whistleblowing desk that counts how many coworkers your report points to, suggests safer wording, and encrypts it so the people who run the app can't read it.`
 
 - [ ] `docs/submission/article.md` の本文を貼る。先頭の `#` の題は、題の欄と重なるので外す
-- [ ] 画像2枚は、記事の `![…]` の行を消して「Insert image」で入れる（代替テキストも写す）：`docs/submission/images/architecture.png`、`agent-toolkit-proof.png`
+- [ ] 画像3枚は、記事の `![…]` の行を消して「Insert image」で入れる（代替テキストも写す）：`docs/submission/images/three-steps.png`、`architecture.png`、`agent-toolkit-proof.png`（この順に出てくる）
 - [ ] 題は60字、説明は160字を超えると警告が出る（今は題56字、説明160字）
 - [ ] カテゴリのタグ `#workplace-efficiency` を付ける。タグは最大5件
 - [ ] 「エンドポイントまたはライブデモ」の欄：**その日のコンペのページの指定に合わせる**。指定が無ければアプリの URL（`https://nobody-in-particular.amplify.app/try?tour=1`）。過去に、動画の URL を入れる指定の回があった
@@ -49,20 +49,20 @@
 
 | 要るもの | 記事の場所 |
 |---|---|
-| 500語以上 | 約3,000語 |
-| (a) 概要、なぜ大事か、何を解くか | 冒頭、Why it matters、What it does |
+| 500語以上 | 約4,500語 |
+| (a) 概要、なぜ大事か、何を解くか | 冒頭、Why it matters、Two problems to solve、What it does |
 | (b) aha | The aha moment |
-| (c) ほかの人へのヒント | A tip for other builders |
+| (c) ほかの人へのヒント | Two tips from things that tripped me up |
 | (d) 学んだこと、次はどうするか | What I learned and would do differently |
 | (e) 動かす費用 | What it costs to run |
 | (f) カテゴリ | Category、タグ |
 | (g) アプリ・リポジトリ・動画へのリンク | 冒頭（ツアー、動画）と Links |
-| Agent Toolkit のスキルの証拠（コンペのページの提出物の一覧） | Agent Toolkit proof |
+| Agent Toolkit のスキルの証拠（コンペのページの提出物の一覧） | How I used the Agent Toolkit |
 
 ## 4. ログインしていないブラウザで確かめる
 
 - 公開の直後1〜2分は「ページが見つかりません」になることがある。少し待ってから見る
-- [ ] 記事の本文、表、画像2枚が見える。リンクを全部開いた（切れているものが無い）
+- [ ] 記事の本文、表、画像3枚が見える。リンクを全部開いた（切れているものが無い）
 - [ ] 動画が再生できる
 - [ ] アプリが開き、`/try?tour=1` が動く
 

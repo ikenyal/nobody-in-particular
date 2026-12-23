@@ -130,6 +130,13 @@ export default function Report() {
           )}
           <p className="note">{t('report.recipients.note')}</p>
         </section>
+        <section className="limits">
+          <h2>{t('report.limits')}</h2>
+          <ul>
+            <li>{t('report.limits.staff')}</li>
+            <li>{t('report.limits.meter')}</li>
+          </ul>
+        </section>
         {error !== null && <p className="error" role="alert">{errorMessage(error)}</p>}
         <button type="submit" disabled={!canSubmit}>{busy ? t('report.submitting') : t('report.submit')}</button>
       </form>

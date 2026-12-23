@@ -1,10 +1,11 @@
-# 無料プランのバックエンドが7日無アクセスで止まるのを防ぐ（中身は app/scripts/keepalive.mjs）。
-# 審査が終わったら消す。production に出したら、その URL も足す。
+# Reads the database twice a day (app/scripts/keepalive.mjs).
+# On the free plan, a backend that is not used for 7 days is paused until someone resumes it with a command.
+# A hotline can go unused for weeks, but it must be up on the day somebody needs it.
 name: keepalive
 on:
   schedule:
-    - cron: '23 21 * * *' # 毎日 06:23（日本時間）
-    - cron: '41 9 * * *' # 毎日 18:41（日本時間）。GitHub の定時実行は遅れたり飛んだりするため、2本にする
+    - cron: '23 21 * * *' # 06:23 in Japan
+    - cron: '41 9 * * *' # 18:41 in Japan. Scheduled runs can be late or skipped, so there are two
   workflow_dispatch:
 permissions:
   contents: read

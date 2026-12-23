@@ -12,7 +12,7 @@ Signs in as each role, calls the real Data API, and checks what each one can and
 
 - **Never run it on production.** It creates test users and cases.
 - **Test through the API, not with `db query`.** The admin connection skips row level security, so everything looks allowed.
-- **Check what a person sees, not only what they are refused.** Our summary-only role passed every test while the app had no way to write a summary.
+- **Check what a person sees, not only what they are refused.** The summary-only role passed every test while the app had no way to write a summary.
 
 ## permission-diff.mjs: compare permissions between two environments
 
@@ -28,7 +28,7 @@ Read-only. Compares grants, policies, functions, constraints and triggers, and p
 python3 scripts/table-attack.py   # needs numpy and scipy
 ```
 
-Attacks a public headcount table with linear programming. `pinned` is the number of hidden groups whose exact size can be worked out, and it should be 0. The org chart is the `R` line near the top: replace it with your own and run it again.
+Attacks a headcount table that anyone can read with linear programming. `pinned` is the number of hidden groups whose exact size can be worked out, and it should be 0. The org chart is the `R` line near the top: replace it with your own and run it again.
 
 ## Others
 

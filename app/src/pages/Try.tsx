@@ -23,7 +23,7 @@ export default function Try() {
   const [params] = useSearchParams()
   const tour = params.get('tour') === '1'
   const [role, setRole] = useState<Role>('reporter')
-  const [kind, setKind] = useState<Kind>('harassment')
+  const [kind, setKind] = useState<Kind>('safety')
   // null のあいだは見本の文（言語を切り替えると見本も切り替わる）。書き換えたらその文を持つ
   const [edited, setBody] = useState<string | null>(null)
   const body = edited ?? SAMPLE[lang]

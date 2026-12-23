@@ -9,7 +9,7 @@ Category: #workplace-efficiency
 - Try it in 60 seconds, with no sign-in (nothing is stored; text leaves the page only if you press the AI check): https://nobody-in-particular.amplify.app/try?tour=1
 - Demo video: _to be added_
 
-> The company, the 120-person org chart, the staff accounts, the sample reports and the 180 + 30 test reports are fictional. The survey and the NASA safety reports we cite are real; the text of the NASA reports is not in this repository.
+> The company, the 120-person org chart, the staff accounts, the sample reports and the 180 + 30 test reports are fictional. The survey and the NASA safety reports cited here are real; the text of the NASA reports is not in this repository.
 > Nothing here is legal advice.
 
 ---
@@ -17,10 +17,10 @@ Category: #workplace-efficiency
 ## The problem
 
 When someone removes their name from a report, the report is still not anonymous.
-"Last Tuesday, on the night shift at Warehouse A, I was the only one there" points to fewer than five people,
-even though it contains no name.
+"Last Tuesday, on the night shift at Warehouse A, I saw my supervisor mark a safety check as done when nobody had done it" contains no name.
+But in the fictional 120-person company used here, only 8 people work nights at Warehouse A, and fewer than that were on shift last Tuesday.
 
-We tested this on 180 fictional reports, written in English and Japanese and checked against a fictional 120-person org chart:
+I tested this on 180 fictional reports, written in English and Japanese and checked against a fictional 120-person org chart:
 
 | What the desk does | Reports narrowed to **fewer than 5 people** |
 |---|---|
@@ -30,21 +30,21 @@ We tested this on 180 fictional reports, written in English and Japanese and che
 The numbers are from fictional data, not from a real company. Every number, its source and the command to run it again are in [`results/README.md`](results/README.md).
 The reports were written by AI models. For 120 of them, the writer never saw the rules, and a separate AI grader marked the answers. Independent AI judges decided what each rewrite still revealed. No person graded them.
 
-The meter leans towards warning. Before rewriting, it was more optimistic than the grader in 1 of the 180 reports, and stricter in 41. We also tried it on [reports written by people](results/README.md#reports-written-by-people), which showed a mistake that the AI-written reports had hardly shown (once in the 156 that never had a name): the AI took words like "I" for the writer's name. On 60 new reports, the same AI answers give that mistake in 24 reports without the fix and in 4 with it. On those 60, the meter also missed 9 of the 16 clues that a grader marked, against 4 of 370 on the AI-written reports. They are aviation reports, not workplace ones, and 16 is too few for a rate.
+The meter leans towards warning. Before rewriting, it was more optimistic than the grader in 1 of the 180 reports, and stricter in 41. I also tried it on [reports written by people](results/README.md#reports-written-by-people), which showed a mistake that the AI-written reports had hardly shown (once in the 156 that never had a name): the AI took words like "I" for the writer's name. On 60 new reports, the same AI answers give that mistake in 24 reports without the fix and in 4 with it. On those 60, the meter also missed 9 of the 16 clues that a grader marked, against 4 of 370 on the AI-written reports. They are aviation reports, not workplace ones, and 16 is too few for a rate.
 
-The second problem is the people who run the desk.
-The people who run a company's tools can often read almost everything in them.
-Workers worry about this. In a [2023 survey of 10,000 workers by Japan's Consumer Affairs Agency](https://www.caa.go.jp/policies/policy/consumer_partnerships/whisleblower_protection_system/research/assets/consumer_partnerships_cms205_240723_03.pdf), 63% of those who would report a serious violation to their own workplace first said they would do it anonymously.
+The second problem is where reports are kept.
+Most email, chat and ticket tools have an administrator account that can open everything. Even if it is rarely used, whoever uses it can read the reports, and the person reporting has no way to check.
+Workers worry about being identified. In a [2023 survey of 10,000 workers by Japan's Consumer Affairs Agency](https://www.caa.go.jp/policies/policy/consumer_partnerships/whisleblower_protection_system/research/assets/consumer_partnerships_cms205_240723_03.pdf), 63% of those who would report a serious violation to their own workplace first said they would do it anonymously.
 Japan's amended Whistleblower Protection Act (in force from 1 December 2026) prohibits employers from trying to identify a whistleblower without a legitimate reason (Article 11-3).
 It also fines the people who handle reports if they leak information that identifies the whistleblower (Articles 12 and 22).
-We checked these articles in the current text published by the government's e-Gov law API.
+I checked these articles in the current text published by the government's e-Gov law API.
 In the EU, [Directive 2019/1937](https://eur-lex.europa.eu/eli/dir/2019/1937/oj/eng) also protects any information from which the reporter could be identified, directly or indirectly (Article 16).
 
 ## What it does
 
 ### For the reporter
 
-- **Identifiability meter.** As you type, the meter counts how many people in the org chart match what you have written, for example "fewer than 5 of 120" or "between 20 and 59 of 120".
+- **Identifiability meter.** As you type, the meter counts how many people in the org chart match what you have written, for example "fewer than 5 of 120" or "between 20 and 59 of 120". When the report gives a date or time, it says "at most", because fewer people were there on that day.
   - Counting is done by rules in your browser.
   - Only if you press a button, an AI on AWS (Amazon Bedrock, Nova 2 Lite) adds clues the rules missed. It also suggests rewrites.
   - The app counts every rewrite again before showing it. If a rewrite does not make you harder to identify, it is not shown.
@@ -91,15 +91,15 @@ Browser (React + Vite)
   - The AI sees text only when the reporter presses a button, before the text is encrypted.
   - The AI triage draft is made at that moment too, and is then encrypted in the reporter's browser.
 - **The org chart stays on the server.** The meter needs four columns per person (department, site, shift, joined within a year) and no names. A real company would load them from its HR list.
-  - The browser gets only group sizes in bands: 5–19, 20–59, 60 or more. Groups under 5 are left out.
-  - The table can be read without signing in, so it shows outsiders roughly how the company is shaped. It says nothing about reports.
+  - The browser gets only group sizes in ranges: 5–19, 20–59, 60 or more. Groups under 5 are left out.
+  - Anyone who can open the report page can read the table, because a sign-in would leave a record of who used it. It shows roughly how the company is organized. It says nothing about reports.
   - An earlier version published exact sizes, and every hidden group could be worked out by subtraction. [`table-attack.py`](app/scripts/table-attack.py) checks that this no longer works. Run it again for a different org chart.
 - **Guessing a reporter's password does not work in practice.** The app makes it: 100 random bits. Wrong guesses are also stopped after 10 in 15 minutes per receipt number, without locking out the real reporter.
 - **Ciphertext is bound to its place.** Each field is bound to its case, field name, key generation and row. A server that swaps ciphertexts between cases or fields makes decryption fail.
-- **Removing a member rotates the keys.** Remaining members get new keys. The removed member can still read what they could read before. We say so instead of hiding it.
+- **Removing a member rotates the keys.** Remaining members get new keys. The removed member can still read what they could read before. The app says so instead of hiding it.
 - **Tests.** The permission test logs in as each role and calls the real Data API on the preview backend, with 205 checks that all pass (last run on 16 December 2026). It creates test users and cases, so it never runs on production. Instead, [`permission-diff.mjs`](app/scripts/permission-diff.mjs) compares every table, grant, policy, function and constraint in the two databases. They are identical. Other test suites:
   - case-crypto: 22
-  - meter: 28
+  - meter: 32
   - image-clean: 7
   - triage clean-up: 2
 
@@ -117,7 +117,7 @@ Browser (React + Vite)
 
 ## Parts you can reuse
 
-Each has a short README with an example and the traps we hit.
+Each has a short README with an example and the traps I hit.
 
 - [`case-crypto`](app/packages/case-crypto/README.md): per-case encryption with separate keys for separate readers
 - [`meter`](app/packages/meter/README.md): find identifying clues in a report and count who matches
@@ -144,8 +144,8 @@ node scripts/rls-check.mjs preview   # permission tests against the deployed bac
 ## Cost
 
 - **Hosting and backend.** The Amplify free plan. On the free plan, a backend that has not been used for 7 days is paused, so a [GitHub Actions job](.github/workflows/keepalive.yml) reads the fictional headcount table twice a day.
-- **AI.** One meter check sends about 2,140 input tokens and receives about 180 output tokens. At the Tokyo on-demand price for Nova 2 Lite ($0.000396 per 1K input, $0.003311 per 1K output tokens, AWS Price List, December 2026), that is about **$0.0014 per check**. We have not confirmed that the `jp.` cross-region profile is billed at the same rate.
-- **Cost cap.** Calls are capped in the database for the whole app (30 per minute, 300 per hour, 500 per day). Builds and server code share 5 vCPU-hours a month on the free plan, so the daily cap also protects that allowance.
+- **AI.** One meter check sends about 2,140 input tokens and receives about 180 output tokens. At the Tokyo on-demand price for Nova 2 Lite ($0.000396 per 1K input, $0.003311 per 1K output tokens, AWS Price List, December 2026), that is about **$0.0014 per check**. I have not confirmed that the `jp.` cross-region profile is billed at the same rate.
+- **Cost cap.** Calls are capped in the database for the whole app. When the cap is reached, the AI stops, but the meter and reporting keep working. Builds and server code share 5 vCPU-hours a month on the free plan, so the cap also protects that allowance.
 
 ## Evidence
 

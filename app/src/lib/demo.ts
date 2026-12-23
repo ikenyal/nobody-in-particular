@@ -8,80 +8,87 @@ import type { ExecOverview } from './exec'
 import type { Assist } from './meter'
 
 export const SAMPLE = {
-  en: 'Last Tuesday on the night shift at Warehouse B, two weeks after I joined, the shift lead shouted at me in front of everyone and said I would be moved if I complained. (fictional)',
-  ja: '先週の火曜の夜勤で、倉庫Bに入って2週間の私に、班長がみんなの前で怒鳴り、文句を言うなら異動させると言いました。（架空）',
+  en: 'Last Tuesday, on the night shift at Warehouse A, I saw my supervisor mark a safety check as done when nobody had done it. I am afraid of payback, so please keep my name out of this. (fictional)',
+  ja: '先週の火曜、倉庫Aの夜勤で、上司が、やっていない安全点検を「済」と記録するのを見ました。仕返しが怖いので、私の名前は出さないでください。（架空）',
 } as const
 
 /**
- * 見本の文に対して AI（Amazon Nova 2 Lite）が実際に返した答え（2026-12-16、1回目の応答をそのまま保存）。
- * 入口の数字を誰が見ても同じにするために使う。生の AI は答えが揺れる（英語の見本で10回：5人未満4回・24人5回・120人1回。results/README.md）
+ * 見本の文に対して AI（Amazon Nova 2 Lite）が実際に返した答え（2026-12-23、1回目の応答をそのまま保存。選んでいない）。
+ * 入口の数字を誰が見ても同じにするために使う。10回ずつ聞いた結果は results/README.md、数え直しは eval/sample.mjs
  */
 export const SAMPLE_ASSIST: Record<'en' | 'ja', Assist> = {
   "en": {
     "clues": [
       {
+        "kind": "datetime",
+        "about": "reporter",
+        "quote": "Last Tuesday",
+        "roster_value": "none"
+      },
+      {
         "kind": "shift",
         "about": "reporter",
-        "quote": "Last Tuesday on the night shift",
+        "quote": "on the night shift",
         "roster_value": "Night"
       },
       {
         "kind": "site",
         "about": "reporter",
-        "quote": "at Warehouse B",
-        "roster_value": "Warehouse B"
+        "quote": "at Warehouse A",
+        "roster_value": "Warehouse A"
       },
       {
-        "kind": "tenure",
+        "kind": "name",
         "about": "reporter",
-        "quote": "two weeks after I joined",
-        "roster_value": "Under 1 year"
-      },
-      {
-        "kind": "datetime",
-        "about": "reporter",
-        "quote": "Last Tuesday",
+        "quote": "I am afraid of payback, so please keep my name out of this.",
         "roster_value": "none"
       }
     ],
     "rewrites": [
       {
-        "quote": "Last Tuesday on the night shift at Warehouse B, two weeks after I joined, the shift lead shouted at me in front of everyone and said I would be moved if I complained.",
-        "replacement": "Recently during a shift, the shift lead shouted at me in front of everyone and said I would be moved if I complained.",
-        "still_reveals": [
-          {
-            "kind": "shift",
-            "value": "Night"
-          }
-        ]
+        "quote": "Last Tuesday, on the night shift at Warehouse A, I saw my supervisor mark a safety check as done when nobody had done it.",
+        "replacement": "Recently, during a shift, I saw my supervisor mark a safety check as done when nobody had done it."
+      },
+      {
+        "quote": "I am afraid of payback, so please keep my name out of this.",
+        "replacement": ""
       }
     ]
   },
   "ja": {
     "clues": [
       {
+        "kind": "datetime",
+        "about": "reporter",
+        "quote": "先週の火曜",
+        "roster_value": "none"
+      },
+      {
+        "kind": "site",
+        "about": "reporter",
+        "quote": "倉庫A",
+        "roster_value": "Warehouse A"
+      },
+      {
         "kind": "shift",
         "about": "reporter",
-        "quote": "先週の火曜の夜勤で",
+        "quote": "夜勤",
         "roster_value": "Night"
       },
       {
-        "kind": "tenure",
+        "kind": "name",
         "about": "reporter",
-        "quote": "倉庫Bに入って2週間の私に",
-        "roster_value": "Under 1 year"
-      },
-      {
-        "kind": "dept",
-        "about": "reporter",
-        "quote": "倉庫B",
-        "roster_value": "Warehouse B"
+        "quote": "私の名前は出さないでください。"
       }
     ],
     "rewrites": [
       {
-        "quote": "先週の火曜の夜勤で、倉庫Bに入って2週間の私に、班長がみんなの前で怒鳴り、文句を言うなら異動させると言いました。",
-        "replacement": "最近、班長がみんなの前で怒鳴り、文句を言うなら異動させると言いました。"
+        "quote": "先週の火曜、倉庫Aの夜勤で、上司が、やっていない安全点検を「済」と記録するのを見ました。",
+        "replacement": "あるシフトで、上司が、やっていない安全点検を「済」と記録するのを見ました。"
+      },
+      {
+        "quote": "私の名前は出さないでください。",
+        "replacement": ""
       }
     ]
   }

@@ -75,13 +75,16 @@ export default function Meter({ text, onRewrite, forSummary = false, saved }: { 
   const stale = assist !== null && assistText !== null && assistText !== text
 
   // サーバーの表の人数は幅の下の端（migrations/20261216090000）。名前があるときの1人だけは、そのままの数
-  const people = (k: number | null, total: number) => {
+  // 日時の手がかりがあると、実際に居た人は名簿の人数より少ない。メーターは勤務表を持たないので「多くても」と言う
+  const dated = (cs: Clue[]) => cs.some((c) => c.kind === 'datetime' && c.counted)
+  const people = (k: number | null, total: number, atMost: boolean) => {
     const p = { k: String(k), total: String(total) }
     if (k === null) return t('meter.lt5', p)
     if (k === total) return t('meter.all', p)
     const i = table?.bands?.indexOf(k) ?? -1
     if (i < 0) return t('meter.k', p)
     const next = table?.bands?.[i + 1]
+    if (atMost) return t('meter.atMost', { ...p, to: String((next ?? total) - 1) })
     return next === undefined ? t('meter.bandTop', p) : t('meter.band', { ...p, to: String(next - 1) })
   }
 
@@ -92,7 +95,7 @@ export default function Meter({ text, onRewrite, forSummary = false, saved }: { 
       {!table && error === null && <p className="meter-k">{t('meter.measuring')}</p>}
       {table && now && (
         <>
-          <p className="meter-k">{people(now.k, table.total)}</p>
+          <p className="meter-k">{people(now.k, table.total, dated(clues))}</p>
           {/* 黄色は2通り：人数が20人未満か、人数は多いが日時がある（packages/meter の level）。理由に合う文を出す */}
           <p>{t(now.level === 'yellow' && (now.k ?? 0) >= 20 ? 'meter.level.yellowDate' : `meter.level.${now.level}`)}</p>
           {clues.some((c) => c.kind === 'name' && c.counted) && <p className="meter-stale">{t('meter.name')}</p>}
@@ -124,7 +127,7 @@ export default function Meter({ text, onRewrite, forSummary = false, saved }: { 
             {rewrites.map((r) => (
               <li key={`${r.rewrite.quote}→${r.rewrite.replacement}`}>
                 <q className="from">{r.rewrite.quote}</q> → {r.rewrite.replacement === '' ? <span className="to">{t('meter.rewrite.deleted')}</span> : <q className="to">{r.rewrite.replacement}</q>}{' '}
-                <span className="kind">{t('meter.rewrite.after', { people: people(r.k, table.total) })}</span>{' '}
+                <span className="kind">{t('meter.rewrite.after', { people: people(r.k, table.total, dated([...cluesOf(r.text, assist, notMe), ...r.kept])) })}</span>{' '}
                 <button type="button" className="link" onClick={() => { setCarried([...carryClues(r.text, carried), ...r.kept]); onRewrite(r.text) }}>
                   {r.rewrite.replacement === '' ? t('meter.rewrite.delete') : t('meter.rewrite.use')}
                 </button>
@@ -133,7 +136,7 @@ export default function Meter({ text, onRewrite, forSummary = false, saved }: { 
           </ul>
           {all && table && (
             <p>
-              <span className="kind">{t('meter.rewrite.allAfter', { people: people(all.k, table.total) })}</span>{' '}
+              <span className="kind">{t('meter.rewrite.allAfter', { people: people(all.k, table.total, dated([...cluesOf(all.text, assist, notMe), ...all.kept])) })}</span>{' '}
               <button type="button" className="link" onClick={() => { setCarried([...carryClues(all.text, carried), ...all.kept]); onRewrite(all.text) }}>
                 {t('meter.rewrite.useAll')}
               </button>

@@ -10,7 +10,7 @@
 
 ```text
 #AWSAmplifyCompetition
-Nobody in Particular: a whistleblowing desk that helps reporters stay anonymous, even from the people who run it. Built on AWS Amplify Gen 3 with Amazon Bedrock. All data in this video is fictional.
+Nobody in Particular: a whistleblowing desk that helps people report without giving themselves away. It counts how many coworkers a report points to, suggests safer wording, and encrypts it so that only the staff assigned to the case can read it. Built on AWS Amplify Gen 3 with Amazon Bedrock. All data in this video is fictional.
 ```
 
 ## 台本（`video/scenes.json` から）
