@@ -117,22 +117,29 @@ const EN_REQUEST_PLAIN = words(`keep keeping kept leave leaving withhold hide re
   names identity anonymously anonymity confidential confidentially confidentiality private secret out off away remain remaining stay staying want wants wish prefer like need needs hope appreciate ask because since until any may might must will shall never anything everything details information
   afraid scared worried nervous fear fearful concerned anxious payback retaliation retaliate revenge trouble fired job safe i'm i'd i've i'll it's that's`);
 const JA_REQUEST = /(?:名前|氏名|実名|名[はを]|身元|素性|こと|誰|だれ|私|自分|本人|[がだと])[^。、!?\n]{0,12}?(?:(?:出|明か|知ら|漏ら|洩ら|話)さ(?:な|ず)|(?:書か|言わ|使わ|伝え|知らせ|教え|載せ|見せ|分から|わから)(?:な|ず)|伏せ|隠し)|匿名|内緒|秘密|内密/;
-const JA_REQUEST_PLAIN = /^(?:誰|だれ|会社|職場|通報者|報告者|投稿者|相談者|書いた人|送った人|これ|それ|この件|今回|今後|今|当面|絶対|通報|報告|内容|連絡|返信|周囲|周り|家族|個人名|会社名|部署名|できれば|すみません|報復|仕返し|心配|不安|迷惑|大変|困難|必要|無理|危険|結構|内緒|秘密|内密|匿名|匿名希望|希望|実名|身元)$/;
+const JA_REQUEST_PLAIN = /^(?:誰|だれ|会社|職場|通報者|報告者|投稿者|相談者|書いた人|送った人|これ|それ|この件|今回|今後|以上|事実|真実|本当|残念|深刻|緊急|至急|今|当面|絶対|通報|報告|内容|連絡|返信|周囲|周り|家族|個人名|会社名|部署名|できれば|すみません|報復|仕返し|心配|不安|迷惑|大変|困難|必要|無理|危険|結構|内緒|秘密|内密|匿名|匿名希望|希望|実名|身元)$/;
 const JA_NAME_SHAPE = /^(?:[\u4e00-\u9fff々]{1,4}(?:[ ・]?[\u4e00-\u9fff々]{1,4}|[ ・][\u3040-\u309f]{1,5}|[\u3040-\u309f]{2,4}|[ ・]?[\u30a0-\u30ff]{1,8})?|[\u30a0-\u30ff]{2,16}|[\u3040-\u309f]{2,5})$/;
+
+// 動詞・形容詞の終わり。姓と名の間に区切りがあれば見ない。ひらがなだけの名前（もりした・かない・そうた）と重なる終わりは、漢字の入った語だけで見る
+const notNameEnding = (n) => !/[ ・]/.test(n) && (/[\u4e00-\u9fff]/.test(n)
+  ? /(?:しい|たい|ます|せん|ない|けれ?ば|れば|って|った|した|いた|する|ので|こと|だけ|らい|わい)$/.test(n)
+  : /(?:しい|たい|ます|ません|けれ?ば|って|する|なので|.{2,}ました|だった|かった|している|していた)$/.test(n) || /^.{2,}ない$/.test(n) && n.length > 3 || /^(?:しました|いない|しない|こわい|つらい|ひどい|いや|むり|そう|ほんとう|よろしく|おねがい|だから|どうか|たぶん|ずっと|もう|やめて|もうむり|なし|はなし|(?:いや|むり|そう|だめ|ほんとう|こわいん)だ)$/.test(n));
 
 /** 「名前を出さないで」と頼む文の中に、本人の名前らしい語があるか。頼みの文でなければ null */
 function nameInRequest(q) {
   if (/[\u3040-\u30ff\u3400-\u9fff]/.test(q)) {
     if (!JA_REQUEST.test(q)) return null;
+    const isPersonal = (n) => JA_NAME_SHAPE.test(n) && !notNameEnding(n) && !JA_REQUEST_PLAIN.test(n) && !JA_PLAIN.test(n) && !JA_ROLE.test(n);
+    // 「夜勤の山口」「会社に山口」は後ろを見る。「なかの」「たにぐち」のように名前の中の「の」「に」もあるので、切らない形も見る
     const ok = (x) => {
-      const n = x.replace(/\([^)]*\)?/g, '').replace(/^.*(?:に|へ)(?=[^にへ]+$)/, '').replace(/^(?:私|わたし|わたくし|僕|俺)が?(?=.)/, '').split('の').pop().replace(/(?:さん|様|氏)$/, '').trim();
-      return JA_NAME_SHAPE.test(n) && !/(?:しい|たい|ます|せん|ない|けれ?ば|れば|って|った|した|いた|する|ので)$/.test(n) && !/^[^ ]*[\u4e00-\u9fff][^ ]*(?:こと|だけ)$/.test(n) && !JA_REQUEST_PLAIN.test(n) && !JA_PLAIN.test(n) && !JA_ROLE.test(n);
+      const n = x.replace(/\([^)]*\)?/g, '').replace(/^(?:私|わたし|わたくし|僕|俺)が?(?=.)/, '').replace(/(?:さん|様|氏)$/, '').trim();
+      return [0, ...[...n.matchAll(/[のにへ]/g)].map((m) => m.index + 1)].some((k) => isPersonal(n.slice(k).trim()));
     };
     return q.split(/[。、!?\n]+/).map((x) => x.trim()).filter(Boolean).some((x) => {
       // 「清水の名前は…」「清水が書いた…」「清水だと…」「名前は清水です」「清水と申します」、文の終わりの署名
       const m = x.match(/^(.+?)の(?:名前|氏名|実名|名(?=[はを])|こと|身元)/) ?? (JA_REQUEST.test(x) ? x.match(/^(.+?)(?:(?:が|から)(?=の?(?:書|送|出|言|話|聞|伝|通報|報告|相談|投稿))|だと|だって|という|と(?=言|書|伝))/) : null)
         ?? x.match(/^(?:.*?は)?(.+?)(?:(?:と申します|といいます|と言います|です)(?:が|けど|けれど|ので|$)|(?:だ|より)$)/);
-      return ok(m ? m[1] : x) || ok((x.match(/^(.+?)は/) ?? ['', ''])[1]) // 「清水は匿名希望です」
+      return ok(m ? m[1] : x) || (/^[\u3040-\u309f]+だ$/.test(x) && ok(x)) || ok((x.match(/^(.+?)(?:と申します|といいます|と言います|です)/) ?? ['', ''])[1]) || ok((x.match(/^(.+?)は/) ?? ['', ''])[1]) // 「清水は匿名希望です」
         || ok((x.match(/名前は(.+?)(?:です|と申|とい|と言)/) ?? ['', ''])[1]);
     });
   }
