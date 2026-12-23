@@ -67,6 +67,37 @@ Measured on 14 December 2026. After set 6, the prompt changed twice (sentences t
 
 The price assumes that the `jp.` inference profile is billed at the Tokyo on-demand rate. We have not confirmed that on a bill.
 
+## The same reports in companies of other shapes
+
+The company of the app is very even: 12 groups (4 departments at 3 sites) of 10 people each. To check that the result does not depend on that, the same 180 reports were counted in companies with random group sizes. Measured once, on 23 December 2026. The method and the random seed were committed before measuring ([evidence 30](../docs/evidence/30-company-shapes.md)).
+
+Reports that point to fewer than 5 people, in 200 companies of each size:
+
+| | 50 people | **120 people (main result)** | 300 people |
+|---|---|---|---|
+| Name removed: median | 74 (41%) | **41.5 (23%)** | 19 (11%) |
+| Name removed: 5th to 95th percentile | 58–90 (32–50%) | **26–61 (14–34%)** | 6–33 (3–18%) |
+| Name removed + rewrites: median | 16 (9%) | **7 (4%)** | 3 (2%) |
+| Name removed + rewrites: 5th to 95th percentile | 11–27 (6–15%) | **4–13 (2–7%)** | 0–7 (0–4%) |
+| Companies where the rewrites did not lower the number | 0 of 200 | **0 of 200** | 0 of 200 |
+| Smallest drop in any company | 59% | **67%** | 50% |
+| Median drop | 78% | **82%** | 86% |
+
+**The company of the app (34 → 4) is on the favourable side.** Among the 200 companies of 120 people:
+
+| | Company of the app | Companies lower | Same | Companies higher |
+|---|---|---|---|---|
+| Name removed | 34 (19%) | 43 | 5 | 152 |
+| Name removed + rewrites | 4 (2%) | 10 | 22 | 168 |
+| Drop | 88% | 181 | 0 | 19 |
+
+- **How the companies were made.** The shares of the 4 departments and of the 3 sites come from gamma-distributed weights (shape 3). The share of night workers (10–40%) and of people who joined within a year (10–35%) is drawn evenly for each company. Each person then gets the four attributes independently.
+- **How it was counted.** As in the headline: people who match every department, site, shift and time at the company in the report. Fewer than 5 includes 0. Dates and "I was alone" do not change the count. The clues are the saved marks and the saved judgements of the rewrites. No AI was called.
+- **Limit: the rewrites were not made again.** They were chosen by the meter with the company of the app. In another company the meter would see other numbers and could offer other rewrites.
+- **Limit: the attributes are independent.** Real companies are not like that. For example, night work is more common in a warehouse than in an office.
+- **Limit: a group can be empty.** The reports were written for the company of the app, so in another company there may be nobody who matches. In companies of 120 people this is 7 of the 41.5 with the name removed, and 1 of the 7 after rewriting (medians).
+- Reproduce: `node eval/companies.mjs`. `node eval/companies.mjs --check` counts only the company of the app and gives 34 and 4. Every company's two counts are in [companies-result.json](../app/eval/companies-result.json).
+
 ## How often the meter warns too much
 
 Two mistakes are possible, and both are counted with the name removed and before any rewrite:
