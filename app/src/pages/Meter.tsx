@@ -16,6 +16,10 @@ export default function Meter({ text, onRewrite, forSummary = false, saved }: { 
   const [assist, setAssist] = useState<Assist | null>(null)
   // AI が確かめたときの本文。本文が変わったら、AI の確認は前の文についてのもの
   const [assistText, setAssistText] = useState<string | null>(null)
+  // 今の assist が、保存した答えか（まだ AI に聞いていない）
+  const [fromSaved, setFromSaved] = useState(false)
+  // AI が今答えたばかりか。同じ候補が返ると画面が変わらず、動いたか分からないので1行出す
+  const [fresh, setFresh] = useState(false)
   const [aiBusy, setAiBusy] = useState(false)
   const [aiError, setAiError] = useState<unknown>(null)
   // 当てはめた言い換えに、AI が「まだ分かる」と答えた手がかり。候補の見込みと同じ数え方を、当てはめた後も続ける
@@ -36,6 +40,8 @@ export default function Meter({ text, onRewrite, forSummary = false, saved }: { 
   const now = table ? measure(table, clues) : null
   const rewrites = useMemo(() => (table && assist && now ? checkedRewrites(text, assist, table, now) : []), [text, assist, table, now?.k, now?.level]) // eslint-disable-line react-hooks/exhaustive-deps
   const all = table && assist && rewrites.length > 1 ? applyAll(text, assist, table, rewrites) : null
+  // 文を書き換えたら消す（元の文に戻しても、もう出さない）
+  if (fresh && assistText !== text) setFresh(false)
   if (text.trim().length === 0) return null
 
   function toggle(c: Clue) {
@@ -52,16 +58,21 @@ export default function Meter({ text, onRewrite, forSummary = false, saved }: { 
     if (!saved) return
     setAssist(saved)
     setAssistText(text)
+    setFromSaved(true)
+    setFresh(false)
     setCarried([])
   }
 
   async function onAsk() {
     setAiBusy(true)
     setAiError(null)
+    setFresh(false) // 一度消してから出すので、2回目も読み上げられる
     try {
       const sent = text
       setAssist(await askAssist(sent))
       setAssistText(sent)
+      setFromSaved(false)
+      setFresh(true)
       setCarried([]) // 新しい AI の確認が今の本文をまとめて見直すので、引き継ぎは要らない
     } catch (e) {
       setAiError(e)
@@ -153,8 +164,10 @@ export default function Meter({ text, onRewrite, forSummary = false, saved }: { 
       )}
       <div className="ai-ask">
         <button type="button" className={stale ? 'primary' : 'secondary'} onClick={onAsk} disabled={aiBusy}>
-          {aiBusy ? t('meter.ai.busy') : stale ? t('meter.ai.recheck') : assist ? t('meter.ai.again') : t('meter.ai.button')}
+          {aiBusy ? t('meter.ai.busy') : stale ? t('meter.ai.recheck') : assist ? t(fromSaved ? 'meter.saved.askLive' : 'meter.ai.again') : t('meter.ai.button')}
         </button>
+        {/* この section が aria-live なので、出たときに読み上げられる */}
+        {fresh && <p className="ai-fresh">{t('meter.ai.fresh')}</p>}
         <p className="note">{t('meter.ai.note')}</p>
         {aiError !== null && <p className="error">{errorMessage(aiError)}</p>}
       </div>

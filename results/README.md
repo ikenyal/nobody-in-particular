@@ -24,7 +24,7 @@ Measured on 23 December 2026 with the meter of commit `c1b8dd6` and the AI promp
 - **The 180 reports are not new to the rules.** The rules were improved between the sets, and the name check was tuned on all of them. Set 7 was written and marked after that, and measured once.
 - The measured meter, the method, and the decision to use this number even if it got worse were committed before measuring. Details: [evidence 29](../docs/evidence/29-human-reports.md).
 - **One rule was added after measuring, on the same day.** While preparing the sample for the tour, the AI took the request "please keep my name out of this" for the writer's name. Now such a request counts as a name only if it also contains something that looks like a name, as in "My name is Riley Chen, but please keep my name out of this". The prompt, the thresholds, the other kinds of clue and the names found by the rules are unchanged. I counted everything again with the saved AI answers: the 180 reports, set 7, the 24 reports with a name, the 600 companies and the 120 NASA reports. No number changed. Those texts hardly contain such requests, so this shows that nothing broke, not how well the new rule works. Details: [evidence 31](../docs/evidence/31-sample-change.md).
-- The AI answers vary a little, so a new run can give slightly different rewrites and move the last column by a few reports.
+- The AI often gives the same answer to the same text, but not always. A new run can give slightly different rewrites and move the last column by a few reports.
 - Reproduce: `node eval/run.mjs --set v1 --round 2` (`v1` to `v7`). It uses the saved AI answers.
 
 ### The first measurement, with the meter of the day
@@ -150,7 +150,7 @@ De-identified reports from NASA's Aviation Safety Reporting System (ASRS), in wh
 
 ## The sample in the 60-second tour
 
-The tour uses one saved AI answer, so that everyone sees the same result. The live AI varies. I asked it ten times about each sample on 23 December 2026 ([raw answers](sample-10-runs.json)). The sample text changed that day, so these answers replace the ones from 16 December.
+The tour uses one saved AI answer, so that everyone sees the same result. I asked the live AI ten times about each sample on 23 December 2026 ([raw answers](sample-10-runs.json)). The suggested wording was the same in all ten answers for each language. Only the clues it listed differed, in two of the Japanese answers. The sample text changed that day, so these answers replace the ones from 16 December.
 
 Before any rewriting, both samples match 5 to 19 people (8 in the fictional company), and the meter is red because of "last Tuesday". After accepting every suggested wording:
 

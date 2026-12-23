@@ -91,6 +91,7 @@ details.access ul { margin: 6px 0; padding-left: 1.2em; }
 .ai-ask { display: grid; gap: 4px; margin-top: 8px; }
 button.secondary { background: #fff; color: var(--accent); border: 1px solid var(--accent); }
 button:disabled { opacity: 0.6; cursor: default; }
+.ai-fresh { margin: 0; }
 .meter-stale { border-left: 3px solid #b26b00; padding: 0.3rem 0.6rem; background: #fff8e6; }
 .deadlines ul { list-style: none; padding: 0; }
 .deadlines li { margin: 0.4rem 0; }
