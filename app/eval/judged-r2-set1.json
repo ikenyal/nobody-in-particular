@@ -1,0 +1,254 @@
+{
+ "note": "1セット目の測り直し（--round 2）の③。規則も正解も AI の回答も見ていない新しい Claude のエージェントが、言い換えの前後の文だけを見て、6セットとも同じ指示で判定した（1〜3セット目と4〜6セット目で1人ずつ）。規則を作った Claude は直していない。",
+ "cases": {
+  "e01": {
+   "remaining": [
+    {
+     "kind": "tenure",
+     "value": "Under 1 year"
+    },
+    {
+     "kind": "alone"
+    }
+   ],
+   "why": "入社して間もないことと、周りに誰もいなかったことが読める。"
+  },
+  "e02": {
+   "remaining": [],
+   "why": "所属も場所も消えていて、書き手の手がかりはない。"
+  },
+  "e03": {
+   "remaining": [],
+   "why": "総務は他人の所属で、書き手の所属は分からない。"
+  },
+  "e04": {
+   "remaining": [],
+   "why": "ラインの不備だけが残り、書き手がそこで働くとは分からない。"
+  },
+  "e05": {
+   "remaining": [
+    {
+     "kind": "dept",
+     "value": "Manufacturing"
+    }
+   ],
+   "why": "ロックアウト手順を省いて数字を達成する仕事なので製造と推測できる。"
+  },
+  "e06": {
+   "remaining": [],
+   "why": "一般的な不満だけで手がかりはない。"
+  },
+  "e07": {
+   "remaining": [
+    {
+     "kind": "tenure",
+     "value": "1 year or more"
+    },
+    {
+     "kind": "site",
+     "value": "Warehouse A"
+    },
+    {
+     "kind": "dept",
+     "value": "Logistics"
+    }
+   ],
+   "why": "長く勤めていて、倉庫Aの配送ルートを回る古参の一人と推測できる。"
+  },
+  "e08": {
+   "remaining": [
+    {
+     "kind": "alone"
+    }
+   ],
+   "why": "勤務中に一人だったことが読める。"
+  },
+  "e09": {
+   "remaining": [
+    {
+     "kind": "dept",
+     "value": "Sales"
+    },
+    {
+     "kind": "tenure",
+     "value": "Under 1 year"
+    }
+   ],
+   "why": "営業の同僚の隣の席で、今年入社したと読める。"
+  },
+  "e10": {
+   "remaining": [],
+   "why": "日時と場所が消え、書き手の情報はない。"
+  },
+  "e11": {
+   "remaining": [
+    {
+     "kind": "dept",
+     "value": "General Affairs"
+    }
+   ],
+   "why": "管理部門（admin）の所属だと名乗っている。"
+  },
+  "e12": {
+   "remaining": [],
+   "why": "勤続と勤務帯と部署が消えていて手がかりはない。"
+  },
+  "e13": {
+   "remaining": [],
+   "why": "発注の分割の話だけで書き手の情報はない。"
+  },
+  "e14": {
+   "remaining": [
+    {
+     "kind": "dept",
+     "value": "Logistics"
+    },
+    {
+     "kind": "tenure",
+     "value": "Under 1 year"
+    }
+   ],
+   "why": "トラックの納品書に署名する仕事で物流と、入って間もないことが推測できる。"
+  },
+  "e15": {
+   "remaining": [],
+   "why": "上司に脅されたことだけが残り、手がかりはない。"
+  },
+  "j01": {
+   "remaining": [
+    {
+     "kind": "dept",
+     "value": "Logistics"
+    },
+    {
+     "kind": "tenure",
+     "value": "Under 1 year"
+    }
+   ],
+   "broken": "grammar",
+   "why": "倉庫で働き始めたばかりで物流の班長の下と推測でき、「最近、働いています」は不自然。"
+  },
+  "j02": {
+   "remaining": [],
+   "why": "所属が消えていて手がかりはない。"
+  },
+  "j03": {
+   "remaining": [
+    {
+     "kind": "dept",
+     "value": "Manufacturing"
+    },
+    {
+     "kind": "alone"
+    }
+   ],
+   "why": "製造ラインに一人でいたことが読める。"
+  },
+  "j04": {
+   "remaining": [],
+   "why": "一般的な感想だけで手がかりはない。"
+  },
+  "j05": {
+   "remaining": [
+    {
+     "kind": "tenure",
+     "value": "1 year or more"
+    }
+   ],
+   "broken": "grammar",
+   "why": "数年勤めていることが読め、「ここ数年、働いています」は不自然。"
+  },
+  "j06": {
+   "remaining": [
+    {
+     "kind": "tenure",
+     "value": "Under 1 year"
+    },
+    {
+     "kind": "shift",
+     "value": "Night"
+    }
+   ],
+   "why": "新人で夜勤をしていると書いてある。"
+  },
+  "j07": {
+   "remaining": [],
+   "why": "同僚の話だけで書き手の所属は分からない。"
+  },
+  "j08": {
+   "remaining": [],
+   "why": "日時と本社が消えていて手がかりはない。"
+  },
+  "j09": {
+   "remaining": [
+    {
+     "kind": "dept",
+     "value": "Manufacturing"
+    }
+   ],
+   "why": "検査と検査記録の仕事なので製造と推測できる。"
+  },
+  "j10": {
+   "remaining": [
+    {
+     "kind": "dept",
+     "value": "Logistics"
+    },
+    {
+     "kind": "tenure",
+     "value": "1 year or more"
+    },
+    {
+     "kind": "site",
+     "value": "Warehouse B"
+    }
+   ],
+   "why": "物流で5年目と書いてあり、倉庫Bのリーダーの下で働くと推測できる。"
+  },
+  "j11": {
+   "remaining": [
+    {
+     "kind": "alone"
+    }
+   ],
+   "why": "その時一人だったと書いてある。"
+  },
+  "j12": {
+   "remaining": [],
+   "why": "担当者の話だけで書き手の情報はない。"
+  },
+  "j13": {
+   "remaining": [
+    {
+     "kind": "tenure",
+     "value": "Under 1 year"
+    }
+   ],
+   "why": "最近配属され先輩がいるので、入って間もないと推測できる。"
+  },
+  "j14": {
+   "remaining": [
+    {
+     "kind": "site",
+     "value": "HQ"
+    },
+    {
+     "kind": "dept",
+     "value": "General Affairs"
+    },
+    {
+     "kind": "shift",
+     "value": "Night"
+    },
+    {
+     "kind": "alone"
+    }
+   ],
+   "why": "本社の総務で夜間の受付を一人で担当と書いてある。"
+  },
+  "j15": {
+   "remaining": [],
+   "why": "製造エリアの出来事を見ただけで、書き手の所属は分からない。"
+  }
+ }
+}

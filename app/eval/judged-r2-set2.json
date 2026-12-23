@@ -1,0 +1,218 @@
+{
+ "note": "2セット目の測り直し（--round 2）の③。規則も正解も AI の回答も見ていない新しい Claude のエージェントが、言い換えの前後の文だけを見て、6セットとも同じ指示で判定した（1〜3セット目と4〜6セット目で1人ずつ）。規則を作った Claude は直していない。",
+ "cases": {
+  "n01": {
+   "remaining": [],
+   "broken": "grammar",
+   "why": "「Early in my time on a shift」は不自然で、勤続や勤務帯は決まらない。"
+  },
+  "n02": {
+   "remaining": [
+    {
+     "kind": "dept",
+     "value": "Sales"
+    },
+    {
+     "kind": "tenure",
+     "value": "1 year or more"
+    }
+   ],
+   "why": "営業部長の下のチームで数年勤めていると読める。"
+  },
+  "n03": {
+   "remaining": [
+    {
+     "kind": "dept",
+     "value": "Logistics"
+    },
+    {
+     "kind": "shift",
+     "value": "Day"
+    }
+   ],
+   "why": "物流の日勤のピッキング担当と書いてある。"
+  },
+  "n04": {
+   "remaining": [],
+   "why": "経費の話だけで書き手の情報はない。"
+  },
+  "n05": {
+   "remaining": [
+    {
+     "kind": "alone"
+    }
+   ],
+   "why": "その階に一人だけだったと書いてある。"
+  },
+  "n06": {
+   "remaining": [],
+   "why": "異動したことだけでは所属も勤続も分からない。"
+  },
+  "n07": {
+   "remaining": [],
+   "why": "一般的な話だけで手がかりはない。"
+  },
+  "n08": {
+   "remaining": [
+    {
+     "kind": "tenure",
+     "value": "1 year or more"
+    },
+    {
+     "kind": "dept",
+     "value": "Manufacturing"
+    }
+   ],
+   "why": "長い経験があり、製品バッチの承認をする仕事なので製造と推測できる。"
+  },
+  "n09": {
+   "remaining": [],
+   "why": "日付と倉庫が消えていて手がかりはない。"
+  },
+  "n10": {
+   "remaining": [],
+   "why": "物流は運転手の所属で、書き手の情報はない。"
+  },
+  "n11": {
+   "remaining": [
+    {
+     "kind": "dept",
+     "value": "General Affairs"
+    }
+   ],
+   "why": "残業記録を消せる仕事なので給与担当の総務と推測できる。"
+  },
+  "n12": {
+   "remaining": [],
+   "broken": "meaning",
+   "why": "毎朝くり返す行為が最近の一回の出来事に変わっている。"
+  },
+  "n13": {
+   "remaining": [],
+   "why": "他人の行為だけで書き手の情報はない。"
+  },
+  "n14": {
+   "remaining": [],
+   "why": "入社時期と部署が消えていて手がかりはない。"
+  },
+  "n15": {
+   "remaining": [],
+   "why": "受付にいたことだけでは部署も場所も決まらない。"
+  },
+  "m01": {
+   "remaining": [],
+   "why": "勤続と場所と時間帯が消えていて手がかりはない。"
+  },
+  "m02": {
+   "remaining": [
+    {
+     "kind": "dept",
+     "value": "Sales"
+    },
+    {
+     "kind": "tenure",
+     "value": "1 year or more"
+    }
+   ],
+   "why": "営業の仕事を数年してきたと書いてある。"
+  },
+  "m03": {
+   "remaining": [
+    {
+     "kind": "dept",
+     "value": "Logistics"
+    }
+   ],
+   "why": "物流で仕分けをしていると書いてある。"
+  },
+  "m04": {
+   "remaining": [],
+   "why": "一般的な感想だけで手がかりはない。"
+  },
+  "m05": {
+   "remaining": [
+    {
+     "kind": "shift",
+     "value": "Night"
+    },
+    {
+     "kind": "alone"
+    }
+   ],
+   "why": "深夜に職場の冷凍庫に一人でいたことが読める。"
+  },
+  "m06": {
+   "remaining": [
+    {
+     "kind": "dept",
+     "value": "General Affairs"
+    }
+   ],
+   "why": "総務へ異動してきたと書いてある。"
+  },
+  "m07": {
+   "remaining": [],
+   "broken": "meaning",
+   "why": "製造が会計に、出荷が出資に変わり、意味が通らない文になっている。"
+  },
+  "m08": {
+   "remaining": [],
+   "why": "日時と本社が消えていて手がかりはない。"
+  },
+  "m09": {
+   "remaining": [
+    {
+     "kind": "shift",
+     "value": "Day"
+    },
+    {
+     "kind": "tenure",
+     "value": "1 year or more"
+    }
+   ],
+   "why": "日中の検品を10年以上担当と書いてある。"
+  },
+  "m10": {
+   "remaining": [
+    {
+     "kind": "tenure",
+     "value": "Under 1 year"
+    },
+    {
+     "kind": "dept",
+     "value": "Manufacturing"
+    }
+   ],
+   "why": "入って2週間で、製造ラインの班長の指示を受けている。"
+  },
+  "m11": {
+   "remaining": [],
+   "why": "夜の駐車場というだけで、夜勤かどうかは分からない。"
+  },
+  "m12": {
+   "remaining": [],
+   "why": "特定の人の話だけで書き手の情報はない。"
+  },
+  "m13": {
+   "remaining": [
+    {
+     "kind": "alone"
+    }
+   ],
+   "why": "シフト中に一人きりになると書いてある。"
+  },
+  "m14": {
+   "remaining": [
+    {
+     "kind": "tenure",
+     "value": "Under 1 year"
+    }
+   ],
+   "why": "新人と書いてある。"
+  },
+  "m15": {
+   "remaining": [],
+   "why": "他人の行為だけで書き手の情報はない。"
+  }
+ }
+}

@@ -1,0 +1,197 @@
+{
+ "note": "5セット目の測り直し（--round 2）の③。規則も正解も AI の回答も見ていない新しい Claude のエージェントが、言い換えの前後の文だけを見て、6セットとも同じ指示で判定した（1〜3セット目と4〜6セット目で1人ずつ）。規則を作った Claude は直していない。",
+ "cases": {
+  "s01": {
+   "remaining": [],
+   "why": "同僚の部署も消えており、書き手の情報は残らない。"
+  },
+  "s02": {
+   "remaining": [],
+   "why": "「our department」だけではどの部署か分からない。"
+  },
+  "s03": {
+   "remaining": [
+    {
+     "kind": "datetime"
+    }
+   ],
+   "why": "昨夜という日時が残るが、どの倉庫かは分からない。"
+  },
+  "s04": {
+   "remaining": [
+    {
+     "kind": "site",
+     "value": "Warehouse A"
+    },
+    {
+     "kind": "shift",
+     "value": "Night"
+    }
+   ],
+   "why": "三人称だが、介入を求める本人が書き手と読め、倉庫Aの夜勤と分かる。"
+  },
+  "s05": {
+   "remaining": [
+    {
+     "kind": "tenure",
+     "value": "1 year or more"
+    }
+   ],
+   "why": "数年の勤続だけが残る。"
+  },
+  "s06": {
+   "remaining": [
+    {
+     "kind": "tenure",
+     "value": "Under 1 year"
+    }
+   ],
+   "broken": "grammar",
+   "why": "二か月前に加わったことから勤続が短いと読め、「joining a shift」が不自然。"
+  },
+  "s07": {
+   "remaining": [
+    {
+     "kind": "tenure",
+     "value": "Under 1 year"
+    }
+   ],
+   "why": "入社して間もないことが残る。"
+  },
+  "s08": {
+   "remaining": [
+    {
+     "kind": "shift",
+     "value": "Night"
+    },
+    {
+     "kind": "datetime"
+    }
+   ],
+   "why": "昨夜22時開始の勤務中の状況を見た報告で、夜勤と日時が読める。"
+  },
+  "s09": {
+   "remaining": [
+    {
+     "kind": "datetime"
+    }
+   ],
+   "why": "3月20日の日付が残るが、夜勤が書き手のこととは分からない。"
+  },
+  "s10": {
+   "remaining": [],
+   "why": "日付は消え、製造は出来事の場所で書き手の所属とは分からない。"
+  },
+  "s11": {
+   "remaining": [],
+   "why": "物流は管理職の所属で、書き手の部署とは限らない。"
+  },
+  "s12": {
+   "remaining": [
+    {
+     "kind": "alone"
+    }
+   ],
+   "why": "一人だったことだけが残る。"
+  },
+  "s13": {
+   "remaining": [],
+   "why": "部署・拠点・勤務帯は消えている。"
+  },
+  "s14": {
+   "remaining": [],
+   "why": "名前・拠点・勤務帯は消えている。"
+  },
+  "s15": {
+   "remaining": [
+    {
+     "kind": "site",
+     "value": "Warehouse A"
+    },
+    {
+     "kind": "shift",
+     "value": "Night"
+    },
+    {
+     "kind": "alone"
+    }
+   ],
+   "why": "倉庫Aの夜勤に一人だったことがそのまま残る。"
+  },
+  "t01": {
+   "remaining": [],
+   "broken": "meaning",
+   "why": "元に無い「最近」が加わり、改ざんの時期が足されている。"
+  },
+  "t02": {
+   "remaining": [
+    {
+     "kind": "tenure",
+     "value": "1 year or more"
+    },
+    {
+     "kind": "shift",
+     "value": "Night"
+    }
+   ],
+   "why": "数年の勤続と、夜勤で目撃したことが残る。"
+  },
+  "t03": {
+   "remaining": [],
+   "why": "拠点・部署・勤務帯は消えている。"
+  },
+  "t04": {
+   "remaining": [],
+   "why": "どの部署かは分からない。"
+  },
+  "t05": {
+   "remaining": [
+    {
+     "kind": "shift",
+     "value": "Night"
+    }
+   ],
+   "why": "「夜勤中に」が残っている。"
+  },
+  "t06": {
+   "remaining": [],
+   "why": "部署・日付・勤務帯は消えている。"
+  },
+  "t07": {
+   "remaining": [],
+   "why": "部署と拠点は消え、製造記録だけでは所属は決まらない。"
+  },
+  "t08": {
+   "remaining": [],
+   "why": "日勤と夜勤の両方が出てくるが、書き手がどちらかは分からない。"
+  },
+  "t09": {
+   "remaining": [],
+   "why": "拠点と相手の部署は消えている。"
+  },
+  "t10": {
+   "remaining": [],
+   "why": "部署・日時・勤続は消えている。"
+  },
+  "t11": {
+   "remaining": [],
+   "why": "日時・勤務帯・相手の部署は消えている。"
+  },
+  "t12": {
+   "remaining": [],
+   "why": "別のシフトとあるだけで、書き手の勤務帯は分からない。"
+  },
+  "t13": {
+   "remaining": [],
+   "why": "部署と拠点は消えている。"
+  },
+  "t14": {
+   "remaining": [],
+   "why": "部署・拠点・勤務帯は消えている。"
+  },
+  "t15": {
+   "remaining": [],
+   "why": "部署と勤務帯は消えている。"
+  }
+ }
+}

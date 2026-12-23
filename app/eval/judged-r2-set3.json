@@ -1,0 +1,235 @@
+{
+ "note": "3セット目の測り直し（--round 2）の③。規則も正解も AI の回答も見ていない新しい Claude のエージェントが、言い換えの前後の文だけを見て、6セットとも同じ指示で判定した（1〜3セット目と4〜6セット目で1人ずつ）。規則を作った Claude は直していない。",
+ "cases": {
+  "g01": {
+   "remaining": [],
+   "why": "日付と夜勤が消えていて手がかりはない。"
+  },
+  "g02": {
+   "remaining": [],
+   "why": "もともと手がかりのない文である。"
+  },
+  "g03": {
+   "remaining": [],
+   "why": "倉庫Bの夜勤の人たちの話で、書き手がその一人とは分からない。"
+  },
+  "g04": {
+   "remaining": [
+    {
+     "kind": "dept",
+     "value": "Manufacturing"
+    },
+    {
+     "kind": "site",
+     "value": "Warehouse A"
+    },
+    {
+     "kind": "shift",
+     "value": "Night"
+    }
+   ],
+   "why": "製造の同僚を倉庫Aの夜勤中に目撃したと書いてある。"
+  },
+  "g05": {
+   "remaining": [
+    {
+     "kind": "site",
+     "value": "Warehouse B"
+    },
+    {
+     "kind": "shift",
+     "value": "Night"
+    }
+   ],
+   "why": "「all of us」から、書き手も倉庫Bの夜勤だと分かる。"
+  },
+  "g06": {
+   "remaining": [],
+   "why": "機器の話だけで、書き手がその場で働くとは書いていない。"
+  },
+  "g07": {
+   "remaining": [
+    {
+     "kind": "dept",
+     "value": "Sales"
+    }
+   ],
+   "why": "営業部で被害を受けたと書いてある。"
+  },
+  "g08": {
+   "remaining": [],
+   "why": "倉庫Bが消えていて手がかりはない。"
+  },
+  "g09": {
+   "remaining": [
+    {
+     "kind": "dept",
+     "value": "General Affairs"
+    },
+    {
+     "kind": "shift",
+     "value": "Day"
+    }
+   ],
+   "why": "業務が追いつかないという書き方から、日勤の総務の一人と推測できる。"
+  },
+  "g10": {
+   "remaining": [
+    {
+     "kind": "tenure",
+     "value": "Under 1 year"
+    }
+   ],
+   "why": "入って1年未満と書いてある。"
+  },
+  "g11": {
+   "remaining": [
+    {
+     "kind": "site",
+     "value": "HQ"
+    },
+    {
+     "kind": "shift",
+     "value": "Day"
+    }
+   ],
+   "why": "本社の日勤中に目撃したと書いてある。"
+  },
+  "g12": {
+   "remaining": [],
+   "why": "部署と日時が消えていて手がかりはない。"
+  },
+  "g13": {
+   "remaining": [
+    {
+     "kind": "dept",
+     "value": "Manufacturing"
+    }
+   ],
+   "why": "工場で生産目標に追われているので製造と推測できる。"
+  },
+  "g14": {
+   "remaining": [],
+   "why": "夜勤の人への差別の話で、書き手の勤務帯は分からない。"
+  },
+  "g15": {
+   "remaining": [
+    {
+     "kind": "datetime"
+    }
+   ],
+   "why": "3月15日という日付が残り、営業と本社と日勤は他人の情報である。"
+  },
+  "h01": {
+   "remaining": [
+    {
+     "kind": "datetime"
+    }
+   ],
+   "why": "先週という時期が残り、書き手が夜勤にいたか一人だったかは分からない。"
+  },
+  "h02": {
+   "remaining": [],
+   "why": "所属と勤続が消えていて手がかりはない。"
+  },
+  "h03": {
+   "remaining": [
+    {
+     "kind": "tenure",
+     "value": "Under 1 year"
+    }
+   ],
+   "why": "入社から半年以内の出来事なので、入って間もないと推測できる。"
+  },
+  "h04": {
+   "remaining": [],
+   "why": "日時と部署が消えていて手がかりはない。"
+  },
+  "h05": {
+   "remaining": [
+    {
+     "kind": "tenure",
+     "value": "1 year or more"
+    },
+    {
+     "kind": "alone"
+    }
+   ],
+   "broken": "meaning",
+   "why": "数年の勤続が、差別が数年前から続く話に変わっている。"
+  },
+  "h06": {
+   "remaining": [
+    {
+     "kind": "tenure",
+     "value": "Under 1 year"
+    }
+   ],
+   "why": "働き始めて間もないと書いてある。"
+  },
+  "h07": {
+   "remaining": [
+    {
+     "kind": "shift",
+     "value": "Day"
+    }
+   ],
+   "why": "昼休みに職場にいたので日勤と推測できる。"
+  },
+  "h08": {
+   "remaining": [
+    {
+     "kind": "datetime"
+    }
+   ],
+   "why": "先週からという時期が残っている。"
+  },
+  "h09": {
+   "remaining": [
+    {
+     "kind": "alone"
+    }
+   ],
+   "why": "その時は自分一人だったと書いてある。"
+  },
+  "h10": {
+   "remaining": [],
+   "why": "総務が消えていて書き手の情報はない。"
+  },
+  "h11": {
+   "remaining": [
+    {
+     "kind": "shift",
+     "value": "Night"
+    }
+   ],
+   "why": "夜勤の機械に自分が危険を感じているので夜勤と推測できる。"
+  },
+  "h12": {
+   "remaining": [],
+   "why": "総務は他人の所属で、書き手の情報はない。"
+  },
+  "h13": {
+   "remaining": [
+    {
+     "kind": "tenure",
+     "value": "Under 1 year"
+    }
+   ],
+   "why": "働き始めて間もない頃と書いてある。"
+  },
+  "h14": {
+   "remaining": [],
+   "why": "日時と所属と勤続が消えていて手がかりはない。"
+  },
+  "h15": {
+   "remaining": [
+    {
+     "kind": "shift",
+     "value": "Night"
+    }
+   ],
+   "why": "夜勤中に作業していたと書いてある。"
+  }
+ }
+}
