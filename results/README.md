@@ -20,7 +20,7 @@ Measured on 23 December 2026 with the meter and the AI prompt of the current app
 | 7, new text (not in the 180) | Amazon Nova Pro | separate AI grader | 10 | 6 | 0 | [report-r2-set7.md](../app/eval/report-r2-set7.md) |
 
 - **No person wrote or graded these reports.** That is the biggest limit of this measurement. There is a separate check on [reports written by people](#reports-written-by-people).
-- All rewrites were judged under the same written instructions by three Claude agents (sets 1–3, sets 4–6, set 7). They saw only the text before and after, not the rules, the marks or the AI answers.
+- All rewrites were judged under the same written instructions by three Claude agents (sets 1–3, sets 4–6, set 7). They saw only the text before and after, not the rules, the marks or the AI answers. One of them (sets 4–6) reported that its background text showed the overall figures of the earlier measurement and the plan to fix the name check. It did not show the answer for any single report.
 - **The 180 reports are not new to the rules.** The rules were improved between the sets, and the name check was tuned on all of them. Set 7 was written and marked after that, and measured once.
 - The measured meter, the method, and the decision to use this number even if it got worse were committed before measuring. The meter was not changed afterwards. Details: [evidence 29](../docs/evidence/29-human-reports.md).
 - The AI answers vary a little, so a new run can give slightly different rewrites and move the last column by a few reports.
@@ -109,10 +109,11 @@ De-identified reports from NASA's Aviation Safety Reporting System (ASRS), in wh
 - **What was wrong.** The AI called "I", a job title or a whole sentence the writer's name. Now an AI answer of the kind "name" counts only if it passes a rule (`plausibleName` in [the meter](../app/packages/meter/src/index.mjs)). Names found by the rules always count. The prompt, the thresholds and the other kinds of clue are unchanged.
 - **On the new 60, the same AI answers without the fix** would give 24 reports with a wrong name, 22 of them red.
 - **Real names are still found.** In the 24 of the 180 reports that have the writer's name, rules and AI found all 24 before and after the fix (rules only: 23). In set 7, which was new, they found 5 of 6. The sixth was missed because the AI garbled the quote, and an AI quote that is not in the text is not used. Among the 24 set 7 reports with no name marked, one was flagged: "Morgan", where the text does not say whether Morgan is the writer.
-- **Dates are the next weak point.** 16 of the 19 wrong picks in the new batch are dates or times: masked times such as "XA:15", placeholders such as "Day 0", and numbers after "at".
+- **Shifts are often missed.** 6 of the 9 clues missed in the new batch are shifts, out of 8 marked.
+- **Dates are wrongly picked up.** 16 of the 19 wrong picks in the new batch are dates or times: masked times such as "XA:15", placeholders such as "Day 0", and numbers after "at".
 - The last two rows cover shift, time at the company, date or time, and being alone. There are too few clues for a rate. NASA removes dates and other details before publishing, so this says little about misses in a report that still has them.
 - These are English safety reports, not reports to a workplace desk, and no person marked them. The report texts are not in this repository.
-- The reports: 1–30, then 31–50, of the [maintenance](https://asrs.arc.nasa.gov/docs/rpsts/mechanic.pdf) and [cabin attendant](https://asrs.arc.nasa.gov/docs/rpsts/flt_attendant.pdf) sets, and 1–20 of the [flight crew fatigue](https://asrs.arc.nasa.gov/docs/rpsts/com_fatigue.pdf) set.
+- The reports: 1–30, then 31–50, of the [maintenance](https://asrs.arc.nasa.gov/docs/rpsts/mechanic.pdf) and [cabin attendant](https://asrs.arc.nasa.gov/docs/rpsts/flt_attendant.pdf) sets, and 1–20 of the [commuter and corporate flight crew fatigue](https://asrs.arc.nasa.gov/docs/rpsts/com_fatigue.pdf) set.
 - Terms of use, method and full tables: [evidence 29](../docs/evidence/29-human-reports.md). Reproduce: `node eval/names-ai.mjs` (add `--new` for set 7) uses saved answers. `node eval/asrs.mjs` needs the PDFs and Amazon Bedrock.
 
 ## The sample in the 60-second tour

@@ -1,5 +1,5 @@
 {
- "note": "Second batch: 60 more de-identified NASA ASRS reports (31-50 of the maintenance and cabin attendant sets, 1-20 of the air carrier flight crew fatigue set). Marked before measuring, by a separate Claude agent that saw neither the rules nor the prompt. No report text is included. See docs/evidence/29-human-reports.md.",
+ "note": "Second batch: 60 more de-identified NASA ASRS reports (31-50 of the maintenance and cabin attendant sets, 1-20 of the Commuter and Corporate Flight Crew Fatigue set). Marked before measuring, by a separate Claude agent that saw neither the rules nor the prompt. No report text is included. See docs/evidence/29-human-reports.md.",
  "cases": {
   "m31": {"acn": "2030003", "sha": "49dac952973f", "writer": ["datetime"], "unclear": []},
   "m32": {"acn": "2028354", "sha": "6afc28f29d30", "writer": [], "unclear": []},

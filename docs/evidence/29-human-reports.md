@@ -123,7 +123,7 @@ ASRS が条件を満たす根拠：
 ### W4：初めて見る文
 
 - 7セット目：3〜6セット目と同じ作り方（`gen-v3.mjs --set v7`）で30件。乱数の種は 20261223。名前の候補に、小文字1語（morgan）と「部」で終わる姓（阿部）を入れた。正解は、規則も種も見ていない新しいエージェントが付け、測る前にコミットする。180件とは混ぜない
-- ASRS の2回目：Maintenance と Cabin Attendant の 31〜50番、[Air Carrier Flight Crew Fatigue Reports](https://asrs.arc.nasa.gov/docs/rpsts/com_fatigue.pdf) の先頭20件、計60件の Narrative 1。手順は1回目と同じ。主に見るのは名前の拾いすぎ（1回目は 36/60）。本文はリポジトリに入れない
+- ASRS の2回目：Maintenance と Cabin Attendant の 31〜50番、[Commuter and Corporate Flight Crew Fatigue Reports](https://asrs.arc.nasa.gov/docs/rpsts/com_fatigue.pdf) の先頭20件、計60件の Narrative 1。手順は1回目と同じ。主に見るのは名前の拾いすぎ（1回目は 36/60）。本文はリポジトリに入れない
 
 ## 測り直しの結果（2026-12-23、c1b8dd6、1回）
 
@@ -174,3 +174,9 @@ ASRS が条件を満たす根拠：
 ### preview での確認（2026-12-23、f5a4459）
 
 通報の画面で AI のボタンを押した（送信はしていない）。名前の無い長めの架空の文（英語・日本語）：名前の注意は出ず、どちらも緑。小文字の署名「thanks, riley」のある文：1人・赤、名前の注意が出た。英語の文では「the loading door」「forklift」「guard rail」を AI が部署の手がかりとした（倉庫の仕事の言葉から）。
+
+## 7回目のレビューでの訂正（2026-12-23）
+
+- 報告集の名前：測る前に記録した決め方には Air Carrier と書いたが、実際に使ったのは Commuter and Corporate だった（リンク先の `com_fatigue.pdf` は初めから同じ）。上の表記と `asrs-gold-2.json` の note を直した。使った文・正解・測定の結果は変わらない
+- 名前の直しの効果は、同じ新しい60件・同じ AI の回答で比べた **24 → 4** で示す。36 → 4 は違う文で測った数字なので、効果としては並べない
+- 新しい60件の拾い漏れ（規則＋AI で 16 のうち 9、勤務時間帯は 8 のうち 6）を、記事と README にも書いた

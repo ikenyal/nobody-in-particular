@@ -2,7 +2,7 @@
 // de-identified NASA ASRS reports (30 from maintenance staff, 30 from flight attendants).
 // The report texts are NOT in this repository. See docs/evidence/29-human-reports.md for the source and how to fetch them.
 //   node eval/asrs.mjs extract <mechanic.txt> <flt_attendant.txt> <texts.json>   text of the two report-set PDFs -> 60 narratives
-//   node eval/asrs.mjs extract2 <mechanic.txt> <flt_attendant.txt> <com_fatigue.txt> <texts2.json>   second batch: reports 31-50 of both sets, and the first 20 of the flight crew fatigue set
+//   node eval/asrs.mjs extract2 <mechanic.txt> <flt_attendant.txt> <com_fatigue.txt> <texts2.json>   second batch: reports 31-50 of both sets, and the first 20 of the commuter and corporate flight crew fatigue set
 //   node eval/asrs.mjs score <texts.json> [--gold asrs-gold-2.json] [--ai <runs.json>] [--local <details.json>]
 //     --ai: also adds clues from Amazon Bedrock (Nova 2 Lite), as in the app. Answers are kept in runs.json, outside this repository
 //     --local: writes the matching words of each mistake to a local file. They are never printed

@@ -72,7 +72,7 @@ These numbers are from the meter in the live app. We had improved the rules whil
 Whatever finds you is usually not your name. It is the *shift*, the *site*, *how new you are* and *when it happened*. One of those alone rarely narrows things much. Together they do.
 
 The meter is not perfect.
-- **It rarely misses a risk.** Across the 180 reports, it was more optimistic than the grader once, and twice after rewriting.
+- **On these AI-written reports, it rarely misses a risk.** Across the 180, it was more optimistic than the grader once, and twice after rewriting.
 - **It often warns too much.** It was stricter than the grader 41 times (23%). Of the 69 reports that deserved a green, 28 did not get one. The meter counts a doubtful clue until the writer says it is not about them.
 - 6 rewrites changed the meaning of the report. The reporter always sees the rewrite and decides whether to use it.
 
@@ -116,8 +116,9 @@ If your app shows counts of people, try to subtract your way back before someone
 - **Count again after every AI step, and carry what you know.** Rewrites are counted again before they are shown. But in one version, after a rewrite was applied, the live meter said "about 120 people" while the check had counted 24. A clue that the AI had found was dropped when the sentence changed. Now the clues the check still finds are carried into the new text, and the live meter agrees with the check.
 - **Check that each permission actually shows something.** The keys were split correctly for summary-only members, but nothing could write the summary. Every permission test passed, because the test created the case with a summary. The test only checked that the rule was right, not what the person could actually see.
 - **Count the false alarms too.** My first draft reported only the risks the meter missed. A meter that is always red would score perfectly on that. It is the same problem as alert fatigue in monitoring: when there are too many alerts, people stop looking at them. Here, people may also remove details that the staff need. I have not changed the thresholds after seeing this number.
-- **What I would do differently: start with text written by people.** I tried the meter on 60 aviation safety reports, written by people and published by NASA without identifying details. In 36, the AI took something like "I" for the writer's name. The 180 AI-written reports had not shown this. I fixed it and ran 60 new ones: 4. Real reports to a workplace desk are still the gap.
+- **What I would do differently: start with text written by people.** I tried the meter on 60 aviation safety reports, written by people and published by NASA without identifying details. In 36 of them, the AI took something like "I" for the writer's name. The 180 AI-written reports had not shown this. I fixed it and ran 60 new ones. Without the fix, 24 of those would have had the same mistake. With it, 4 did. On those 60, it also missed 9 of the 16 clues that a grader marked. These are aviation reports, not workplace ones, and 16 is too few for a rate, but it is far from the 4 of 370 on AI-written text. Real reports to a workplace desk are still the gap.
 - **Next:**
+  - wording that people use for shifts and times
   - signed key re-sharing between staff
   - passkeys (WebAuthn PRF) instead of passwords for staff keys
   - shift rotas as an optional second source for the meter

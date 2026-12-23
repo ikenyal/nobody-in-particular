@@ -30,7 +30,7 @@ We tested this on 180 fictional reports, written in English and Japanese and che
 The numbers are from fictional data, not from a real company. Every number, its source and the command to run it again are in [`results/README.md`](results/README.md).
 The reports were written by AI models. For 120 of them, the writer never saw the rules, and a separate AI grader marked the answers. Independent AI judges decided what each rewrite still revealed. No person graded them.
 
-The meter leans towards warning. Before rewriting, it was more optimistic than the grader in 1 of the 180 reports, and stricter in 41. We also tried it on [reports written by people](results/README.md#reports-written-by-people), which showed a mistake that the AI-written reports had not.
+The meter leans towards warning. Before rewriting, it was more optimistic than the grader in 1 of the 180 reports, and stricter in 41. We also tried it on [reports written by people](results/README.md#reports-written-by-people), which showed a mistake that the AI-written reports had not: the AI took words like "I" for the writer's name. On 60 new reports, the same AI answers give that mistake in 24 reports without the fix and in 4 with it. On those 60, the meter also missed 9 of the 16 clues that a grader marked, against 4 of 370 on the AI-written reports. They are aviation reports, not workplace ones, and 16 is too few for a rate.
 
 The second problem is the people who run the desk.
 The people who run a company's tools can often read almost everything in them.
