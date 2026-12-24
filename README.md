@@ -7,7 +7,7 @@ Category: #workplace-efficiency
 
 - Live app: <https://nobody-in-particular.amplify.app>
 - Try it in 60 seconds, with no sign-in (nothing is stored; text leaves the page only if you press the AI check): https://nobody-in-particular.amplify.app/try?tour=1
-- Demo video: _to be added_
+- Demo video: [youtu.be/3t43KJnEGWw](https://youtu.be/3t43KJnEGWw)
 
 > The company, the 120-person org chart, the staff accounts, the sample reports and the 180 + 30 test reports are fictional. The survey and the NASA safety reports cited here are real; the text of the NASA reports is not in this repository.
 > Nothing here is legal advice.

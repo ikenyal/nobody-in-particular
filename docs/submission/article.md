@@ -2,7 +2,7 @@
 
 *Built for the AWS Amplify Your Ideas competition, on AWS Amplify Gen 3 · #workplace-efficiency*
 
-**[Try it in 60 seconds](https://nobody-in-particular.amplify.app/try?tour=1)** (no sign-in, nothing is stored) · **Video:** _to be added_
+**[Try it in 60 seconds](https://nobody-in-particular.amplify.app/try?tour=1)** (no sign-in, nothing is stored) · **[Video (under 3 minutes)](https://youtu.be/3t43KJnEGWw)**
 
 Imagine this report arrives at a company's ethics hotline.
 
@@ -300,6 +300,6 @@ Workplace efficiency (#workplace-efficiency).
 
 - Live app: [nobody-in-particular.amplify.app](https://nobody-in-particular.amplify.app), or start with the [60-second tour](https://nobody-in-particular.amplify.app/try?tour=1)
 - Repository (Apache-2.0): [github.com/ikenyal/nobody-in-particular](https://github.com/ikenyal/nobody-in-particular)
-- Video: _to be added_
+- Video: [youtu.be/3t43KJnEGWw](https://youtu.be/3t43KJnEGWw)
 
 *The company, its people, and the 180 test reports and 30 new ones are fictional. The survey and the NASA safety reports are real. Nothing here is legal advice. The law was checked in the current text from Japan's e-Gov law API.*

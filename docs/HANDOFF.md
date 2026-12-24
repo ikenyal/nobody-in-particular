@@ -10,7 +10,7 @@
 
 ## 終わったこと
 
-- リポジトリ：ローカル `~/git/ikenyal/nobody-in-particular`、GitHub `ikenyal/nobody-in-particular`（**Private**）。git の名前とメールはこのリポジトリだけ noreply（`git config --local`）。`.gitignore` は依頼の6つと `.DS_Store`。ライセンスなし。main に push 済み
+- リポジトリ：ローカル `~/git/ikenyal/nobody-in-particular`、GitHub `ikenyal/nobody-in-particular`（**2026-12-25 から Public**）。git の名前とメールはこのリポジトリだけ noreply（`git config --local`）。`.gitignore` は依頼の6つと `.DS_Store`。ライセンスは Apache-2.0。main に push 済み
 - AWS CLI を 2.40.4 → 2.43.3 に更新（Homebrew）。2.40.4 には `aws amplifygen3` が無かった
 - スキル：`aws agent-toolkit add-skill --skill-name aws-amplify`（v3）。`--agent` なしなので Cursor・Kiro・`~/.agents` にも入った（`01-add-skill.md`）
 - 予算 `nobody-in-particular-guard`：月 10 ドル、実額 80%・100% と予測 100% で Kento に通知（宛先は AWS Budgets の設定にある）。**このアカウントには別の作品用の予算もある**（別に1つ作った）
@@ -105,6 +105,6 @@
 - 8回目のレビュー（2026-12-23）：Y1（動画の1コマの黒。`evidence/23-video.md`）、Y2（記事と README の「出ていなかった」を「156件中1件」に）は済み
 - 9回目のレビュー（2026-12-23）：Z1（コンペ名を「Amplify Your Ideas」に。`scenes.json` の `say` だけは、声を変えないために小文字のまま）、Z2（架空の範囲を、記事・README・results で正確に）は済み
 - 会社の形を変えた測定（2026-12-23）：済み（`evidence/30-company-shapes.md`、`results/README.md` の節）。120人の200社で、中央値 41.5 → 7件、減らなかった会社は0。今の会社（34 → 4）は都合のよい寄り。記事に入れた
-- 日本語の記事の確定に合わせた直し（2026-12-23）：記事・図・README・results は済み。アプリは production に反映済み（`evidence/31-sample-change.md`、`evidence/26-production.md` の4回目）。見本で出た名前の間違いは、規則を1つ足して直した（数字は変わらない）。動画も撮り直した（2分37秒、`evidence/23-video.md`）。**名前の規則はここで固定。残り：YouTube・リポジトリ・記事の公開（それぞれ Kento の OK）**
+- 日本語の記事の確定に合わせた直し（2026-12-23）：記事・図・README・results は済み。アプリは production に反映済み（`evidence/31-sample-change.md`、`evidence/26-production.md` の4回目）。見本で出た名前の間違いは、規則を1つ足して直した（数字は変わらない）。動画も撮り直した（2分37秒、`evidence/23-video.md`）。**名前の規則はここで固定。リポジトリと YouTube（<https://youtu.be/3t43KJnEGWw>）は 2026-12-25 に公開。残り：記事の公開（Kento の OK）**
 - **決勝の手直しの1週間の候補**：人が書いた文での、日時の拾いすぎ（新しい60件で16）と、勤務時間帯の拾い漏れ（8のうち6）。直すと測り直しと動画の作り直しが要るので、提出の前には直さない
 - production に反映済み（`evidence/26-production.md`）：メーターの文言と、マイグレーション `20261216120000`
