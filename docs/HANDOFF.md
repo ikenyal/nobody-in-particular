@@ -1,6 +1,15 @@
 # HANDOFF（依頼 01）
 
-更新：2026-12-14。結果の詳細は `docs/spikes.md`、証拠は `docs/evidence/`。
+## 今の状態：提出済み。審査中（2026-12-25）
+
+- 提出したもの：<https://builder.aws.com/project/3NrL4CnFpIsu4OKNNNnTXWTpkX8/nobody-in-particular-removing-your-name-isnt-anonymity>。提出した時点のタグは `submission-2026-12-25`
+- **審査が終わる 2027-02-12 まで、main と production を変えない。** 直したいことはブランチに置く
+- 例外は、アプリが止まったときと、決勝の手直しの1週間だけ。**その前に Kento の OK を取る**
+- 続けて見ること：`submission/checklist.md` の5章
+
+下の内容は、提出までの記録。
+
+更新：2026-12-25（スパイクの部分は 2026-12-14）。結果の詳細は `docs/spikes.md`、証拠は `docs/evidence/`。
 
 ## 決まったこと
 
@@ -105,6 +114,6 @@
 - 8回目のレビュー（2026-12-23）：Y1（動画の1コマの黒。`evidence/23-video.md`）、Y2（記事と README の「出ていなかった」を「156件中1件」に）は済み
 - 9回目のレビュー（2026-12-23）：Z1（コンペ名を「Amplify Your Ideas」に。`scenes.json` の `say` だけは、声を変えないために小文字のまま）、Z2（架空の範囲を、記事・README・results で正確に）は済み
 - 会社の形を変えた測定（2026-12-23）：済み（`evidence/30-company-shapes.md`、`results/README.md` の節）。120人の200社で、中央値 41.5 → 7件、減らなかった会社は0。今の会社（34 → 4）は都合のよい寄り。記事に入れた
-- 日本語の記事の確定に合わせた直し（2026-12-23）：記事・図・README・results は済み。アプリは production に反映済み（`evidence/31-sample-change.md`、`evidence/26-production.md` の4回目）。見本で出た名前の間違いは、規則を1つ足して直した（数字は変わらない）。動画も撮り直した（2分37秒、`evidence/23-video.md`）。**名前の規則はここで固定。リポジトリと YouTube（<https://youtu.be/3t43KJnEGWw>）は 2026-12-25 に公開。残り：記事の公開（Kento の OK）**
+- 日本語の記事の確定に合わせた直し（2026-12-23）：記事・図・README・results は済み。アプリは production に反映済み（`evidence/31-sample-change.md`、`evidence/26-production.md` の4回目）。見本で出た名前の間違いは、規則を1つ足して直した（数字は変わらない）。動画も撮り直した（2分37秒、`evidence/23-video.md`）。**名前の規則はここで固定。リポジトリと YouTube（<https://youtu.be/3t43KJnEGWw>）は 2026-12-25 に公開。記事も同じ日に公開し、提出済み**
 - **決勝の手直しの1週間の候補**：人が書いた文での、日時の拾いすぎ（新しい60件で16）と、勤務時間帯の拾い漏れ（8のうち6）。直すと測り直しと動画の作り直しが要るので、提出の前には直さない
 - production に反映済み（`evidence/26-production.md`）：メーターの文言と、マイグレーション `20261216120000`
